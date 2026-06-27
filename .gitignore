@@ -1,0 +1,29 @@
+# aibrain .gitignore — git tracks our authored/curated knowledge layer.
+# Vendored raw bulk + runtime/UI state are excluded (reproducible / transient).
+
+# ── Runtime / transient ──
+.DS_Store
+**/__pycache__/
+*.pyc
+*.pyo
+.claude/scheduled_tasks.lock
+agent_workspace/
+
+# ── Obsidian: track config, ignore per-session UI state + plugin binaries ──
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/
+
+# ── Vendored raw skill clones (isolation tier — "있다 ≠ 보인다") ──
+# 5천여 파일/63M. 재생성 = library/_registry/installed.yaml 의 repo + tar 백업.
+# 탐색은 INDEX + skills.index.json(큐레이트)로만. README 는 추적(아래 negation).
+library/shared/skills/_vendor/*
+!library/shared/skills/_vendor/README.md
+
+# ── Large vendored skill apps (isolation tier — README/_VENDORED.md만 추적) ──
+# daily_stock_analysis: 풀스택 앱 vendored(843파일·79M, docs 64M). 재생성=출처 + tar.
+library/domains/stocks/skills/daily_stock_analysis/*
+!library/domains/stocks/skills/daily_stock_analysis/_VENDORED.md
+
+# ── Large reproducible binaries ──
+library/domains/stocks/resources/Finance/chromedriver

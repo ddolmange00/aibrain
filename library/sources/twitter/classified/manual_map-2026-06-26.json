@@ -1,0 +1,26 @@
+{
+  "note": "2026-06-26 좋아요 100건 사람 검수 분류. key=raw json 인덱스(0~99), value=category key. classify.py가 keyword 추정보다 이 값을 우선 적용.",
+  "snapshot": "likes-2026-06-26.json",
+  "map": {
+    "0": "webtools", "1": "stocks", "2": "ai-models", "3": "stocks", "4": "stocks",
+    "5": "ai-coding", "6": "stocks", "7": "stocks", "8": "ai-coding", "9": "ai-models",
+    "10": "stocks", "11": "ai-models", "12": "ai-coding", "13": "stocks", "14": "ai-coding",
+    "15": "ai-models", "16": "stocks", "17": "ai-coding", "18": "ai-models", "19": "ai-coding",
+    "20": "stocks", "21": "stocks", "22": "ai-coding", "23": "ai-coding", "24": "ai-coding",
+    "25": "ai-coding", "26": "stocks", "27": "misc", "28": "stocks", "29": "ai-coding",
+    "30": "webtools", "31": "stocks", "32": "stocks", "33": "stocks", "34": "ai-coding",
+    "35": "ai-coding", "36": "ai-models", "37": "ai-coding", "38": "misc", "39": "ai-coding",
+    "40": "ai-coding", "41": "ai-models", "42": "reference", "43": "ai-coding", "44": "ai-coding",
+    "45": "ai-coding", "46": "ai-coding", "47": "research", "48": "ai-models", "49": "stocks",
+    "50": "ai-coding", "51": "ai-coding", "52": "research", "53": "stocks", "54": "ai-coding",
+    "55": "ai-coding", "56": "ai-coding", "57": "ai-coding", "58": "stocks", "59": "stocks",
+    "60": "ai-coding", "61": "ai-coding", "62": "ai-coding", "63": "ai-coding", "64": "research",
+    "65": "ai-coding", "66": "ai-coding", "67": "ai-coding", "68": "ai-coding", "69": "ai-coding",
+    "70": "ai-models", "71": "ai-coding", "72": "ai-coding", "73": "ai-models", "74": "ai-coding",
+    "75": "ai-coding", "76": "webtools", "77": "ai-coding", "78": "research", "79": "webtools",
+    "80": "webtools", "81": "stocks", "82": "ai-coding", "83": "ai-coding", "84": "stocks",
+    "85": "stocks", "86": "ai-coding", "87": "ai-coding", "88": "stocks", "89": "stocks",
+    "90": "stocks", "91": "stocks", "92": "ai-models", "93": "ai-models", "94": "ai-coding",
+    "95": "research", "96": "stocks", "97": "stocks", "98": "ai-coding", "99": "ai-models"
+  }
+}
