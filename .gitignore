@@ -17,13 +17,13 @@ agent_workspace/
 # ── Vendored raw skill clones (isolation tier — "있다 ≠ 보인다") ──
 # 5천여 파일/63M. 재생성 = library/_registry/installed.yaml 의 repo + tar 백업.
 # 탐색은 INDEX + skills.index.json(큐레이트)로만. README 는 추적(아래 negation).
-library/shared/skills/_vendor/*
-!library/shared/skills/_vendor/README.md
+main/skills/_vendor/*
+!main/skills/_vendor/README.md
 
 # ── Large vendored skill apps (isolation tier — README/_VENDORED.md만 추적) ──
 # daily_stock_analysis: 풀스택 앱 vendored(843파일·79M, docs 64M). 재생성=출처 + tar.
-library/domains/invest/stocks/skills/daily_stock_analysis/*
-!library/domains/invest/stocks/skills/daily_stock_analysis/_VENDORED.md
+domains/invest/stocks/material/daily_stock_analysis/*
+!domains/invest/stocks/material/daily_stock_analysis/_VENDORED.md
 
 # ── Large reproducible binaries ──
-library/domains/invest/stocks/resources/Finance/chromedriver
+domains/invest/stocks/material/Finance/chromedriver

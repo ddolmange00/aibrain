@@ -8,7 +8,7 @@
 마스터 위치: `~/aibrain/` (SSOT). 각 프로젝트엔 `<project>/aibrain/`로 **복사**되어 들어간다.
 
 > **이 README = engine/templates(자율 키트) 상세.** 지식·자산 아카이브(도메인·shared·환류)는 별도:
-> **[library/](library/README.md)** + 살아있는 허브 **[library/INDEX.md](library/INDEX.md)** (양방향 공유뇌). 전체 지도 = [START_HERE.md](START_HERE.md).
+> **[guide/](guide/README.md)·[domains/](domains/)·[main/](main/)** + 살아있는 허브 **[guide/INDEX.md](guide/INDEX.md)** (양방향 공유뇌). 전체 지도 = [START_HERE.md](START_HERE.md).
 
 ## 구조 (engine = 불변 / project = 프로젝트별 / state = 기억)
 

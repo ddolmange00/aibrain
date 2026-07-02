@@ -1,0 +1,107 @@
+---
+type: ledger
+title: 자산 원장 (Asset Ledger — 양방향)
+updated: 2026-06-27
+note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로젝트 환류). 출처/자산/방향/maturity/adopted_by 추적. unlike 대신 '흡수 태그'(계정 안전). Dataview 없어도 읽히는 plain 표."
+---
+
+# 자산 원장 (Asset Ledger — 양방향)
+
+> **양방향 공유뇌의 단일 원장.** 외부서 들어오는 것(INGEST)과 프로젝트가 내놓는 것(CONTRIBUTE)을 **한 곳**에서 추적한다(찾을 곳 둘 만들지 않음 — sprawl 억제).
+> - **`origin`**: `external`(외부 like/repo/paper 흡수) | `project:<name>`(프로젝트가 만들어 환류).
+> - **`adopted_by`**: 이 자산을 꺼내 쓴 프로젝트 목록(양방향 가시성 — 누가 쓰는가).
+> - **`status`**: `absorbed`(자산화 완료) · `pending`(처리대기) · `context`(배경, 자산화 안 함) · `rejected`(hype/오탐 기각).
+> - **`maturity`**: A 검증됨 / B 사용가능 / C 초안 / D 아이디어.
+
+---
+
+## 1. INGEST — 외부 → library → 프로젝트 (origin=external)
+
+> 이 행들의 좋아요는 "차용됨"=흡수 태그. (대표님 지시로 unlike 안 함 — likes 유지, 여기 기록으로 대체.)
+
+| 출처(like 핸들/repo/paper) | origin | 도메인 | 아카이브 자산 | maturity | adopted_by(먹이는 모듈) | 일자 |
+|---|---|---|---|---|---|---|
+| obra/superpowers | external | ai-coding | main/skills/_vendor/superpowers | B | crypto (전역 워크플로) writing-plans·TDD·self-review | 2026-06-26 |
+| addyosmani/agent-skills | external | ai-coding | main/skills/_vendor/agent-skills | B | crypto `.claude/skills` observability·security·doubt-driven | 2026-06-26 |
+| tjboudreaux/cc-thinking-skills | external | ai-coding | main/skills/_vendor/cc-thinking-skills | B | crypto thinking-systems·feedback-loops·second-order·ooda | 2026-06-26 |
+| mattpocock/skills | external | ai-coding | main/skills/_vendor/mattpocock-skills | B | (대기) 도메인모델·스펙·프로토타입 | 2026-06-26 |
+| AlexZio00/sovereign-skills | external | ai-coding | main/skills/_vendor/sovereign-skills | B | goal-lock·scope·pre-push (대부분 기보유) | 2026-06-26 |
+| yaojingang/yao-meta-skill | external | ai-coding | main/skills/_vendor/yao-meta-skill | C | (대기) 스킬 작성 메타 | 2026-06-26 |
+| @XAMTO_AI (UZI-Skill) | external | stocks | domains/invest/stocks/skills/UZI-Skill | B | (참고) 66인 평가단·22차원 설계패턴 | 2026-06-26 |
+| @Bitcoin188/@AYi_AInotes | external | stocks | domains/invest/stocks/skills/daily_stock_analysis | B | (참고) 멀티마켓 자동분석 구조 | 2026-06-26 |
+| @tom_doerr (shashankvemuri/Finance) | external | stocks | domains/invest/stocks/resources/Finance | B | (참고) 150+ 퀀트 스크립트·지표·포트폴리오 | 2026-06-26 |
+| ai-models likes (무료 LLM) | external | ai-models | domains/ai/models/resources/awesome-freellm-apis | A | crypto `/indie-review` provider 후보 (Groq 등) | 2026-06-26 |
+| kunchenguid/no-mistakes | external | tools | main/installed.yaml: no-mistakes | A | (전역 도구) | 2026-06-26 |
+| stanford-oval/storm | external | research | main/installed.yaml: knowledge-storm | B | (리서치 도구) | 2026-06-26 |
+| The-Swarm-Corporation/AutoHedge | external | stocks | main/installed.yaml: autohedge(venv) | C | (참고만, 실거래 금지) | 2026-06-26 |
+| jackwener/opencli | external | ai-coding | main/installed.yaml: opencli + Chrome ext | B | crypto 자료수집 long-tail twitter search | 2026-06-27 |
+| Panniantong/Agent-Reach | external | webtools | main/installed.yaml: agent-reach + main/skills/investigate/playbooks/web-research-stack | A | crypto 웹/소셜/영상/RSS 검색(twitter·github·youtube·exa·web) | 2026-06-16 |
+| exa.ai (mcp.exa.ai) | external | webtools | main/installed.yaml: exa-mcp (mcporter) | A | crypto 시맨틱 웹검색(web_search_exa/web_fetch_exa) | 2026-06-16 |
+| fivetaku/insane-search | external | webtools | main/installed.yaml: insane-search | B | crypto blocked/WAF URL 폴백 | 2026-06-16 |
+
+### 1-b. 이번 세션 crypto 수집 흡수분 (origin=external, 출처=웹/논문)
+| 출처 | origin | 자산 | maturity | adopted_by(프로젝트 모듈) |
+|---|---|---|---|---|
+| microsoft/qlib (MIT) | external | crypto intake §GitHub | B | crypto ① 시장분석 IC가중·effective_breadth |
+| bfolkens/py-market-profile | external | crypto intake §GitHub | B | crypto ③ confluence_zone_map VPVR |
+| 논문 #1 Microstructure alpha (Frontiers) | external | crypto intake §논문 | A | crypto 학습루프·backtest 과적합 가드 |
+| 논문 #2 Order flow and crypto returns | external | crypto intake §논문 | A | crypto ② CVD transitory/permanent 분해 |
+| 논문 #9/#10 HMM regime | external | crypto intake §논문 | B | crypto ① regime_classifier 4-state |
+| @MMT_Official_ (버킷 CVD) | external | crypto intake §부록 | B | crypto ② CVD trade-size 버킷 분해 |
+| @CryptoReviewing (청산클러스터) | external | crypto intake §부록 | B | crypto ③ liquidation heatmap 타게팅 |
+| Coinalyze / Coin Metrics API | external | crypto intake §데이터소스 | A | crypto ① observe feature (무료 배선) |
+
+---
+
+## 1-c. CONTRIBUTE — 프로젝트 → library → 타프로젝트 (origin=project:X) ★양방향 신규
+
+> 프로젝트에서 만든 자산이 cross-project 유용하면 **일반화**(프로젝트 특수성 제거)해서 여기 등재 → 타프로젝트가 `adopted_by` 에 추가하며 채택. 절차·도리 = [guide/CONTRIBUTION_LOOP.md](guide/CONTRIBUTION_LOOP.md).
+
+| 환류 자산 | origin | 위치 | maturity | adopted_by(채택 프로젝트) | 일자 |
+|---|---|---|---|---|---|
+| 레포 파일조직 거버넌스(앱/도메인/스크립트 분리·frontmatter·sprawl hook) | project:crypto | main/instructions/repo-file-organization.md | A | crypto (원본) · stockbot(대기) | 2026-06-27 |
+| 모델-독립 로컬 검수 `/indie-review` (ollama deepseek-r1·외부0·유출0) | project:crypto | crypto scripts/llm/independent_review.py | B | crypto(원본) · **stockbot(흡수 2026-06-27, groq 제거·로컬전용 단순화·urllib)** | 2026-06-27 |
+| 검수 자급 교훈: 외부 무료 LLM=frontier 미달(GLM408·qwen약함·gptoss reasoning-dump)+Claude Code classifier가 repo 코드송출 hard-block(api.cloudflare.com 포함·승인무관)→**로컬 ollama만 유효**. deep-review 강화(loop-until-dry·멀티보트·NIT skip 토큰폭발 교정) | project:stockbot | stockbot .claude/workflows/deep-review.js·memory reference-codex-free-alternative-20260627 | A | stockbot(원본) · crypto(참고) | 2026-06-27 |
+| 안전 hook 물리집행(PreToolUse 실거래코드도입 DENY·PostToolUse py_compile 자동검증·fail-open·trade-inert) | project:crypto | crypto .claude/hooks/{pretooluse_safety_gate,posttooluse_pycheck}.py | A | crypto(원본) · **stockbot(흡수 2026-06-27·KIS 맞춤[ENABLE_TRADING 하드코딩+시크릿 리터럴 도입 DENY]·.claude 자기보호는 CI가 담당하는 stockbot 철학 반영)** | 2026-06-27 |
+
+---
+
+## 2. 미흡수 (pending) — 좋아요 100건 중 처리 대기
+
+> 06-26 분류(manual_map): ai-coding 46 · stocks 28 · ai-models 13 · research 5 · webtools 5 · reference 1 · misc 2.
+> 위 §1로 흡수된 핵심 외 **나머지는 pending** — 새 프로젝트/작업에서 필요해질 때 꺼내 흡수→§1로 이동.
+> 세부 핸들·한줄설명 = `sources/twitter/classified/likes-2026-06-26.curated.md`.
+
+| 도메인 | 좋아요 수 | 흡수됨(대략) | pending | 비고 |
+|---|---:|---:|---:|---|
+| ai-coding | 46 | ~6 (스킬팩) | ~40 | 개별 워크플로/툴 — 필요 시 흡수 |
+| stocks | 28 | ~4 | ~24 | AI투자시스템·퀀트 — crypto와 교차 흡수 여지 |
+| ai-models | 13 | ~1 (freellm) | ~12 | 무료 LLM/로컬모델 — indie-review provider 후보 |
+| research | 5 | ~1 (storm) | ~4 | Obsidian·리서치 에이전트 |
+| webtools | 5 | 0 | 5 | 스크래핑·유틸 |
+| reference·misc | 3 | 0 | 3 | PDF·다이어그램 |
+
+---
+
+## 3. 운영 루프 (양방향)
+
+**INGEST (외부→):**
+1. **신규 좋아요 수집**: `sources/twitter/fetch_likes.sh ddolmange00 200` → `classify.py`.
+2. **흡수 판정**: 자료가 아카이브 자산으로 들어가거나 프로젝트에 차용되면 → §1에 행 추가(origin=external, status=absorbed).
+3. **태그(=unlike 대체)**: 흡수된 좋아요는 unlike 안 하고 `absorbed` 기록으로 대체(계정 안전).
+4. **pending 소진**: 새 작업이 특정 도메인을 건드릴 때 §2 해당 도메인 pending 을 꺼내 흡수.
+
+**CONTRIBUTE (프로젝트→) ★신규:**
+5. **환류 판정**: 프로젝트에서 만든 것(스킬·hook·도리·방법론·패턴)이 cross-project 유용? → 자문(도리=CONTRIBUTION_LOOP).
+6. **일반화 + 등재**: 프로젝트 특수성 제거 → `main/instructions/`(범용) 또는 `domains/<d>/`(도메인특화) 배치 → §1-c 행 추가(origin=project:X).
+7. **채택**: 타프로젝트가 꺼내 쓰면 그 행 `adopted_by` 에 프로젝트명 추가(양방향 가시성).
+
+## 4. 프로젝트가 "필요한 정보 싹 가져오기" (개인 RAG 쿼리 예)
+
+- *"crypto 진입신호 방법론 필요"* → §1-b의 ②CVD(버킷·transitory/permanent)·③청산클러스터·논문#2 + `domains/invest/crypto/resources/CRYPTO_RESEARCH_INTAKE_2026-06-27.md`.
+- *"독립 코드검수 도구 필요"* → §1 awesome-freellm-apis(provider) + `/indie-review`(로컬 deepseek-r1).
+- *"새 프로젝트 워크플로 비계 필요"* → §1 superpowers·agent-skills·sovereign-skills + `domains/<d>/skills/ROUTING.md`.
+- *"퀀트 지표/포트폴리오 코드 필요"* → §1 Finance(150+ 스크립트) + qlib.
+- *"레포 파일조직·문서 거버넌스 필요"* → §1-c repo-file-organization (project:crypto 환류).
+
+> Obsidian Dataview 설치됨 → INDEX.md 가 이 frontmatter/표를 쿼리해 양방향 대시보드 자동생성.
