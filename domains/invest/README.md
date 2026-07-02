@@ -1,3 +1,9 @@
+---
+type: domain
+status: active
+updated: 2026-07-03
+tags: [aibrain, domain, invest]
+---
 # invest — 투자 (부모 도메인)
 
 > 주식·코인·(미래)옵션·예측시장 공통 부모. **공통 재료는 여기, 주제 고유는 하위 잎.**

@@ -8,7 +8,7 @@
 |---|---|
 | `fetch_likes.sh` | twitter-cli 로 좋아요를 `raw/likes-<날짜>.json` 에 저장 |
 | `classify.py` | `sources/taxonomy.json` + manual_map 으로 분류 |
-| `raw/` | 원본 JSON 스냅샷 (수집 시 생성 → 분류·분배 **완료 후** `sources/archive/twitter-raw-likes.tar.gz`로 압축 이동, INTAKE_STANDARD §5) |
+| `raw/` | 원본 JSON 스냅샷 (수집 시 생성 → 분류·분배 **완료 후** `sources/archive/twitter-raw-likes.tar.gz`로 압축 이동, guide/GUIDE.md §4) |
 | `classified/likes-<날짜>.md` | 카테고리별 그룹 (자동 생성) |
 | `classified/likes-<날짜>.index.json` | 기계용 색인 (도메인 key 부여) |
 | `classified/likes-<날짜>.curated.md` | 사람이 다듬은 풍부본 |

@@ -1,6 +1,6 @@
 # archive — 완료된 원천의 압축 보관소
 
-> **분류·흡수가 끝난 raw는 여기로**(INTAKE_STANDARD §5 수명주기). live 표면(domains material)에는 요약 카드만 남는다.
+> **분류·흡수가 끝난 raw는 여기로**([guide/GUIDE.md](../../guide/GUIDE.md) §4 수명주기). live 표면(domains material)에는 요약 카드만 남는다.
 > 각 tar.gz의 정체·흡수 사유 = LEDGER 해당 행 + 카드(`domains/**/material/<이름>.md`).
 
 | 파일 | 내용 | 카드/산출물 |

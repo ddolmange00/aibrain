@@ -16,4 +16,4 @@
 
 ## 서브에이전트 팀 (표준 = `../../agents/`)
 analyze 팀(quant-analyst·risk-analyst·sentiment-analyst + 도메인 확장 onchain-analyst 등) — 정의·규율·검수는
-[main/agents](../../agents/README.md)(DOCTRINE·ROLES·REVIEW) 표준을 상속. 팀 산출은 lead가 통합·검증 후 최종물만 노출.
+[main/agents/AGENTS.md](../../agents/AGENTS.md)(규율·역할·검수) 표준을 상속. 팀 산출은 lead가 통합·검증 후 최종물만 노출.

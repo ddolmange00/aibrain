@@ -1,6 +1,6 @@
 # main/cli — CLI 커넥터 (전 프로젝트 공용)
 
-> 두 프로젝트가 실사용하는 CLI/MCP 커넥터. 설치·검증·경로 SSOT = [../installed.yaml](../installed.yaml). 도입 전 8범주 Vetting(agents/REVIEW §8).
+> 두 프로젝트가 실사용하는 CLI/MCP 커넥터. 설치·검증·경로 SSOT = [../installed.yaml](../installed.yaml). 도입 전 8범주 Vetting([agents/AGENTS.md](../agents/AGENTS.md) §4).
 
 ## 리서치·수집 스택 (webtools → crafts/investigate)
 | 커넥터                        | 용도                                                                            | 검증                                        |
@@ -12,7 +12,7 @@
 | **opencli**                | 브라우저 세션 재사용 트위터 검색(⚠️ 광범위 권한 — informed 승인 필요)                                | `opencli doctor`                          |
 | **yt-dlp**                 | 유튜브 자막·메타                                                                     | `yt-dlp --version`                        |
 
-## 독립검증 채널 (agents/REVIEW §6)
+## 독립검증 채널 (agents/AGENTS.md §4)
 - **codex** (MCP, `mcp__codex__codex`) — 두 프로젝트 모두 sunset(비용). 재도입 시 `<indep-model>` 슬롯.
 - **로컬 ollama** (`deepseek-r1:7b` narrow) — 모델독립·저역량·zero-exfil. 라벨 말고 추론 읽기.
 

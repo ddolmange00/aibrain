@@ -78,7 +78,7 @@ updated: 2026-07-02
 - @so_ainsight / @jahooma — freebuff: 무료 MiniMax M3 CLI(200tok/s). (스레드)
 - @winneravgwin — 카페24 AI 모델 120개 묶음(국내). (스레드)
 
-> (C급 인용·티저는 A~B급만 보존 정책(INTAKE_STANDARD, 2026-07-02)에 따라 제거 — 원문은 sources/archive raw에 보존)
+> (C급 인용·티저는 A~B급만 보존 정책(guide/GUIDE.md §4, 2026-07-02)에 따라 제거 — 원문은 sources/archive raw에 보존)
 
 ## 다음 액션
 - vLLM·awesome-freellm-apis는 `main/installed.yaml`의 로컬모델 설치가이드 후보.

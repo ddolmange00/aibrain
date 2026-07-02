@@ -127,7 +127,7 @@ updated: 2026-07-02
 - @fujibee — Grok Build: X Search 직결 수집(agmsg). (스레드)
 - @sdrzn — 20줄 마크다운이 45k★(프롬프트의 알파). (스레드)
 
-> (C급 인용·티저는 A~B급만 보존 정책(INTAKE_STANDARD, 2026-07-02)에 따라 제거 — 원문은 sources/archive raw에 보존)
+> (C급 인용·티저는 A~B급만 보존 정책(guide/GUIDE.md §4, 2026-07-02)에 따라 제거 — 원문은 sources/archive raw에 보존)
 
 ---
 

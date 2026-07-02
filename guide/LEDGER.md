@@ -1,7 +1,9 @@
 ---
 type: ledger
 title: 자산 원장 (Asset Ledger — 양방향)
+status: active
 updated: 2026-07-02
+tags: [aibrain, ledger, bidirectional, ingest, contribute]
 note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로젝트 환류). 출처/자산/방향/maturity/adopted_by 추적. unlike 대신 '흡수 태그'(계정 안전). Dataview 없어도 읽히는 plain 표."
 ---
 
@@ -57,7 +59,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 
 ## 1-c. CONTRIBUTE — 프로젝트 → library → 타프로젝트 (origin=project:X) ★양방향 신규
 
-> 프로젝트에서 만든 자산이 cross-project 유용하면 **일반화**(프로젝트 특수성 제거)해서 여기 등재 → 타프로젝트가 `adopted_by` 에 추가하며 채택. 절차·도리 = [guide/CONTRIBUTION_LOOP.md](guide/CONTRIBUTION_LOOP.md).
+> 프로젝트에서 만든 자산이 cross-project 유용하면 **일반화**(프로젝트 특수성 제거)해서 여기 등재 → 타프로젝트가 `adopted_by` 에 추가하며 채택. 절차·도리 = [guide/GUIDE.md](guide/GUIDE.md) §2.
 
 | 환류 자산 | origin | 위치 | maturity | adopted_by(채택 프로젝트) | 일자 |
 |---|---|---|---|---|---|
@@ -97,7 +99,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 4. **pending 소진**: 새 작업이 특정 도메인을 건드릴 때 §2 해당 도메인 pending 을 꺼내 흡수.
 
 **CONTRIBUTE (프로젝트→) ★신규:**
-5. **환류 판정**: 프로젝트에서 만든 것(스킬·hook·도리·방법론·패턴)이 cross-project 유용? → 자문(도리=CONTRIBUTION_LOOP).
+5. **환류 판정**: 프로젝트에서 만든 것(스킬·hook·도리·방법론·패턴)이 cross-project 유용? → 자문(도리=GUIDE.md §2).
 6. **일반화 + 등재**: 프로젝트 특수성 제거 → `main/instructions/`(범용) 또는 `domains/<d>/`(도메인특화) 배치 → §1-c 행 추가(origin=project:X).
 7. **채택**: 타프로젝트가 꺼내 쓰면 그 행 `adopted_by` 에 프로젝트명 추가(양방향 가시성).
 

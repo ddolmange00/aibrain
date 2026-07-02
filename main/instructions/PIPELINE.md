@@ -8,24 +8,24 @@ tags: [aibrain, pipeline, workflow, always-on]
 # 작업 파이프라인 (PIPELINE — 5단계 × 에이전트 × 도구 × 산출물)
 
 > 비자명한 작업의 canonical 흐름. 각 단계가 **설치된 도구를 실제 wield**하고 산출물이 `flow/`로 이어진다.
-> 부품: 에이전트=[../agents/](../agents/README.md) · 스킬=[../skills/](../skills/README.md) · 도구=[installed.yaml](installed.yaml)(stage_map) · 소환규칙=[../agents/DISPATCH.md](../agents/DISPATCH.md) · flow 규약=[../../guide/FLOW_STANDARD.md](../../guide/FLOW_STANDARD.md).
+> 부품: 에이전트=[../agents/AGENTS.md](../agents/AGENTS.md) · 스킬=[../skills/](../skills/README.md) · 도구=[installed.yaml](installed.yaml)(stage_map) · 소환규칙=[AGENTS.md §3](../agents/AGENTS.md) · flow 규약=[../../guide/GUIDE.md §3](../../guide/GUIDE.md).
 > lead(메인 Claude)가 단계 간 통합·최종판단·구현. 사소한 작업은 단계 생략(과설계 회피).
 
 ## 5단계
 | 단계 | 에이전트 | 모델 티어 (상향 수렴 — DISPATCH §5) | 실제 wield 도구·스킬 | flow 산출물 |
 |---|---|---|---|---|
 | **1. 자료조사** research | `researcher`(analyst) | inherit(넓이·병렬 — 세션 모델) | [investigate](../skills/investigate/SKILL.md) 스킬 + **agent-reach·exa·insane-search·deep-research·yt-dlp**(stage_map.research) | `flow/<engine>/research.md` |
-| **2. 설계** design | `brainstorming`(ideator 렌즈) + 내장 Plan | **세션 모델 이상**(설계 품질이 하류 전체를 결정 — 하위 모델 위임 금지) | [brainstorming](../skills/brainstorming/SKILL.md)·thinking-models·[goal-contract](goal-contract.md) | `flow/<engine>/plan.md` |
-| **3. 구현** implement | `coder`(maker) 또는 lead | 세션 모델(lead 직접). 기계적 반복 작업만 하위 모델 위임 가능 | [engineering-principles](engineering-principles.md)·[root-cause-trace](../skills/root-cause-trace/SKILL.md)·[safe-probe](../skills/safe-probe/SKILL.md) + 프로젝트 테스트도구 | 코드 + flow 진행표기 |
-| **4. 검수** review | `code-reviewer`·`test-auditor`(전역) + `<domain>-verifier`(프로젝트) + [deep-review.js](../agents/deep-review.js) | **하한 opus 고정 — 검수자 모델 < 세션 모델 금지**(호출 시 오버라이드 상향) | [REVIEW](../agents/REVIEW.md)·deep-review 하니스·`<indep-model>` | findings |
+| **2. 설계** design | `brainstorming`(ideator 렌즈) + 내장 Plan | **세션 모델 이상**(설계 품질이 하류 전체를 결정 — 하위 모델 위임 금지) | [brainstorming](../skills/brainstorming/SKILL.md)·thinking-models·[PRINCIPLES §4](PRINCIPLES.md) | `flow/<engine>/plan.md` |
+| **3. 구현** implement | `coder`(maker) 또는 lead | 세션 모델(lead 직접). 기계적 반복 작업만 하위 모델 위임 가능 | [PRINCIPLES §3](PRINCIPLES.md)·[root-cause-trace](../skills/root-cause-trace/SKILL.md)·[safe-probe](../skills/safe-probe/SKILL.md) + 프로젝트 테스트도구 | 코드 + flow 진행표기 |
+| **4. 검수** review | `code-reviewer`·`test-auditor`(전역) + `<domain>-verifier`(프로젝트) + [deep-review.js](../agents/deep-review.js) | **하한 opus 고정 — 검수자 모델 < 세션 모델 금지**(호출 시 오버라이드 상향) | [AGENTS §4](../agents/AGENTS.md)·deep-review 하니스·`<indep-model>` | findings |
 | **5. 보완** refine | `coder` + root-cause-trace | 세션 모델 | 원칙 C/I·systematic-debugging | `flow/<engine>/impl-complete.md` |
 
 ## 흐름 규칙
 - **단계 간 산출물이 다음 단계 입력** — research.md → plan.md → 구현 → 검수 findings → impl-complete.md. 각 단계는 이전 산출을 읽고 시작(원칙 A: 실물 근거).
 - **도구를 진짜 쓴다** — 각 단계 에이전트는 stage_map의 자기 도구셋을 호출(예: research는 agent-reach/exa로 실제 조사, 추측 금지). researcher는 Bash로 read-only 리서치 CLI 실행(코드 편집 금지).
-- **검수→보완 루프** — 검수 findings(CRITICAL/MAJOR)가 있으면 보완 후 재검수. CRITICAL 0 + impl-complete 기록으로 종료(DOCTRINE §6 심각도 게이트).
-- **소환·병렬** = DISPATCH(기본 solo·4경우만·3~5제한·중복금지·동일파일 동시수정금지). **구현은 lead/coder만**(§17).
+- **검수→보완 루프** — 검수 findings(CRITICAL/MAJOR)가 있으면 보완 후 재검수. CRITICAL 0 + impl-complete 기록으로 종료(AGENTS §1 심각도 게이트).
+- **소환·병렬** = AGENTS §3(기본 solo·4경우만·3~5제한·중복금지·동일파일 동시수정금지). **구현은 lead/coder만**.
 - **결과는 후보** — 서브 산출은 lead가 실코드 대조 후 채택(맹신 금지).
 
 ## 계획파일 남발 방지
-스펙·조사·완료 기록은 **`flow/<engine>/` 트리에 수렴**(research.md·plan.md·impl-complete.md). 흩어진 계획파일 생성 금지 — 규약 = [FLOW_STANDARD](../../guide/FLOW_STANDARD.md).
+스펙·조사·완료 기록은 **`flow/<engine>/` 트리에 수렴**(research.md·plan.md·impl-complete.md). 흩어진 계획파일 생성 금지 — 규약 = [guide/GUIDE.md §3](../../guide/GUIDE.md).

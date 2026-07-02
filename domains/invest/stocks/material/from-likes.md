@@ -91,7 +91,7 @@ updated: 2026-07-02
 - @invester_trade — EMA50 × 15분봉 매매 기법. (스레드)
 - @antpalkin — ChatGPT 양산 전략 1000개 중 진짜 1개 골라내는 법. (스레드)
 
-> (C급 인용·티저는 A~B급만 보존 정책(INTAKE_STANDARD, 2026-07-02)에 따라 제거 — 원문은 sources/archive raw에 보존)
+> (C급 인용·티저는 A~B급만 보존 정책(guide/GUIDE.md §4, 2026-07-02)에 따라 제거 — 원문은 sources/archive raw에 보존)
 
 ---
 

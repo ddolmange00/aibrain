@@ -9,4 +9,4 @@
 - `README.md`(이 파일) — **핵심 정보·아이디어** 요약
 
 > 부모로 묶기: 형제 카테고리 2개 이상이 상위주제 공유하면 부모 폴더로(예: invest/{stocks,crypto}).
-> 실행법·스킬은 여기가 아니라 `main/`(통합 메인 키트). 생성 규칙 = `guide/CATEGORY_STANDARD.md`.
+> 실행법·스킬은 여기가 아니라 `main/`(통합 메인 키트). 생성 규칙 = `guide/GUIDE.md` §1.

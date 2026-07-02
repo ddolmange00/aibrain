@@ -183,7 +183,79 @@ table.ledger td.name{color:var(--text); font-weight:600;}
 .proj-card ul{margin-top:10px; padding-left:16px; font-size:12.5px; color:var(--text-dim);}
 .proj-card li{margin:5px 0;}
 
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;}
+
+/* ---------- common: principles / doctrine / skills ---------- */
+.subtab-nav{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;}
+.subtab-nav button{
+  background:var(--panel); border:1px solid var(--line); color:var(--text-dim); font-size:12.5px; font-weight:700;
+  padding:7px 14px; border-radius:999px; cursor:pointer; transition:.15s;
+}
+.subtab-nav button:hover{color:var(--text);}
+.subtab-nav button.active{background:rgba(124,156,255,.14); border-color:var(--accent); color:var(--accent);}
+.subtab{display:none;}
+.subtab.open{display:block; animation:fade .25s ease;}
+
+.core5-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:18px;}
+.core5{background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--accent); border-radius:12px; padding:14px; text-align:center;}
+.core5 .num{font-size:11px; color:var(--accent); font-weight:800;}
+.core5 .t{font-size:13px; font-weight:800; margin-top:6px;}
+
+.principle-list{display:grid; gap:6px;}
+.principle{
+  display:flex; gap:12px; align-items:flex-start; background:var(--panel); border:1px solid var(--line);
+  border-radius:10px; padding:10px 14px; font-size:12.8px; color:var(--text-dim); cursor:pointer;
+}
+.principle:hover{border-color:var(--line-soft); background:var(--bg2);}
+.principle .idx{color:var(--accent2); font-weight:800; font-size:12px; min-width:20px;}
+.principle b{color:var(--text); font-weight:700;}
+.principle .exp{display:none; margin-top:6px; color:var(--text-mute); font-size:12px;}
+.principle.open .exp{display:block;}
+
+.doctrine-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px;}
+.doctrine-card{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:13px 15px;}
+.doctrine-card .h{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; color:var(--text);}
+.doctrine-card .h .sec{color:var(--accent); font-size:11px; font-weight:800; background:rgba(124,156,255,.12); padding:1px 7px; border-radius:999px;}
+.doctrine-card p{font-size:12.3px; color:var(--text-dim); margin-top:6px;}
+
+.skill-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px;}
+.skill-card{background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-radius:var(--radius); padding:16px; position:relative;}
+.skill-card .top{display:flex; justify-content:space-between; align-items:flex-start;}
+.skill-card h4{font-size:14.5px; font-weight:800;}
+.skill-card .status{font-size:9.5px; font-weight:800; padding:2px 8px; border-radius:999px;}
+.status.active{background:rgba(94,234,212,.15); color:var(--accent2);}
+.status.skeleton{background:rgba(139,147,167,.15); color:var(--text-mute);}
+.skill-card .what{font-size:12.5px; color:var(--text-dim); margin-top:8px;}
+.skill-card .when{font-size:11.5px; color:var(--text-mute); margin-top:8px; border-top:1px dashed var(--line-soft); padding-top:8px;}
+
+.tier-diagram{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:14px;}
+.tier-box{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:15px;}
+.tier-box .lv{font-size:11px; color:var(--accent3); font-weight:800; text-transform:uppercase; letter-spacing:.05em;}
+.tier-box h4{font-size:14px; font-weight:800; margin-top:4px;}
+.tier-box p{font-size:12.3px; color:var(--text-dim); margin-top:6px;}
+
+.tree-search{
+  display:flex; align-items:center; gap:8px; background:var(--bg2); border:1px solid var(--line);
+  border-radius:8px; padding:6px 12px; margin-bottom:14px; max-width:320px;
+}
+.tree-search input{
+  background:transparent; border:none; outline:none; color:var(--text); font-size:13px; width:100%;
+}
+.tree-search input::placeholder{color:var(--text-mute);}
+.node.match{background:rgba(247,185,85,.14); border-radius:6px;}
+.node.dimmed{opacity:.25;}
+
 footer{margin-top:50px; padding:22px 5vw; color:var(--text-mute); font-size:11.5px; border-top:1px solid var(--line);}
+
+@media (max-width:720px){
+  nav.tabs{flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  nav.tabs button{flex:0 0 auto;}
+  .pipeline{grid-template-columns:repeat(5,minmax(64px,1fr)); overflow-x:auto;}
+  .pipeline::before{left:10%; right:10%;}
+  .stage .circ{width:48px; height:48px; font-size:18px;}
+  .stage .label{font-size:11px;}
+  table.ledger{font-size:11.5px;}
+}
 </style>
 </head>
 <body>
@@ -202,6 +274,7 @@ footer{margin-top:50px; padding:22px 5vw; color:var(--text-mute); font-size:11.5
   <button data-view="pipeline">③ 작동 파이프라인</button>
   <button data-view="flow">④ 양방향 흐름</button>
   <button data-view="connect">⑤ 프로젝트 연결</button>
+  <button data-view="common">⑥ 공통 지침·스킬</button>
 </nav>
 
 <main>
@@ -210,13 +283,13 @@ footer{margin-top:50px; padding:22px 5vw; color:var(--text-mute); font-size:11.5
   <div class="view active" id="view-overview">
     <section class="block">
       <h2>🗂️ 3버킷 구조 + 지지 폴더</h2>
-      <p class="desc">카드를 클릭하면 세부 내용이 펼쳐집니다. guide·main·domains가 핵심 3버킷이고, engine·sources·tools·메모가 이를 지지합니다.</p>
+      <p class="desc">카드를 클릭하면 세부 내용이 펼쳐집니다. guide·main·domains가 핵심 3버킷이고, engine·sources·tools가 이를 지지합니다(구 메모/ 설계노트는 2026-07-03 GUIDE.md/PRINCIPLES.md에 흡수 후 폐지).</p>
       <div class="bucket-grid" id="bucketGrid"></div>
     </section>
 
     <section class="block">
       <h2>⚖️ 절대 규칙 (engine 요약)</h2>
-      <p class="desc">START_HERE.md §4 — aibrain 전체를 지배하는 6가지 불변식.</p>
+      <p class="desc">README.md §5 — aibrain 전체를 지배하는 핵심 불변식.</p>
       <div class="rule-list" id="ruleList"></div>
     </section>
   </div>
@@ -230,6 +303,7 @@ footer{margin-top:50px; padding:22px 5vw; color:var(--text-mute); font-size:11.5
         <button id="expandAll">전체 펼치기</button>
         <button id="collapseAll">전체 접기</button>
       </div>
+      <div class="tree-search">🔍 <input id="treeSearch" type="text" placeholder="파일·폴더 이름 검색 (예: LEDGER, skills, POLICY)"></div>
       <div class="tree-wrap"><div class="tree" id="treeRoot"></div></div>
     </section>
   </div>
@@ -313,7 +387,7 @@ footer{margin-top:50px; padding:22px 5vw; color:var(--text-mute); font-size:11.5
       <h2>🔌 다른 프로젝트와 연결되는 방식</h2>
       <p class="desc">마스터는 <code>~/aibrain/</code>(SSOT) 하나뿐입니다. 각 프로젝트는 필요한 부분만 <b>복사</b>해서 자기 것으로 만들고, 전역 지침은 <b>자동 주입</b>됩니다.</p>
 
-      <div class="grid2" style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+      <div class="grid2">
         <div>
           <div class="tag" style="margin-bottom:10px;">A. 신규 프로젝트 설치 (README.md)</div>
           <div class="install-steps" id="installSteps"></div>
@@ -323,8 +397,8 @@ footer{margin-top:50px; padding:22px 5vw; color:var(--text-mute); font-size:11.5
           <div class="istep">
             <div class="n">★</div>
             <div class="c"><code>~/.claude/CLAUDE.md</code>가 모든 프로젝트 세션에
-            <code>main/instructions/MAIN.md</code>(15원칙 + 핵심5)를 자동으로 끌어옵니다.
-            프로젝트마다 따로 복붙하지 않아도 동일한 작업방식을 상속받습니다.</div>
+            <code>main/instructions/PRINCIPLES.md</code>(15원칙 + 핵심5, 2026-07-03부터 이 파일 하나)를 자동으로 끌어옵니다.
+            프로젝트마다 따로 복붙하지 않아도 동일한 작업방식을 상속받습니다. 자세한 원칙 목록 = ⑥탭.</div>
           </div>
           <div class="tag" style="margin:18px 0 10px;">C. 실행 시 아키텍처</div>
           <div class="istep">
@@ -344,10 +418,50 @@ footer{margin-top:50px; padding:22px 5vw; color:var(--text-mute); font-size:11.5
     </section>
   </div>
 
+  <!-- ===================== ⑥ COMMON (지침·에이전트·스킬) ===================== -->
+  <div class="view" id="view-common">
+    <section class="block">
+      <h2>🧭 공통 지침 — main/instructions/PRINCIPLES.md</h2>
+      <p class="desc">메인 Claude(lead)가 <b>어느 프로젝트에서든</b> 지키는 최상위 행동 계약. <code>~/.claude/CLAUDE.md</code>가 이 문서를 전 프로젝트에 자동 주입합니다. 프로젝트 CLAUDE.md/AGENTS.md는 이걸 상속하고 도메인 red line만 추가합니다. (2026-07-03부터 MAIN·engineering-principles·goal-contract·self-improve-loop·holistic-refactor 5개 파일이 이 파일 하나로 통합됨.)</p>
+
+      <div class="core5-grid" id="core5Grid"></div>
+      <p class="tag" style="margin-bottom:8px;">15대 원칙 — 클릭하면 상세가 펼쳐집니다</p>
+      <div class="principle-list" id="principleList"></div>
+    </section>
+
+    <section class="block">
+      <h2>🤖 공통 에이전트 규율 — main/agents/AGENTS.md</h2>
+      <p class="desc">서브에이전트를 소환할 때 모든 프로젝트가 공유하는 규율과 소환 판단 기준. "규율=어떻게 행동하나", 도메인 기준은 각 프로젝트 SSOT가 정의합니다. (2026-07-03부터 구 README·DOCTRINE·ROLES·DISPATCH·REVIEW 5개 파일이 AGENTS.md 하나로 통합됨 — 아래는 그 안의 절 구분.)</p>
+
+      <div class="tier-diagram">
+        <div class="tier-box"><div class="lv">AGENTS.md §1</div><h4>규율(구 DOCTRINE)</h4><p>모든 서브에이전트 공유 규율의 단일 출처 — 사실 규율·역할분업·맹신금지·안전경계·출력계약·심각도게이트</p></div>
+        <div class="tier-box"><div class="lv">AGENTS.md §2</div><h4>역할 원형(구 ROLES)</h4><p>역할 원형(analyst·verifier·maker·writer) × tools 티어. 대부분 generic Explore/general-purpose에 방법론을 얹어 사용</p></div>
+        <div class="tier-box"><div class="lv">AGENTS.md §3~4</div><h4>소환·검수(구 DISPATCH·REVIEW)</h4><p>작업유형 → 팀 → 순서 매핑 + deep-review 적대검증 하니스. 소환은 기본이 아니라 예외(4경우만) — 무분별 호출 금지</p></div>
+      </div>
+
+      <p class="tag" style="margin:18px 0 10px;">AGENTS.md §1 규율 핵심 10개 조항</p>
+      <div class="doctrine-grid" id="doctrineGrid"></div>
+
+      <p class="tag" style="margin:18px 0 10px;">작업유형 → 팀 매핑 (AGENTS.md §3)</p>
+      <div style="overflow-x:auto;"><table class="ledger" id="dispatchTable"></table></div>
+
+      <div class="grid2" style="margin-top:16px;">
+        <div class="istep"><div class="n">🌐</div><div class="c"><b>전역 에이전트</b> — <code>~/.claude/agents/&lt;name&gt;.md</code>. 모든 프로젝트에서 소환 가능(researcher·code-reviewer·verifier 등 주제 무관 범용).</div></div>
+        <div class="istep"><div class="n">📌</div><div class="c"><b>프로젝트 에이전트</b> — <code>&lt;project&gt;/.claude/agents/&lt;name&gt;.md</code>. 그 프로젝트만(safety-verifier·quant-verifier 등 도메인 특화). 이름 충돌 시 프로젝트가 전역을 오버라이드.</div></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>🛠️ 공통 스킬 — main/skills/</h2>
+      <p class="desc">전 프로젝트가 공유하는 재사용 실행법(크래프트). 작업 = 스킬(기계) × domains(재료). 벤더 raw clone(<code>_vendor/</code>, 1,389파일 — 2026-07-03 nvidia-skills 등 미채택 팩 삭제 후)은 인덱스에서 제외되고, 아래 7종만 표면에 first-class로 노출됩니다.</p>
+      <div class="skill-grid" id="skillGrid"></div>
+    </section>
+  </div>
+
 </main>
 
 <footer>
-  aibrain map · 생성 2026-07-02 · 원본 저장소 구조 기반 자동 생성 · 마스터 SSOT: <code>~/aibrain/</code>
+  aibrain map · 갱신 2026-07-03(문서 대정리 반영) · 원본 저장소 구조 기반 · 마스터 SSOT: <code>~/aibrain/</code>
 </footer>
 
 <script>
@@ -355,26 +469,26 @@ footer{margin-top:50px; padding:22px 5vw; color:var(--text-mute); font-size:11.5
 
 const STATS = [
   {n:"3", l:"핵심 버킷 (guide·main·domains)"},
-  {n:"5,239", l:"main/ 총 파일 (_vendor 포함)"},
+  {n:"5", l:"핵심 지침 문서 (2026-07-03 대정리 — 20여개→5개)"},
+  {n:"1,416", l:"main/ 총 파일 (_vendor 1,389 포함)"},
   {n:"86", l:"domains/ 자산 파일"},
-  {n:"19", l:"guide/ 문서"},
-  {n:"5", l:"작동 파이프라인 단계"},
-  {n:"15+", l:"git 커밋 (2026-06-27~)"},
+  {n:"15", l:"guide/ 문서"},
+  {n:"24", l:"git 커밋 (2026-06-27~)"},
 ];
 
 const BUCKETS = [
   {cls:"guide", icon:"📖", num:"[1]", title:"guide/", desc:"aibrain 활용 가이드 — 언제나 먼저 참조", when:"항상 먼저 · 새 카테고리 생성 전 필독",
-   items:["INDEX.md — 살아있는 허브(Obsidian Dataview)","LEDGER.md — 양방향 단일 자산 원장","CATEGORY_STANDARD.md — 새 폴더 생성 표준","CONTRIBUTION_LOOP.md — 환류 절차","FLOW_STANDARD.md · INTAKE_STANDARD.md","templates/ — CHARTER·PROFILE·CHECKS·AUTHORITY"]},
+   items:["INDEX.md — 살아있는 허브(Obsidian Dataview)","LEDGER.md — 양방향 단일 자산 원장","GUIDE.md — 운영 규칙 전부(카테고리 생성·환류·flow 산출물·자료수집, 2026-07-03 4파일 통합)","templates/ — CHARTER·PROFILE·CHECKS·AUTHORITY"]},
   {cls:"main", icon:"🧰", num:"[2]", title:"main/", desc:"통합 메인 클로드 키트 — 전 프로젝트 공용, 계속 업그레이드", when:"작업 방식·에이전트·스킬·도구가 필요할 때",
-   items:["instructions/ — MAIN.md(15원칙)·PIPELINE.md(5단계)","agents/ — DOCTRINE·DISPATCH·ROLES·REVIEW·deep-review.js","skills/ — analyze·brainstorming·investigate·write·present","skills/_vendor/ — raw clone 5천여 파일(인덱스 제외)","installed.yaml — A등급 설치·검증 도구 원장","cli/ · plugins/"]},
+   items:["instructions/PRINCIPLES.md — lead 행동원칙 전부(15원칙+A~I+goal-contract+self-improve, 2026-07-03 5파일 통합)","instructions/PIPELINE.md — 5단계 파이프라인","agents/AGENTS.md — 서브에이전트 규율·역할·소환·검수 전부(2026-07-03 5파일 통합)","skills/ — analyze·brainstorming·investigate·write·present","skills/_vendor/ — raw clone(nvidia-skills 등 미채택분 삭제 후 1,389파일)","installed.yaml — A등급 설치·검증 도구 원장","cli/ · plugins/"]},
   {cls:"domains", icon:"🧠", num:"[3]", title:"domains/", desc:"카테고리별 지식(재료) — 도메인 × 4칸 구조", when:"그 주제로 작업할 때",
    items:["invest/{stocks, crypto} — 재무·온체인·펀딩","ai/{coding, models, agents}","각 도메인 4칸: README·material·ideas·projects","_TEMPLATE/ — 새 도메인 생성 양식"]},
   {cls:"support", icon:"⚙️", num:"[지지]", title:"engine/", desc:"자율 루프 코어·가드 — 불변(변경 시 증거+승인)", when:"도리·가드 확인 시",
    items:["LOOP.md — OODA 자율 루프","POLICY.md — 범용 가드레일 P1~P9","APPROVAL.md — 인간 승인 경계","EVOLUTION.md — 뇌 자기발전 거버넌스","TIER_REGISTRY.md · STATE_SCHEMA.md · SYNC.md"]},
   {cls:"support", icon:"📥", num:"[지지]", title:"sources/", desc:"흡수 원천 — 1차 자료 수집·분류", when:"신규 자료 유입 시",
    items:["twitter/ — 좋아요 수집·분류(classify.py)","reference/ — 읽을거리","archive/ — 분류 완료 raw 압축 보관(tar.gz)","taxonomy.json — 분류기 키(불변)"]},
-  {cls:"support", icon:"🔧", num:"[지지]", title:"tools/ · 메모/", desc:"검증 스크립트 · 설계 노트", when:"무결성 점검·설계 배경 확인 시",
-   items:["aibrain_manifest.py — 매니페스트 생성","aibrain_validate_state.py — state 스키마 검증","메모/ — 2축 설계·파이프라인 설계 노트"]},
+  {cls:"support", icon:"🔧", num:"[지지]", title:"tools/", desc:"검증 스크립트", when:"무결성 점검·정리 시",
+   items:["aibrain_doctor.py — 빈폴더·frontmatter·_vendor고아·레지스트리갭 점검(2026-07-03 신설, pre-commit 훅 연동)","aibrain_manifest.py — 엔진 매니페스트 생성","aibrain_validate_state.py — state 스키마 검증","hooks/pre-commit · install_hooks.sh"]},
 ];
 
 const RULES = [
@@ -386,17 +500,13 @@ const RULES = [
   "동시 write 세션을 금지한다 — project lock 없이는 쓰기 작업에 진입하지 않는다.",
 ];
 
-const TREE = {name:"aibrain/", type:"dir", note:"SSOT 마스터", children:[
-  {name:"START_HERE.md", type:"file", note:"외부 프로젝트용 진입 지도"},
-  {name:"README.md", type:"file", note:"engine/templates 설치 가이드"},
-  {name:"CLAUDE.md", type:"file", note:"이 repo 작업 지침"},
+const TREE = {name:"aibrain/", type:"dir", note:"SSOT 마스터 · 2026-07-03 문서 대정리(20여개→5개)", children:[
+  {name:"README.md", type:"file", note:"단일 진입 지도 — 구조·설치·불변식 전부(구 START_HERE 통합)"},
+  {name:"CLAUDE.md", type:"file", note:"이 repo 작업 지침(말투·편집규칙, 나머진 README/PRINCIPLES/AGENTS로 링크)"},
   {name:"guide/", type:"dir", badge:"guide", children:[
     {name:"INDEX.md", type:"file", note:"허브(Dataview 동적)"},
     {name:"LEDGER.md", type:"file", note:"양방향 자산 원장"},
-    {name:"CATEGORY_STANDARD.md", type:"file"},
-    {name:"CONTRIBUTION_LOOP.md", type:"file"},
-    {name:"FLOW_STANDARD.md", type:"file"},
-    {name:"INTAKE_STANDARD.md", type:"file"},
+    {name:"GUIDE.md", type:"file", note:"운영 규칙 전부 — 카테고리·환류·flow·intake 4파일 통합"},
     {name:"templates/", type:"dir", children:[
       {name:"CHARTER.template.md", type:"file"},
       {name:"PROFILE.template.yaml", type:"file"},
@@ -405,27 +515,24 @@ const TREE = {name:"aibrain/", type:"dir", note:"SSOT 마스터", children:[
       {name:"state/", type:"dir", note:"프로젝트별 장기기억 양식"},
     ]},
   ]},
-  {name:"main/", type:"dir", badge:"main", note:"5,239 files", children:[
+  {name:"main/", type:"dir", badge:"main", note:"1,420 files(_vendor 1,389 포함)", children:[
     {name:"instructions/", type:"dir", children:[
-      {name:"MAIN.md", type:"file", note:"15원칙 + 핵심5"},
+      {name:"PRINCIPLES.md", type:"file", note:"lead 행동원칙 전부 — 핵심5·15원칙·A~I·goal-contract·self-improve 5파일 통합"},
       {name:"PIPELINE.md", type:"file", note:"5단계 파이프라인"},
-      {name:"engineering-principles.md", type:"file"},
-      {name:"goal-contract.md", type:"file"},
-      {name:"holistic-refactor.md", type:"file"},
-      {name:"repo-file-organization.md", type:"file", note:"project:crypto 환류"},
-      {name:"self-improve-loop.md", type:"file"},
+      {name:"repo-file-organization.md", type:"file", note:"project:crypto 환류(LEDGER 추적 자산이라 단독 유지)"},
     ]},
     {name:"agents/", type:"dir", children:[
-      {name:"DOCTRINE.md", type:"file"}, {name:"DISPATCH.md", type:"file"},
-      {name:"ROLES.md", type:"file"}, {name:"REVIEW.md", type:"file"},
-      {name:"deep-review.js", type:"file"},
+      {name:"AGENTS.md", type:"file", note:"서브에이전트 규율·역할·소환·검수 전부 — 5파일 통합"},
+      {name:"deep-review.js", type:"file", note:"적대검증 하니스(코드)"},
+      {name:"domain-lenses.example.md", type:"file"},
     ]},
     {name:"skills/", type:"dir", children:[
+      {name:"README.md", type:"file", note:"단일 스킬 카탈로그 — 크래프트+벤더팩+배포맵(구 INDEX.md 통합)"},
       {name:"analyze/", type:"dir"}, {name:"brainstorming/", type:"dir"},
       {name:"investigate/", type:"dir"}, {name:"present/", type:"dir"},
       {name:"root-cause-trace/", type:"dir"}, {name:"safe-probe/", type:"dir"},
       {name:"write/", type:"dir"},
-      {name:"_vendor/", type:"dir", note:"raw clone ~5,000+ (인덱스 제외)", excl:true},
+      {name:"_vendor/", type:"dir", note:"raw clone 1,389 — 7팩(nvidia-skills 미채택 삭제, 인덱스 제외)", excl:true},
     ]},
     {name:"installed.yaml", type:"file", note:"A등급 도구 설치 원장"},
     {name:"cli/", type:"dir"}, {name:"plugins/", type:"dir"},
@@ -458,8 +565,13 @@ const TREE = {name:"aibrain/", type:"dir", note:"SSOT 마스터", children:[
     {name:"archive/", type:"dir", note:"분류 완료 raw 압축 (tar.gz)"},
     {name:"taxonomy.json", type:"file", note:"분류기 키(불변)"},
   ]},
-  {name:"tools/", type:"dir", note:"2 files"},
-  {name:"메모/", type:"dir", note:"설계 노트"},
+  {name:"tools/", type:"dir", note:"4 files + hooks/", children:[
+    {name:"aibrain_doctor.py", type:"file", note:"정합성 점검(2026-07-03 신설)"},
+    {name:"aibrain_manifest.py", type:"file"},
+    {name:"aibrain_validate_state.py", type:"file"},
+    {name:"install_hooks.sh", type:"file"},
+    {name:"hooks/", type:"dir", note:"pre-commit"},
+  ]},
 ]};
 
 const STAGES = [
@@ -467,16 +579,16 @@ const STAGES = [
    tools:"investigate 스킬 + agent-reach·exa·insane-search·deep-research·yt-dlp", out:"flow/<engine>/research.md",
    note:"Bash로 read-only 리서치 CLI만 실행(코드 편집 금지). 추측 금지 — 실제 조사 결과만 반영."},
   {icon:"✏️", name:"② 설계", sub:"design", agent:"brainstorming(ideator) + 내장 Plan", model:"세션 모델 이상 — 하위 모델 위임 금지",
-   tools:"brainstorming 스킬 · thinking-models · goal-contract", out:"flow/<engine>/plan.md",
+   tools:"brainstorming 스킬 · thinking-models · PRINCIPLES §4 목표계약", out:"flow/<engine>/plan.md",
    note:"설계 품질이 하류 전체를 결정하므로 품질 하한을 타협하지 않는다."},
   {icon:"🛠️", name:"③ 구현", sub:"implement", agent:"coder(maker) 또는 lead", model:"세션 모델(lead 직접)",
-   tools:"engineering-principles · root-cause-trace · safe-probe + 프로젝트 테스트도구", out:"코드 변경 + flow 진행표기",
+   tools:"PRINCIPLES §3(A~I) · root-cause-trace · safe-probe + 프로젝트 테스트도구", out:"코드 변경 + flow 진행표기",
    note:"구현은 lead/coder만 수행(다중 병렬 구현 금지 — 동일 파일 동시 수정 금지)."},
   {icon:"🔬", name:"④ 검수", sub:"review", agent:"code-reviewer·test-auditor(전역) + <domain>-verifier", model:"하한 opus 고정 — 검수자 모델 < 세션 모델 금지",
-   tools:"REVIEW.md · deep-review.js 하니스 · <indep-model>", out:"findings (CRITICAL/MAJOR/…)",
+   tools:"AGENTS.md §4 · deep-review.js 하니스 · <indep-model>", out:"findings (CRITICAL/MAJOR/…)",
    note:"CRITICAL 0 이 되기 전까지 통과로 간주하지 않는다(심각도 게이트)."},
   {icon:"✅", name:"⑤ 보완", sub:"refine", agent:"coder + root-cause-trace", model:"세션 모델",
-   tools:"engineering-principles C/I · systematic-debugging", out:"flow/<engine>/impl-complete.md",
+   tools:"PRINCIPLES §3 C/I · systematic-debugging", out:"flow/<engine>/impl-complete.md",
    note:"검수→보완 루프: findings가 남으면 보완 후 재검수, 종료 조건은 CRITICAL 0 + 완료 기록."},
 ];
 
@@ -510,6 +622,60 @@ const INSTALL = [
 const PROJECTS = [
   {name:"crypto", n:1, items:["환류 원본: 파일조직 거버넌스·안전 hook·root-cause-trace·safe-probe","채택: stockbot의 deep-review 개선을 참고"]},
   {name:"stockbot", n:2, items:["crypto의 indie-review·안전 hook을 흡수·각색","환류 원본: deep-review 다관점 하니스 강화"]},
+];
+
+const CORE5 = ["추측/환각 금지","Root Cause 해결","기존 코드 수정 우선","작업 전 영향범위 분석","최소 변경(Minimal Change)"];
+
+const PRINCIPLES = [
+  {t:"환각·추측 절대 금지", d:"모르는 건 모른다 명시. 실제 코드·로그·파일 확인 후에만 결론. 가정은 \"가정\"이라 명시."},
+  {t:"증상 아닌 근본원인 해결", d:"임시 우회보다 구조적 해결. 오류 경로 추적 후 Root Cause 먼저(root-cause-trace 스킬)."},
+  {t:"코드 중복 생성 금지", d:"동일 기능 있으면 기존 보완 방향으로 수정. calculate_v2() 금지, dead/legacy code 남기지 말 것."},
+  {t:"수정 전 전체 구조 분석", d:"파일 하나만 보고 수정 금지. 호출 체인·의존성·데이터 흐름 먼저 분석·제시."},
+  {t:"작업 전 계획", d:"원인·영향범위·수정방법·부작용·테스트 5요소. 고위험·모호는 승인 게이트(goal-contract)."},
+  {t:"무지성 리팩토링 금지", d:"동작 코드를 미관상 변경 금지. 문제 해결에 필요한 최소 범위만."},
+  {t:"과도한 추상화 금지", d:"Factory/Manager/Handler/Strategy 남발 금지. 단순히 가능하면 단순하게."},
+  {t:"기존 아키텍처 존중", d:"새 패턴 도입보다 기존 패턴 유지."},
+  {t:"수정 후 반드시 검증", d:"컴파일·타입·참조관계·기존기능 영향·테스트. 검증 명령을 실제 실행하고 출력을 인용."},
+  {t:"TODO 남기기 금지", d:"TODO/FIXME/추후구현 금지. 가능하면 완성, 불가능하면 사유 설명."},
+  {t:"숨은 버그 탐색", d:"한 버그 수정 시 동일 유형이 프로젝트 전체에 있는지 전수 검사."},
+  {t:"파일 생성 최소화", d:"새 파일은 최후 수단. 기존 파일 수정 가능하면 그쪽."},
+  {t:"로그 기반 분석 우선", d:"코드 추측 분석 금지. 실행 로그·스택트레이스·실제 데이터 흐름 우선."},
+  {t:"성능 영향 분석", d:"CPU·메모리·I/O·API 호출·지연·동시성 영향 분석(특히 자동매매)."},
+  {t:"최종 보고 형식 강제", d:"[원인] [수정 내용] [영향 범위] [검증 결과] [남은 위험 요소] 5블록 고정."},
+];
+
+const DOCTRINE_ITEMS = [
+  {sec:"§0", h:"의도 우선", p:"사용자 예시는 구현 목표가 아니라 의도 샘플. 예시 하나가 아니라 감싸는 프레임워크를 만든다."},
+  {sec:"§1", h:"사실 규율(최우선)", p:"식별자·값·경로를 기억으로 채우지 않는다. 쓰기/주장 직전 grep/Read로 1차 출처를 확인한다."},
+  {sec:"§2", h:"역할 분업", p:"서브에이전트=넓이·속도·병렬. 적대적 검증은 독립성이 핵심(맥락독립 + 모델독립 2축)."},
+  {sec:"§3", h:"맹신 금지", p:"모든 finding은 출처 무관 실코드로 대조. 채택·기각 각각 1줄 근거를 남긴다."},
+  {sec:"§4", h:"안전 경계", p:"되돌릴 수 없는 실세계 행위(실거래·자금이동·프로덕션 파괴)는 사전승인 없이 금지."},
+  {sec:"§5", h:"출력 계약", p:"Role·Inspected scope·Facts·Findings·Verdict 등 8요소 고정 포맷. 칭찬·요약 멘트 금지."},
+  {sec:"§6", h:"심각도 게이트", p:"CRITICAL은 즉시 하드블록. MAJOR/MINOR/NIT는 보완·유예. 임계 내용은 도메인이 정의."},
+  {sec:"§7", h:"드리프트 방지", p:"하드코딩된 값보다 live-read(grep/Read) 지시 선호. 인용 라인은 인용 시점 값만 신뢰."},
+  {sec:"§8", h:"스킬 인식", p:"커스텀 워크플로 전에 설치된 스킬/플러그인/MCP 먼저 확인(main/skills·installed.yaml)."},
+  {sec:"§9", h:"과설계 회피", p:"방법론은 generic 에이전트에 얹는다. 반복 spawn 패턴이 관측될 때만 코드화 에이전트 신설."},
+];
+
+const DISPATCH_ROWS = [
+  {t:"코딩(기능/수정)", flow:"researcher → [lead 계획] → coder → qa∥backtester → 검증자 → deep-review(고위험)", team:"build + investigate"},
+  {t:"버그 수정", flow:"researcher(역추적) → [lead 근본원인] → coder → qa → deep-review", team:"build + root-cause-trace"},
+  {t:"리서치/자료조사", flow:"web∥source∥social-analyst → fact-critic → [lead 종합]", team:"investigate"},
+  {t:"분석/점수화", flow:"quant∥risk∥sentiment-analyst → [lead 통합·등급화]", team:"analyze"},
+  {t:"설계/아이디어", flow:"ideator 렌즈 병렬(역발상∥유추∥제1원리∥공감) → [lead 충돌·교배]", team:"brainstorming"},
+  {t:"글쓰기", flow:"writer 초안 → blog-reviewer(팩트체크) → [lead·승인]", team:"write"},
+  {t:"발표/덱", flow:"writer(산문) → present(스토리·비주얼) → [lead]", team:"present"},
+  {t:"적대 검수", flow:"deep-review 하니스(Attack∥ → Refute → Completeness) + 고위험 <indep-model>", team:"REVIEW"},
+];
+
+const SKILLS = [
+  {icon:"💡", name:"brainstorming", status:"active", what:"발상 — 겹치지 않는 렌즈로 발산 → 충돌·교배 → 2~3안+추천 → 등급화 → 스펙", when:"비자명한 설계/기능 착수 전"},
+  {icon:"🔎", name:"investigate", status:"active", what:"조사 — 다출처 fan-out → 정독 → 적대 교차검증 → 인용 종합", when:"리서치·자료조사·팩트체크·경쟁조사"},
+  {icon:"📊", name:"analyze", status:"active", what:"분석 — 스캔 → 점수화 → 등급화 → 등급별 접근", when:"종목/후보 점수화·판단"},
+  {icon:"✍️", name:"write", status:"skeleton", what:"글쓰기(blog / report)", when:"블로그·보고서"},
+  {icon:"🎤", name:"present", status:"skeleton", what:"발표/덱(PPT)", when:"슬라이드"},
+  {icon:"🧵", name:"root-cause-trace", status:"active", what:"증상이 아닌 근본까지 추적하는 디버깅 — 데이터흐름 역추적 + 런타임 probe 대조", when:"버그가 표면 패치로 안 잡힐 때 (project:crypto 환류)"},
+  {icon:"🧪", name:"safe-probe", status:"active", what:"라이브 상태 오염 없이 진단 probe 실행 — broker/store/logger 등 상태-영속 컴포넌트", when:"운영 중 시스템 진단 (project:crypto 환류)"},
 ];
 
 /* ================= RENDER ================= */
@@ -650,6 +816,87 @@ PROJECTS.forEach(p=>{
   projCards.appendChild(el("div","proj-card", `
     <h4><span class="dot"></span> ${p.name}</h4>
     <ul>${p.items.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+});
+
+// tree search filter
+const treeSearch = document.getElementById("treeSearch");
+treeSearch.addEventListener("input", ()=>{
+  const q = treeSearch.value.trim().toLowerCase();
+  const allNodes = document.querySelectorAll("#treeRoot .node");
+  if(!q){
+    allNodes.forEach(n=>{ n.classList.remove("match","dimmed"); });
+    return;
+  }
+  allNodes.forEach(n=>{
+    const name = n.querySelector(".name").textContent.toLowerCase();
+    const isMatch = name.includes(q);
+    n.classList.toggle("match", isMatch);
+    n.classList.toggle("dimmed", !isMatch);
+    if(isMatch){
+      // reveal ancestors
+      let li = n.closest("li");
+      while(li){
+        const parentUl = li.parentElement;
+        if(parentUl && parentUl.classList.contains("children")){
+          parentUl.classList.add("open");
+          const parentNode = parentUl.previousElementSibling;
+          if(parentNode && parentNode.classList.contains("node")){ parentNode.classList.add("open"); parentNode.classList.remove("dimmed"); }
+        }
+        li = parentUl ? parentUl.closest("li") : null;
+      }
+    }
+  });
+});
+
+// ===== ⑥ 공통 지침·스킬 =====
+
+// core5
+const core5Grid = document.getElementById("core5Grid");
+CORE5.forEach((c,i)=>{
+  core5Grid.appendChild(el("div","core5", `<div class="num">CORE ${i+1}</div><div class="t">${c}</div>`));
+});
+
+// 15 principles
+const principleList = document.getElementById("principleList");
+PRINCIPLES.forEach((p,i)=>{
+  const row = el("div","principle", `
+    <span class="idx">${String(i+1).padStart(2,"0")}</span>
+    <span><b>${p.t}</b><div class="exp">${p.d}</div></span>`);
+  row.addEventListener("click", ()=>row.classList.toggle("open"));
+  principleList.appendChild(row);
+});
+
+// doctrine grid
+const doctrineGrid = document.getElementById("doctrineGrid");
+DOCTRINE_ITEMS.forEach(d=>{
+  doctrineGrid.appendChild(el("div","doctrine-card", `
+    <div class="h"><span class="sec">${d.sec}</span> ${d.h}</div>
+    <p>${d.p}</p>`));
+});
+
+// dispatch table
+const dispatchTable = document.getElementById("dispatchTable");
+dispatchTable.innerHTML = `<thead><tr><th>작업유형</th><th>순서(→순차 / ∥병렬)</th><th>팀·스킬</th></tr></thead>`;
+const dispatchBody = el("tbody");
+DISPATCH_ROWS.forEach(r=>{
+  dispatchBody.appendChild(el("tr","", `
+    <td class="name">${r.t}</td>
+    <td>${r.flow}</td>
+    <td><span class="tag">${r.team}</span></td>`));
+});
+dispatchTable.appendChild(dispatchBody);
+
+// skill cards
+const skillGrid = document.getElementById("skillGrid");
+SKILLS.forEach(s=>{
+  const statusLabel = s.status==="active" ? "활성" : "골격";
+  skillGrid.appendChild(el("div","skill-card", `
+    <div class="top">
+      <h4>${s.icon} ${s.name}</h4>
+      <span class="status ${s.status}">${statusLabel}</span>
+    </div>
+    <div class="what">${s.what}</div>
+    <div class="when">⏱ ${s.when}</div>`));
 });
 </script>
 </body>

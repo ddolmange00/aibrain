@@ -24,3 +24,6 @@ main/skills/_vendor/*
 
 # 완료 원천 압축본(원본은 git 히스토리에 보존 — 이중 저장 방지)
 sources/archive/*.tar.gz
+
+# intake 루프 런타임 로그
+sources/twitter/loop.log

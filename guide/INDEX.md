@@ -8,7 +8,7 @@ tags: [aibrain, index, home, bidirectional]
 # INDEX — aibrain 공유뇌 허브 (한눈에 / 양방향)
 
 > Obsidian Homepage = 이 파일. **양방향 공유뇌:** 외부가 들어오고(INGEST) 프로젝트가 내놓는다(CONTRIBUTE).
-> Dataview 동적(설치됨). **탐색 = 이 INDEX + `guide/INDEX`(큐레이트)뿐** — `main/skills/_vendor/`(raw clone 5천여 파일)는 인덱스/그래프 제외(sprawl 억제). 설계 = [[양방향_지식교환_설계]].
+> Dataview 동적(설치됨). **탐색 = 이 INDEX + `guide/INDEX`(큐레이트)뿐** — `main/skills/_vendor/`(raw clone 5천여 파일)는 인덱스/그래프 제외(sprawl 억제). 운영규칙 = [GUIDE.md](GUIDE.md).
 
 ## 🔀 양방향 한 장 요약
 
@@ -26,7 +26,7 @@ tags: [aibrain, index, home, bidirectional]
 ```dataview
 TABLE origin, maturity, status FROM "main/instructions" OR "domains" WHERE origin AND contains(string(origin), "project") SORT maturity
 ```
-> 비면 아직 환류 자산 없음. 등재법 = [guide/CONTRIBUTION_LOOP.md](guide/CONTRIBUTION_LOOP.md).
+> 비면 아직 환류 자산 없음. 등재법 = [guide/GUIDE.md](guide/GUIDE.md) §2.
 
 ## 📥 최근 추가된 자산 (Dataview 자동 — _vendor 제외)
 ```dataview
@@ -35,7 +35,7 @@ TABLE file.folder AS 위치, file.mtime AS 추가 FROM ("main" OR "domains" OR "
 
 ## 🪙 crypto 흡수 자산 (ideas + architecture)
 ```dataview
-LIST FROM "domains/invest/crypto/ideas" OR "domains/invest/crypto/architecture" SORT file.name
+LIST FROM "domains/invest/crypto/ideas" OR "domains/invest/crypto/projects" SORT file.name
 ```
 
 ## 🧩 도메인별 자산 수 (Dataview 자동)
@@ -46,7 +46,7 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 ## 2축 구조 (도메인 × 크래프트)
 
 > **도메인 = 재료**(주제 지식·아이디어) · **크래프트 = 기계**(재사용 실행법). 작업 = 크래프트 × 도메인.
-> 설계 = [[도메인_크래프트_2축_설계]].
+> 카테고리 생성 규칙 = [GUIDE.md §1](GUIDE.md).
 
 ## 도메인 (재료 — 주제별 지식·아이디어)
 
@@ -73,7 +73,7 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 
 ## 범용 패턴(main/instructions) — 프로젝트 환류 SSOT
 
-[main/instructions/](main/instructions/) — 도메인 무관 재사용 도리·방법론(프로젝트가 환류). 예: repo-file-organization(레포 파일조직·문서 거버넌스, project:crypto). 등재 도리 = [CONTRIBUTION_LOOP](guide/CONTRIBUTION_LOOP.md).
+[main/instructions/](main/instructions/) — 도메인 무관 재사용 도리·방법론(프로젝트가 환류). 예: repo-file-organization(레포 파일조직·문서 거버넌스, project:crypto). 등재 도리 = [GUIDE.md](guide/GUIDE.md) §2.
 
 ## 원천(sources)
 
@@ -82,14 +82,14 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 | twitter @ddolmange00 likes | twitter-cli (agent-reach) | raw = `sources/archive/twitter-raw-likes.tar.gz`(분류 완료 후 압축 보관) | [분류본](sources/twitter/classified/likes-2026-07-02.md) · [큐레이션](sources/twitter/classified/likes-2026-06-26.curated.md) · 도메인별 `material/from-likes.md`(배치 누적) |
 | twitter bookmarks | — | (0건, 미사용) | — |
 
-> **수명주기**: 수집 raw → 분류·분배 완료 → `sources/archive/`로 압축(위 표의 raw). vendored repo 원본 4종(daily_stock_analysis·Finance·UZI-Skill·awesome-freellm-apis)도 동일 — live 표면엔 `material/<이름>.md` 요약 카드만, 원본은 archive tar.gz. 규약 = [INTAKE_STANDARD §5](INTAKE_STANDARD.md).
+> **수명주기**: 수집 raw → 분류·분배 완료 → `sources/archive/`로 압축(위 표의 raw). vendored repo 원본 4종(daily_stock_analysis·Finance·UZI-Skill·awesome-freellm-apis)도 동일 — live 표면엔 `material/<이름>.md` 요약 카드만, 원본은 archive tar.gz. 규약 = [GUIDE.md §4](GUIDE.md).
 
 ## A등급 설치·검증·승격 (2026-06-26)
 
 전체 기록: [main/installed.yaml](main/installed.yaml)
 
 - **실설치·검증(5)**: no-mistakes, container(apple), knowledge-storm, autohedge(venv), yt-dlp
-- **아카이브 승격(13)**: 스킬 8팩 → [main/skills](main/skills/INDEX.md)(raw=`_vendor/`, 큐레이트 인덱스만 노출), UZI-Skill·daily_stock_analysis·Finance → stocks material 카드(원본 `sources/archive/*.tar.gz`), awesome-freellm-apis → ai/models material 카드(본문 인라인), 5min-btc-polymarket → stocks material(소형, live 유지)
+- **아카이브 승격(13)**: 스킬 8팩 → [main/skills](main/skills/README.md)(raw=`_vendor/`, 큐레이트 인덱스만 노출), UZI-Skill·daily_stock_analysis·Finance → stocks material 카드(원본 `sources/archive/*.tar.gz`), awesome-freellm-apis → ai/models material 카드(본문 인라인), 5min-btc-polymarket → stocks material(소형, live 유지)
 - **등록만(8, 환경 제약)**: vllm(GPU), Horizon·hindsight(docker), firecrawl·lightweight-charts(프로젝트별 npm), loop-engineering, devspace(⚠️ToS), Recordly(앱)
 - **제외(1)**: free-claude-code (약관 위반)
 
@@ -97,7 +97,7 @@ PATH 메모: `no-mistakes`·`yt-dlp`는 `~/.local/bin`, `autohedge`는 venv `~/.
 
 ## 스킬 라우팅 (2026-06-26)
 
-공통스킬을 도메인별로 라우팅. raw clone = `main/skills/_vendor/`(인덱스 제외), 큐레이트 = [main/skills/INDEX.md](main/skills/INDEX.md).
+공통스킬을 도메인별로 라우팅. raw clone = `main/skills/_vendor/`(인덱스 제외), 큐레이트 = [main/skills/README.md](main/skills/README.md).
 - **작업형 스킬 = main/skills/<c>/ROUTING.md 단일 집**([analyze](main/skills/analyze/ROUTING.md)·[write](main/skills/write/ROUTING.md)·[present](main/skills/present/ROUTING.md)). 도메인 ROUTING은 주제 고유 앱만.
 - 예: invest/stocks 라우팅(주제 앱 UZI 등)·ai/coding(공통스킬 본진) — 도메인 ROUTING.md 는 **미작성**(주제 고유 앱 생기면 생성)
 

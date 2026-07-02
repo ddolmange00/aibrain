@@ -1,3 +1,9 @@
+---
+type: domain
+status: active
+updated: 2026-07-03
+tags: [aibrain, domain, ai]
+---
 # ai — AI (부모 도메인)
 
 > AI를 **만들고(coding)·쓰는(models)** 지식. 주제(재료) 도메인. 조사 방법은 `../../main/skills/investigate`.
