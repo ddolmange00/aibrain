@@ -27,6 +27,7 @@ research · build · content · analyze(도메인). 새 작업 = "어느 팀 + �
 3. **프로젝트가 채울 것**(도메인 슬롯): 심각도 임계 티어 내용 · review_priority 존 · red line(안전경계) · impact-class→검증자 매핑 · 훅 시크릿명. 표준은 *구조*, 프로젝트는 *내용*.
 
 > aibrain `main/agents/` = **SSOT**(버전관리). 전역 `~/.claude/agents/`·프로젝트 `.claude/agents/` = 이 SSOT를 참조하는 **배포 인스턴스**(런타임 위치, repo 밖).
+> **현재 전역 배포됨**(2026-07-02, 모든 프로젝트 소환): `researcher`(자료조사·Bash로 리서치CLI wield) · `code-reviewer`(적대 정확성 리뷰) · `test-auditor`(테스트 빈틈). 파이프라인 = [../instructions/PIPELINE.md](../instructions/PIPELINE.md).
 
 ## 포터블 규약
 경로 `<project-root>`·`<skills-root>` · 호칭 `<honorific>` · 독립검증 `<indep-model>`(플러그블). 하드코딩·특정벤더·도메인용어는 프로젝트가 주입.

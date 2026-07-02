@@ -16,6 +16,8 @@ tags: [aibrain, agents, dispatch, orchestration]
 **단순 구현·수정은 lead가 직접**(#16). 소환 비용(멀티에이전트 ≈ 15× 토큰)이 흡수할 verbose 산출보다 클 때만(REVIEW).
 - **구현 위임 금지**(#17·DOCTRINE §2): 서브 = 조사·분석·검증·초안·병렬 기계작업. **최종 코드는 lead.**
 
+> canonical 5단계 흐름(자료조사→설계→구현→검수→보완)·단계별 도구·flow 산출물 = [../instructions/PIPELINE.md](../instructions/PIPELINE.md). 아래는 그 소환 관점 매핑.
+
 ## 2. 작업유형 → 팀 → 순서 (핵심 매핑)
 | 작업유형 | 순서 (→ = 순차, ∥ = 병렬) | 팀/스킬 |
 |---|---|---|

@@ -22,4 +22,5 @@
 6. **환류 자산은 일반화 후에만**([guide/CONTRIBUTION_LOOP.md](guide/CONTRIBUTION_LOOP.md)) — 경로·심볼·`대표님` 등은 포터블 변수로.
 
 ## 행동 지침 (모든 작업)
-메인 지침 = **[main/instructions/MAIN.md](main/instructions/MAIN.md)**(15원칙+핵심5) · 상세 = [engineering-principles](main/instructions/engineering-principles.md)(A~I) · 서브에이전트 = [main/agents/](main/agents/README.md)(규율·소환·검수).
+메인 지침 = **[main/instructions/MAIN.md](main/instructions/MAIN.md)**(15원칙+핵심5) · 작업 흐름 = **[PIPELINE.md](main/instructions/PIPELINE.md)**(5단계: 자료조사→설계→구현→검수→보완, 단계별 도구·flow) · 상세 = [engineering-principles](main/instructions/engineering-principles.md)(A~I) · 서브에이전트 = [main/agents/](main/agents/README.md)(규율·소환·검수) · 작업 산출물 = [guide/FLOW_STANDARD.md](guide/FLOW_STANDARD.md).
+전역 에이전트(모든 프로젝트 소환) = `~/.claude/agents/`(researcher·code-reviewer·test-auditor, aibrain SSOT 참조).

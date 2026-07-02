@@ -1,6 +1,16 @@
 # A등급 설치·검증·승격 기록 (2026-06-26 · 2026-06-27 웹리서치 검색스택 + opencli 추가)
 # status: installed(실행검증) / promoted(아카이브에 자산 배치) / registered(검증·설치법만, 환경상 미설치) / excluded
 version: "1"
+
+# ── 파이프라인 단계 ↔ 도구 매핑 (에이전트가 자기 단계 도구셋을 wield — main/instructions/PIPELINE.md) ──
+pipeline_stage_map:
+  research:   [agent-reach, exa-mcp, mcporter, insane-search, deep-research, yt-dlp, opencli]  # 자료조사(researcher)
+  design:     [knowledge-storm]                        # 설계 보조(brainstorming 스킬·thinking-models 위주)
+  implement:  []                                        # 구현=coder/lead + engineering-principles·root-cause-trace·safe-probe(스킬)
+  review:     [deep-research]                            # 검수=deep-review.js 하니스 + <indep-model>(codex/ollama, 재도입 시)
+  refine:     []                                         # 보완=root-cause-trace·systematic-debugging(스킬)
+# 참고: 실행/검증 명령(pytest·ruff·py_compile)은 프로젝트별 → 프로젝트 CHECKS/qa 에이전트가 보유.
+
 env:
   os: macOS (darwin arm64)
   python: 3.9 (system) + 3.11 (brew, venv ~/.aibrain-tools)

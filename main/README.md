@@ -7,7 +7,7 @@
 | 폴더 | 무엇 |
 |---|---|
 | [agents/](agents/README.md) | **통일 에이전트 표준** — DOCTRINE(규율)·ROLES(원형×방법론)·REVIEW(검수 하니스·독립성·도구검증) |
-| [instructions/](instructions/) | **[MAIN.md](instructions/MAIN.md) = 통합 메인 클로드 지침(15원칙+핵심5, always-on)** · [engineering-principles](instructions/engineering-principles.md)(A~I) · [goal-contract](instructions/goal-contract.md) · [self-improve-loop](instructions/self-improve-loop.md) · holistic-refactor · repo-file-organization |
+| [instructions/](instructions/) | **[MAIN.md](instructions/MAIN.md) = 통합 메인 클로드 지침(15원칙+핵심5)** · **[PIPELINE.md](instructions/PIPELINE.md) = 5단계 작업 파이프라인(자료조사→설계→구현→검수→보완, 단계별 도구·flow)** · [engineering-principles](instructions/engineering-principles.md)(A~I) · [goal-contract](instructions/goal-contract.md) · [self-improve-loop](instructions/self-improve-loop.md) · holistic-refactor · repo-file-organization |
 | [skills/](skills/README.md) | 공용 스킬 — **핵심 작업(brainstorming·investigate/리서치·analyze·write·present + 검수=agents/REVIEW)** + 커스텀([root-cause-trace](skills/root-cause-trace/SKILL.md)·[safe-probe](skills/safe-probe/SKILL.md)) + 벤더(_vendor, 인덱스 제외) |
 | [cli/](cli/README.md) | CLI/MCP 커넥터(agent-reach·exa·mcporter·insane-search·opencli·yt-dlp) |
 | [plugins/](plugins/README.md) | 플러그인(Vetting 통과분) |
