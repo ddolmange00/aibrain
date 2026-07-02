@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aibrain — 작동 구조 지도</title>
+<style>
+:root{
+  --bg:#0b0e14; --bg2:#11151f; --panel:#161b26; --panel2:#1b2130;
+  --line:#242b3a; --line-soft:#1e2432;
+  --text:#e7ebf3; --text-dim:#9aa4bb; --text-mute:#6b7488;
+  --accent:#7c9cff; --accent2:#5eead4; --accent3:#f7b955; --accent4:#f2789f;
+  --guide:#7c9cff; --main:#5eead4; --domains:#f7b955; --support:#8b93a7;
+  --radius:14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{background:var(--bg); color:var(--text); min-height:100vh;}
+body{padding:0 0 60px 0; line-height:1.6;}
+::selection{background:rgba(124,156,255,.35);}
+
+/* ---------- header ---------- */
+header{
+  padding:34px 5vw 22px; border-bottom:1px solid var(--line);
+  background:radial-gradient(1200px 400px at 15% -10%, rgba(124,156,255,.14), transparent 60%),
+             radial-gradient(900px 300px at 85% -20%, rgba(94,234,212,.10), transparent 60%);
+}
+.eyebrow{font-size:12.5px; letter-spacing:.14em; color:var(--accent2); font-weight:700; text-transform:uppercase;}
+h1{font-size:clamp(24px,3.4vw,34px); font-weight:800; margin-top:8px; letter-spacing:-.01em;}
+h1 span{color:var(--accent);}
+.subtitle{color:var(--text-dim); margin-top:10px; font-size:15px; max-width:760px;}
+.statbar{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
+.stat{
+  background:var(--panel); border:1px solid var(--line); border-radius:10px;
+  padding:10px 14px; min-width:118px;
+}
+.stat .n{font-size:19px; font-weight:800; color:var(--text);}
+.stat .l{font-size:11.5px; color:var(--text-mute); margin-top:2px;}
+
+/* ---------- tabs ---------- */
+nav.tabs{
+  position:sticky; top:0; z-index:50; display:flex; gap:4px; flex-wrap:wrap;
+  padding:12px 5vw; background:rgba(11,14,20,.88); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+nav.tabs button{
+  appearance:none; border:1px solid transparent; background:transparent; color:var(--text-dim);
+  padding:9px 16px; border-radius:999px; font-size:13.5px; font-weight:600; cursor:pointer;
+  transition:.15s; letter-spacing:-.01em;
+}
+nav.tabs button:hover{color:var(--text); background:var(--panel);}
+nav.tabs button.active{color:var(--bg); background:var(--accent); box-shadow:0 0 0 1px var(--accent);}
+
+main{padding:34px 5vw 0;}
+.view{display:none; animation:fade .35s ease;}
+.view.active{display:block;}
+@keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+section.block{margin-bottom:40px;}
+.block h2{font-size:19px; font-weight:800; margin-bottom:6px; display:flex; align-items:center; gap:8px;}
+.block .desc{color:var(--text-dim); font-size:13.5px; margin-bottom:18px; max-width:820px;}
+.tag{display:inline-block; font-size:10.5px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--text-mute); font-weight:700; letter-spacing:.03em;}
+
+/* ---------- overview cards ---------- */
+.bucket-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px;}
+.bucket{
+  background:linear-gradient(180deg, var(--panel), var(--panel2)); border:1px solid var(--line);
+  border-radius:var(--radius); padding:18px; cursor:pointer; transition:.2s; position:relative; overflow:hidden;
+}
+.bucket:hover{transform:translateY(-3px); border-color:var(--accent);}
+.bucket::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px;}
+.bucket.guide::before{background:var(--guide);} .bucket.main::before{background:var(--main);}
+.bucket.domains::before{background:var(--domains);} .bucket.support::before{background:var(--support);}
+.bucket .num{font-size:11px; color:var(--text-mute); font-weight:700;}
+.bucket .icon{font-size:24px;}
+.bucket h3{font-size:15.5px; margin-top:8px; font-weight:800;}
+.bucket p{font-size:12.5px; color:var(--text-dim); margin-top:6px;}
+.bucket .meta{margin-top:12px; font-size:11px; color:var(--text-mute); display:flex; gap:10px;}
+.bucket-detail{
+  display:none; margin-top:16px; padding:16px; border-radius:12px; background:var(--bg2);
+  border:1px solid var(--line-soft); font-size:13px; color:var(--text-dim);
+}
+.bucket-detail.open{display:block; animation:fade .25s ease;}
+.bucket-detail ul{padding-left:18px; margin-top:8px;}
+.bucket-detail li{margin:4px 0;}
+.bucket-detail code{color:var(--accent2); background:rgba(94,234,212,.08); padding:1px 5px; border-radius:5px; font-size:12px;}
+
+.rule-list{display:grid; gap:8px; margin-top:6px;}
+.rule{
+  display:flex; gap:12px; align-items:flex-start; background:var(--panel); border:1px solid var(--line);
+  border-radius:10px; padding:12px 14px; font-size:13px; color:var(--text-dim);
+}
+.rule b{color:var(--text); font-weight:700;}
+.rule .idx{color:var(--accent); font-weight:800; font-size:12px; min-width:18px;}
+
+/* ---------- file tree ---------- */
+.tree-wrap{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; font-size:13.5px;}
+.tree ul{list-style:none; padding-left:20px; border-left:1px dashed var(--line-soft);}
+.tree > ul{padding-left:0; border-left:none;}
+.tree li{position:relative; margin:2px 0;}
+.node{
+  display:flex; align-items:center; gap:8px; padding:5px 8px; border-radius:8px; cursor:default;
+  transition:.12s;
+}
+.node.dir{cursor:pointer;}
+.node.dir:hover{background:var(--bg2);}
+.node .caret{width:14px; color:var(--text-mute); font-size:10px; transition:.15s; display:inline-block;}
+.node.open > .caret{transform:rotate(90deg);}
+.node .ic{font-size:13px;}
+.node .name{color:var(--text);}
+.node .note{color:var(--text-mute); font-size:11.5px; margin-left:4px;}
+.node .badge{font-size:9.5px; padding:1px 6px; border-radius:999px; margin-left:auto; font-weight:700;}
+.badge.guide{background:rgba(124,156,255,.15); color:var(--guide);}
+.badge.main{background:rgba(94,234,212,.15); color:var(--main);}
+.badge.domains{background:rgba(247,185,85,.15); color:var(--domains);}
+.badge.excl{background:rgba(242,120,159,.12); color:var(--accent4);}
+.children{display:none;}
+.children.open{display:block;}
+.tree-controls{display:flex; gap:8px; margin-bottom:14px;}
+.tree-controls button{
+  background:var(--bg2); border:1px solid var(--line); color:var(--text-dim); font-size:12px;
+  padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:600;
+}
+.tree-controls button:hover{color:var(--text); border-color:var(--accent);}
+
+/* ---------- pipeline ---------- */
+.pipeline{display:grid; grid-template-columns:repeat(5,1fr); gap:0; position:relative; margin-top:8px;}
+.pipeline::before{
+  content:""; position:absolute; top:34px; left:6%; right:6%; height:2px;
+  background:repeating-linear-gradient(90deg, var(--line-soft) 0 6px, transparent 6px 12px); z-index:0;
+}
+.stage{position:relative; z-index:1; padding:0 8px; cursor:pointer;}
+.stage .circ{
+  width:68px; height:68px; border-radius:50%; background:var(--panel); border:2px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:24px; margin:0 auto; transition:.2s;
+}
+.stage:hover .circ, .stage.active .circ{border-color:var(--accent); background:rgba(124,156,255,.12); transform:scale(1.06);}
+.stage .label{text-align:center; margin-top:10px; font-size:13px; font-weight:800;}
+.stage .sub{text-align:center; font-size:11px; color:var(--text-mute); margin-top:2px;}
+.stage-detail{
+  display:none; margin-top:22px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px; font-size:13.5px; color:var(--text-dim);
+}
+.stage-detail.open{display:block; animation:fade .25s ease;}
+.stage-detail .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:12px;}
+.stage-detail .kv{background:var(--bg2); border:1px solid var(--line-soft); border-radius:10px; padding:12px;}
+.stage-detail .kv h4{font-size:11px; color:var(--text-mute); font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;}
+.stage-detail .kv div{font-size:13px; color:var(--text);}
+
+/* ---------- bidirectional flow ---------- */
+.flow-svg-wrap{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:10px; overflow-x:auto;}
+.dash{stroke-dasharray:6 6; animation:dashmove 1.4s linear infinite;}
+@keyframes dashmove{to{stroke-dashoffset:-24;}}
+.dash-rev{stroke-dasharray:6 6; animation:dashmove-rev 1.4s linear infinite;}
+@keyframes dashmove-rev{to{stroke-dashoffset:24;}}
+
+table.ledger{width:100%; border-collapse:collapse; font-size:12.8px; margin-top:16px;}
+table.ledger th{text-align:left; color:var(--text-mute); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.04em; padding:8px 10px; border-bottom:1px solid var(--line);}
+table.ledger td{padding:9px 10px; border-bottom:1px solid var(--line-soft); color:var(--text-dim); vertical-align:top;}
+table.ledger tr:hover td{background:var(--bg2);}
+table.ledger td.name{color:var(--text); font-weight:600;}
+.pill{display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:999px; font-weight:700;}
+.pill.A{background:rgba(94,234,212,.15); color:var(--accent2);}
+.pill.B{background:rgba(124,156,255,.15); color:var(--accent);}
+.pill.C{background:rgba(247,185,85,.15); color:var(--accent3);}
+.pill.ext{background:rgba(139,147,167,.15); color:var(--text-dim);}
+.pill.proj{background:rgba(242,120,159,.15); color:var(--accent4);}
+
+/* ---------- project connection ---------- */
+.install-steps{display:grid; gap:10px; margin-top:14px;}
+.istep{display:grid; grid-template-columns:32px 1fr; gap:14px; align-items:flex-start;}
+.istep .n{
+  width:32px; height:32px; border-radius:50%; background:var(--bg2); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; color:var(--accent);
+}
+.istep .c{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 14px; font-size:13px;}
+.istep .c code{background:var(--bg2); padding:2px 6px; border-radius:5px; color:var(--accent2); font-size:12px;}
+
+.proj-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:16px;}
+.proj-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px;}
+.proj-card h4{font-size:14.5px; font-weight:800; display:flex; align-items:center; gap:8px;}
+.proj-card .dot{width:8px; height:8px; border-radius:50%; background:var(--accent4);}
+.proj-card ul{margin-top:10px; padding-left:16px; font-size:12.5px; color:var(--text-dim);}
+.proj-card li{margin:5px 0;}
+
+footer{margin-top:50px; padding:22px 5vw; color:var(--text-mute); font-size:11.5px; border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Bidirectional Shared Brain · Transplantable Kit</div>
+  <h1><span>aibrain</span> — 작동 구조 지도</h1>
+  <p class="subtitle">양방향 공유뇌 + 이식형 자율 키트. 모든 프로젝트가 여기서 지식·작업방식을 꺼내 쓰고(흡수),
+  만든 자산을 되돌려 놓는다(환류). 실제 저장소 구조를 기준으로 자동 생성한 지도입니다.</p>
+  <div class="statbar" id="statbar"></div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="overview" class="active">① 구조 개요</button>
+  <button data-view="tree">② 파일 구조</button>
+  <button data-view="pipeline">③ 작동 파이프라인</button>
+  <button data-view="flow">④ 양방향 흐름</button>
+  <button data-view="connect">⑤ 프로젝트 연결</button>
+</nav>
+
+<main>
+
+  <!-- ===================== ① OVERVIEW ===================== -->
+  <div class="view active" id="view-overview">
+    <section class="block">
+      <h2>🗂️ 3버킷 구조 + 지지 폴더</h2>
+      <p class="desc">카드를 클릭하면 세부 내용이 펼쳐집니다. guide·main·domains가 핵심 3버킷이고, engine·sources·tools·메모가 이를 지지합니다.</p>
+      <div class="bucket-grid" id="bucketGrid"></div>
+    </section>
+
+    <section class="block">
+      <h2>⚖️ 절대 규칙 (engine 요약)</h2>
+      <p class="desc">START_HERE.md §4 — aibrain 전체를 지배하는 6가지 불변식.</p>
+      <div class="rule-list" id="ruleList"></div>
+    </section>
+  </div>
+
+  <!-- ===================== ② TREE ===================== -->
+  <div class="view" id="view-tree">
+    <section class="block">
+      <h2>🌳 실제 폴더 구조</h2>
+      <p class="desc">2026-07-02 기준 <code>~/aibrain/</code> 실제 트리(파일 수는 <code>find</code> 실측). <code>main/skills/_vendor</code>는 raw clone(약 5천 파일)이라 인덱스·그래프에서 제외됩니다.</p>
+      <div class="tree-controls">
+        <button id="expandAll">전체 펼치기</button>
+        <button id="collapseAll">전체 접기</button>
+      </div>
+      <div class="tree-wrap"><div class="tree" id="treeRoot"></div></div>
+    </section>
+  </div>
+
+  <!-- ===================== ③ PIPELINE ===================== -->
+  <div class="view" id="view-pipeline">
+    <section class="block">
+      <h2>🔄 5단계 작업 파이프라인</h2>
+      <p class="desc">비자명한 작업의 canonical 흐름 (main/instructions/PIPELINE.md). 각 단계 원을 클릭하면 담당 에이전트·도구·산출물이 나타납니다. lead(메인 Claude)가 단계 간 통합·최종판단을 맡습니다.</p>
+      <div class="pipeline" id="pipeline"></div>
+      <div class="stage-detail" id="stageDetail"></div>
+    </section>
+  </div>
+
+  <!-- ===================== ④ FLOW ===================== -->
+  <div class="view" id="view-flow">
+    <section class="block">
+      <h2>🔀 양방향 흐름 — INGEST · CONTRIBUTE · ADOPT</h2>
+      <p class="desc">외부 자료는 흡수(INGEST)되어 library(LEDGER)에 쌓이고, 프로젝트가 만든 재사용 자산은 환류(CONTRIBUTE)되어 다시 library에 등재됩니다. 다른 프로젝트는 필요한 걸 채택(ADOPT)합니다. 전 과정은 <code>guide/LEDGER.md</code> 단일 원장으로 추적됩니다.</p>
+      <div class="flow-svg-wrap">
+        <svg viewBox="0 0 980 300" width="100%" style="min-width:760px;">
+          <!-- nodes -->
+          <g font-family="inherit">
+            <!-- external -->
+            <rect x="20" y="30" width="180" height="60" rx="10" fill="#161b26" stroke="#242b3a"/>
+            <text x="110" y="55" fill="#e7ebf3" font-size="13" font-weight="700" text-anchor="middle">외부 원천</text>
+            <text x="110" y="74" fill="#9aa4bb" font-size="10.5" text-anchor="middle">twitter 좋아요·repo·논문</text>
+
+            <!-- library -->
+            <rect x="400" y="110" width="180" height="80" rx="12" fill="#1b2130" stroke="#7c9cff" stroke-width="1.5"/>
+            <text x="490" y="140" fill="#e7ebf3" font-size="13.5" font-weight="800" text-anchor="middle">library</text>
+            <text x="490" y="158" fill="#5eead4" font-size="10.5" text-anchor="middle">guide/LEDGER.md</text>
+            <text x="490" y="174" fill="#6b7488" font-size="9.5" text-anchor="middle">단일 자산 원장(양방향)</text>
+
+            <!-- project A -->
+            <rect x="20" y="210" width="180" height="60" rx="10" fill="#161b26" stroke="#f2789f"/>
+            <text x="110" y="235" fill="#e7ebf3" font-size="13" font-weight="700" text-anchor="middle">프로젝트 A</text>
+            <text x="110" y="254" fill="#9aa4bb" font-size="10.5" text-anchor="middle">예: crypto</text>
+
+            <!-- project B -->
+            <rect x="780" y="30" width="180" height="60" rx="10" fill="#161b26" stroke="#f7b955"/>
+            <text x="870" y="55" fill="#e7ebf3" font-size="13" font-weight="700" text-anchor="middle">프로젝트 B</text>
+            <text x="870" y="74" fill="#9aa4bb" font-size="10.5" text-anchor="middle">예: stockbot</text>
+
+            <!-- project C -->
+            <rect x="780" y="210" width="180" height="60" rx="10" fill="#161b26" stroke="#f7b955"/>
+            <text x="870" y="235" fill="#e7ebf3" font-size="13" font-weight="700" text-anchor="middle">프로젝트 C</text>
+            <text x="870" y="254" fill="#9aa4bb" font-size="10.5" text-anchor="middle">신규 프로젝트</text>
+
+            <!-- arrows -->
+            <path d="M200,60 C300,60 340,130 400,140" fill="none" stroke="#5eead4" stroke-width="2" class="dash"/>
+            <text x="255" y="90" fill="#5eead4" font-size="10.5" font-weight="700">INGEST →</text>
+
+            <path d="M200,240 C300,240 340,175 400,160" fill="none" stroke="#f2789f" stroke-width="2" class="dash"/>
+            <text x="250" y="230" fill="#f2789f" font-size="10.5" font-weight="700">CONTRIBUTE →</text>
+
+            <path d="M580,140 C660,120 720,90 780,65" fill="none" stroke="#f7b955" stroke-width="2" class="dash"/>
+            <text x="640" y="95" fill="#f7b955" font-size="10.5" font-weight="700">ADOPT →</text>
+
+            <path d="M580,165 C660,190 720,215 780,235" fill="none" stroke="#f7b955" stroke-width="2" class="dash"/>
+            <text x="620" y="220" fill="#f7b955" font-size="10.5" font-weight="700">ADOPT →</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>📥 INGEST 사례 — 외부 → library</h2>
+      <div style="overflow-x:auto;"><table class="ledger" id="ingestTable"></table></div>
+    </section>
+
+    <section class="block">
+      <h2>📤 CONTRIBUTE 사례 — 프로젝트 → library → 타프로젝트</h2>
+      <div style="overflow-x:auto;"><table class="ledger" id="contribTable"></table></div>
+    </section>
+  </div>
+
+  <!-- ===================== ⑤ CONNECT ===================== -->
+  <div class="view" id="view-connect">
+    <section class="block">
+      <h2>🔌 다른 프로젝트와 연결되는 방식</h2>
+      <p class="desc">마스터는 <code>~/aibrain/</code>(SSOT) 하나뿐입니다. 각 프로젝트는 필요한 부분만 <b>복사</b>해서 자기 것으로 만들고, 전역 지침은 <b>자동 주입</b>됩니다.</p>
+
+      <div class="grid2" style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div>
+          <div class="tag" style="margin-bottom:10px;">A. 신규 프로젝트 설치 (README.md)</div>
+          <div class="install-steps" id="installSteps"></div>
+        </div>
+        <div>
+          <div class="tag" style="margin-bottom:10px;">B. 전역 자동 주입 (2026-07-02~)</div>
+          <div class="istep">
+            <div class="n">★</div>
+            <div class="c"><code>~/.claude/CLAUDE.md</code>가 모든 프로젝트 세션에
+            <code>main/instructions/MAIN.md</code>(15원칙 + 핵심5)를 자동으로 끌어옵니다.
+            프로젝트마다 따로 복붙하지 않아도 동일한 작업방식을 상속받습니다.</div>
+          </div>
+          <div class="tag" style="margin:18px 0 10px;">C. 실행 시 아키텍처</div>
+          <div class="istep">
+            <div class="n">⚙️</div>
+            <div class="c"><b>engine/</b>은 프로젝트에서 직접 수정하지 않는 불변 코어입니다.
+            가드 의미를 바꾸려면 증거 + 승인이 필요합니다(<code>engine/EVOLUTION.md</code>).
+            프로젝트별 실제 목표·범위는 <code>CHARTER.md</code>, 검증 매트릭스는 <code>CHECKS.md</code>가 담당합니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>🏗️ 실제 연결된 프로젝트</h2>
+      <p class="desc">LEDGER에 기록된 실제 환류·채택 관계 (2026-06-27 ~ 2026-07-02).</p>
+      <div class="proj-cards" id="projCards"></div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  aibrain map · 생성 2026-07-02 · 원본 저장소 구조 기반 자동 생성 · 마스터 SSOT: <code>~/aibrain/</code>
+</footer>
+
+<script>
+/* ================= DATA ================= */
+
+const STATS = [
+  {n:"3", l:"핵심 버킷 (guide·main·domains)"},
+  {n:"5,239", l:"main/ 총 파일 (_vendor 포함)"},
+  {n:"86", l:"domains/ 자산 파일"},
+  {n:"19", l:"guide/ 문서"},
+  {n:"5", l:"작동 파이프라인 단계"},
+  {n:"15+", l:"git 커밋 (2026-06-27~)"},
+];
+
+const BUCKETS = [
+  {cls:"guide", icon:"📖", num:"[1]", title:"guide/", desc:"aibrain 활용 가이드 — 언제나 먼저 참조", when:"항상 먼저 · 새 카테고리 생성 전 필독",
+   items:["INDEX.md — 살아있는 허브(Obsidian Dataview)","LEDGER.md — 양방향 단일 자산 원장","CATEGORY_STANDARD.md — 새 폴더 생성 표준","CONTRIBUTION_LOOP.md — 환류 절차","FLOW_STANDARD.md · INTAKE_STANDARD.md","templates/ — CHARTER·PROFILE·CHECKS·AUTHORITY"]},
+  {cls:"main", icon:"🧰", num:"[2]", title:"main/", desc:"통합 메인 클로드 키트 — 전 프로젝트 공용, 계속 업그레이드", when:"작업 방식·에이전트·스킬·도구가 필요할 때",
+   items:["instructions/ — MAIN.md(15원칙)·PIPELINE.md(5단계)","agents/ — DOCTRINE·DISPATCH·ROLES·REVIEW·deep-review.js","skills/ — analyze·brainstorming·investigate·write·present","skills/_vendor/ — raw clone 5천여 파일(인덱스 제외)","installed.yaml — A등급 설치·검증 도구 원장","cli/ · plugins/"]},
+  {cls:"domains", icon:"🧠", num:"[3]", title:"domains/", desc:"카테고리별 지식(재료) — 도메인 × 4칸 구조", when:"그 주제로 작업할 때",
+   items:["invest/{stocks, crypto} — 재무·온체인·펀딩","ai/{coding, models, agents}","각 도메인 4칸: README·material·ideas·projects","_TEMPLATE/ — 새 도메인 생성 양식"]},
+  {cls:"support", icon:"⚙️", num:"[지지]", title:"engine/", desc:"자율 루프 코어·가드 — 불변(변경 시 증거+승인)", when:"도리·가드 확인 시",
+   items:["LOOP.md — OODA 자율 루프","POLICY.md — 범용 가드레일 P1~P9","APPROVAL.md — 인간 승인 경계","EVOLUTION.md — 뇌 자기발전 거버넌스","TIER_REGISTRY.md · STATE_SCHEMA.md · SYNC.md"]},
+  {cls:"support", icon:"📥", num:"[지지]", title:"sources/", desc:"흡수 원천 — 1차 자료 수집·분류", when:"신규 자료 유입 시",
+   items:["twitter/ — 좋아요 수집·분류(classify.py)","reference/ — 읽을거리","archive/ — 분류 완료 raw 압축 보관(tar.gz)","taxonomy.json — 분류기 키(불변)"]},
+  {cls:"support", icon:"🔧", num:"[지지]", title:"tools/ · 메모/", desc:"검증 스크립트 · 설계 노트", when:"무결성 점검·설계 배경 확인 시",
+   items:["aibrain_manifest.py — 매니페스트 생성","aibrain_validate_state.py — state 스키마 검증","메모/ — 2축 설계·파이프라인 설계 노트"]},
+];
+
+const RULES = [
+  "engine/ 는 불변 코어다. 가드 의미 변경(완화)은 증거 + 승인이 필요하다.",
+  "환류는 일반화 후에만 등재한다. 프로젝트 경로·심볼·키가 박힌 자산은 타프로젝트에서 죽은 자산이다.",
+  "새 폴더·새 인덱스를 남발하지 않는다. 탐색은 guide/INDEX 하나로 수렴시킨다(sprawl 억제).",
+  "대량 변경 전 반드시 백업한다 — git + tar 병행.",
+  "single change = rollback plan. 모든 변경은 되돌릴 방법을 함께 기록한다.",
+  "동시 write 세션을 금지한다 — project lock 없이는 쓰기 작업에 진입하지 않는다.",
+];
+
+const TREE = {name:"aibrain/", type:"dir", note:"SSOT 마스터", children:[
+  {name:"START_HERE.md", type:"file", note:"외부 프로젝트용 진입 지도"},
+  {name:"README.md", type:"file", note:"engine/templates 설치 가이드"},
+  {name:"CLAUDE.md", type:"file", note:"이 repo 작업 지침"},
+  {name:"guide/", type:"dir", badge:"guide", children:[
+    {name:"INDEX.md", type:"file", note:"허브(Dataview 동적)"},
+    {name:"LEDGER.md", type:"file", note:"양방향 자산 원장"},
+    {name:"CATEGORY_STANDARD.md", type:"file"},
+    {name:"CONTRIBUTION_LOOP.md", type:"file"},
+    {name:"FLOW_STANDARD.md", type:"file"},
+    {name:"INTAKE_STANDARD.md", type:"file"},
+    {name:"templates/", type:"dir", children:[
+      {name:"CHARTER.template.md", type:"file"},
+      {name:"PROFILE.template.yaml", type:"file"},
+      {name:"CHECKS.template.md", type:"file"},
+      {name:"AUTHORITY.template.md", type:"file"},
+      {name:"state/", type:"dir", note:"프로젝트별 장기기억 양식"},
+    ]},
+  ]},
+  {name:"main/", type:"dir", badge:"main", note:"5,239 files", children:[
+    {name:"instructions/", type:"dir", children:[
+      {name:"MAIN.md", type:"file", note:"15원칙 + 핵심5"},
+      {name:"PIPELINE.md", type:"file", note:"5단계 파이프라인"},
+      {name:"engineering-principles.md", type:"file"},
+      {name:"goal-contract.md", type:"file"},
+      {name:"holistic-refactor.md", type:"file"},
+      {name:"repo-file-organization.md", type:"file", note:"project:crypto 환류"},
+      {name:"self-improve-loop.md", type:"file"},
+    ]},
+    {name:"agents/", type:"dir", children:[
+      {name:"DOCTRINE.md", type:"file"}, {name:"DISPATCH.md", type:"file"},
+      {name:"ROLES.md", type:"file"}, {name:"REVIEW.md", type:"file"},
+      {name:"deep-review.js", type:"file"},
+    ]},
+    {name:"skills/", type:"dir", children:[
+      {name:"analyze/", type:"dir"}, {name:"brainstorming/", type:"dir"},
+      {name:"investigate/", type:"dir"}, {name:"present/", type:"dir"},
+      {name:"root-cause-trace/", type:"dir"}, {name:"safe-probe/", type:"dir"},
+      {name:"write/", type:"dir"},
+      {name:"_vendor/", type:"dir", note:"raw clone ~5,000+ (인덱스 제외)", excl:true},
+    ]},
+    {name:"installed.yaml", type:"file", note:"A등급 도구 설치 원장"},
+    {name:"cli/", type:"dir"}, {name:"plugins/", type:"dir"},
+  ]},
+  {name:"domains/", type:"dir", badge:"domains", note:"86 files", children:[
+    {name:"invest/", type:"dir", children:[
+      {name:"COMMON.md", type:"file", note:"리스크·포지션·심리 공통"},
+      {name:"stocks/", type:"dir", note:"28건 흡수 좋아요"},
+      {name:"crypto/", type:"dir", note:"projects/ 포함"},
+    ]},
+    {name:"ai/", type:"dir", children:[
+      {name:"coding/", type:"dir", note:"46건 흡수 좋아요"},
+      {name:"models/", type:"dir", note:"13건 흡수 좋아요"},
+      {name:"agents/", type:"dir"},
+    ]},
+    {name:"_TEMPLATE/", type:"dir", note:"새 도메인 생성 양식"},
+  ]},
+  {name:"engine/", type:"dir", note:"불변 · 8 files", children:[
+    {name:"LOOP.md", type:"file"}, {name:"POLICY.md", type:"file"},
+    {name:"APPROVAL.md", type:"file"}, {name:"EVOLUTION.md", type:"file"},
+    {name:"TIER_REGISTRY.md", type:"file"}, {name:"STATE_SCHEMA.md", type:"file"},
+    {name:"SYNC.md", type:"file"}, {name:"MANIFEST.sha256", type:"file"},
+  ]},
+  {name:"sources/", type:"dir", note:"24 files", children:[
+    {name:"twitter/", type:"dir", children:[
+      {name:"classified/", type:"dir"}, {name:"raw/", type:"dir"},
+      {name:"classify.py", type:"file"}, {name:"fetch_likes.sh", type:"file"},
+    ]},
+    {name:"reference/", type:"dir"},
+    {name:"archive/", type:"dir", note:"분류 완료 raw 압축 (tar.gz)"},
+    {name:"taxonomy.json", type:"file", note:"분류기 키(불변)"},
+  ]},
+  {name:"tools/", type:"dir", note:"2 files"},
+  {name:"메모/", type:"dir", note:"설계 노트"},
+]};
+
+const STAGES = [
+  {icon:"🔍", name:"① 자료조사", sub:"research", agent:"researcher (analyst)", model:"세션 모델(inherit) · 넓이·병렬",
+   tools:"investigate 스킬 + agent-reach·exa·insane-search·deep-research·yt-dlp", out:"flow/<engine>/research.md",
+   note:"Bash로 read-only 리서치 CLI만 실행(코드 편집 금지). 추측 금지 — 실제 조사 결과만 반영."},
+  {icon:"✏️", name:"② 설계", sub:"design", agent:"brainstorming(ideator) + 내장 Plan", model:"세션 모델 이상 — 하위 모델 위임 금지",
+   tools:"brainstorming 스킬 · thinking-models · goal-contract", out:"flow/<engine>/plan.md",
+   note:"설계 품질이 하류 전체를 결정하므로 품질 하한을 타협하지 않는다."},
+  {icon:"🛠️", name:"③ 구현", sub:"implement", agent:"coder(maker) 또는 lead", model:"세션 모델(lead 직접)",
+   tools:"engineering-principles · root-cause-trace · safe-probe + 프로젝트 테스트도구", out:"코드 변경 + flow 진행표기",
+   note:"구현은 lead/coder만 수행(다중 병렬 구현 금지 — 동일 파일 동시 수정 금지)."},
+  {icon:"🔬", name:"④ 검수", sub:"review", agent:"code-reviewer·test-auditor(전역) + <domain>-verifier", model:"하한 opus 고정 — 검수자 모델 < 세션 모델 금지",
+   tools:"REVIEW.md · deep-review.js 하니스 · <indep-model>", out:"findings (CRITICAL/MAJOR/…)",
+   note:"CRITICAL 0 이 되기 전까지 통과로 간주하지 않는다(심각도 게이트)."},
+  {icon:"✅", name:"⑤ 보완", sub:"refine", agent:"coder + root-cause-trace", model:"세션 모델",
+   tools:"engineering-principles C/I · systematic-debugging", out:"flow/<engine>/impl-complete.md",
+   note:"검수→보완 루프: findings가 남으면 보완 후 재검수, 종료 조건은 CRITICAL 0 + 완료 기록."},
+];
+
+const INGEST = [
+  {name:"obra/superpowers", origin:"external", where:"main/skills/_vendor/superpowers", mat:"B", adopt:"crypto — writing-plans·TDD·self-review"},
+  {name:"Panniantong/Agent-Reach", origin:"external", where:"main/installed.yaml: agent-reach", mat:"A", adopt:"crypto — 웹/소셜/영상/RSS 검색"},
+  {name:"exa.ai MCP", origin:"external", where:"main/installed.yaml: exa-mcp", mat:"A", adopt:"crypto — 시맨틱 웹검색"},
+  {name:"@tom_doerr (shashankvemuri/Finance)", origin:"external", where:"domains/invest/stocks/material/Finance.md", mat:"B", adopt:"참고 — 퀀트 스크립트 150+"},
+  {name:"kunchenguid/no-mistakes", origin:"external", where:"main/installed.yaml: no-mistakes", mat:"A", adopt:"전역 도구"},
+  {name:"awesome-freellm-apis", origin:"external", where:"domains/ai/models/material/", mat:"A", adopt:"crypto /indie-review provider 후보"},
+  {name:"stanford-oval/storm", origin:"external", where:"main/installed.yaml: knowledge-storm", mat:"B", adopt:"리서치 도구"},
+];
+
+const CONTRIB = [
+  {name:"레포 파일조직 거버넌스", origin:"project:crypto", where:"main/instructions/repo-file-organization.md", mat:"A", adopt:"crypto(원본) · stockbot(대기)"},
+  {name:"모델-독립 로컬 검수 /indie-review", origin:"project:crypto", where:"crypto scripts/llm/independent_review.py", mat:"B", adopt:"stockbot(흡수, groq 제거·로컬전용 단순화)"},
+  {name:"검수 자급 교훈 + deep-review 강화", origin:"project:stockbot", where:"stockbot .claude/workflows/deep-review.js", mat:"A", adopt:"stockbot(원본) · crypto(참고)"},
+  {name:"안전 hook 물리집행(PreToolUse/PostToolUse)", origin:"project:crypto", where:"crypto .claude/hooks/", mat:"A", adopt:"crypto(원본) · stockbot(흡수, KIS 맞춤)"},
+  {name:"root-cause-trace 스킬", origin:"project:crypto", where:"main/skills/root-cause-trace/SKILL.md", mat:"B", adopt:"crypto(원본) · 전 프로젝트 대기"},
+  {name:"safe-probe 스킬", origin:"project:crypto", where:"main/skills/safe-probe/SKILL.md", mat:"B", adopt:"crypto(원본) · 전 프로젝트 대기"},
+];
+
+const INSTALL = [
+  "engine/ 를 프로젝트로 복사한다 — <code>cp -R ~/aibrain/engine &lt;project&gt;/aibrain/engine</code>",
+  "엔진 버전을 복사한다 — <code>cp ~/aibrain/VERSION &lt;project&gt;/aibrain/ENGINE_VERSION</code>",
+  "템플릿 4종(CHARTER·PROFILE·CHECKS·AUTHORITY)을 확장자 떼고 복사 후 그 프로젝트에 맞게 채운다.",
+  "state/ 템플릿(STATUS·backlog·JOURNAL·MEMORY·PITFALLS·locks)을 복사해 장기기억 저장소를 만든다.",
+  "기존 권위 파일이 있으면 새로 만들지 않고 AUTHORITY.md에서 가리키기만 한다.",
+];
+
+const PROJECTS = [
+  {name:"crypto", n:1, items:["환류 원본: 파일조직 거버넌스·안전 hook·root-cause-trace·safe-probe","채택: stockbot의 deep-review 개선을 참고"]},
+  {name:"stockbot", n:2, items:["crypto의 indie-review·안전 hook을 흡수·각색","환류 원본: deep-review 다관점 하니스 강화"]},
+];
+
+/* ================= RENDER ================= */
+
+function el(tag, cls, html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e;}
+
+// stats
+const statbar = document.getElementById("statbar");
+STATS.forEach(s=>{
+  const d = el("div","stat", `<div class="n">${s.n}</div><div class="l">${s.l}</div>`);
+  statbar.appendChild(d);
+});
+
+// tabs
+document.querySelectorAll("nav.tabs button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+    document.getElementById("view-"+btn.dataset.view).classList.add("active");
+  });
+});
+
+// buckets
+const bucketGrid = document.getElementById("bucketGrid");
+BUCKETS.forEach((b,i)=>{
+  const card = el("div", "bucket "+b.cls,
+    `<div class="num">${b.num}</div><div class="icon">${b.icon}</div>
+     <h3>${b.title}</h3><p>${b.desc}</p>
+     <div class="meta">⏱ ${b.when}</div>`);
+  const detail = el("div","bucket-detail", `<ul>${b.items.map(x=>`<li>${x}</li>`).join("")}</ul>`);
+  card.addEventListener("click", ()=>detail.classList.toggle("open"));
+  const wrap = el("div"); wrap.appendChild(card); wrap.appendChild(detail);
+  bucketGrid.appendChild(wrap);
+});
+
+// rules
+const ruleList = document.getElementById("ruleList");
+RULES.forEach((r,i)=>{
+  ruleList.appendChild(el("div","rule", `<span class="idx">${String(i+1).padStart(2,"0")}</span><span>${r}</span>`));
+});
+
+// tree
+function buildTree(node, container, depth){
+  const li = document.createElement("li");
+  const isDir = node.type==="dir";
+  const nodeDiv = el("div","node"+(isDir?" dir":""),
+    `<span class="caret">${isDir && node.children ? "▶" : ""}</span>
+     <span class="ic">${isDir?"📁":"📄"}</span>
+     <span class="name">${node.name}</span>
+     ${node.note?`<span class="note">— ${node.note}</span>`:""}
+     ${node.badge?`<span class="badge ${node.badge}">${node.badge}</span>`:""}
+     ${node.excl?`<span class="badge excl">인덱스 제외</span>`:""}`);
+  li.appendChild(nodeDiv);
+  if(isDir && node.children){
+    const childUl = el("ul","children");
+    node.children.forEach(c=>buildTree(c, childUl, depth+1));
+    li.appendChild(childUl);
+    nodeDiv.addEventListener("click", ()=>{
+      nodeDiv.classList.toggle("open");
+      childUl.classList.toggle("open");
+    });
+    if(depth<1){ nodeDiv.classList.add("open"); childUl.classList.add("open"); }
+  }
+  container.appendChild(li);
+}
+const treeRoot = document.getElementById("treeRoot");
+const rootUl = el("ul");
+buildTree(TREE, rootUl, 0);
+treeRoot.appendChild(rootUl);
+
+document.getElementById("expandAll").addEventListener("click", ()=>{
+  document.querySelectorAll(".node.dir").forEach(n=>n.classList.add("open"));
+  document.querySelectorAll(".children").forEach(c=>c.classList.add("open"));
+});
+document.getElementById("collapseAll").addEventListener("click", ()=>{
+  document.querySelectorAll(".node.dir").forEach(n=>n.classList.remove("open"));
+  document.querySelectorAll(".children").forEach(c=>c.classList.remove("open"));
+});
+
+// pipeline
+const pipelineEl = document.getElementById("pipeline");
+const stageDetail = document.getElementById("stageDetail");
+function renderStage(i){
+  document.querySelectorAll(".stage").forEach(s=>s.classList.remove("active"));
+  pipelineEl.children[i].classList.add("active");
+  const s = STAGES[i];
+  stageDetail.classList.add("open");
+  stageDetail.innerHTML = `
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span style="font-size:22px;">${s.icon}</span>
+      <div><b style="color:var(--text); font-size:15px;">${s.name}</b>
+      <span class="tag" style="margin-left:8px;">${s.sub}</span></div>
+    </div>
+    <div class="grid2">
+      <div class="kv"><h4>에이전트</h4><div>${s.agent}</div></div>
+      <div class="kv"><h4>모델 티어</h4><div>${s.model}</div></div>
+      <div class="kv"><h4>도구·스킬</h4><div>${s.tools}</div></div>
+      <div class="kv"><h4>산출물</h4><div>${s.out}</div></div>
+    </div>
+    <p style="margin-top:14px; font-size:13px; color:var(--text-dim);">💡 ${s.note}</p>`;
+}
+STAGES.forEach((s,i)=>{
+  const st = el("div","stage", `<div class="circ">${s.icon}</div><div class="label">${s.name}</div><div class="sub">${s.sub}</div>`);
+  st.addEventListener("click", ()=>renderStage(i));
+  pipelineEl.appendChild(st);
+});
+renderStage(0);
+
+// ledger tables
+function renderLedger(tableId, data, originLabel){
+  const t = document.getElementById(tableId);
+  t.innerHTML = `<thead><tr><th>자산</th><th>origin</th><th>위치</th><th>maturity</th><th>adopted_by</th></tr></thead>`;
+  const tbody = el("tbody");
+  data.forEach(r=>{
+    const originPill = r.origin==="external" ? `<span class="pill ext">external</span>` : `<span class="pill proj">${r.origin}</span>`;
+    tbody.appendChild(el("tr","", `
+      <td class="name">${r.name}</td>
+      <td>${originPill}</td>
+      <td><code>${r.where}</code></td>
+      <td><span class="pill ${r.mat}">${r.mat}</span></td>
+      <td>${r.adopt}</td>`));
+  });
+  t.appendChild(tbody);
+}
+renderLedger("ingestTable", INGEST);
+renderLedger("contribTable", CONTRIB);
+
+// install steps
+const installSteps = document.getElementById("installSteps");
+INSTALL.forEach((s,i)=>{
+  installSteps.appendChild(el("div","istep", `<div class="n">${i+1}</div><div class="c">${s}</div>`));
+});
+
+// project cards
+const projCards = document.getElementById("projCards");
+PROJECTS.forEach(p=>{
+  projCards.appendChild(el("div","proj-card", `
+    <h4><span class="dot"></span> ${p.name}</h4>
+    <ul>${p.items.map(x=>`<li>${x}</li>`).join("")}</ul>`));
+});
+</script>
+</body>
+</html>
