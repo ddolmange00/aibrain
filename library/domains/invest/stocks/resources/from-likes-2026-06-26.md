@@ -43,6 +43,6 @@
 ---
 
 ## 다음 액션 제안
-- A등급 9개 중 핵심(daily_stock_analysis, UZI-Skill, AutoHedge)을 직접 설치·검증 → `domains/stocks/skills/` 로 승격.
+- A등급 9개 중 핵심(daily_stock_analysis, UZI-Skill, AutoHedge)을 직접 설치·검증 → `domains/invest/stocks/skills/` 로 승격.
 - B등급의 국내 데이터(수출입 동향)·예측모델(TimesFM)은 stocks PIPELINE의 Inputs/Sources 후보.
 - 봇류(85)는 수익 주장 미검증 — 실거래 연결은 APPROVAL 경계(엔진 가드) 대상.

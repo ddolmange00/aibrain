@@ -71,8 +71,8 @@
     ]
    },
    "local": [
-    "UZI-Skill (domains/stocks/skills)",
-    "daily_stock_analysis (domains/stocks/skills)",
+    "UZI-Skill (domains/invest/stocks/skills)",
+    "daily_stock_analysis (domains/invest/stocks/skills)",
     "5min-btc-polymarket (검증만·실행금지)"
    ]
   },

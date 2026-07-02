@@ -27,9 +27,9 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | mattpocock/skills | external | ai-coding | shared/skills/_vendor/mattpocock-skills | B | (대기) 도메인모델·스펙·프로토타입 | 2026-06-26 |
 | AlexZio00/sovereign-skills | external | ai-coding | shared/skills/_vendor/sovereign-skills | B | goal-lock·scope·pre-push (대부분 기보유) | 2026-06-26 |
 | yaojingang/yao-meta-skill | external | ai-coding | shared/skills/_vendor/yao-meta-skill | C | (대기) 스킬 작성 메타 | 2026-06-26 |
-| @XAMTO_AI (UZI-Skill) | external | stocks | domains/stocks/skills/UZI-Skill | B | (참고) 66인 평가단·22차원 설계패턴 | 2026-06-26 |
-| @Bitcoin188/@AYi_AInotes | external | stocks | domains/stocks/skills/daily_stock_analysis | B | (참고) 멀티마켓 자동분석 구조 | 2026-06-26 |
-| @tom_doerr (shashankvemuri/Finance) | external | stocks | domains/stocks/resources/Finance | B | (참고) 150+ 퀀트 스크립트·지표·포트폴리오 | 2026-06-26 |
+| @XAMTO_AI (UZI-Skill) | external | stocks | domains/invest/stocks/skills/UZI-Skill | B | (참고) 66인 평가단·22차원 설계패턴 | 2026-06-26 |
+| @Bitcoin188/@AYi_AInotes | external | stocks | domains/invest/stocks/skills/daily_stock_analysis | B | (참고) 멀티마켓 자동분석 구조 | 2026-06-26 |
+| @tom_doerr (shashankvemuri/Finance) | external | stocks | domains/invest/stocks/resources/Finance | B | (참고) 150+ 퀀트 스크립트·지표·포트폴리오 | 2026-06-26 |
 | ai-models likes (무료 LLM) | external | ai-models | domains/ai-models/resources/awesome-freellm-apis | A | crypto `/indie-review` provider 후보 (Groq 등) | 2026-06-26 |
 | kunchenguid/no-mistakes | external | shared/cli | _registry installed: no-mistakes | A | (전역 도구) | 2026-06-26 |
 | stanford-oval/storm | external | research | _registry installed: knowledge-storm | B | (리서치 도구) | 2026-06-26 |
@@ -98,7 +98,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 
 ## 4. 프로젝트가 "필요한 정보 싹 가져오기" (개인 RAG 쿼리 예)
 
-- *"crypto 진입신호 방법론 필요"* → §1-b의 ②CVD(버킷·transitory/permanent)·③청산클러스터·논문#2 + `domains/crypto/resources/CRYPTO_RESEARCH_INTAKE_2026-06-27.md`.
+- *"crypto 진입신호 방법론 필요"* → §1-b의 ②CVD(버킷·transitory/permanent)·③청산클러스터·논문#2 + `domains/invest/crypto/resources/CRYPTO_RESEARCH_INTAKE_2026-06-27.md`.
 - *"독립 코드검수 도구 필요"* → §1 awesome-freellm-apis(provider) + `/indie-review`(로컬 deepseek-r1).
 - *"새 프로젝트 워크플로 비계 필요"* → §1 superpowers·agent-skills·sovereign-skills + `domains/<d>/skills/ROUTING.md`.
 - *"퀀트 지표/포트폴리오 코드 필요"* → §1 Finance(150+ 스크립트) + qlib.

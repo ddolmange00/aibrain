@@ -1,5 +1,6 @@
-# stocks PIPELINE — 스캔 → 점수화 → 등급화 → 등급별 접근
+# stocks PIPELINE — 분석 크래프트의 주식 오버라이드
 
+> 실행법(스캔→점수화→등급화) SSOT = `../../../../crafts/analyze/PIPELINE.md`. **이 파일 = 주식 도메인 오버라이드**(채점 입력·컷오프·grade playbook).
 > 메모 원칙: "스캔 결과를 점수 1줄로 끝내지 말고, 점수화 후 **등급화**해서 등급별로 접근 방식을 나눈다."
 
 ## 1. Inputs / Sources
@@ -26,4 +27,4 @@
 
 ## 5. Assets used
 - AI 투자 시스템·퀀트 스크립트: `resources/` (좋아요 stocks 분류본에서 승격)
-- 분류 원천: `../../sources/twitter/classified/likes-2026-06-26.index.json` 의 `stocks` key (28건)
+- 분류 원천: `../../../sources/twitter/classified/likes-2026-06-26.index.json` 의 `stocks` key (28건)

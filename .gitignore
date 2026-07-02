@@ -22,8 +22,8 @@ library/shared/skills/_vendor/*
 
 # ── Large vendored skill apps (isolation tier — README/_VENDORED.md만 추적) ──
 # daily_stock_analysis: 풀스택 앱 vendored(843파일·79M, docs 64M). 재생성=출처 + tar.
-library/domains/stocks/skills/daily_stock_analysis/*
-!library/domains/stocks/skills/daily_stock_analysis/_VENDORED.md
+library/domains/invest/stocks/skills/daily_stock_analysis/*
+!library/domains/invest/stocks/skills/daily_stock_analysis/_VENDORED.md
 
 # ── Large reproducible binaries ──
-library/domains/stocks/resources/Finance/chromedriver
+library/domains/invest/stocks/resources/Finance/chromedriver

@@ -1,0 +1,26 @@
+# 크래프트 레지스트리 (작업형 축 — 사람/도구 공용 색인)
+# 크래프트 = 재사용 실행법(기계). 도메인(재료)과 직교. 작업 = 크래프트 × 도메인.
+version: "1"
+crafts:
+  - key: analyze
+    label: 분석 (스캔→점수화→등급화→등급별 접근)
+    path: crafts/analyze
+    pipeline: crafts/analyze/PIPELINE.md        # 주제 무관 SSOT (도메인이 채점입력·컷오프 오버라이드)
+    skills: crafts/analyze/skills/ROUTING.md
+    used_by: [invest/stocks, invest/crypto]
+    team: agent_workspace/agents               # Quant/Risk/Sentiment/Director/Execution (×invest)
+    status: active
+  - key: write
+    label: 글쓰기 (blog / report)
+    path: crafts/write
+    skills: crafts/write/skills/ROUTING.md
+    formats: [blog, report]
+    status: skeleton
+  - key: present
+    label: 발표/덱 (PPT — 스토리라인→슬라이드→비주얼)
+    path: crafts/present
+    skills: crafts/present/skills/ROUTING.md
+    inherits: write                            # 산문 부분 상속
+    status: skeleton
+# 스킬 단일 집 원칙: 작업형 스킬은 crafts/<c>/skills/ROUTING.md 로 수렴.
+# 도메인 skills/ROUTING.md 는 주제 고유 앱만(예: invest/stocks UZI-Skill).

@@ -1,9 +1,17 @@
 # 도메인 레지스트리 (사람/도구 공용 색인)
 version: "1"
 domains:
+  - key: invest
+    label: 투자 (부모 — 주식·코인·옵션·예측시장 공통)
+    path: domains/invest
+    status: active
+    note: 공통지식(리스크·포지션·심리)=instructions/COMMON.md. 실행법(점수화→등급화)=crafts/analyze.
+    children: [stocks, crypto]
   - key: stocks
     label: 주식·트레이딩
-    pipeline: domains/stocks/PIPELINE.md
+    parent: invest
+    path: domains/invest/stocks
+    pipeline: domains/invest/stocks/PIPELINE.md   # crafts/analyze 의 주식 오버라이드
     status: active
   - key: ai-coding
     label: AI 코딩·에이전트 도구
@@ -23,5 +31,7 @@ domains:
     status: active
   - key: crypto
     label: 코인·크립토
-    status: empty
-    note: 현재 자료 0건. 수집 시작 시 active 로 전환
+    parent: invest
+    path: domains/invest/crypto
+    status: active
+    note: 멀티소스 스윕 1차 수집 완료(2026-06-27). 5컴포넌트 채점=crafts/analyze 오버라이드.

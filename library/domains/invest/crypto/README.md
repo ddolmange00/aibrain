@@ -31,4 +31,4 @@
 ```
 
 - 큐레이션 자산: instructions/ skills/ resources/ playbooks/ 에 정리.
-- 원천(트위터 좋아요 등) 분류 결과: ../../sources/ 의 *.index.json 에서 "crypto" key 로 조회.
+- 원천(트위터 좋아요 등) 분류 결과: ../../../sources/ 의 *.index.json 에서 "crypto" key 로 조회.
