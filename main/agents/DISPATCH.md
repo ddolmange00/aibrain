@@ -39,7 +39,14 @@ tags: [aibrain, agents, dispatch, orchestration]
 - **역할 명확화**(#21) — ❌"이거 조사해봐" → ⭕"OrderManager 진입점·호출경로만".
 - **병렬 적극 활용**(#20): 구조분석·호출체인·사용처·의존성·버그위치·테스트탐색.
 
-## 5. 소환 방법 (mechanics)
-- **임시 spawn**(대부분): `Agent(subagent_type=general-purpose 또는 Explore)` + 프롬프트에 임베드 — `이 작업: main/agents/DOCTRINE.md 규율 + ROLES.md §<역할>을 따른다(먼저 읽어라).` + **사실만 전달**(결론 주입 금지=anchoring 차단).
-- **코드화 에이전트**(반복 패턴 관측 시만·과설계 회피): 프로젝트 `.claude/agents/<전문>-<원형>.md` 얇은 래퍼(frontmatter tools + DOCTRINE 참조 + 기준 SSOT).
+## 5. 소환 방법 (mechanics) — 에이전트는 2층
+Claude Code 서브에이전트 = 마크다운(frontmatter: name·description·tools·model + 본문). 두 위치:
+| 층 | 위치 | 범위 | 용도 |
+|---|---|---|---|
+| **전역** | `~/.claude/agents/<name>.md` | **모든 프로젝트에서 소환** | 주제 무관 범용(researcher·code-reviewer·verifier 등) |
+| **프로젝트** | `<project>/.claude/agents/<name>.md` | 그 프로젝트만 | 도메인 특화(safety-verifier·quant-verifier 등) |
+> 이름 충돌 시 **프로젝트가 전역을 오버라이드.** aibrain `main/agents/`= **SSOT**(규율·원형·로스터). 전역/프로젝트 에이전트는 이 SSOT를 본문에서 참조하는 얇은 래퍼(내용 중복 0).
+
+- **임시 spawn**(대부분): `Agent(subagent_type=general-purpose 또는 Explore)` + 프롬프트 임베드 — `이 작업: main/agents/DOCTRINE.md 규율 + ROLES.md §<역할>을 따른다(먼저 읽어라).` + **사실만 전달**(결론 주입 금지).
+- **코드화 에이전트**(반복 패턴 관측 시만·과설계 회피): 범용이면 **전역**(`~/.claude/agents/`), 도메인 특화면 **프로젝트**(`.claude/agents/`). frontmatter `tools`로 read-only 구조강제.
 - **결과는 후보**(#19·#24): lead가 실코드 대조 후 채택. 서브는 설계변경 제안 가능, 결정 불가.

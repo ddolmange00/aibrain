@@ -23,8 +23,10 @@ research · build · content · analyze(도메인). 새 작업 = "어느 팀 + �
 
 ## 프로젝트가 채택하는 법
 1. **임시 spawn**: 프롬프트에 한 줄 — `이 작업: main/agents/DOCTRINE.md 규율 + ROLES.md §<역할>을 따른다(먼저 읽어라).` + 사실만 전달.
-2. **코드화 에이전트**(반복 패턴 관측 시만): `.claude/agents/<name>.md` 얇은 래퍼 = frontmatter(name·description·**tools**) + 첫 줄에서 DOCTRINE 참조 + 도메인 기준 SSOT 링크. 내용 중복 0.
+2. **코드화 에이전트**(반복 패턴 관측 시만) — 2층(DISPATCH §5): **범용 = 전역 `~/.claude/agents/<name>.md`(모든 프로젝트 자동 소환)**, 도메인 특화 = 프로젝트 `.claude/agents/`. 얇은 래퍼 = frontmatter(name·description·**tools**) + 첫 줄 DOCTRINE 참조 + 기준 SSOT 링크. 내용 중복 0. 이름 충돌 시 프로젝트가 전역 오버라이드.
 3. **프로젝트가 채울 것**(도메인 슬롯): 심각도 임계 티어 내용 · review_priority 존 · red line(안전경계) · impact-class→검증자 매핑 · 훅 시크릿명. 표준은 *구조*, 프로젝트는 *내용*.
+
+> aibrain `main/agents/` = **SSOT**(버전관리). 전역 `~/.claude/agents/`·프로젝트 `.claude/agents/` = 이 SSOT를 참조하는 **배포 인스턴스**(런타임 위치, repo 밖).
 
 ## 포터블 규약
 경로 `<project-root>`·`<skills-root>` · 호칭 `<honorific>` · 독립검증 `<indep-model>`(플러그블). 하드코딩·특정벤더·도메인용어는 프로젝트가 주입.
