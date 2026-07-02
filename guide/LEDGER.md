@@ -1,7 +1,7 @@
 ---
 type: ledger
 title: 자산 원장 (Asset Ledger — 양방향)
-updated: 2026-06-27
+updated: 2026-07-02
 note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로젝트 환류). 출처/자산/방향/maturity/adopted_by 추적. unlike 대신 '흡수 태그'(계정 안전). Dataview 없어도 읽히는 plain 표."
 ---
 
@@ -63,6 +63,8 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | 모델-독립 로컬 검수 `/indie-review` (ollama deepseek-r1·외부0·유출0) | project:crypto | crypto scripts/llm/independent_review.py | B | crypto(원본) · **stockbot(흡수 2026-06-27, groq 제거·로컬전용 단순화·urllib)** | 2026-06-27 |
 | 검수 자급 교훈: 외부 무료 LLM=frontier 미달(GLM408·qwen약함·gptoss reasoning-dump)+Claude Code classifier가 repo 코드송출 hard-block(api.cloudflare.com 포함·승인무관)→**로컬 ollama만 유효**. deep-review 강화(loop-until-dry·멀티보트·NIT skip 토큰폭발 교정) | project:stockbot | stockbot .claude/workflows/deep-review.js·memory reference-codex-free-alternative-20260627 | A | stockbot(원본) · crypto(참고) | 2026-06-27 |
 | 안전 hook 물리집행(PreToolUse 실거래코드도입 DENY·PostToolUse py_compile 자동검증·fail-open·trade-inert) | project:crypto | crypto .claude/hooks/{pretooluse_safety_gate,posttooluse_pycheck}.py | A | crypto(원본) · **stockbot(흡수 2026-06-27·KIS 맞춤[ENABLE_TRADING 하드코딩+시크릿 리터럴 도입 DENY]·.claude 자기보호는 CI가 담당하는 stockbot 철학 반영)** | 2026-06-27 |
+| `root-cause-trace` 스킬 — 증상 아닌 근본원인 추적(데이터흐름 역추적 + mtime/경로/런타임 probe 대조, 표면패치 차단) | project:crypto | main/skills/root-cause-trace/SKILL.md (일반형) · crypto .claude/skills/root-cause-trace (원본) | B | crypto(원본, 2026-06-21 L-0003 도출) · (전 프로젝트 대기) | 2026-07-02 |
+| `safe-probe` 스킬 — 진단 probe를 라이브 상태 오염 없이 실행(broker/store/logger 상태-영속 컴포넌트 인스턴스화 전 적용) | project:crypto | main/skills/safe-probe/SKILL.md (일반형) · crypto .claude/skills/safe-probe (원본) | B | crypto(원본, 2026-06-21 L-0001 사고 도출) · (전 프로젝트 대기) | 2026-07-02 |
 
 ---
 

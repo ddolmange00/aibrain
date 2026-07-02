@@ -1,0 +1,1420 @@
+{
+  "stocks": [
+    {
+      "idx": 29,
+      "id": "2071200315748290932",
+      "author": "SwimBigBeluga",
+      "url": "https://www.tradingview.com/script/AFbHxgBM-High-Volume-Pivot-Support-Resistance-Zones-BigBeluga/",
+      "text": "BEST 𝗙𝗥𝗘𝗘 Support &amp; Resistance Zones indicator A market-structure indicator which helps traders find key support and resistance levels Get it for Free here : https://t.co/x3wz14oJC5"
+    },
+    {
+      "idx": 30,
+      "id": "2071164468831342648",
+      "author": "GitTrend0x",
+      "url": "http://vn.py",
+      "text": "中国量化交易开源之光： vnpy（VeighNa）42k+ stars 在国内量化交易圈，有一个项目被无数交易员和机构反复提起，它就是 https://t.co/rTHJNEiLed（VeighNa）。 这个由交易员为交易员打造的开源框架，已经走过了10年。从最早的事件驱动核心，到如今的完整生态，再到最新v4.0版本加入的 AI模块 vnpy.alpha，它始终站在实用和进化的前沿。 // 核心亮…"
+    },
+    {
+      "idx": 36,
+      "id": "2071283322576351238",
+      "author": "BostonRobTrades",
+      "url": "",
+      "text": "How to easily boost your strategy returns with less DD: The number 1 thing you want to avoid when you find a real profitable strategy is to not touch it... do not add any complexity, overfitting, or n…"
+    },
+    {
+      "idx": 51,
+      "id": "2070481007619301658",
+      "author": "quantscience_",
+      "url": "",
+      "text": "There's a curve in finance that most investors get wrong. It's called the efficient frontier. Markowitz defined it in 1952. Most investors still don't understand what it means in practice. Here's what…"
+    },
+    {
+      "idx": 61,
+      "id": "2070084584906318151",
+      "author": "aiwithkhush",
+      "url": "",
+      "text": "RIP your $200/month stock advisor. Someone open-sourced a self-hosted AI stock analyst that watches, Hong Kong, and US markets daily, runs a full multi-agent analysis on your watchlist every weekday a…"
+    },
+    {
+      "idx": 63,
+      "id": "2070043062475293036",
+      "author": "RoundtableSpace",
+      "url": "https://github.com/cobusgreyling/loop-engineering",
+      "text": "LOOP ENGINEERING JUST OPEN SOURCED THE 24/7 HEDGE FUND PLAYBOOK https://t.co/41mB9KJowo https://t.co/sR2VZ5iRwD"
+    },
+    {
+      "idx": 64,
+      "id": "2070118379625611422",
+      "author": "quantscience_",
+      "url": "",
+      "text": "How to make your own algorithmic trading system in Python (a complete roadmap): https://t.co/w1p4VilZE3"
+    },
+    {
+      "idx": 66,
+      "id": "2070193531428503651",
+      "author": "antpalkin",
+      "url": "",
+      "text": "10 of the 12 rules in your trading strategy are fake. They don't make you money. They make your backtest look smart - and they're a big reason 89% of retail got wiped out last year. Horizon finds the …"
+    },
+    {
+      "idx": 67,
+      "id": "2070046871591227565",
+      "author": "GitHub_Daily",
+      "url": "",
+      "text": "很多朋友对量化交易感兴趣，但面对复杂的金融理论、数学公式、策略代码，通常不知道怎么上手。 可以先看下《XQuant：人人都是量化交易员》这本开源书籍，即便没有专业背景也能看懂。 它从零开始讲量化交易，每个章节配有动手实验，边读边练，不是纯理论灌输，而是跟着一步步敲策略代码。 在线阅读：https://t.co/kQTOAwFWll 书稿和练习分开维护，正文在本仓库直接阅读，对应的实验代码和笔记放在…"
+    },
+    {
+      "idx": 70,
+      "id": "2070146078561775916",
+      "author": "AYi_AInotes",
+      "url": "",
+      "text": "卧槽，这两个 GitHub 项目必须一起推荐。 做AI投研的人可以省几个月功夫了，有人把A股+美港股的全量免费数据，做成了AI原生Skill， 不用对接接口，不用处理反爬，几乎全零API Key， Claude Cursor Codex里一句话就能拉行情，研报，资金流，龙虎榜， 也就是说一个搞定 A 股全维度数据，一个打通美港股+期权链， 装完 Claude Code 一句话就能拉行情、研报、资金…"
+    },
+    {
+      "idx": 73,
+      "id": "2070075347953971231",
+      "author": "aibullss",
+      "url": "https://github.com/tradingview/lightweight-charts",
+      "text": "If you’re building an AI trading system, BOOKMARK this. These are some of the best free tools I’ve come across: > Charts https://t.co/Ia6ylaWVvr TradingView’s own charting library. Probably the easies…"
+    },
+    {
+      "idx": 76,
+      "id": "2069739552697147679",
+      "author": "SoulzBTC",
+      "url": "",
+      "text": "The BEST Trading System 0:06 - How It Works 0:48 - Trend Signals 1:07 - Support and Resistance 1:36 - Trading Strategy https://t.co/z4MLje5Vdh"
+    },
+    {
+      "idx": 80,
+      "id": "2070140659579986178",
+      "author": "RohOnChain",
+      "url": "",
+      "text": "this is the EXACT architecture to build hedge fund using \"loop engineering\" that prints alpha 24/7 it would replace a 100 person quant team if I had this a year ago, I would've built my hedge fund in …"
+    },
+    {
+      "idx": 81,
+      "id": "2069931430508126484",
+      "author": "shotaro_forex",
+      "url": "https://technical-indicators.com/archives/47313",
+      "text": "FVGをオシレーター化したインジです。 https://t.co/GZqSXL3236 ロジックとしては、例えば上昇のFVGが生じたらオシレーターがプラス値を取り、買いサインが出ます。 以降、上昇のFVGが出る度にオシレーターがの値が上昇します。 オシレーターがプラスの値の時に下落のFVGが出ると、それまでの上昇がリセットされてマイナスの値を取るようになり売りサインが出ます。 続いて下落のFVGが…"
+    },
+    {
+      "idx": 86,
+      "id": "2069368912811360306",
+      "author": "Bitcoin188",
+      "url": "",
+      "text": "卧槽！兄弟们！ 想要玩美股的兄弟，强烈建议马上去装这个！ GitHub 已经 4w+ 收藏了，白嫖党直接原地起飞的神器来了！ 基于 AI 大模型的 A股/港股/美股自选股智能分析系统， 每天自动给你推送决策仪表盘，再也不用自己手动扒数据了！ 自动分析市场走势 自动整理重要资讯 自动跟踪你自选股表现 自动生成投资分析报告别手动了，兄弟！ 这个东西直接把你从“信息苦力”解放成“决策者”。 想白嫖的兄弟…"
+    },
+    {
+      "idx": 88,
+      "id": "2069257888850436377",
+      "author": "FxRumasan",
+      "url": "",
+      "text": "これを読むと少しだけトレードが上手くなります。 逆に読まないと 下手なトレードを続けることになります。 ※初めに謝っておきますが、めちゃ詰め込みました。 すみません！時間のある時に見てください！"
+    },
+    {
+      "idx": 91,
+      "id": "2069414510742671569",
+      "author": "RohOnChain",
+      "url": "",
+      "text": "this is f*cking dangerous build hedge fund using \"loop engineering\" that prints alpha 24/7 (Full Guide) if I had this a year ago, I would've built my hedge fund in a week instead of a year bookmark be…"
+    },
+    {
+      "idx": 92,
+      "id": "2069368035224260967",
+      "author": "tom_doerr",
+      "url": "https://github.com/shashankvemuri/Finance",
+      "text": "Collection of 150+ Python quantitative finance scripts https://t.co/i5rKSBucnD https://t.co/Ji3qzHg1wJ"
+    },
+    {
+      "idx": 93,
+      "id": "2069382250349887549",
+      "author": "invester_trade",
+      "url": "",
+      "text": "マジで全トレーダーにEMA50✖️15分足を使ってほしい。「簡単に勝てるやん」ってなる。 俺もここ数年使ってるけど、1ヶ月で2000万ぐらいならガチで初心者でもいけそう。 具体的な使い方なんだけど、"
+    },
+    {
+      "idx": 109,
+      "id": "2068869831802364263",
+      "author": "cyrilXBT",
+      "url": "",
+      "text": "A CHINESE TRADER BUILT A SECOND BRAIN IN OBSIDIAN THAT GENERATES 3 TRADING IDEAS EVERY MORNING AT 6AM AND MADE $180,000 IN 6 MONTHS. No Bloomberg terminal. No analytics desk. No team of analysts. A Ma…"
+    },
+    {
+      "idx": 113,
+      "id": "2068565828325539850",
+      "author": "XAMTO_AI",
+      "url": "",
+      "text": "UZI-Skill。这是一款专注于股票深度分析的AI投研插件，看完它的设计思路，确实让我觉得有点东西！！ 最核心的亮点，不在于简单地把股票代码丢给大模型去“盲猜”——那种方式随便一个AI都能编出一堆似是而非的内容。UZI-Skill的真正价值，在于它把多维度的硬核分析框架整合在了一起： 1️⃣ 整合了66位投资巨匠的分析框架（最新版已从51位扩展到66位） 2️⃣ 覆盖22维市场数据 3️⃣ 内置…"
+    },
+    {
+      "idx": 118,
+      "id": "2068519028927410660",
+      "author": "LiumangtuCrypto",
+      "url": "",
+      "text": "突发：Claude的股票分析能力超过大多数散户。 不是因为它能预测未来。 而是因为它消除了让你高买低卖的情绪偏见。 这里有7个提示强制进行纪律性研究： https://t.co/dVyTv2TDGz"
+    },
+    {
+      "idx": 119,
+      "id": "2068332876178067917",
+      "author": "MONDS_JH",
+      "url": "",
+      "text": "주식 투자자 100명 중 99명이 모르는 '합법적 치트키'가 있음. 근데 진짜 웃긴 건 뭐냐면, 정부에서 매달 공짜로 뿌리는데 아무도 안 본다는 사실임. (⭐️나도 몰랐음..대박 자료임.) 그 정체는 바로 산업통상자원부의 🫟'수출입 동향' 보도자료. 주가랑 거의 100% 싱크로가 맞는 사실상의 '주식 시험 족보'임. 내가 가진 종목이 오를지 내릴지, 그 업…"
+    },
+    {
+      "idx": 141,
+      "id": "2068048861608779808",
+      "author": "thedelost",
+      "url": "",
+      "text": "this model doesn't predict where the S&P 500 will go it predicts when the market's own velocity is about to collapse Z(x,y) = F(β, α, τ, ∇τ; x, y, t) one equation. four parameters. a 3D surface that m…"
+    },
+    {
+      "idx": 144,
+      "id": "2067886351396327858",
+      "author": "XAMTO_AI",
+      "url": "https://github.com/The-Swarm-Corporation/AutoHedge",
+      "text": "白嫖的东西最让人上头，但这10个GitHub仓库是真逆天，全免费、全开源，收藏了别光吃灰，真去上手试试。 1️⃣ AutoHedge 4个AI自己组队跑对冲基金，一行pip install直接开干，你还在手动割肉？ 🔗 https://t.co/E6LP7UZSAW 2️⃣ Vibe-Trading 29个AI边吵边下单，内置77种金融技能，比你群里那帮喊单的靠谱多了。 🔗 https://t.c…"
+    },
+    {
+      "idx": 148,
+      "id": "2067581646308585957",
+      "author": "quantscience_",
+      "url": "",
+      "text": "How to build your own algorithmic trading analyzer with Claude Code. (bookmark this for later) https://t.co/OtBEauSYtM"
+    },
+    {
+      "idx": 149,
+      "id": "1782561307905966456",
+      "author": "TheShortBear",
+      "url": "https://drive.google.com/drive/mobile/folders/1BEOHVJvxHFLvHYoxEeR1v5WJNP5LAWaW?usp=sharing",
+      "text": "https://t.co/BCpMqmKVco A good source on @Qullamaggie. __ 1200 setups here from @Hogtrades https://t.co/yAOCfePWVl __ Years worth of charts https://t.co/MmZI3NYXSh __ How to make money in stocks (book…"
+    },
+    {
+      "idx": 150,
+      "id": "2067603172982428031",
+      "author": "Stnxbt",
+      "url": "",
+      "text": "If you are a swing trade this is what you WANT to print out and put on your desk. Thanks Denis for the study and @jfsrev for the referral on your substack! https://t.co/p8GSISxRO9"
+    },
+    {
+      "idx": 151,
+      "id": "2067654927606776122",
+      "author": "antpalkin",
+      "url": "",
+      "text": "ChatGPT can write you a thousand trading strategies from one sentence. 999 will quietly bleed your account dry. Every single one of them looks like a winner. One method pulls the real one out. Quant d…"
+    },
+    {
+      "idx": 156,
+      "id": "2067603785690820986",
+      "author": "RohOnChain",
+      "url": "",
+      "text": "A former Morgan Stanley quant who founded his own hedge fund gave away the QUANT BIBLE. THE EXACT WINNING ALGORITHMIC STRATEGIES, WITH EVERY LINE OF CODE INCLUDED. 224 pages. If you want to start quan…"
+    },
+    {
+      "idx": 161,
+      "id": "2067630667903422851",
+      "author": "L1vsun",
+      "url": "",
+      "text": "every day before market open, the CBOE publishes exactly where market makers are forced to buy and sell not a theory, not a pattern - a number that actually moves price it's called dealer gamma exposu…"
+    },
+    {
+      "idx": 164,
+      "id": "2067617077934928203",
+      "author": "XAMTO_AI",
+      "url": "",
+      "text": "有人把交易公司的底层架构整个端出来了，GitHub上直接飙到8w+ stars，这数字离谱。 说白了，这就是给你白嫖了一整支AI金融分析师天团： 1️⃣ 多个AI团队并行干活，分析师啃财报、盯全球突发事件 2️⃣ 研究员多空互怼，左右手互搏吵架 3️⃣ 交易员拍板出决策，风控最后兜底 以前华尔街靠信息差和团队配置筑起的护城河，现在正被开源一铲一铲填平。普通人手里的牌，真的越来越多了。 https:…"
+    },
+    {
+      "idx": 165,
+      "id": "2067664658199179291",
+      "author": "kingwilliam_",
+      "url": "",
+      "text": "ANTHROPIC JUST GAVE AWAY THE $500K WALL STREET WORKFLOW AS A FREE CLAUDE SKILL DCF models, LBO models, equity research, KYC checks - the work banks pay up to $500,000 a year for, just dropped on GitHu…"
+    },
+    {
+      "idx": 173,
+      "id": "2066866917856743567",
+      "author": "RohOnChain",
+      "url": "",
+      "text": "GOLDMAN SACHS open-sourced most dangerous quant repo on the internet. THE EXACT FRAMEWORK THEIR INTERNAL DESKS USE TO BUILD &amp; RUN TRADING STRATEGIES. They even left their Claude skills inside. Plu…"
+    },
+    {
+      "idx": 178,
+      "id": "2066421394733232507",
+      "author": "borsamuhendisim",
+      "url": "",
+      "text": "Claude bir hisse senedi dehasıdır. İnsanların %99’u bunu kullanamıyor. Hisse senedi işlemlerinde otomasyonu açan 7 promptu buraya bırakıyorum ↓"
+    },
+    {
+      "idx": 180,
+      "id": "2066443112780849216",
+      "author": "SgLittlesmart",
+      "url": "",
+      "text": "10个GitHub仓库好到不应该免费。 1. TradingAgents 完整的AI分析师团队辩论策略并在真实市场执行操作。4个并行分析师：基本面、情绪、新闻和技术。再加风险管理和执行代理。就像在电脑上运行一个24小时工作的华尔街团队。 https://t.co/MPo3StJw4o"
+    },
+    {
+      "idx": 183,
+      "id": "2066227592265355469",
+      "author": "robiartec",
+      "url": "",
+      "text": "10 repositorios de GitHub tan buenos que no deberían ser gratuitos. 1. TradingAgents Un equipo completo de analistas de IA que debate estrategias y ejecuta operaciones en mercados reales. 4 analistas …"
+    },
+    {
+      "idx": 184,
+      "id": "2066220156804837408",
+      "author": "RohOnChain",
+      "url": "",
+      "text": "USC mathematicians just published the most dangerous quant paper of the year. THE MATH BEHIND HOW INSIDERS BEAT THE MARKET WITHOUT GETTING CAUGHT. This paper will teach you to detect smart money movin…"
+    },
+    {
+      "idx": 186,
+      "id": "2065913468314943745",
+      "author": "ecommartinez",
+      "url": "",
+      "text": "Comparto un prompt de tipo hedge fund para detectar anomalías de mercado y oportunidades de alta asimetría. https://t.co/mPTQBAwg3z"
+    },
+    {
+      "idx": 194,
+      "id": "2065751288529522754",
+      "author": "KoroushAK",
+      "url": "",
+      "text": "Open Interest doesn't need to be complicated. In this guide you'll get: - Indicator set up guide - OI reversal and breakout trading strategy + Real Trade Examples (not just theory) I also made a full …"
+    },
+    {
+      "idx": 198,
+      "id": "2065758492502466697",
+      "author": "Luckshuryy",
+      "url": "",
+      "text": "TRADING CHEATSHEETS 🧵 1/ bottoming patterns https://t.co/qHegAXSyBy"
+    }
+  ],
+  "crypto": [
+    {
+      "idx": 145,
+      "id": "2067996591147888829",
+      "author": "xmayeth",
+      "url": "",
+      "text": "I put in $300. A bot ran it up to $14k. And I didn't even write the bot. Grabbed someone's open-source code off github. Two hours in Claude Code cleaning it up. Hit run. Honestly didn't believe it for…"
+    },
+    {
+      "idx": 175,
+      "id": "2066140418585014707",
+      "author": "ZorveX_Trader",
+      "url": "",
+      "text": "NEW MILESTONE !! Added 2 NEW STRATEGIES : -Mean Reversion BB Long only BTC/USD 15m -Mean Revesrion Long/Short GBP/CHF 1H Recovery factor reached : 54.87 Profit factor : 1.42 17 Uncorrelated strategies…"
+    }
+  ],
+  "ai-models": [
+    {
+      "idx": 4,
+      "id": "2072456547201077728",
+      "author": "AlexZio00",
+      "url": "",
+      "text": "클로드 공식 Sonnet 5 + Fable 5 프롬프팅 가이드 통합 정리 https://t.co/LRX3qnAnnG"
+    },
+    {
+      "idx": 6,
+      "id": "2072343902112338159",
+      "author": "milesdeutscher",
+      "url": "",
+      "text": "Before Fable 5 goes live again, you need to read this. Anthropic recently published its full guide to prompting Fable 5 for the best outputs. Most people have no clue it exists, but it's a game-change…"
+    },
+    {
+      "idx": 8,
+      "id": "2072175867275468920",
+      "author": "aniketapanjwani",
+      "url": "",
+      "text": "You have 1 week to use Fable 5 without going bankrupt. Here's how you should make the most of it: 1. Use Fable for planning, not for implementation. Use the Codex plugin in CC to delegate implementati…"
+    },
+    {
+      "idx": 12,
+      "id": "2072036584635977819",
+      "author": "daniel_mac8",
+      "url": "",
+      "text": "Sonnet 5 is here. It's worse than Opus 4.8 on nearly every benchmark... Does that mean it's useless? Absolutely not. Use it with Claude Code Dynamic Workflows! 1. /model set to Sonnet 5 2. /effort set…"
+    },
+    {
+      "idx": 13,
+      "id": "2071796174324191718",
+      "author": "hank_aibtc",
+      "url": "",
+      "text": "🔥重磅！免费本地AI彻底卷疯了——Ornif 1.0（Ornith-1.0）9B小模型直接赶上10倍参数巨头！ 不想再给ChatGPT烧API token了，现在一台普通电脑就能跑顶级编码Agent，还完全免费、私有、离线。 它和普通模型区别在于： - 先自己写完整执行计划，再动手写代码 - 计划和代码一起评分，哪里不行立刻优化 - 每轮训练都同时升级“策略大脑”和“编码能力”，通过强化学习实现真…"
+    },
+    {
+      "idx": 14,
+      "id": "2071913114963186033",
+      "author": "0x0SojalSec",
+      "url": "",
+      "text": "Claude 4.6 thinking Fully Uncensored Locally Runs on 8GB, Claude 4.6-style reasoning into Qwen3.5-9B with applies full Heretic HighIQ focus uncensoring. Default thinking mode, major benchmark gains in…"
+    },
+    {
+      "idx": 15,
+      "id": "2071910587261747649",
+      "author": "Multi_Serio_Ai",
+      "url": "https://openrouter.ai/models?q=free",
+      "text": "Local LLM 지름신 퇴치 빨간약이 있음. 1. Opencode 설치. 2. 무료로 제공해주는 다음 프로바이더들을 사용해 볼 것. - Zen : Deepsekk V4 Flash - OepnRouter (Api 키 발급 및 등록 필요) : Google: Gemma 4 31B, Gemma 4 26B A4B (https://t.co/kqjz1Lr8cr) 3.…"
+    },
+    {
+      "idx": 16,
+      "id": "2071551872343982451",
+      "author": "oezank_idc",
+      "url": "https://t.me/conduitoff_bot?start=ref_813956114",
+      "text": "Hari hari hunting API KEY FREE 🗿 Yang minat silahkan digaskan ada Claude, Deepseek, GPT Join: https://t.co/rBsdUjUFZp Base url: https://t.co/vSEup75USn https://t.co/GtEUnmOkPM"
+    },
+    {
+      "idx": 19,
+      "id": "2071593847298117650",
+      "author": "BrianRoemmele",
+      "url": "",
+      "text": "BOOOM! We have nearly 1 million downloads of Qwythos 9B a Mythos-5-like open source AI! Our goal is to run 12 in a mesh network forming a mixture of experts hyperscale to vastly surpassing anything An…"
+    },
+    {
+      "idx": 20,
+      "id": "2071549748784369810",
+      "author": "ai_hakase_",
+      "url": "",
+      "text": "【Gemma 4 QAT 31B】KVキャッシュ量子化の衝撃！メモリ激減でも賢さを保つ最新AI技術 AIに長い文章を読ませたり、何度もチャットを続けたりすると、GPUのメモリ（VRAM）がどんどん足りなくなってしまいますよね💦 この原因になる「KVキャッシュ」という会話の記憶データをギュッと圧縮（量子化）してメモリを節約する技術があるのですが、普通は圧縮するとAIの頭が急に悪くなってしまうのが大き…"
+    },
+    {
+      "idx": 21,
+      "id": "2071426331607465994",
+      "author": "hqmank",
+      "url": "",
+      "text": "Community report: Codex may be quietly routing some gpt-5.5 xhigh sessions to gpt-5.6-sol. Try it in Codex App/CLI: select gpt-5.5, set reasoning to xhigh, then run the Juice test prompt. If it return…"
+    },
+    {
+      "idx": 22,
+      "id": "2071404864450555942",
+      "author": "huoshan007",
+      "url": "",
+      "text": "兄弟们今天挖到一个牛逼开源编码模型看完我起飞了。 Ornith-1.0，专门给 Agent 写代码用的 LLM 家族，直接把 9B Dense、31B Dense、35B MoE、397B MoE 全尺寸都放出来了。 关键成绩还挺猛： Terminal-Bench 2.1：77.5 SWE-Bench verified：82.4，pro：62.2，多语言：78.9 NL2Repo：48.2 Cla…"
+    },
+    {
+      "idx": 23,
+      "id": "2071292676150882319",
+      "author": "BrianRoemmele",
+      "url": "",
+      "text": "BOOM! Meet the open source Cambrian Explosion of repulsion of Anthropic! Meet Qwythos 9B, a Qwen3.5 based GGUF that's both uncensored and quantized for efficiency. I am running it now and it is brilli…"
+    },
+    {
+      "idx": 27,
+      "id": "2071361966925582722",
+      "author": "Tono_Ken3",
+      "url": "",
+      "text": "おぉぉ！VRAM16GBでGLM-5.2が動いた！ RDIMMer勝利w https://t.co/EQBPJMIzcv"
+    },
+    {
+      "idx": 56,
+      "id": "2070432605552451963",
+      "author": "_0xpainn",
+      "url": "",
+      "text": "Found a way to run GLM-5.2 for FREE with no daily limits through Cloudflare Workers AI 😳 No credit card. No monthly bills. Just one API token and you get solid usage. What GLM-5.2 on Cloudflare unlock…"
+    },
+    {
+      "idx": 62,
+      "id": "2070147567451803677",
+      "author": "so_ainsight",
+      "url": "",
+      "text": "LLMを無料で使える神ツール ターミナルに「このバグ直して」と打つだけで、AIが勝手にコードを書き換える。それが1円もかからず使えるエージェントが話題です。名前は freebuff。 ・Claude CodeやCursorと同じ「言えばコードが直る」が無料 ・DeepSeek V4やMiniMax M3などトップのオープンソースモデルを選べる ・最新の GLM 5.2 も無料で開放されたばかり 仕…"
+    },
+    {
+      "idx": 69,
+      "id": "2070128795659690033",
+      "author": "GuarEmperor",
+      "url": "https://freellm.net/",
+      "text": "Found Free 136+ LLM Models https://t.co/qw1RBfWwVL https://t.co/EdOZwJOE7N Models : - minimax m3 - kimi k2.6 - glm 5.1 - deepseek v4 pro - Mistral Enjoy guys just create API keys and connect to hermes…"
+    },
+    {
+      "idx": 71,
+      "id": "2070151935093612553",
+      "author": "anyelamarillo",
+      "url": "",
+      "text": "¿Quieres IA local potente sin quemar tu GPU? Olvídate de Ollama si buscas máximo rendimiento. Mejor usa vLLM: • Mucho más eficiente • Mejor rendimiento sirviendo modelos • En pruebas, hasta 2 veces má…"
+    },
+    {
+      "idx": 75,
+      "id": "2069971270419329179",
+      "author": "yozm_it",
+      "url": "",
+      "text": "GLM-5.2 내 컴퓨터에서 쓰는 법 요새 오픈소스 모델 진영에서 제일 핫한 GLM-5.2 1) 744B 급 2) 코딩 벤치마크 Opus 4.8 턱 밑에 3) 1M 컨텍스트도 지원합니다 체감은 올해 초 Opus랑 유사하다고 합니다 그래서 오픈소스 모델 최상위급이라고 근데 이걸 로컬에서 돌리는 가이드가 떴습니다 포인트는 원본(약 1.51TB)에 양자화 기술 …"
+    },
+    {
+      "idx": 78,
+      "id": "2069928396138872923",
+      "author": "StudentOffersHQ",
+      "url": "",
+      "text": "MiniMax M3. Kimi K2.7. Nemotron 3 Ultra. All free. $50 in AI credits every month. Resets monthly. Kimchi is a CLI coding agent - think Claude Code, but open-source. Auto-routes each task to the right …"
+    },
+    {
+      "idx": 96,
+      "id": "2069247163495055488",
+      "author": "winneravgwin",
+      "url": "",
+      "text": "[ 국내 최대 플랫폼 카페24가 AI 모델 120개 한방에 묶음🇰🇷 ] 코딩·번역·창작별로 모델 자동 붙여줌⬇️"
+    },
+    {
+      "idx": 101,
+      "id": "2069086695153160287",
+      "author": "0xCodez",
+      "url": "",
+      "text": "Creator of Claude Code: “Fable 5 is writing 100% of my code now. It’s at least 3x more powerful than Opus.” Every problem I gave to Fable, it one-shotted. I’m running out of coding problems for it. in…"
+    },
+    {
+      "idx": 108,
+      "id": "2068936531780555013",
+      "author": "israfill",
+      "url": "",
+      "text": "found a new API provider giving 10M free tokens/mo to Claude Opus 4.8, GPT 5.5, DeepSeek V4, GLM 5.2 and 340+ models 😳 no credit card needed. just google login and 2 min setup What Runtime by Bad Theo…"
+    },
+    {
+      "idx": 130,
+      "id": "2068630029047869659",
+      "author": "analogalok",
+      "url": "",
+      "text": "gemma-4-12B-agentic-fable5-composer2.5 V2 is out. the agentic upgrade to the model trained on Fable 5's reasoning. Running it now with TurboQuant llama.cpp on a single RTX 4060( 8 GB VRAM) at 30 token…"
+    },
+    {
+      "idx": 133,
+      "id": "2068402710848901394",
+      "author": "0xrichboy",
+      "url": "https://cloud.cerebras.ai/",
+      "text": "update list free API key 1. Cerebras Inference - https://t.co/cXymvCvyh7 for Fast LLM for chat, coding, agent 2. SambaNova Cloud - https://t.co/bht8R1DWGy for LLM API is fast, OpenAI-compatible 3. NVI…"
+    },
+    {
+      "idx": 152,
+      "id": "2067637209289945469",
+      "author": "jahooma",
+      "url": "",
+      "text": "Announcing 100% free MiniMax M3 with a blazing fast provider. - Up to 200 tokens/sec 🔥 - It's so good we had to crown it \"RECOMMENDED\"! Try now, it's free: npm i -g freebuff https://t.co/B60GGY8cym"
+    },
+    {
+      "idx": 153,
+      "id": "2067208135245172881",
+      "author": "iwashi86",
+      "url": "",
+      "text": "ローカルLLMをガンガン使っている方のポストだった。 ・記事の筆者は、ローカルLLMの登場初期からそれらを使用しており、最近になって驚くほど性能が向上したと感じている ・使用環境は64GBのメモリと1TBのストレージを搭載した2022年製のM2 Mac ・これまでにMistral 7BやGemma 3、Qwen 3 MOEなど、多岐にわたるモデルを試してきた ・実行環境としても、llama.cpp…"
+    },
+    {
+      "idx": 157,
+      "id": "2067478536122675404",
+      "author": "TugserOkur",
+      "url": "",
+      "text": "🚨 Google sessizce çok güçlü bir yapay zekayı serbest bıraktı. Adı: TimesFM Satış tahmini, hisse senedi fiyatı, web trafiği, enerji tüketimi, kripto oynaklığı… Tüm bunları sıfır eğitimle, direkt tahmin…"
+    },
+    {
+      "idx": 167,
+      "id": "2066891437241712894",
+      "author": "0x_kaize",
+      "url": "",
+      "text": "Free access to MiniMax-M3 literally the first free tier I've seen where you don't pay with your data @0G_labs just opened up their Private Computer: frontier model + free credits, fully private infere…"
+    },
+    {
+      "idx": 174,
+      "id": "2066850851688247576",
+      "author": "nicos_ai",
+      "url": "",
+      "text": "GOOGLE HA LIBERADO EN SILENCIO UNA IA QUE PREDICE PATRONES Ventas. Precios de mercado. Tráfico web. Demanda energética. Volatilidad cripto. Se llama TimesFM: → Entrenada con 100B de datos reales → For…"
+    },
+    {
+      "idx": 177,
+      "id": "2066526796858978304",
+      "author": "DataChaz",
+      "url": "",
+      "text": "DO YOURSELF A FAVOR: GO DOWNLOAD THIS NEW LOCAL MODEL AND KEEP IT IN STORAGE. Even if you don't have a massive GPU setup, having offline access to an intelligent model is a crucial insurance policy. F…"
+    },
+    {
+      "idx": 195,
+      "id": "2065597531644743999",
+      "author": "AnthropicAI",
+      "url": "",
+      "text": "The US government, citing national security authorities, has issued an export control directive to suspend all access to Fable 5 and Mythos 5 by any foreign national, whether inside or outside the Uni…"
+    },
+    {
+      "idx": 197,
+      "id": "2065761172377538599",
+      "author": "StudentOffersHQ",
+      "url": "http://studentoffers.co/offer/lightning-ai-models",
+      "text": "Claude Opus 4.8. GPT-5.5. Gemini 3.5 Flash. DeepSeek V4 Pro. &amp; more. All free. @LightningAI gives you 30M tokens/month across all of them. One API key. No card. No waitlist. Works in Claude Code, …"
+    }
+  ],
+  "research": [
+    {
+      "idx": 9,
+      "id": "2071948742090272862",
+      "author": "mmmmmmmdev",
+      "url": "",
+      "text": "Obsidian 으로 llm-wiki 개인용으로 (이제야) 세팅해보고 있는데 핸드폰 브라우저의 특정 북마크 폴더에 읽을거리를 저장하면 Obsidian 에서 인덱싱되어 핸드폰 클로드 앱에서 명령어로 쿼리 되게 세팅해놓음. 일단 며칠간 잘 깎아봐야지… https://t.co/Fy3Xpzs7Xm"
+    },
+    {
+      "idx": 25,
+      "id": "2071601297787437231",
+      "author": "moneynena",
+      "url": "",
+      "text": "세컨드 브레인은 현대인에게 필수적인 세팅임 이메일, 노션, 유튜브 트위터 모든 플랫폼에서 소스를 수집하여 나만의 뇌를 구축하는것 (RAG)"
+    },
+    {
+      "idx": 38,
+      "id": "2071157665880035555",
+      "author": "DamiDefi",
+      "url": "",
+      "text": "Obsidian is NOT a note-taking app. That's the biggest misconception in AI productivity right now. This article explains what it actually is: a reasoning substrate for AI. Not a place to store informat…"
+    },
+    {
+      "idx": 42,
+      "id": "2070728842415854057",
+      "author": "nobel_824",
+      "url": "",
+      "text": "Karpathyが「Claude CodeとObsidianでセカンドブレインを作成するマニュアル」を公開しました。 メモやナレッジが死ぬ原因は、悪いアイデアじゃない。 「整理し続ける作業を、誰も二度はやらない」から。 その面倒を丸ごとAIに渡す設計図です。要点を5つにまとめます。 https://t.co/p1Ly8yq0fv"
+    },
+    {
+      "idx": 48,
+      "id": "2070507527213871594",
+      "author": "Av1dlive",
+      "url": "",
+      "text": "You can build an AI second brain in 15 minutes. No coding experience needed. no $1000 course [Here is how you can do it in 5 mins:] Step 1: Download Claude Desktop. Step 2: Download Obsidian Desktop. …"
+    },
+    {
+      "idx": 52,
+      "id": "2070152592966267317",
+      "author": "shotovim",
+      "url": "",
+      "text": "世の中の気になりを簡単に深堀りするフロー LINEに雑メモ投げる → Obsidianに保存 → Codexオートメーション → 勝手に深掘り → HTML化 →デプロイ → スマホで読む 気になったことをすぐに視覚的して理解できるのがあつい。 https://t.co/ZyFVDoXs97"
+    },
+    {
+      "idx": 107,
+      "id": "2068988425072697742",
+      "author": "laobaishare",
+      "url": "",
+      "text": "牛逼，Obsidian 创始人下场。 把整个笔记库变成了 AI agent。 Github 几天冲到 3.6 万 star。 具体做了什么？⬇️ https://t.co/7Rq8egFFtX"
+    },
+    {
+      "idx": 112,
+      "id": "2068411189626024161",
+      "author": "rohit4verse",
+      "url": "",
+      "text": "How can you make your Claude think like a Stanford researcher? Stanford's OVAL lab open-sourced a repo called STORM. 28k+ stars, more than 70k people have run the live demo. Hand it a topic and it pro…"
+    },
+    {
+      "idx": 124,
+      "id": "2068152109157990412",
+      "author": "oliviscusAI",
+      "url": "",
+      "text": "Turn Claude Code into a full academic research team with this guide. &gt; Deep Research: 13 agents, 8 modes &gt; Academic Paper: 12 agents, 11 modes &gt; Academic Paper Reviewer: 7 agents &gt; Academi…"
+    },
+    {
+      "idx": 138,
+      "id": "2068466741265772560",
+      "author": "GYLQ520",
+      "url": "",
+      "text": "有信息焦虑的朋友们，必须给你们安利一个宝藏开源项目——Horizon，它就像一个专门替你盯着海外科技圈的 AI 情报雷达。 它自动抓 Hacker News、Twitter、Reddit、GitHub 的内容，AI 筛选去重再总结，直接给你出日报。 几个我觉得真有用的点： 1️⃣ AI 自动打分，垃圾内容直接踢掉 2️⃣ 把 Reddit 和 HN 里的高质量讨论单独提出来 3️⃣ 遇到没听过的公…"
+    },
+    {
+      "idx": 155,
+      "id": "2067489746277048430",
+      "author": "ChrisSlacker",
+      "url": "",
+      "text": "突破：Claude 现在可以像斯坦福博士生一样进行研究。 这里有 6 个疯狂的 Claude 提示词， 可在几分钟内将 40+ 篇研究论文 转化为结构化文献综述、知识图谱和研究空白。 （保存这个） https://t.co/gzx9QW9mNv"
+    }
+  ],
+  "webtools": [
+    {
+      "idx": 11,
+      "id": "2071943470940651573",
+      "author": "NFTCPS",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "text": "想用Hermes和Openclaw白嫖全网数据又不想被反爬的收藏着10个仓库就够了！ 1️⃣ Firecrawl：丢个URL进去，它自己把整站爬完，吐出来就是AI能直接吃的干净数据，JS渲染的页面也扛得住，14万★，进了GitHub Top 100。 🔗 https://t.co/MfEEWXuwXI 2️⃣ Crawl4AI：把网站整成LLM能直接读的文本，不要API key不要钱。一个被16美…"
+    },
+    {
+      "idx": 28,
+      "id": "2071483907800015256",
+      "author": "NFTCPS",
+      "url": "",
+      "text": "兄弟们今天真挖到宝了，Agent 上网找资料这事，终于不用被各个平台轮流羞辱。 推特 API 要钱，网页抓取要订阅，B站小红书全给你拦着，以前让 Claude Code 搜点东西，跟闯关似的。 Agent-Reach 一条命令打通 14 个平台，还免费开源。我装完让它去抓小红书一条帖子的评论再总结，十秒出结果，真有点懵。 它不搞花架子，工具选型和配置全帮你干完，哪块不好用还能换。安装也粗暴，直接跟…"
+    },
+    {
+      "idx": 35,
+      "id": "2071435612012564913",
+      "author": "AI_Caffeine",
+      "url": "",
+      "text": "인터넷 전체를 긁어오는 데 꼭 비싼 계약이나 유료 API가 필요한 건 아님. 생각보다 많은 기능이 이미 GitHub 오픈소스로 다 나와 있음 👀 이 10개의 프로젝트만 있으면, 기본적으로 다음 영역을 모두 커버할 수 있음: - 웹 크롤링 - JS 렌더링 - 브라우저 자동화 - 문서 / Markdown 정리 - 모바일 앱 자동화 - 브라우저 지문 위장까지 말…"
+    },
+    {
+      "idx": 60,
+      "id": "2069748007264985445",
+      "author": "allen_explains",
+      "url": "",
+      "text": "50 WEBSITES GOOGLE DOESN'T WANT YOU TO KNOW 1. 12ft. io — bypass any paywall 2. libgen. is — millions of free textbooks 3. sci-hub. se — free research papers 4. alternativeto. net — find free app alte…"
+    },
+    {
+      "idx": 74,
+      "id": "2070126335381626952",
+      "author": "fujibee",
+      "url": "",
+      "text": "Claude Code から X の情報を自動で集めたい。でもスクレイプはグレー、X API は高い。。で止まってた人いませんか？ そこで Grok Build。X Search で X に直結してるので、頼むだけでクリーンに返ってくる。agmsg 1.1.1 で対応しました。#agmsg https://t.co/6cXU3705Ay"
+    },
+    {
+      "idx": 90,
+      "id": "2069418382634705371",
+      "author": "gmpnavi",
+      "url": "",
+      "text": "일단 하나는 해결됐네. 보통 웹 크롤링 하려고 하면 요즘 LLM 파싱이 다 차단인데 이건 웹 페이지를 캡쳐해서 md파일로 생성. 어지간한 사이트는 다 파일로 만들 수 있다. 이제 캡쳐 지옥에서 해방이다. 후후후후. https://t.co/MiMsT11G4S"
+    },
+    {
+      "idx": 97,
+      "id": "2069287283019395086",
+      "author": "buddha_for_cash",
+      "url": "https://www.eraser.io/ai/architecture-diagram-generator",
+      "text": "AI로 앱 만들기 전에 한 번 써볼 만한 사이트. Eraser AI Architecture Diagram Generator. https://t.co/YaIWpumJVl 내가 만들 서비스 설명을 적으면, 유저, 프론트, API, DB, 결제, 외부 API 구조를 다이어그램으로 보여주는 도구. 좋은 점은 결과물이 단순 이미지가 아니라는 점. 눈으로 구조를 확인…"
+    },
+    {
+      "idx": 106,
+      "id": "2069003109293302264",
+      "author": "GPTaku",
+      "url": "",
+      "text": "🚨 원래도 개쩔던 Insane Search가 업그레이드되면서 더 미쳐날뛰게 됐습니다 고수형들이 뜯어보는 플러그인 중 하나가 바로 Insane Search인 거 알지? 곧 LazyCodex에도 들어갈 예정인데 그 전에 검토하던 내용들 싹 반영해서 업그레이드해왔어 1. 자가학습 시스템 추가 검색 성공 패턴은 기록해두고 다음에 같은 상황이 오면 캐시에서 바로 활…"
+    },
+    {
+      "idx": 136,
+      "id": "2068394914061090871",
+      "author": "exploraX_",
+      "url": "",
+      "text": "10 GITHUB REPOS THAT SHOULD BE ILLEGAL TO HAVE. all free. all open-source. bookmark this for later. 1️⃣ recordly — the free screen studio. open-source screen studio. auto-zoom, smooth cursor, webcam o…"
+    },
+    {
+      "idx": 139,
+      "id": "2068300454275224045",
+      "author": "aiwithkhush",
+      "url": "http://github.com/mendableai/firecrawl",
+      "text": "10 GITHUB REPOS THAT SCRAPE THE ENTIRE INTERNET FOR YOU Bookmark every single one. Each one pulls clean data off any website on earth, the kind of access companies sell behind a sales call and a contr…"
+    },
+    {
+      "idx": 140,
+      "id": "2067914446522265871",
+      "author": "sentient_agency",
+      "url": "http://github.com/yt-dlp/yt-dlp",
+      "text": "10 TOOLS ON GITHUB THAT FEEL ILLEGAL TO BE FREE Bookmark every single one. Each one does something that looks like it should cost money, require a login, or get someone sued. All free. 1. https://t.co…"
+    },
+    {
+      "idx": 190,
+      "id": "2065984237996810623",
+      "author": "0xQiYan",
+      "url": "",
+      "text": "太炸裂了！你的AI智能体现在能免费刷Twitter、逛Reddit、扒GitHub——零API费用，零账单！ 你还在给AI智能体买那些动辄每月上百刀的API订阅？agent-reach 在GitHub上已经狂揽 23K星标，趋势榜第一！ 它能让你的智能体： --读Twitter/X帖子、翻个人主页、搜关键词 --浏览Reddit热帖、评论区 --看YouTube视频、取元数据、搜内容 --查Git…"
+    },
+    {
+      "idx": 192,
+      "id": "2065868895182082371",
+      "author": "israfill",
+      "url": "http://github.com/Panniantong/Agent-Reach",
+      "text": "direct link: https://t.co/qFMWeGkOam pip install agent-reach → your agent sees the internet in 2 min follow @israfill for more free tools like this"
+    },
+    {
+      "idx": 193,
+      "id": "2065868713895829991",
+      "author": "israfill",
+      "url": "",
+      "text": "your agent can search Twitter, Reddit, and GitHub for free - zero API keys, zero billing 😳 agent-reach is trending on github with 23K stars. it lets your AI agent read Twitter posts, browse Reddit thr…"
+    }
+  ],
+  "ai-agents": [
+    {
+      "idx": 1,
+      "id": "2072314568718594122",
+      "author": "leopardracer",
+      "url": "",
+      "text": "YOUR HERMES AGENT IS FLYING BLIND WITHOUT A MAP THAT LOOKS LIKE THIS hundreds of nodes, every connection visible, spectral data mapped in real time so nothing gets lost your vault has the same complex…"
+    },
+    {
+      "idx": 5,
+      "id": "2072436501263339841",
+      "author": "diegocabezas01",
+      "url": "",
+      "text": "Use Fable 5 as orchestrator and Opus + Codex to execute (to save fable usage): Fable 5 (max reasoning) = orchestrator Opus = deep reasoning subagent Sonnet = mechanical work subagent Codex = peer Sr. …"
+    },
+    {
+      "idx": 10,
+      "id": "2071752389183647758",
+      "author": "XDevelopers",
+      "url": "https://docs.x.com/tools/mcp",
+      "text": "Announcing the hosted X MCP. Agents now have access to the best real-time information source in the world. Connect Grok, Cursor, or any MCP-compatible AI tool to the X API without any setup! Check it …"
+    },
+    {
+      "idx": 17,
+      "id": "2071436242403709373",
+      "author": "gagarot200",
+      "url": "",
+      "text": "オラの「iPhone12」で使ってる 「Chat GPTアプリ」の中で 21体のAI社員を雇ったら勝手に 完全自動動画編集AIエージェントを 開発して「勝手」に「テレアポ営業」 人間が「次はこれやって」と 1つずつ指示しているわけじゃない。 企画担当AIが仕様を考え、 開発AIが実装し、 レビューAIが問題点を洗い出し、 改善AIが修正案を出し、 UI担当AIが使いやすさを調整し、 別のAIがテス…"
+    },
+    {
+      "idx": 33,
+      "id": "2071513914504802525",
+      "author": "mikenevermiss",
+      "url": "",
+      "text": "this is f*cking dangerous someone just open sourced the entire \"LOOP ENGINEERING\" framework for free the guy who built Claude Code at Anthropic said it himself: \"I don't prompt Claude anymore. I have …"
+    },
+    {
+      "idx": 37,
+      "id": "2071227474227482690",
+      "author": "akshay_pachaar",
+      "url": "",
+      "text": "Hermes Mixture of Agents (MoA) explained. Every agent commits to a single model, and every model has blind spots the others would have caught. The usual workaround is to run the same prompt through a …"
+    },
+    {
+      "idx": 43,
+      "id": "2070779588465271049",
+      "author": "Krongggggg",
+      "url": "",
+      "text": "유료 AI 메모리 툴들보다 훨씬 나은듯🦄 MemPalace라는 툴인데 깃허브 56k찍음 로컬에서만 돌아가고, 데이터 안 보내고, 비용 0원인데 성능은 최상. 기존 툴들은 다 집어넣고 막 검색하는데, MemPalace는 Memory Palace 구조로 제대로 정리함. 도메인 용어가 있는데 아래와같이 3가지 단어를 사용함 프로젝트=Wing 주제=Room 원문=…"
+    },
+    {
+      "idx": 44,
+      "id": "2070344348034830732",
+      "author": "oragnes",
+      "url": "",
+      "text": "🚨 Anthropic 一位资深工程师刚刚放出了一份 11页PDF ——《Loop Engineering》（循环工程），专门讲 agentic 系统！ 核心转变来了： 你不用再自己去提示 agent，而是构建一个能自动提示它的系统。 循环结构： Schedule → Discover → Build → Verify → Repeat 每个循环跑一轮，包含这5个关键动作： Discovery（发…"
+    },
+    {
+      "idx": 46,
+      "id": "2070386324079562967",
+      "author": "AI_Caffeine",
+      "url": "",
+      "text": "요즘 Claude Code, Codex, Gemini 쪽에서 Agent skill / MCP 생태계가 엄청 빨리 커지고 있음. 근데 이제 진짜 문제는 `쓸 skill이 있냐`가 아니라 그 skill이 안전하냐 쪽에 더 가까워짐 👀 관련 분석에서도 꽤 충격적인 숫자가 나옴. `26.1%`의 skill에서 보안 이슈가 발견됐고, `5.2%`는 악의적 의도까지 …"
+    },
+    {
+      "idx": 47,
+      "id": "2070445026233172314",
+      "author": "thisguyknowsai",
+      "url": "",
+      "text": "RIP paid AI memory tools. MemPalace just hit 49K stars for one reason: it outperforms everything, runs locally, costs nothing, and never sends your data anywhere. Most AI memory systems work like a ju…"
+    },
+    {
+      "idx": 53,
+      "id": "2070463421733298537",
+      "author": "shedntcare_",
+      "url": "",
+      "text": "China just released a desktop automation agent that runs 100% locally. It can run any desktop app, open files, browse websites, and automate tasks without needing an internet connection. 100% Open-Sou…"
+    },
+    {
+      "idx": 57,
+      "id": "2070389405391712474",
+      "author": "leafmeta",
+      "url": "",
+      "text": "📌 하네스 진화(Harness Evolve) — 모델은 안 건드리고 '껍데기'만 스스로 고쳐서 에이전트를 똑똑하게? 진짜 되는지, 오픈소스 / 원리 / 결정적 함정까지 한 장에 [정보] - 하네스(harness)란 : LLM을 감싸는 비모델 코드층(프롬프트, 도구 호출, 재시도 로직, 메모리, 제어 흐름). 모델 가중치(weight)는 안 건드리고 이 껍데…"
+    },
+    {
+      "idx": 59,
+      "id": "2070327164772196471",
+      "author": "0xJokker",
+      "url": "",
+      "text": "ACABAN DE DARLE MEMORIA INFINITA A CLAUDE, CODEX Y CURSOR 100% GRATIS y open source Se llama Memanto y ya tiene +1k estrellas en GitHub Antes en cada sesion nueva tu agente olvidaba todo Tenias que ex…"
+    },
+    {
+      "idx": 65,
+      "id": "2070065136442933407",
+      "author": "DerekNee",
+      "url": "",
+      "text": "everyone is talking about agent loops, harnesses, and self-evolving agents. but almost no one is talking about the actual hard part: you cannot run a company on one giant agent with every tool, every …"
+    },
+    {
+      "idx": 68,
+      "id": "2070210421995569537",
+      "author": "svpino",
+      "url": "",
+      "text": "How to build an agent that gets better over time: There are 3 areas an agent can learn from: 1. The model: Only works for code and math, where a computer can score right vs. wrong. Leave this to the b…"
+    },
+    {
+      "idx": 82,
+      "id": "2069831601668915323",
+      "author": "AYi_AInotes",
+      "url": "",
+      "text": "Prompt Engineering已死，Loop Engineering接棒， @karpathy 的做法我感觉最有画面感，晚上设好研究循环，自动改脚本，跑测试，留对的，扔错的，自己去睡觉，早上起来直接看结果，全程几乎不插手。 这就是现在圈里聊的Loop Engineering，从指挥AI一步步走，变成设计一个能自己跑完的系统。 四个支柱，每一个都是生产环境踩出来的血泪坑。 1️⃣知道什么时候停…"
+    },
+    {
+      "idx": 84,
+      "id": "2070080708585095608",
+      "author": "wancoro_xx",
+      "url": "",
+      "text": "🚨速報:Claude が「Council」という新機能をリリースしました！ 通常Claudeは1つの頭脳で回答しますが、 これを使うと、5つの頭脳を戦わせて互いに議論を交わしてから最終的な答えをくれる。 このやり方と5つのプロンプトを公開↓ （保存必須）"
+    },
+    {
+      "idx": 99,
+      "id": "2068961296389927245",
+      "author": "AI_Caffeine",
+      "url": "",
+      "text": "Hermes를 10배 더 똑똑하게 만들어주는 메모리 플러그인! Hermes 이제 메모리 플러그인 붙기 시작하면 진짜 다른 급으로 올라가는 느낌임 👀 요즘 유저들이 Hermes를 그냥 Agent 툴로 안 쓰고, 거의 · 학습하는 메모리 브레인 · 프로덕션급 컨트롤 패널 · 무한 Agent 함대 · 네이티브 데스크톱 워크스테이션 이렇게 키우는 중. 특히 눈에 …"
+    },
+    {
+      "idx": 100,
+      "id": "2068836639435075696",
+      "author": "dani_avila7",
+      "url": "",
+      "text": "Claude Code subagents can nest 5 levels deep now @bcherny announced it, and today I finally got to try it, Here's the full chain running end to end: - main - project-auditor // level 1 - structure-che…"
+    },
+    {
+      "idx": 104,
+      "id": "2069065387866747075",
+      "author": "so_ainsight",
+      "url": "",
+      "text": "Codex x テスト自動化、えぐい。 海外エンジニアが、Codexの「`/goal`」コマンドに「2段階のループ」を指示文として与えて自走させている、というのが海外で話題に。 `/goal` に渡した指示の中身はこんな感じ： ・まずアプリの全機能を読み込み、「こう動くはずだ」という挙動つきのユーザーストーリーを作り、機能のステータスを1枚のスプレッドシートで管理する ・それが終わったら、今度は全…"
+    },
+    {
+      "idx": 110,
+      "id": "2068688737769275479",
+      "author": "eng_khairallah1",
+      "url": "",
+      "text": "this is f*cking gold How to build your first AI agent (Full guide) if I had this a year ago, I would've shipped my first app in a day instead of 2 weeks in the right hands, this changes everything: ht…"
+    },
+    {
+      "idx": 116,
+      "id": "2068439084360450541",
+      "author": "ScottyBeamIO",
+      "url": "",
+      "text": "THIS CHINESE GUY BUILT A SYSTEM WHERE CLAUDE BUILDS, TESTS, AND FIXES ITS OWN CODE IN A LOOP UNTIL IT'S ACTUALLY PERFECT Most people don't realize their AI coding agent runs once and hands you whateve…"
+    },
+    {
+      "idx": 117,
+      "id": "2068573201685491959",
+      "author": "0xPINK3",
+      "url": "",
+      "text": "15岁。7个AI代理。一天10个项目。日入900美元。 不是一个人干10个人的活。是让10个人同时帮他干。Claude Code负责写代码，他负责说一句话。 每个代理跑在OpenClaw下，各自有名字、各自有分工。不是一个对话框里切角色，是7个独立实体同时在线。第一个拆任务，第二个做调研，第三个搭结构，第四个写代码，第五个抓bug，第六个写报告，第七个盯截止时间。几个小时后，成品发给客户。他一行代…"
+    },
+    {
+      "idx": 120,
+      "id": "2068487787049787850",
+      "author": "tom_doerr",
+      "url": "https://github.com/fainir/most-capable-agent-system-prompt",
+      "text": "A system prompt for building self-improving agents https://t.co/tqTWvZc0j1 https://t.co/EOlW3HF5V7"
+    },
+    {
+      "idx": 121,
+      "id": "2068342269724254367",
+      "author": "cyrilXBT",
+      "url": "",
+      "text": "GOOGLE CEO SUNDAR PICHAI: \"IF YOU DON'T LEARN HOW TO ORCHESTRATE AGENTS NOW, YOU'LL SPEND 2027 CATCHING UP TO PEOPLE WHO STARTED TODAY.\" 30 minutes on why the best engineers stopped writing code line …"
+    },
+    {
+      "idx": 123,
+      "id": "2068360095562420529",
+      "author": "AnatoliKopadze",
+      "url": "",
+      "text": "NVIDIA CEO, Jensen Huang: \"Nobody writes prompts anymore. The new job is to write and handle loops.\" This is the shift that's going to define the rest of 2026. 53 minutes of pure insight from one of t…"
+    },
+    {
+      "idx": 125,
+      "id": "2068690663919530207",
+      "author": "AnatoliKopadze",
+      "url": "",
+      "text": "Anthropic engineers just showed how they build a full app from scratch, using a loop of agents 40 minutes from the team behind Claude Code they used three agents: one to plan, one to build, one to jud…"
+    },
+    {
+      "idx": 126,
+      "id": "2068627267488710930",
+      "author": "sairahul1",
+      "url": "",
+      "text": "Anthropic engineer: \"You're not supposed to prompt Claude. You're supposed to build a system that prompts itself.\" Loops. Most builders are doing this wrong: No memory file, so every loop starts from …"
+    },
+    {
+      "idx": 127,
+      "id": "2068623489796620793",
+      "author": "Krongggggg",
+      "url": "",
+      "text": "에이전트 하나를 개인 OS 급으로 올리는 3단 모델 크로스 루프 가이드임. $20 짜리 Opus 플랜으로 자료 조사와 프롬프트 기획을 뼈대 잡고, ChatGPT로 실전 실패 시나리오 압박 면접 본 뒤, Codex로 한 자도 타협 없이 정밀 구현하게 꽂는 구조임. 에이전트 멍청해서 안 쓰던 개발자라면 찍먹해보시길"
+    },
+    {
+      "idx": 131,
+      "id": "2068430300527604068",
+      "author": "0xMovez",
+      "url": "",
+      "text": "Claude Code creator: \"At Anthropic, 90% of our engineers are running agents with self-improving loops. in 3-6 months, everyone will be running /loops - this is the future of engineering\" in a 1-hour p…"
+    },
+    {
+      "idx": 171,
+      "id": "2066855824312725990",
+      "author": "so_ainsight",
+      "url": "https://github.com/OpenHands/OpenHands",
+      "text": "寝てる間に仕事を自動化するGitHubリポジトリ10選： 1. OpenHands AIがコードを自分で書いてテストまで完結させる自律型エージェント。SWE-benchで77.6%を記録。 https://t.co/VR28ijzpYK 2. Hermes Agent 「自分で自分を育てる」をうたうパーソナルAIエージェント。スキル生成・記憶検索・複数プラットフォーム対応。19万スター超。 htt…"
+    },
+    {
+      "idx": 182,
+      "id": "2066225435705307629",
+      "author": "aialecs",
+      "url": "",
+      "text": "ACABAN DE DARLE MEMORIA INFINITA A CLAUDE, CODEX Y CURSOR y es gratis y open source se llama Memanto y ya tiene +5.000 estrellas en GitHub → guarda el contexto de tus sesiones de trabajo → lo comprime…"
+    },
+    {
+      "idx": 189,
+      "id": "2065632499926257866",
+      "author": "gkxspace",
+      "url": "",
+      "text": "如果你的 Codex /goal 跑一晚上，第二天一看烂尾了，可能真不怪 Codex。。。 十有八九是 goal 写得太辣鸡了，比如“帮我做个 App”、“修一下 bug\"，这种话人能听懂，agent 不知道怎么验证、重试几次、啥时候该停。 乔木老师把他那篇 4 万字的 Goal 文档做成了一个 skill： 你说一句话需求，它给你翻译成一份完整的任务合同，验证方式、约束、写入边界、迭代策略、完成…"
+    },
+    {
+      "idx": 196,
+      "id": "2065554793997980094",
+      "author": "CopyRebeldia",
+      "url": "",
+      "text": "Tu backend ahora tiene una boca. Salió open source una plataforma donde tu agente IA se conecta por MCP, encuentra el error y propone el fix mientras tú mirabas el dashboard equivocado. Esto era tu tr…"
+    }
+  ],
+  "ai-coding": [
+    {
+      "idx": 0,
+      "id": "2072277788967481683",
+      "author": "exploraX_",
+      "url": "",
+      "text": "video editors are cooked! there's a trending github tool that lets AI agents edit videos like a professional editor. completely FREE. runs locally. requires no API keys or usage limits. just give the …"
+    },
+    {
+      "idx": 2,
+      "id": "2072460033896419478",
+      "author": "dani_avila7",
+      "url": "",
+      "text": "Claude Code v2.1.198 ships a new built-in skill: /dataviz It loads chart and dashboard design guidance directly into context: chart type selection, layout rules, and visual hierarchy for data-heavy UI…"
+    },
+    {
+      "idx": 3,
+      "id": "2072200970944348485",
+      "author": "its_sidraa",
+      "url": "",
+      "text": "- Claude = coding. ($20/mo) - Supabase = backend. (Free) - Vercel = deploying. (Free) - Namecheap = domain. ($12/yr) - Stripe = payments. (2.9%/transaction) - GitHub = version control. (Free) - Resend…"
+    },
+    {
+      "idx": 7,
+      "id": "2072270532721168897",
+      "author": "sexyguy",
+      "url": "",
+      "text": "GitHub에서 별 5,400개 넘는 Claude Code 스킬을 발견했는데, 이건 좀 기록해둬야 할 것 같더라. 이름부터 심상치 않음. 이름이 qiaomu-anything-to-notebooklm. 이름 그대로임. 뭐든 Google NotebookLM으로 처리해주는 Claude Code 스킬인데, 여기서 '뭐든'이 진짜 뭐든이라는 게 핵심이다. 지원 소스…"
+    },
+    {
+      "idx": 18,
+      "id": "2071169996995416440",
+      "author": "sexyguy",
+      "url": "",
+      "text": "Claude Code 쓰다 보면 진짜 황당한 순간이 있다. '이 파일만 고쳐줘' 했는데 관련 없는 파일 세 개를 더 건드려놓고, 이유 물어보면 '관련성이 있다고 봤어요' 하는 그 상황. 아니면 30줄이면 될 기능을 300줄짜리 추상화 괴물로 만들어놓고 '유연성을 위해 이렇게 설계했어요'라고 하는 것. 뭔가 맡겼더니 가정을 혼자 세우고, 그 위에서 달리다가 …"
+    },
+    {
+      "idx": 26,
+      "id": "2071454484971364476",
+      "author": "sexyguy",
+      "url": "",
+      "text": "퇴근하고 Claude Code로 사이드 프로젝트 뒤적이다 보면 제일 짜증나는 순간이 있다. '이 함수 어디서 호출돼?' 하면 Claude가 파일 하나하나 열어가면서 탐색하는 것. 그 과정에서 토큰이 줄줄 녹고, 어차피 맥락 창도 터지고. 프로젝트가 조금만 커져도 그냥 포기하고 싶어지는 지경이 오잖아. 이게 Claude Code 쓸 때 제일 불편한 부분 중 …"
+    },
+    {
+      "idx": 31,
+      "id": "2071410950763429975",
+      "author": "lucas_flatwhite",
+      "url": "",
+      "text": "앞으로의 엔지니어링 시장에서는 끊임없이 자문해야 함. 진짜로.. Boris가 최근에 \"Claude Code & the Future of Engineering\" 세션에서 얘기한 것들이 떠오름. 이렇게 조직이 바뀌어가야 함. 모든 구성원은 제너럴리스트. 엔지니어가 직접 프로젝트 범위를 정하고, 매일 사용자와 인터뷰를 하며, 디자인을 하고, 데이터 분석 대시보드…"
+    },
+    {
+      "idx": 32,
+      "id": "2071275183952834619",
+      "author": "0xJokker",
+      "url": "",
+      "text": "ACABAN DE CLONAR CLAUDE DESIGN Y PUEDES USARLO GRATIS Y SIN LIMITES Se llama Open Design Y es la alternativa open source a Claude Design Sin suscripciones Sin limites Acceso total Esto es lo que puede…"
+    },
+    {
+      "idx": 34,
+      "id": "2071537359875629075",
+      "author": "DeepTechTR",
+      "url": "",
+      "text": "🚨 Büyük Haber: Claude Code’un aboneliği artık opsiyonel hale geldi! Bir geliştirici, Anthropic’in API’sine para ödemeden Claude Code çalıştırmanı sağlayan güçlü bir proxy geliştirdi. Sadece ücretsiz N…"
+    },
+    {
+      "idx": 41,
+      "id": "2070552197851410820",
+      "author": "vibeeeng",
+      "url": "",
+      "text": "BUGÜN BENİM İÇİN MİLAT ÖYLE BİR SİSTEM KURDUM Kİ... İLK KEZ ÇOK KATMANLI BİR PROJEYİ CLAUDE CODE + CODEX İLE BAŞTAN SONA BU SİSTEMLE YÖNETTİM. uzun AI projelerinde en büyük problem şu: her seans başta…"
+    },
+    {
+      "idx": 45,
+      "id": "2070367709448355841",
+      "author": "milesdeutscher",
+      "url": "",
+      "text": "This \"Taste\" Skill is cracked. I can't believe I didn't discover it sooner - everyone should install this. It works directly inside Claude Code, Codex, Hermes &amp; more to completely kill AI-generate…"
+    },
+    {
+      "idx": 50,
+      "id": "2070479294758044146",
+      "author": "10Billionaire_A",
+      "url": "",
+      "text": "아무도 알려주지 않는 바이브코딩 현실 알려준다 https://t.co/yjCnV9bZUY"
+    },
+    {
+      "idx": 54,
+      "id": "2070501891176292442",
+      "author": "hanakoxbt",
+      "url": "",
+      "text": "this is f*cking gold someone scraped 328 real Claude Code configs from public projects and quietly dropped the analysis. most engineers haven't found this yet. if I had this 6 months ago, I would've s…"
+    },
+    {
+      "idx": 55,
+      "id": "2070479690146758726",
+      "author": "opensourcelab9",
+      "url": "https://github.com/can1357/oh-my-pi",
+      "text": "ターミナル派の人、これ気になるはず👀 oh-my-pi は、出した瞬間フル装備のAIコーディングエージェント。 ・40超のAIに対応 ・32個のツール内蔵 ・ブラウザ操作やサブエージェントもOK 設定地獄なしで“完成された一式”が手に入ります。★1.2万。 https://t.co/zdJLL1DT8K"
+    },
+    {
+      "idx": 58,
+      "id": "2070476657736196229",
+      "author": "AI_Caffeine",
+      "url": "",
+      "text": "`Claude Code`를 제대로 쓰기 시작하면 효율성 차이가 꽤 크게 벌어짐. 특히 CLI 실행 옵션, 단축키, `슬래시 명령어`까지 익숙해지면 체감 효율이 확 올라감. 이건 거의 `Claude Code 명령어 총정리`에 가까운 자료라, 많이 쓰는 사람일수록 한 번 정리해둘 만함. Claude Code는 모델 성능보다, 명령어를 얼마나 잘 다루느냐에서 작…"
+    },
+    {
+      "idx": 77,
+      "id": "2069889062060937603",
+      "author": "kunchenguid",
+      "url": "https://github.com/kunchenguid/no-mistakes",
+      "text": "omg /no-mistakes is trending on github today! and sitting above hermes?! thanks everyone for the love! https://t.co/7QwvaWfT8b https://t.co/05fqTwxs5Z"
+    },
+    {
+      "idx": 79,
+      "id": "2069985376307916843",
+      "author": "AI_Caffeine",
+      "url": "",
+      "text": "`Skill`은 어떻게 관리해야 할까? 어쩌면 이 트윗이 꽤 좋은 힌트가 될 수도 있음. 핵심은 하나임. Skill은 전역에 잔뜩 설치하지 말고, 현재 프로젝트에 정말 필요한 것만 연결해서 쓰는 게 더 낫다. 이유는 컨텍스트 때문임. Agent의 컨텍스트 창은 한정돼 있고, Skill이 평소에는 이름이나 설명 같은 요약만 불러온다고 해도, 전역에 Skill…"
+    },
+    {
+      "idx": 83,
+      "id": "2069795973317197988",
+      "author": "lucas_flatwhite",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "text": "AI 코딩 에이전트에게 시니어 엔지니어의 습관을 심어줄 수 있어요. 👩🏻‍💻 agent-skills by Addy Osmani https://t.co/K2mrwGhBOn 지속적으로 개선되는 프로젝트는 정말 좋죠. 게다가 만드는 사람은 Addy Osmani.. 그는 구글 크롬 엔지니어링 매니저 출신으로 웹 성능과 JS 생태계에 오래 기여해온 분이죠. 에이전트…"
+    },
+    {
+      "idx": 85,
+      "id": "2069551071492739149",
+      "author": "opensourcelab9",
+      "url": "",
+      "text": "AIでアプリ作ろうとして、途中でぐちゃぐちゃになった経験ある人👀 それ、AIに「進め方」を渡してないだけかも。 mattpocock/skills は現役エンジニアの作業手順をそのまま配布してるOSS。 コピーしてAIに渡すだけで、いきなり開発の段取りが整います。 GitHubで★12.8万、海外で大バズ中。 https://t.co/TWOZNYNxRB"
+    },
+    {
+      "idx": 89,
+      "id": "2069557309710410178",
+      "author": "nowlovepan",
+      "url": "",
+      "text": "AI 코드 절반으로 줄이는 Ponytail 깃허브 2주만에 5만 스타 (프롬프트) 요즘 Ponytail이라는 오픈소스가 빠르게 뜨고 있음 쉽게 말하면 AI가 코드를 너무 많이 만들지 못하게 막아주는 장치임 AI 코딩을 해보면 이런 일이 자주 생김 버튼 하나 만들어달라고 했는데 파일을 여러 개 만들고 앱 하나 만들어달라고 했는데 패키지를 설치하고 컴포넌트를 …"
+    },
+    {
+      "idx": 94,
+      "id": "2069263628403175503",
+      "author": "AlexZio00",
+      "url": "",
+      "text": "claude-code-skills v6.0 Claude Code에서 프로젝트 전체 라이프사이클을 커버하는 10개 스킬 세트를 오픈소스로 공개하고 있습니다. v5.0에서 13개였던 걸 10개로 통합하고 새 스킬 1개를 추가했습니다. ━━━ 이번 업데이트 ━━━ 🆕 goal-lock (신규) 에이전트가 \"됐습니다\"라고 말하는 것과 실제로 된 것 사이의 간극을 …"
+    },
+    {
+      "idx": 95,
+      "id": "2069317029375656267",
+      "author": "opensourcelab9",
+      "url": "",
+      "text": "AIにコード書かせると「動くけど雑」になる問題、これで解決します👇 GoogleのAddy Osmaniが出した agent-skills。 AIに“ベテランの作業手順と品質ゲート”を仕込めるので ・抜け漏れが減る ・毎回同じ品質 ・レビューがラクになる 本番運用レベルの成果物が欲しい人向け。★5.8万。 https://t.co/TcWfFq6waS"
+    },
+    {
+      "idx": 103,
+      "id": "2068808565389959345",
+      "author": "sdrzn",
+      "url": "",
+      "text": "honestly impressive this 20 line markdown file has 45k stars on github shows how much alpha the right prompt can have https://t.co/Jadur3LaqQ"
+    },
+    {
+      "idx": 105,
+      "id": "2068573831103463504",
+      "author": "_vmlops",
+      "url": "",
+      "text": "NVIDIA DROPPED SOMETHING BIG FOR AI AGENTS Nvidia open-sourced a catalog of 110+ verified \"agent skills\" portable instruction sets that teach ai agents how to use cuda-x libraries and platform tools c…"
+    },
+    {
+      "idx": 111,
+      "id": "2068727456811336074",
+      "author": "mikenevermiss",
+      "url": "",
+      "text": "THIS SINGLE CLAUDE.md FILE HIT #1 ON GITHUB TRENDING. 90k+ stars. 7.8k forks. zero dependencies. save this before the feed buries it. it’s not another prompt pack. it’s a simple CLAUDE.md file built a…"
+    },
+    {
+      "idx": 114,
+      "id": "2068447812920967290",
+      "author": "robiartec",
+      "url": "",
+      "text": "UN DEV SE HARTÓ DE QUE SU IA ESCRIBIERA 500 LÍNEAS DONDE BASTABAN 5, Y CREÓ ESTO Le pides algo sencillo a tu agente de IA y te devuelve un monstruo de código innecesario. Este desarrollador se inspiró…"
+    },
+    {
+      "idx": 115,
+      "id": "2068017741458755722",
+      "author": "AnatoliKopadze",
+      "url": "",
+      "text": "Karpathy just said the people who don't use LLMs are already losing he spent 4 minutes explaining why smart people are still going to fall behind not only the people who refuse AI, but also those who …"
+    },
+    {
+      "idx": 122,
+      "id": "2068616839123599405",
+      "author": "wancoro_xx",
+      "url": "",
+      "text": "何百回でも言います。ClaudeCodeを始めたらまずはこの7つのファイルを作ってください。 まず最初に"
+    },
+    {
+      "idx": 128,
+      "id": "2068478764410159545",
+      "author": "sexyguy",
+      "url": "",
+      "text": "즐거운 일요일 아침입니다. 어젯밤 혼자 클로드 이래저래 만지다가 문득 생각나서 한번 정리 해 봤습니다. Claude Code, 모델 성능보다 \"어떻게 세팅하느냐\"가 결과물의 8할을 가릅니다. 같은 Claude인데 누구는 장난감으로, 누구는 1인 개발사로 씁니다. 그 차이를 만드는 무료 플러그인 3개를 공유합니다. 세 개는 스타일이 달라서 같이 깔면 서로 보…"
+    },
+    {
+      "idx": 129,
+      "id": "2068592253329912178",
+      "author": "opensourcelab9",
+      "url": "",
+      "text": "AIにコード書かせると毎回バラつく…って人、原因はこれです👇 AIは「やり方」を知らないまま走るから。 そこを直すのが今話題の superpowers。 ・要件定義から実装まで“手順”をAIに持たせる ・複雑なタスクでも迷子にならない ・チームで同じ品質を再現できる これ、地味に見えるけど 「AIガチャ」が「AIの仕事」に変わる転換点です。 ★22.7万はダテじゃない。 https://t.co/…"
+    },
+    {
+      "idx": 132,
+      "id": "2068193900570046502",
+      "author": "cellinlab",
+      "url": "",
+      "text": "卧槽！秒啊！我怎么就没想到这个用法🤯 用 内嵌浏览器 做 Codex Image 2 的生图无限画布！ https://t.co/cMYwabZyWS"
+    },
+    {
+      "idx": 134,
+      "id": "2068533333953532246",
+      "author": "Krongggggg",
+      "url": "",
+      "text": "Cursor나 Claude 같은 AI 도구에 큰 프로젝트를 넣으면 너무 느려지거나 돈이 많이 나오는데, 이걸 해결해 주는 초고속 코드 분석 도구임. 프로그램 언어 구성을 뼈대만 추려내서 지식 그래프로 만든 뒤 AI에게 넘겨주기 때문에 비용을 획기적으로 줄여줌. 복잡한 설치 과정 없이 파일 하나만 다운받아서 실행하면 바로 AI 에이전트들과 연동되니까 대형 코…"
+    },
+    {
+      "idx": 135,
+      "id": "2068384508077105538",
+      "author": "daniel_mac8",
+      "url": "",
+      "text": "This is one of the coolest open-source AI agent projects I've seen in a while: 'Understand Anything' It's a plugin for Claude Code, Codex, OpenCode etc. that analyzes your codebase and turns it into a…"
+    },
+    {
+      "idx": 137,
+      "id": "2068306688651018272",
+      "author": "KyrieCheungYep",
+      "url": "",
+      "text": "Codex 公认最强的 6个 Skill，有没有你没装的 1、Superpowers（227k star） 给 Agent 装上一整套资深工程师的工作方法： 先拆需求，再写计划，按测试驱动开发，最后再派一个子 Agent 回头审查自己的代码。 这是目前最强的 Skill 之一，实至名归 2、OpenAI 官方插件 把 Codex 变成不同岗位的员工，让它不只会写代码，而是进入全岗位工作流。 数据分…"
+    },
+    {
+      "idx": 142,
+      "id": "2067748609509257601",
+      "author": "vista8",
+      "url": "",
+      "text": "强烈推荐安装这个Skill，比官方的Skill-creator强大很多。 如果不会写skill，用姚老师这个skill可以写出90分的skill 这个skill来源于Anthropic 官方泄露的Claude code源码，还有全网其他模型的skill整合后的元Skill。 经过姚老师长达一个月的打磨，这是我用过的最好的Meta Skill Github：https://t.co/lEjfbHkj…"
+    },
+    {
+      "idx": 143,
+      "id": "2067583696459407778",
+      "author": "kkk_cun",
+      "url": "",
+      "text": "note×最強のClaude code フォルダ‼️ 2026年 最強のClaude codeフォルダはこれです。 フォルダ構成でマジでClaude codeの精度が上がります 非公開の極秘フォルダ構成をまとめました。 https://t.co/qxodDY1BR4"
+    },
+    {
+      "idx": 146,
+      "id": "2067686030967243118",
+      "author": "XAMTO_AI",
+      "url": "https://github.com/tjboudreaux/cc-thinking-skills",
+      "text": "天天嚷嚷着用Claude Code，结果就知道让它给你补代码？格局小了！ 有人整理了39个批判性思维模型，直接给AI装上一套思考框架，让它替你动脑子而不是闷头瞎干👇 🔗 https://t.co/BPSzhH5f8l https://t.co/Ty3lWBx27E"
+    },
+    {
+      "idx": 147,
+      "id": "2067450211879072183",
+      "author": "LinearUncle",
+      "url": "",
+      "text": "挖到了一个有意思的项目 💡 当你 Codex 额度用完，但 ChatGPT 网页版的 GPT-5.5 Thinking 还能用——这个项目的思路就是：把网页端的额度也榨干，继续写代码。 核心原理很简单：在 pi agent 之上包了一层 MCP Server，然后在 ChatGPT 网页端连接这个 MCP Server，网页端就能直接调用本机的 pi agent 继续编程了。 为了让外网能访问本机…"
+    },
+    {
+      "idx": 154,
+      "id": "2067499847213625610",
+      "author": "Oluwaphilemon1",
+      "url": "",
+      "text": "Claude Opus 4.8 in Open Design absolutely cooked. We asked it to recreate a beautiful Three.js hover-card experiment. It captured the interaction, lighting, materials, and complex cube geometry with w…"
+    },
+    {
+      "idx": 158,
+      "id": "2067604022559920528",
+      "author": "sairahul1",
+      "url": "",
+      "text": "Andrej Karpathy's advice for beginners getting into AI: \"Put in 10,000 hours of work.\" He's right. But most builders waste the first 1,000 hours on the wrong things. They write code before understandi…"
+    },
+    {
+      "idx": 159,
+      "id": "2067537009489719724",
+      "author": "enoch4306",
+      "url": "http://github.com/Alishahryar1/free-claude-code",
+      "text": "Claude Code 免费永久用｜5 分钟上车 程序员速冲不用官方账号不用花订阅费，GitHub 开源项目亲测可用重定向 10 家免费大模型DeepSeek、Kimi 全支持5 分钟配置，新手无压力2w + 开发者已跑通写代码提效直接拉满一年省几千订阅费。 https://t.co/aK3EdaFwBb https://t.co/QJ3xAoI2G5"
+    },
+    {
+      "idx": 160,
+      "id": "2067391951725629941",
+      "author": "ClaudeDevs",
+      "url": "",
+      "text": "Claude Code and Claude Design now sync both ways. Run /design-sync to pull your design system into your repo and build against your real components, or push what you've built back into Claude Design a…"
+    },
+    {
+      "idx": 162,
+      "id": "2067520079709741475",
+      "author": "twetsfyp",
+      "url": "",
+      "text": "Opus Claude Is Insane. This is a tutorial a 12 min on how Build 3D Websites in Minutes with Al (0 Design + 0 Coding) with Claude Opus 4.8 https://t.co/cz5eFQ7alC"
+    },
+    {
+      "idx": 163,
+      "id": "2067625666191753407",
+      "author": "midudev",
+      "url": "https://github.com/chopratejas/headroom",
+      "text": "Un ingeniero de Netflix ha sacado algo tremendo. ¡Promete ahorrarte hasta el 95% de los tokens! ¿Cómo? Comprime tu contexto antes de enviarlo a la IA. 100% en local y compatible con Claude, Cursor, Co…"
+    },
+    {
+      "idx": 166,
+      "id": "2067172099949760684",
+      "author": "sairahul1",
+      "url": "",
+      "text": "Andrej Karpathy: \"90% of Claude's mistakes come from missing context, not a weak model.\" 41% mistake rate without a CLAUDE.md. 11% with the 4-rule baseline. 3% with the 12-rule version below here are …"
+    },
+    {
+      "idx": 169,
+      "id": "2066785374861701484",
+      "author": "GitHub_Daily",
+      "url": "",
+      "text": "让 AI 写的代码量减少 80-94%，速度提升 3-6倍，成本降低 47-77%。 最近又一个开源项目火了，不到 24 小时暴涨了1 万多 Star，值得各位开发者试下。 它叫 Ponytail（马尾辫），并配了一位看似中年的胖子形象，并留个长辫子挺有意思的。 用 AI 写代码，经常一个简单需求，明明几行代码就能实现，但 AI 写了几百行代码，搞得又臃肿又难维护。 于是它给 AI 加了一套决策优…"
+    },
+    {
+      "idx": 170,
+      "id": "2066850283926532203",
+      "author": "Krongggggg",
+      "url": "",
+      "text": "AI한테 UI 그리라고 하면 맨날 어디서 본 것 같은 템플릿만 뱉어서 답답했는데 앤트로픽 형들이 Claude Code에 박아둔 지침이 진짜 노다지임. '너는 뻔한 제안은 다 까이는 디자인 스튜디오의 리더'라고 가스라이팅하고 색상부터 타이포까지 왜 그렇게 짰는지 근거를 대라고 압박하는 게 핵심임."
+    },
+    {
+      "idx": 176,
+      "id": "2066477508963226105",
+      "author": "exploraX_",
+      "url": "",
+      "text": "no money for codex or claude code? this is for you 🫵🏽 nvidia launched a completely FREE alternative. open-source. biggest open model shipped by nvidia. 1M context. 5x faster than other open models. he…"
+    },
+    {
+      "idx": 179,
+      "id": "2066082968242667904",
+      "author": "Ryrenz",
+      "url": "",
+      "text": "Codex 的最强 Skill 你都装了吗？ 这 6 个 skill 装上（Codex、Claude Code、Cursor 都能装），它能干的活远超你想象，这些 Skill 的口碑早已被各大社区验证过： 1、Superpowers（obra，227k star） 给 Agent 装一整套资深工程师的干活方法论： 先脑暴、再写计划、按测试驱动开发、最后派一个子 Agent 回头审自己的代码。 最强…"
+    },
+    {
+      "idx": 181,
+      "id": "2066331863040581970",
+      "author": "GPTaku",
+      "url": "",
+      "text": "과연 Fablize는 나의 역작이었던 Insane Search를 넘어설 수 있을 것인가 원래는 Fable 고증해서 만든 거라 이번 주까지만 공개하려고 했는데 Insane Search를 넘어서면 좀 더 지켜봐바야겠다 오히려 인세인을 내릴까… 요즘 하나도 인세인하지 않네 ㅜ https://t.co/pk5wuqAD8e"
+    },
+    {
+      "idx": 185,
+      "id": "2065902029042495635",
+      "author": "manerun_",
+      "url": "",
+      "text": "Claude Skillsが異次元レベルに達しました。 まだライバル少ないから言えるけど、市場を独占できちゃいます笑"
+    },
+    {
+      "idx": 187,
+      "id": "2065968596086370421",
+      "author": "tom_doerr",
+      "url": "https://github.com/severity1/claude-code-prompt-improver",
+      "text": "Improves first outputs for Claude Code https://t.co/sVOSOSiDdu https://t.co/JGaGLgxRFs"
+    },
+    {
+      "idx": 188,
+      "id": "2065963120762429448",
+      "author": "jasonzhou1993",
+      "url": "",
+      "text": "Has been using this skill for Claude Code to call CodeX to generate images for free This is extremely useful https://t.co/y2wSSlt0i8"
+    },
+    {
+      "idx": 191,
+      "id": "2065562294374043972",
+      "author": "sumika45379",
+      "url": "",
+      "text": "【速報】 技術書をClaude Code Skillに変換するツールが出てた😳 これは見逃したらダメなやつ。 今まで： 「本を読んで、自分で要点を覚える」 これから： 「本の概念、workflow、patternsをSkillとしてClaudeに渡す」 この発想が普通にヤバい。 ・technical bookを入れる ・key conceptsを抽出する ・workflowを整理する ・patte…"
+    }
+  ],
+  "reference": [
+    {
+      "idx": 102,
+      "id": "2068973846791860700",
+      "author": "lucas_flatwhite",
+      "url": "https://drive.google.com/file/d/1YB308EnNt77DqFc0IAQbB9aU5JajjuFr/view",
+      "text": "📗 AI시대 나의 전문성을 재설계하는 법 (PDF 165페이지) 너무 소중한 자료네요. 아마 다들 굉장히 많은 고민을 하고 계실텐데 이 내용이 여러 공감과 통찰을 주지 않을까 생각합니다! https://t.co/tdzGibGN5Z - AI, AX를 진행하는 회사들은 어떻게 바뀌어 나갈까? - 기술부채, 인지부채, 의도부채 - AX 여정의 장애물과 극복 - …"
+    },
+    {
+      "idx": 172,
+      "id": "2067073291987386380",
+      "author": "lucas_flatwhite",
+      "url": "https://nontechnical.dev/",
+      "text": "비개발자도 AI 생태계를 제대로 이해할 수 있게 해주는 최고의 사이트를 찾았어요! 📙 The Dictionary > Non-Technical Technical https://t.co/CFIqn2PJww 사이트 제목 그대로 기술/AI 용어 100개를 진짜 친절하고 이해 쉽게 설명해주는 사전 사이트예요. 제가 읽어보니 정말 좋더군요. 딱딱한 정의로 끝나는게 아…"
+    }
+  ],
+  "misc": [
+    {
+      "idx": 24,
+      "id": "2071598451750793576",
+      "author": "thenualog",
+      "url": "",
+      "text": "얘들아 유튜브 처하자 누아 6월에 유튜브로 240만원 벌엇다 2차수창달성하기 전 수치라서 전부 쇼핑 태그 수익으로 발생한 수익이야 6월에 쇼츠를 14개 올렸어 매일 올리는척 오졌었죠? 2차 수창 달성하고 또 오래 쉼ㅋㅋ 쇼츠마다 조회수가 들쭉날쭉 하고 수익도 완전 들쭉날쭉 한데 총 1569달러를 벌었고 약 240만원이야 백만뷰 넘은 쇼츠가 몇개 있었는데 시…"
+    },
+    {
+      "idx": 39,
+      "id": "2053705861839897023",
+      "author": "ajitcodes",
+      "url": "http://lnkd.in/dMqbaZdK",
+      "text": "Stop wasting hours trying to learn AI. I have already done it for you. With one list. Zero confusion. And no fluff. 📹 Videos: 1. LLM Introduction: https://t.co/sfqLeUwf3W 2. LLMs from Scratch: https:/…"
+    },
+    {
+      "idx": 40,
+      "id": "2071019680916250731",
+      "author": "nowlovepan",
+      "url": "",
+      "text": "AI 진짜 제대로 공부해보고 싶으신 분들은 이글 보면 좋을듯 합니다 근데 넘 어려운 내용들도 많음 ㅋㅋㅋㅋ... https://t.co/WQbtGSZgIF"
+    },
+    {
+      "idx": 49,
+      "id": "2070592098177614227",
+      "author": "defileo",
+      "url": "",
+      "text": "What the f*ck is this GitHub repo, 33k+ stars in less than a month. It's called OpenHuman, and the newest feature is why it's exploding, Super Context. > The moment you open a new chat, it runs a cont…"
+    },
+    {
+      "idx": 72,
+      "id": "2069679416985424246",
+      "author": "opensourcelab9",
+      "url": "",
+      "text": "Macで開発してる人、これは知っておいて損なしです👀 Apple純正の apple/container。 Mac上でLinuxコンテナを軽量な仮想マシンとして動かせる。 ・Appleシリコンに最適化で速い ・既存のコンテナイメージもそのまま使える ・Swiftで作られた公式ツール AIの開発環境をMacで整えたい人にも◎。★3.6万。 https://t.co/IEd95ZIv8m"
+    },
+    {
+      "idx": 87,
+      "id": "2069341916798369801",
+      "author": "eng_khairallah1",
+      "url": "http://x.com/i/article/2068423803714363392",
+      "text": "https://t.co/mLfo3ZV2Vw"
+    },
+    {
+      "idx": 98,
+      "id": "2062844651317706821",
+      "author": "0xpaul__",
+      "url": "",
+      "text": "If you've ever been on-call and thought \"an AI should handle this\" come build that AI with us. Apache 2.0."
+    },
+    {
+      "idx": 168,
+      "id": "2066867539305459732",
+      "author": "0xCodez",
+      "url": "http://x.com/i/article/2066834816599826432",
+      "text": "https://t.co/nkojcYI4rS"
+    },
+    {
+      "idx": 199,
+      "id": "2065635623122485484",
+      "author": "nowlovepan",
+      "url": "",
+      "text": "현실적으로 AI 활용한 부업 7가지 AI 부업이라고 하면 너무 자극적인 사례가 많음 하루 10분 월 1,000만 원 AI가 알아서 돈 벌어줌 이런 말보다 진짜 봐야 할 건 내가 지금 할 수 있는 작업인지임 현실적으로 해볼 만한 것들만 정리해봄⬇️"
+    }
+  ]
+}
