@@ -22,4 +22,4 @@
 | 밸류에이션 | PER/DCF | NVT/토크노믹스 |
 
 ## 서브에이전트 팀
-`agent_workspace/agents/`(Trading-Director·Quant·Risk·Sentiment·Execution) = invest × analyze 팀.
+invest × analyze 팀 = main/agents 표준(analyze 팀: quant-analyst·risk-analyst·sentiment-analyst + onchain-analyst 확장).

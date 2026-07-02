@@ -14,6 +14,6 @@
 | invest/stocks | 재무·실적·지표 | `../../domains/invest/stocks/PIPELINE.md` |
 | invest/crypto | 온체인·펀딩·5컴포넌트 | (crypto resources 참조) |
 
-## 서브에이전트 팀 (내부용 — 최종물만 노출)
-`agent_workspace/agents/`의 Quant-Analyst·Risk-Manager·Sentiment-Agent·Trading-Director·Execution-Agent =
-이 크래프트(×invest)의 팀. 팀 산출은 메인이 통합·검증 후 최종물만 사용(`/verbose`로만 과정 노출).
+## 서브에이전트 팀 (표준 = `../../agents/`)
+analyze 팀(quant-analyst·risk-analyst·sentiment-analyst + 도메인 확장 onchain-analyst 등) — 정의·규율·검수는
+[main/agents](../../agents/README.md)(DOCTRINE·ROLES·REVIEW) 표준을 상속. 팀 산출은 lead가 통합·검증 후 최종물만 노출.
