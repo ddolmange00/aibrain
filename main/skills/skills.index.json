@@ -4,7 +4,7 @@
  "packs": [
   {
    "name": "agent-skills",
-   "path": "shared/skills/_vendor/agent-skills",
+   "path": "main/skills/_vendor/agent-skills",
    "skill_count": 24,
    "skills": [
     "api-and-interface-design",
@@ -35,7 +35,7 @@
   },
   {
    "name": "cc-thinking-skills",
-   "path": "shared/skills/_vendor/cc-thinking-skills",
+   "path": "main/skills/_vendor/cc-thinking-skills",
    "skill_count": 39,
    "skills": [
     "thinking-archetypes",
@@ -81,7 +81,7 @@
   },
   {
    "name": "mattpocock-skills",
-   "path": "shared/skills/_vendor/mattpocock-skills",
+   "path": "main/skills/_vendor/mattpocock-skills",
    "skill_count": 35,
    "skills": [
     "ask-matt",
@@ -123,13 +123,13 @@
   },
   {
    "name": "most-capable-agent-system-prompt",
-   "path": "shared/skills/_vendor/most-capable-agent-system-prompt",
+   "path": "main/skills/_vendor/most-capable-agent-system-prompt",
    "skill_count": 0,
    "skills": []
   },
   {
    "name": "nvidia-skills",
-   "path": "shared/skills/_vendor/nvidia-skills",
+   "path": "main/skills/_vendor/nvidia-skills",
    "skill_count": 237,
    "skills": [
     "accelerated-computing-cudf",
@@ -196,7 +196,7 @@
   },
   {
    "name": "sovereign-skills",
-   "path": "shared/skills/_vendor/sovereign-skills",
+   "path": "main/skills/_vendor/sovereign-skills",
    "skill_count": 12,
    "skills": [
     "code-autopsy",
@@ -215,7 +215,7 @@
   },
   {
    "name": "superpowers",
-   "path": "shared/skills/_vendor/superpowers",
+   "path": "main/skills/_vendor/superpowers",
    "skill_count": 14,
    "skills": [
     "brainstorming",
@@ -236,7 +236,7 @@
   },
   {
    "name": "yao-meta-skill",
-   "path": "shared/skills/_vendor/yao-meta-skill",
+   "path": "main/skills/_vendor/yao-meta-skill",
    "skill_count": 11,
    "skills": [
     "final",

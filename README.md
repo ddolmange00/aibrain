@@ -58,4 +58,4 @@
 5. **동시 write 세션 금지.** project lock 없이는 쓰기 작업 진입 불가.
 6. **완화는 보강보다 어렵게.** fail-open 비대칭. 모호하면 safety-affecting으로 간주.
 
-현재 버전: 0.2.0 (Phase 0 — 골격 + 거버넌스). 자율 cron 미가동. 수동 /loop 검증 단계.
+현재 버전: 0.8.0 (Phase 0 — 골격 + 거버넌스). 자율 cron 미가동. 수동 /loop 검증 단계.

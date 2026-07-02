@@ -30,7 +30,7 @@ TABLE origin, maturity, status FROM "main/instructions" OR "domains" WHERE origi
 
 ## 📥 최근 추가된 자산 (Dataview 자동 — _vendor 제외)
 ```dataview
-TABLE file.folder AS 위치, file.mtime AS 추가 FROM "library" AND !"main/skills/_vendor" WHERE file.name != "INDEX" SORT file.mtime DESC LIMIT 15
+TABLE file.folder AS 위치, file.mtime AS 추가 FROM ("main" OR "domains" OR "guide") AND !"main/skills/_vendor" WHERE file.name != "INDEX" SORT file.mtime DESC LIMIT 15
 ```
 
 ## 🪙 crypto 흡수 자산 (ideas + architecture)
@@ -54,7 +54,7 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 |---|---|---:|---|
 | [invest](domains/invest/README.md) | 투자 부모 (공통: 리스크·포지션·심리) | — | 활성 |
 | ├ [stocks](domains/invest/stocks/README.md) | 주식·트레이딩 (재무·실적·공시) | 28 | 활성 |
-| └ [crypto](domains/invest/crypto/README.md) | 코인·크립토 (온체인·펀딩·토크노믹스) | — | 활성 — 멀티소스 스윕 1차([intake](domains/invest/crypto/resources/CRYPTO_RESEARCH_INTAKE_2026-06-27.md)) |
+| └ [crypto](domains/invest/crypto/README.md) | 코인·크립토 (온체인·펀딩·토크노믹스) | — | 활성 — 멀티소스 스윕 1차([intake](domains/invest/crypto/material/CRYPTO_RESEARCH_INTAKE_2026-06-27.md)) |
 | [ai](domains/ai/README.md) | AI 부모 (만들고·쓰고) | — | 활성 |
 | ├ [coding](domains/ai/coding/README.md) | AI 코딩·에이전트 도구 | 46 | 활성 |
 | └ [models](domains/ai/models/README.md) | AI 모델·API | 13 | 활성 |
@@ -87,7 +87,7 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 전체 기록: [main/installed.yaml](main/installed.yaml)
 
 - **실설치·검증(5)**: no-mistakes, container(apple), knowledge-storm, autohedge(venv), yt-dlp
-- **아카이브 승격(13)**: 스킬 8팩 → [shared/skills](main/skills/INDEX.md)(raw=`_vendor/`, 큐레이트 인덱스만 노출), UZI-Skill·daily_stock_analysis·(5min-btc-polymarket 검증만) → stocks/skills, Finance·awesome-freellm-apis → resources
+- **아카이브 승격(13)**: 스킬 8팩 → [main/skills](main/skills/INDEX.md)(raw=`_vendor/`, 큐레이트 인덱스만 노출), UZI-Skill·daily_stock_analysis·(5min-btc-polymarket 검증만) → stocks/skills, Finance·awesome-freellm-apis → resources
 - **등록만(8, 환경 제약)**: vllm(GPU), Horizon·hindsight(docker), firecrawl·lightweight-charts(프로젝트별 npm), loop-engineering, devspace(⚠️ToS), Recordly(앱)
 - **제외(1)**: free-claude-code (약관 위반)
 
@@ -97,7 +97,7 @@ PATH 메모: `no-mistakes`·`yt-dlp`는 `~/.local/bin`, `autohedge`는 venv `~/.
 
 공통스킬을 도메인별로 라우팅. raw clone = `main/skills/_vendor/`(인덱스 제외), 큐레이트 = [main/skills/INDEX.md](main/skills/INDEX.md).
 - **작업형 스킬 = main/skills/<c>/ROUTING.md 단일 집**([analyze](main/skills/analyze/ROUTING.md)·[write](main/skills/write/ROUTING.md)·[present](main/skills/present/ROUTING.md)). 도메인 ROUTING은 주제 고유 앱만.
-- 예: [invest/stocks 라우팅](domains/invest/stocks/skills/ROUTING.md)(주제 앱 UZI 등), [ai/coding](domains/ai/coding/skills/ROUTING.md)(공통스킬 본진)
+- 예: invest/stocks 라우팅(주제 앱 UZI 등)·ai/coding(공통스킬 본진) — 도메인 ROUTING.md 는 **미작성**(주제 고유 앱 생기면 생성)
 
 ## 로컬 LLM
 

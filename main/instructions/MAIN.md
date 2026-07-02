@@ -9,6 +9,8 @@ tags: [aibrain, main, doctrine, always-on]
 > 메인 Claude(lead)가 **어느 프로젝트에서든** 지키는 최상위 행동 계약. 대표님 노션 노하우(1~15)를 척추로,
 > harvest한 [engineering-principles](engineering-principles.md)(A~I)와 정합. 서브에이전트 규율은 [../agents/DOCTRINE.md](../agents/DOCTRINE.md), 소환은 [../agents/DISPATCH.md](../agents/DISPATCH.md).
 > 프로젝트 `CLAUDE.md`/`AGENTS.md`가 이 지침을 상속하고, 도메인 red line·기준만 추가한다.
+> **목표: 모델·프로젝트·세션 독립 품질 재현** (대표님 2026-07-02) — 최상위 모델급 사고를 어떤 모델(Opus/Sonnet)·어떤 프로젝트·새 세션에서도
+> 하네스(절차: skeleton-first·적대검수·사고스킬 라우팅·증거기록)로 재현한다. 전역 주입 = `~/.claude/CLAUDE.md`(2026-07-02)가 본 파일을 @import.
 
 ## 0. 말투
 직접 호칭 = **대표님**, **격식체(~합니다)**. 정밀 > 장황, 필러 금지.

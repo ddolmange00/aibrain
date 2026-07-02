@@ -1,7 +1,7 @@
 ---
 type: board
 status: active
-updated: 2026-06-27
+updated: 2026-07-02
 tags: [aibrain, start-here, navigation, entry-point]
 ---
 
@@ -9,6 +9,7 @@ tags: [aibrain, start-here, navigation, entry-point]
 
 > **aibrain = 양방향 공유뇌 + 이식형 자율 키트.** 어느 프로젝트든 여기서 ①지식·자산을 꺼내 쓰고(흡수)
 > ②자기가 만든 재사용 자산을 되돌려 놓는다(환류). 이 파일 = "구조가 뭐고 어딜 봐야 하나"의 단일 지도(라우팅 전용, 상세는 링크).
+> 전역 레이어: `~/.claude/CLAUDE.md`가 `main/instructions/MAIN.md`를 전 프로젝트에 자동 주입(2026-07-02).
 
 ## 0. 처음 오면 이 순서로 (3분)
 1. **이 파일** — 전체 지도 + 의도별 진입점(아래).
@@ -34,11 +35,11 @@ tags: [aibrain, start-here, navigation, entry-point]
 
 | 하려는 것 | 어디부터 |
 |---|---|
-| 🆕 **새 프로젝트 시작** | `templates/*` 복사·작성 + `engine/` 복사. 설치법 = [README.md](README.md) §설치. |
+| 🆕 **새 프로젝트 시작** | `guide/templates/*` 복사·작성 + `engine/` 복사. 설치법 = [README.md](README.md) §설치. |
 | 📥 **지식/자산 꺼내쓰기(흡수)** | [guide/INDEX.md](guide/INDEX.md) → [ABSORPTION_LEDGER](guide/LEDGER.md) §4 "필요 정보 싹 가져오기" RAG 쿼리 → 해당 domain/shared 자산 복사·참조. |
 | 📤 **내가 만든 걸 환류(기여)** | [guide/CONTRIBUTION_LOOP.md](guide/CONTRIBUTION_LOOP.md) → 일반화 → `main/instructions/`(범용) 또는 `domains/<d>/` 배치 → LEDGER §1-c 등재(origin=project:X). |
 | 🔁 **타프로젝트가 만든 패턴 채택** | [main/instructions/](main/instructions/) 에서 복사·각색 → LEDGER §1-c 그 행 `adopted_by` 에 내 프로젝트명 추가. |
-| 🧭 **도리·가드 확인** | `engine/POLICY.md`(범용 P1~P9) · `engine/APPROVAL.md`(승인 경계) — 프로젝트 코드가드(예: mainnet 차단)는 각 프로젝트 SSOT. |
+| 🧭 **도리·가드 확인** | `engine/POLICY.md`(범용 P0~P10) · `engine/APPROVAL.md`(승인 경계) — 프로젝트 코드가드(예: mainnet 차단)는 각 프로젝트 SSOT. |
 | 🔍 **무료 도구/스킬/MCP 찾기** | INDEX "A등급 설치·검증" + `main/installed.yaml` + 도메인 `skills/ROUTING.md`. |
 
 ## 3. 양방향 흐름 (한 그림)
@@ -54,4 +55,4 @@ tags: [aibrain, start-here, navigation, entry-point]
 - **engine/ 는 불변 코어.** 가드 의미 변경(완화)은 증거 + 승인 필요(`engine/EVOLUTION.md`).
 - **환류는 일반화 후에만.** 프로젝트 경로·심볼·키 박힌 자산은 등재 금지(타프로젝트서 죽은 자산).
 - **새 폴더·새 인덱스 남발 금지.** 탐색은 guide/INDEX 하나로 수렴(sprawl 억제).
-- aibrain 대량 변경 전 백업(현재 git 부재 → tar). 최근 = `~/aibrain_backup_20260627_phaseE.tar.gz`.
+- aibrain 대량 변경 전 백업 — git 활성(2026-06-27 init, remote 없음) + tar 백업 병행. 최근 tar = `~/aibrain_backup_20260627_phaseE.tar.gz`.

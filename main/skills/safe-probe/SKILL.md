@@ -17,7 +17,7 @@ description: 진단·디버깅용 일회성 probe를 라이브 상태를 오염�
    - 영속함 → 아래 격리 필수.
 2. **격리 3선택지(우선순위):**
    - (a) **read-only/정적만** — 부작용 메서드(submit/log/save) 호출 자체를 피하고 계산부만 확인.
-   - (b) **temp data_dir 오버라이드** — path 인자를 `tempfile.mkdtemp()`로.
+   - (b) **temp data_dir 오버라이드** — 설정(data_dir 류)/생성자 path 인자를 `tempfile.mkdtemp()`로.
    - (c) **persist-off 플래그** — 컴포넌트가 지원하면 설정 후 인스턴스화.
 3. **probe 후 검증:** 라이브 상태 파일 mtime/내용이 probe로 안 바뀌었는지 확인. 바뀌었으면 즉시 백업복원 + 보고.
 4. **프로세스 가동 중이면** 추가 주의 — 공유 파일 write-write race. 가능하면 정지 후 또는 (a) read-only.
