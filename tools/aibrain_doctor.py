@@ -6,10 +6,10 @@
 
 무엇을 점검하나:
   1. 빈 폴더        — _TEMPLATE 제외, 내용 없는 guide/main/domains/sources 폴더
-                       (CATEGORY_STANDARD.md §2 "빈 폴더 금지" 위반)
+                       (GUIDE.md §1 "빈 폴더 금지" 위반)
   2. frontmatter 누락 — guide/·main/instructions/·main/agents/·domains/*/README.md 필수키
-                       (type·status·updated·tags — MAIN.md/CATEGORY_STANDARD.md 규약)
-  3. _vendor 고아 팩  — main/skills/_vendor/<pack> 이 guide/LEDGER.md·main/skills/INDEX.md
+                       (type·status·updated·tags — PRINCIPLES.md/GUIDE.md §1 규약)
+  3. _vendor 고아 팩  — main/skills/_vendor/<pack> 이 guide/LEDGER.md·main/skills/README.md
                        어디서도 언급 안 됨 → 아무도 추적 안 하는 삭제 후보
   4. 레지스트리 갭   — main/installed.yaml 의 자산명이 guide/LEDGER.md 에 대응 행이 있는지
                        (설치는 됐는데 원장엔 없는 자산 = 3중 레지스트리 드리프트 조기경보)
@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDE_PARTS = {".git", ".obsidian", "_vendor", "__pycache__", "node_modules", "archive"}
-# 설계상 의도적으로 비어있는 영역(CATEGORY_STANDARD §2 "빈 폴더 금지"의 명시적 예외):
+# 설계상 의도적으로 비어있는 영역(GUIDE.md §1 "빈 폴더 금지"의 명시적 예외):
 #  - domains/_TEMPLATE, guide/templates/*  — 새 프로젝트/도메인 복사용 골격(README.md §설치 참조)
 #  - sources/*/raw — INTAKE_STANDARD 수집→분류→아카이브 워크플로 산출 대기 디렉터리(수시로 빔=정상)
 EXEMPT_EMPTY_MARKERS = ("_TEMPLATE", "templates")
@@ -123,7 +123,7 @@ def check_vendor_orphans() -> list[tuple[str, int, int]]:
     if not vendor.exists():
         return []
     ledger = (ROOT / "guide/LEDGER.md")
-    skills_index = (ROOT / "main/skills/INDEX.md")
+    skills_index = (ROOT / "main/skills/README.md")  # 단일 스킬 카탈로그(구 INDEX.md 통합, 2026-07-03)
     haystack = ""
     if ledger.exists():
         haystack += ledger.read_text(encoding="utf-8", errors="ignore")
@@ -197,7 +197,7 @@ def main() -> int:
         }, ensure_ascii=False, indent=2))
     else:
         print("🩺 aibrain doctor 점검 결과\n")
-        print(f"① 빈 폴더 ({len(empties)}건) — CATEGORY_STANDARD §2 위반 (하드)")
+        print(f"① 빈 폴더 ({len(empties)}건) — GUIDE.md §1 위반 (하드)")
         for p in empties:
             print(f"   - {p}")
         print(f"\n② frontmatter 누락 — 핵심 문서 ({len(missing_fm_hard)}건, 하드)")
@@ -206,7 +206,7 @@ def main() -> int:
         print(f"   frontmatter 누락 — README/템플릿/예시 ({len(missing_fm_soft)}건, 참고만·비강제)")
         for f, k in missing_fm_soft:
             print(f"   - {f} : {', '.join(k)} 없음")
-        print(f"\n③ _vendor 고아 팩 ({len(orphans)}건) — LEDGER·skills/INDEX 어디서도 미언급, 삭제/추출 후보 (참고)")
+        print(f"\n③ _vendor 고아 팩 ({len(orphans)}건) — LEDGER·skills/README 어디서도 미언급, 삭제/추출 후보 (참고)")
         for n, c, s in sorted(orphans, key=lambda x: -x[2]):
             print(f"   - {n}  ({c} files, {human_size(s)})")
         print(f"\n④ installed.yaml ↔ LEDGER 정합 갭 ({len(reg_gaps)}건) — 3중 레지스트리 드리프트 조기경보 (참고)")
