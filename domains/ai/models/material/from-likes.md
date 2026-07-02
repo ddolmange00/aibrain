@@ -78,9 +78,7 @@ updated: 2026-07-02
 - @so_ainsight / @jahooma — freebuff: 무료 MiniMax M3 CLI(200tok/s). (스레드)
 - @winneravgwin — 카페24 AI 모델 120개 묶음(국내). (스레드)
 
-## C — 인용 (2)
-- @0xCodez — Claude Code 창시자 "Fable 5가 내 코드 100% 작성, Opus 3배". (인용)
-- (참고) freebuff 중복 항목은 B로 통합.
+> (C급 인용·티저는 A~B급만 보존 정책(INTAKE_STANDARD, 2026-07-02)에 따라 제거 — 원문은 sources/archive raw에 보존)
 
 ## 다음 액션
 - vLLM·awesome-freellm-apis는 `main/installed.yaml`의 로컬모델 설치가이드 후보.

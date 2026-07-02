@@ -127,16 +127,7 @@ updated: 2026-07-02
 - @fujibee — Grok Build: X Search 직결 수집(agmsg). (스레드)
 - @sdrzn — 20줄 마크다운이 45k★(프롬프트의 알파). (스레드)
 
-## C — 인용·트렌드 (8)
-
-- @AnatoliKopadze — Jensen Huang "이제 프롬프트 안 쓴다, 루프를 짠다"(bk23k). (인용)
-- @AnatoliKopadze — Anthropic, 에이전트 루프로 앱 빌드 시연(40분). (영상)
-- @sairahul1 — Anthropic 엔지니어 "Claude를 프롬프트하지 말고 스스로 프롬프트하는 시스템을". (인용)
-- @0xMovez — Claude Code 창시자 "엔지니어 90%가 자가개선 루프 사용". (인용)
-- @AnatoliKopadze — Karpathy "LLM 안 쓰면 이미 뒤처진다". (인용)
-- @cyrilXBT — Sundar Pichai "지금 에이전트 오케스트레이션 못 배우면 2027 따라잡기". (인용)
-- @sairahul1 — Karpathy "초심자는 10,000시간". (인용)
-- @0xPINK3 — 15세, 7 에이전트, 하루 $900 사례. (스토리)
+> (C급 인용·티저는 A~B급만 보존 정책(INTAKE_STANDARD, 2026-07-02)에 따라 제거 — 원문은 sources/archive raw에 보존)
 
 ---
 

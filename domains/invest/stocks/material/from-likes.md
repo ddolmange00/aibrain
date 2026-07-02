@@ -91,14 +91,7 @@ updated: 2026-07-02
 - @invester_trade — EMA50 × 15분봉 매매 기법. (스레드)
 - @antpalkin — ChatGPT 양산 전략 1000개 중 진짜 1개 골라내는 법. (스레드)
 
-## C — 의견·티저·영상 (6)
-
-- @RohOnChain — loop engineering 헤지펀드 과장 스레드 (bk13.9k, 후킹). (스레드)
-- @RohOnChain — 동일 주제 "위험" 버전(중복). (스레드)
-- @cyrilXBT — Obsidian 세컨드브레인 6시 트레이딩 아이디어 → $180k 후일담. (스레드)
-- @SoulzBTC — 트렌드/지지저항 트레이딩 시스템 영상. (영상)
-- @antpalkin — 트레이딩 룰 12개 중 10개는 가짜(Horizon 티저). (스레드)
-- @FxRumasan — 트레이딩 개선 장문(막연). (스레드)
+> (C급 인용·티저는 A~B급만 보존 정책(INTAKE_STANDARD, 2026-07-02)에 따라 제거 — 원문은 sources/archive raw에 보존)
 
 ---
 

@@ -38,6 +38,8 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | Panniantong/Agent-Reach | external | webtools | main/installed.yaml: agent-reach + main/skills/investigate/playbooks/web-research-stack | A | crypto 웹/소셜/영상/RSS 검색(twitter·github·youtube·exa·web) | 2026-06-16 |
 | exa.ai (mcp.exa.ai) | external | webtools | main/installed.yaml: exa-mcp (mcporter) | A | crypto 시맨틱 웹검색(web_search_exa/web_fetch_exa) | 2026-06-16 |
 | fivetaku/insane-search | external | webtools | main/installed.yaml: insane-search | B | crypto blocked/WAF URL 폴백 | 2026-06-16 |
+| 산업부 수출입 동향·CBOE 감마레벨·TradingAgents | external | stocks | domains/invest/stocks/ideas/market-data-edges.md | B | (검증 대기) stocks PIPELINE Inputs 후보 | 2026-07-02 |
+| Google TimesFM (+OI 가이드) | external | crypto | domains/invest/crypto/ideas/timesfm-volatility-feature.md | B | (검증 대기) crypto 변동성 feature 후보 | 2026-07-02 |
 
 ### 1-b. 이번 세션 crypto 수집 흡수분 (origin=external, 출처=웹/논문)
 | 출처 | origin | 자산 | maturity | adopted_by(프로젝트 모듈) |

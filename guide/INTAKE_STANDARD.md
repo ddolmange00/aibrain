@@ -15,7 +15,7 @@ tags: [aibrain, intake, sources, classify, distribute, pipeline]
 |---|---|---|
 | **1. 수집** fetch | `sources/twitter/fetch_likes.sh ddolmange00 <N>` (twitter CLI 인증 필요) | `sources/twitter/raw/likes-<date>.json` |
 | **2. 1차 분류** classify | `classify.py raw/... --out classified/likes-<date>` (taxonomy 키워드 점수) | `classified/likes-<date>.{md,index.json}` |
-| **3. 2차 큐레이션** curate | manual_map 작성(AI 1패스 또는 대표님 검수) → `classify.py ... --map manual_map-<date>.json` | 정확도↑ index |
+| **3. 2차 큐레이션** curate | manual_map 작성(AI 1패스 또는 대표님 검수) → `classify.py ... --map manual_map-<date>.json` + **A/B/C 등급화** | 정확도↑ index |
 | **4. 분배** distribute | classifier_key → 3버킷 위치로 라우팅, 각 카테고리 `material/from-likes.md`에 **배치 섹션(`## 배치 <date>`, 최신이 위) 추가** — 날짜별 새 파일 생성 금지 | 도메인 material 갱신 |
 | **5. 압축 보관** archive | 분배 완료된 raw JSON → `sources/archive/twitter-raw-likes.tar.gz`에 추가(`tar` 갱신) 후 `raw/`에서 제거. LEDGER status=absorbed 확인 | live 표면 = 큐레이트 산출물만 |
 
@@ -30,6 +30,11 @@ tags: [aibrain, intake, sources, classify, distribute, pipeline]
 | research · webtools | `main/skills/investigate/resources/` (조사=크래프트) |
 | reference | `sources/reference/` |
 | misc | 미분배(classified 잔류, 재검토) |
+
+## A~B급만 보존 (대표님 정책 2026-07-02)
+- 분배 시 material에는 **A(즉시 사용 도구/데이터)·B(가이드·방법론·검증 필요)만** 기재한다.
+- **C급(인용·티저·미검증 수익주장·하이프)은 브레인에 남기지 않는다** — 분배 생략(raw가 `sources/archive/`에 있으므로 무손실, 필요 시 복원 가능).
+- 판정 기준: 직접 산출물(코드·데이터·문서)이 있는가? 없으면 C. 수익 주장은 검증 전 항상 C(base-rate: 생존편향 기본 가정).
 
 ## 카테고리 거버넌스 (신설 = 검수 필수)
 - **기존 강제끼워맞추기 금지.** 좋아요가 기존 카테고리에 안 맞고 **한 테마로 N건(대략 ≥10) 반복**되면 **새 카테고리 후보** — 근거(건수·예시)와 함께 **대표님께 제안→승인 후** `taxonomy.json` 키 추가 + 폴더 생성([CATEGORY_STANDARD](CATEGORY_STANDARD.md) 양식).
