@@ -30,7 +30,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | @XAMTO_AI (UZI-Skill) | external | stocks | domains/invest/stocks/skills/UZI-Skill | B | (참고) 66인 평가단·22차원 설계패턴 | 2026-06-26 |
 | @Bitcoin188/@AYi_AInotes | external | stocks | domains/invest/stocks/skills/daily_stock_analysis | B | (참고) 멀티마켓 자동분석 구조 | 2026-06-26 |
 | @tom_doerr (shashankvemuri/Finance) | external | stocks | domains/invest/stocks/resources/Finance | B | (참고) 150+ 퀀트 스크립트·지표·포트폴리오 | 2026-06-26 |
-| ai-models likes (무료 LLM) | external | ai-models | domains/ai-models/resources/awesome-freellm-apis | A | crypto `/indie-review` provider 후보 (Groq 등) | 2026-06-26 |
+| ai-models likes (무료 LLM) | external | ai-models | domains/ai/models/resources/awesome-freellm-apis | A | crypto `/indie-review` provider 후보 (Groq 등) | 2026-06-26 |
 | kunchenguid/no-mistakes | external | shared/cli | _registry installed: no-mistakes | A | (전역 도구) | 2026-06-26 |
 | stanford-oval/storm | external | research | _registry installed: knowledge-storm | B | (리서치 도구) | 2026-06-26 |
 | The-Swarm-Corporation/AutoHedge | external | stocks | _registry installed: autohedge(venv) | C | (참고만, 실거래 금지) | 2026-06-26 |

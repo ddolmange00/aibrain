@@ -55,18 +55,19 @@ TABLE length(rows) AS 파일수 FROM "library/domains" GROUP BY file.folder SORT
 | [invest](domains/invest/README.md) | 투자 부모 (공통: 리스크·포지션·심리) | — | 활성 |
 | ├ [stocks](domains/invest/stocks/README.md) | 주식·트레이딩 (재무·실적·공시) | 28 | 활성 |
 | └ [crypto](domains/invest/crypto/README.md) | 코인·크립토 (온체인·펀딩·토크노믹스) | — | 활성 — 멀티소스 스윕 1차([intake](domains/invest/crypto/resources/CRYPTO_RESEARCH_INTAKE_2026-06-27.md)) |
-| [ai-coding](domains/ai-coding/README.md) | AI 코딩·에이전트 도구 | 46 | 활성 |
-| [ai-models](domains/ai-models/README.md) | AI 모델·API | 13 | 활성 |
-| [research](domains/research/README.md) | AI 리서치·지식관리 | 5 | 활성 |
-| [webtools](domains/webtools/README.md) | 생산성·웹툴 | 5 | 활성 |
-| [reference](domains/reference/README.md) | 블로그·장문 자료 | 1 | 활성 |
+| [ai](domains/ai/README.md) | AI 부모 (만들고·쓰고) | — | 활성 |
+| ├ [coding](domains/ai/coding/README.md) | AI 코딩·에이전트 도구 | 46 | 활성 |
+| └ [models](domains/ai/models/README.md) | AI 모델·API | 13 | 활성 |
 | (misc) | 기타·미분류 | 2 | — |
+
+> 개편(2026-07-02): `research`·`webtools` → `crafts/investigate`(조사=방법), `reference` → `sources/reference`(읽을거리=원천). 분류기 키는 유지.
 
 ## 크래프트 (기계 — 재사용 실행법)
 
 | 크래프트 | 무엇 | 상태 |
 |---|---|---|
-| [analyze](crafts/README.md) | 스캔→점수화→등급화 ([PIPELINE](crafts/analyze/PIPELINE.md)) | 활성 |
+| [analyze](crafts/analyze/README.md) | 스캔→점수화→등급화 ([PIPELINE](crafts/analyze/PIPELINE.md)) | 활성 |
+| [investigate](crafts/investigate/README.md) | 다출처 조사·수집 ([web-research-stack](crafts/investigate/playbooks/web-research-stack.md)) | 활성 |
 | [write](crafts/write/README.md) | 글쓰기 (blog/report) | 골격 |
 | [present](crafts/present/README.md) | 발표/덱 (PPT) | 골격 |
 
@@ -96,7 +97,7 @@ PATH 메모: `no-mistakes`·`yt-dlp`는 `~/.local/bin`, `autohedge`는 venv `~/.
 
 공통스킬을 도메인별로 라우팅. raw clone = `shared/skills/_vendor/`(인덱스 제외), 큐레이트 = [shared/skills/INDEX.md](shared/skills/INDEX.md) + [_registry/skill_routing.json](_registry/skill_routing.json).
 - **작업형 스킬 = crafts/<c>/skills/ROUTING.md 단일 집**([analyze](crafts/analyze/skills/ROUTING.md)·[write](crafts/write/skills/ROUTING.md)·[present](crafts/present/skills/ROUTING.md)). 도메인 ROUTING은 주제 고유 앱만.
-- 예: [invest/stocks 라우팅](domains/invest/stocks/skills/ROUTING.md)(주제 앱 UZI 등), [ai-coding](domains/ai-coding/skills/ROUTING.md)(공통스킬 본진)
+- 예: [invest/stocks 라우팅](domains/invest/stocks/skills/ROUTING.md)(주제 앱 UZI 등), [ai/coding](domains/ai/coding/skills/ROUTING.md)(공통스킬 본진)
 
 ## 로컬 LLM
 

@@ -19,13 +19,16 @@ tags: [aibrain, start-here, navigation, entry-point]
 
 | 폴더 | 무엇 | 언제 참조 |
 |---|---|---|
-| **[library/](library/README.md)** | 🧠 지식·자산 아카이브(도메인·shared·sources) | **자산 꺼내쓰기/환류** — 대부분 여기 |
+| **[library/](library/README.md)** | 🧠 지식·자산 아카이브(2축: 도메인×크래프트 + sources·shared) | **자산 꺼내쓰기/환류** — 대부분 여기 |
 | ├ [library/INDEX.md](library/INDEX.md) | 살아있는 허브(MOC + Dataview, 양방향) | **항상 먼저** |
 | ├ [library/ABSORPTION_LEDGER.md](library/ABSORPTION_LEDGER.md) | 단일 양방향 원장(origin·adopted_by·maturity) | "무슨 자산이 어디서 와서 누가 쓰나" |
-| ├ library/domains/&lt;d&gt;/ | 도메인별(stocks·crypto·ai-coding…) skill·resource·playbook·PIPELINE | 그 도메인 작업 시 |
+| ├ library/domains/&lt;d&gt;/ | **재료**(주제 지식·아이디어): invest{stocks,crypto}·ai{coding,models} | 그 주제 작업 시 |
+| ├ library/crafts/&lt;c&gt;/ | **기계**(재사용 실행법): analyze·investigate·write·present + skills 단일 집 | 작업 방식·명령어·팀 |
+| ├ library/sources/ | 흡수 대기 원천(twitter·reference) | 읽을거리·미소화 자료 |
 | ├ library/shared/ | 도메인 무관 범용(patterns·instructions·skills·mcp·cli) | cross-project 도리·도구 |
-| ├ library/shared/patterns/ | 범용 도리·방법론(프로젝트 환류 결과) | 재사용 패턴 |
-| └ library/_registry/ | 기계판독 색인(taxonomy·skill_routing·installed) | 탐색·자동화 |
+| ├ library/shared/instructions/[CATEGORY_STANDARD](library/shared/instructions/CATEGORY_STANDARD.md) | 🆕 새 카테고리 생성 양식(도메인/크래프트/원천 판정) | **새 폴더 만들기 전 필독** |
+| ├ library/shared/patterns/ | 범용 도리·방법론(프로젝트 환류 결과, 예: holistic-refactor) | 재사용 패턴 |
+| └ library/_registry/ | 기계판독 색인(domains·crafts·taxonomy·skill_routing·installed) | 탐색·자동화 |
 | **[engine/](README.md)** | ⚙️ 자율 루프 코어 + 범용 가드(POLICY·APPROVAL·EVOLUTION) — **불변** | 도리/가드 확인, 새 프로젝트 설치 |
 | **templates/** | 새 프로젝트 골격(CHARTER·PROFILE·CHECKS·AUTHORITY) | 새 프로젝트 부트스트랩 |
 | **tools/** | 검증 스크립트(manifest·validate_state) | 무결성 점검 |

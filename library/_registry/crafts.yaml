@@ -16,6 +16,14 @@ crafts:
     skills: crafts/write/skills/ROUTING.md
     formats: [blog, report]
     status: skeleton
+  - key: investigate
+    label: 조사/리서치 (다출처 수집·종합·지식관리)
+    path: crafts/investigate
+    skills: crafts/investigate/skills/ROUTING.md
+    playbook: crafts/investigate/playbooks/web-research-stack.md   # cross-project core
+    classifier_key: [research, webtools]        # 구 도메인 통합(2026-07-02)
+    tools: [agent-reach, exa-mcp, mcporter, insane-search, deep-research, firecrawl, yt-dlp, opencli, knowledge-storm]
+    status: active
   - key: present
     label: 발표/덱 (PPT — 스토리라인→슬라이드→비주얼)
     path: crafts/present
