@@ -8,7 +8,9 @@
 |---|---|
 | [DOCTRINE.md](DOCTRINE.md) | 공유 규율(always-on): 의도우선·사실규율·역할분업·맹신금지·안전경계·출력계약·심각도게이트·drift·skill-aware·과설계회피 |
 | [ROLES.md](ROLES.md) | 역할 원형(analyst·verifier·maker·writer·publisher, lead=메인) × 방법론(explore·test-gap·parallel-impl·adversarial-review 등) + 명명규칙 + 팀 로스터 |
+| [DISPATCH.md](DISPATCH.md) | **소환·분배**: 작업유형→팀→순서 매핑(코딩=researcher→coder→qa→검증…) + 소환 판단 + 병렬 규칙(3~5·중복금지·동시수정금지) + 소환 방법 |
 | [REVIEW.md](REVIEW.md) | 검수 표준: deep-review 하니스(Attack→Refute→Completeness·BLIND) + 독립성 2축 + thinking-models 페르소나 + impact-class 라우팅 + 8범주 도구검증 |
+| [deep-review.js](deep-review.js) | 이식형 적대검증 하니스(Workflow) · [domain-lenses.example.md](domain-lenses.example.md) 도메인 렌즈 주입 |
 
 ## 이름 규칙
 `<전문>-<원형>` 소문자 — `quant-analyst`·`safety-verifier`·`onchain-analyst`·`blog-writer`. 역할=전문이면 단일어(`researcher`·`coder`·`qa`).
