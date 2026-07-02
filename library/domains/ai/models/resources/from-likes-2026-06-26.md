@@ -23,5 +23,5 @@
 - (참고) freebuff 중복 항목은 B로 통합.
 
 ## 다음 액션
-- vLLM·awesome-freellm-apis는 `shared/mcp/`·`shared/cli/`의 로컬모델 설치가이드 후보.
+- vLLM·awesome-freellm-apis는 `_registry/installed.yaml`의 로컬모델 설치가이드 후보.
 - 우회툴(free-claude-code 등)은 보관만, 사용은 APPROVAL 경계.

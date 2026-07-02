@@ -5,10 +5,10 @@ updated: 2026-06-27
 tags: [aibrain, patterns, shared]
 ---
 
-# shared/patterns — 범용 도리·방법론 (프로젝트 환류 SSOT)
+# guides/patterns — 범용 도리·방법론 (프로젝트 환류 SSOT)
 
 도메인에 안 묶이는 재사용 도리·방법론·플레이북을 둔다(프로젝트→aibrain 환류 결과물).
-등재 도리 = [CONTRIBUTION_LOOP](../instructions/CONTRIBUTION_LOOP.md). 원장 = [[ABSORPTION_LEDGER]] §1-c.
+등재 도리 = [CONTRIBUTION_LOOP](../operating/CONTRIBUTION_LOOP.md). 원장 = [[ABSORPTION_LEDGER]] §1-c.
 
 | 패턴 | origin | maturity | 한 줄 |
 |---|---|---|---|

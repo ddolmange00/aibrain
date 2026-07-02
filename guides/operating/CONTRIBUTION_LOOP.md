@@ -23,7 +23,7 @@ NO: 프로젝트 고유 비즈니스 로직·도메인 수식·특정 데이터 
 
 1. **일반화** — 프로젝트 특수성 제거: 하드코딩 경로·심볼·키·도메인 용어를 placeholder/일반어로. 원본은 프로젝트에 **남긴다**(SSOT 분리 — aibrain=일반형, 프로젝트=구체형).
 2. **배치**:
-   - 도메인 무관(범용 도리·방법론·hook·워크플로) → `library/shared/patterns/`(도리·방법론) 또는 `shared/{skills,instructions,mcp,cli}/`.
+   - 도메인 무관(범용 도리·방법론·hook·워크플로) → `guides/patterns/`(방법론·도리). aibrain 운영 규칙 → `guides/operating/`. 범용 스킬 → `library/shared/skills/`. 도구 → `_registry/installed.yaml`.
    - 도메인 특화하나 재사용(예: 트레이딩 공통 분석패턴) → `library/domains/<domain>/`.
    - frontmatter 필수: `type · status · updated · tags · origin: project:<name> · maturity`.
 3. **등재** — [[ABSORPTION_LEDGER]] §1-c 에 행 추가(origin=project:X, adopted_by=[원본프로젝트]).
@@ -37,10 +37,10 @@ NO: 프로젝트 고유 비즈니스 로직·도메인 수식·특정 데이터 
 
 - **강제 아님(게이트 아님).** 자산 완성 시 자문이 도리다. 안전 불변(각 프로젝트 코드가드 — 예: CRYPTO mainnet/kill_switch).
 - **일반화 안 된 채 올리지 말 것.** 프로젝트 경로/심볼이 박힌 자산은 타프로젝트서 안 돈다 = 죽은 자산.
-- **sprawl 억제.** 새 폴더 남발 금지 — `shared/patterns/` + 기존 카테고리 재사용. 탐색은 INDEX + _registry.
+- **sprawl 억제.** 새 폴더 남발 금지 — `guides/patterns/` + 기존 카테고리 재사용. 탐색은 INDEX + _registry.
 - maturity 정직하게: 한 프로젝트서만 검증 = B. 2+ 프로젝트 채택·검증 = A.
 
 ## 예 (CRYPTO 발 환류 후보)
 
-- `shared/patterns/repo-file-organization.md` — 레포 파일조직·문서 거버넌스(앱/도메인/스크립트 분리·frontmatter·sprawl hook). ✅ 첫 환류(2026-06-27).
+- `guides/patterns/repo-file-organization.md` — 레포 파일조직·문서 거버넌스(앱/도메인/스크립트 분리·frontmatter·sprawl hook). ✅ 첫 환류(2026-06-27).
 - (후보) deep-review 다관점 적대검증 하니스 · 안전 tripwire hook 패턴(pretooluse/posttooluse) · skeleton-first 슬라이스 워크플로.

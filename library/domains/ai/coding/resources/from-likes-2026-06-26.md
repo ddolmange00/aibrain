@@ -60,5 +60,5 @@
 ---
 
 ## 다음 액션 제안
-- aibrain 엔진과 직결: A의 superpowers·agent-skills·meta-skill, B의 CLAUDE.md·7파일·폴더구성·루프 패턴 → `shared/skills/`·`shared/instructions/`로 승격 검토.
+- aibrain 엔진과 직결: A의 superpowers·agent-skills·meta-skill, B의 CLAUDE.md·7파일·폴더구성·루프 패턴 → `shared/skills/`·`guides/operating/`로 승격 검토.
 - C(인용)는 보관용 — 자산 아님.

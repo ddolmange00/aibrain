@@ -24,7 +24,7 @@ tags: [aibrain, pattern, refactor, holistic, pitfall, cross-project]
 1. **분류/계층/네이밍을 바꾸면 → 그 순간 모든 형제 카테고리에 동일 적용.** 하나만 바꾸고 멈추지 말 것.
 2. 변경 전 **영향 범위 전수 스캔**(grep 참조맵) → 이동 → **참조·registry·상대경로·색인 전수 갱신** → 검증(유실 0·잔여참조 0).
 3. 완료 정의 = "전 카테고리 일관 + 참조 무결 + 빈 폴더 없음". 일부만 되면 미완료로 보고.
-4. 새 카테고리는 [CATEGORY_STANDARD](../instructions/CATEGORY_STANDARD.md) 양식으로만.
+4. 새 카테고리는 [CATEGORY_STANDARD](../operating/CATEGORY_STANDARD.md) 양식으로만.
 
 ## 왜 (Why)
 반쪽 상태는 "됐다"처럼 보이지만 축이 어긋나 다음 작업자(사람·에이전트)가 혼란·중복을 재생산한다. 구조는 부분최적이 전체를 망친다.

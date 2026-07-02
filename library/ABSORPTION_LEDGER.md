@@ -31,7 +31,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | @Bitcoin188/@AYi_AInotes | external | stocks | domains/invest/stocks/skills/daily_stock_analysis | B | (참고) 멀티마켓 자동분석 구조 | 2026-06-26 |
 | @tom_doerr (shashankvemuri/Finance) | external | stocks | domains/invest/stocks/resources/Finance | B | (참고) 150+ 퀀트 스크립트·지표·포트폴리오 | 2026-06-26 |
 | ai-models likes (무료 LLM) | external | ai-models | domains/ai/models/resources/awesome-freellm-apis | A | crypto `/indie-review` provider 후보 (Groq 등) | 2026-06-26 |
-| kunchenguid/no-mistakes | external | shared/cli | _registry installed: no-mistakes | A | (전역 도구) | 2026-06-26 |
+| kunchenguid/no-mistakes | external | tools | _registry installed: no-mistakes | A | (전역 도구) | 2026-06-26 |
 | stanford-oval/storm | external | research | _registry installed: knowledge-storm | B | (리서치 도구) | 2026-06-26 |
 | The-Swarm-Corporation/AutoHedge | external | stocks | _registry installed: autohedge(venv) | C | (참고만, 실거래 금지) | 2026-06-26 |
 | jackwener/opencli | external | ai-coding | _registry installed: opencli + Chrome ext | B | crypto 자료수집 long-tail twitter search | 2026-06-27 |
@@ -55,11 +55,11 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 
 ## 1-c. CONTRIBUTE — 프로젝트 → library → 타프로젝트 (origin=project:X) ★양방향 신규
 
-> 프로젝트에서 만든 자산이 cross-project 유용하면 **일반화**(프로젝트 특수성 제거)해서 여기 등재 → 타프로젝트가 `adopted_by` 에 추가하며 채택. 절차·도리 = [shared/instructions/CONTRIBUTION_LOOP.md](shared/instructions/CONTRIBUTION_LOOP.md).
+> 프로젝트에서 만든 자산이 cross-project 유용하면 **일반화**(프로젝트 특수성 제거)해서 여기 등재 → 타프로젝트가 `adopted_by` 에 추가하며 채택. 절차·도리 = [guides/operating/CONTRIBUTION_LOOP.md](guides/operating/CONTRIBUTION_LOOP.md).
 
 | 환류 자산 | origin | 위치 | maturity | adopted_by(채택 프로젝트) | 일자 |
 |---|---|---|---|---|---|
-| 레포 파일조직 거버넌스(앱/도메인/스크립트 분리·frontmatter·sprawl hook) | project:crypto | shared/patterns/repo-file-organization.md | A | crypto (원본) · stockbot(대기) | 2026-06-27 |
+| 레포 파일조직 거버넌스(앱/도메인/스크립트 분리·frontmatter·sprawl hook) | project:crypto | guides/patterns/repo-file-organization.md | A | crypto (원본) · stockbot(대기) | 2026-06-27 |
 | 모델-독립 로컬 검수 `/indie-review` (ollama deepseek-r1·외부0·유출0) | project:crypto | crypto scripts/llm/independent_review.py | B | crypto(원본) · **stockbot(흡수 2026-06-27, groq 제거·로컬전용 단순화·urllib)** | 2026-06-27 |
 | 검수 자급 교훈: 외부 무료 LLM=frontier 미달(GLM408·qwen약함·gptoss reasoning-dump)+Claude Code classifier가 repo 코드송출 hard-block(api.cloudflare.com 포함·승인무관)→**로컬 ollama만 유효**. deep-review 강화(loop-until-dry·멀티보트·NIT skip 토큰폭발 교정) | project:stockbot | stockbot .claude/workflows/deep-review.js·memory reference-codex-free-alternative-20260627 | A | stockbot(원본) · crypto(참고) | 2026-06-27 |
 | 안전 hook 물리집행(PreToolUse 실거래코드도입 DENY·PostToolUse py_compile 자동검증·fail-open·trade-inert) | project:crypto | crypto .claude/hooks/{pretooluse_safety_gate,posttooluse_pycheck}.py | A | crypto(원본) · **stockbot(흡수 2026-06-27·KIS 맞춤[ENABLE_TRADING 하드코딩+시크릿 리터럴 도입 DENY]·.claude 자기보호는 CI가 담당하는 stockbot 철학 반영)** | 2026-06-27 |
@@ -93,7 +93,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 
 **CONTRIBUTE (프로젝트→) ★신규:**
 5. **환류 판정**: 프로젝트에서 만든 것(스킬·hook·도리·방법론·패턴)이 cross-project 유용? → 자문(도리=CONTRIBUTION_LOOP).
-6. **일반화 + 등재**: 프로젝트 특수성 제거 → `shared/patterns/`(범용) 또는 `domains/<d>/`(도메인특화) 배치 → §1-c 행 추가(origin=project:X).
+6. **일반화 + 등재**: 프로젝트 특수성 제거 → `guides/patterns/`(범용) 또는 `domains/<d>/`(도메인특화) 배치 → §1-c 행 추가(origin=project:X).
 7. **채택**: 타프로젝트가 꺼내 쓰면 그 행 `adopted_by` 에 프로젝트명 추가(양방향 가시성).
 
 ## 4. 프로젝트가 "필요한 정보 싹 가져오기" (개인 RAG 쿼리 예)

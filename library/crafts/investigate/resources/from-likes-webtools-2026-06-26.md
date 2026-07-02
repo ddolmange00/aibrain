@@ -12,5 +12,5 @@
 - @gmpnavi — 웹페이지 캡처→md 변환(크롤링 차단 우회 팁). (스레드)
 
 ## 다음 액션
-- Firecrawl/yt-dlp는 이미 agent-reach 백엔드와 겹침 → `shared/cli/`에 설치가이드로 통합 검토.
+- Firecrawl/yt-dlp는 이미 agent-reach 백엔드와 겹침 → `_registry/installed.yaml`에 설치가이드로 통합 검토.
 - 50개 사이트·10선 스레드는 개별 도구로 펼쳐 재분류하면 가치↑.

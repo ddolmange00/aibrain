@@ -43,4 +43,4 @@ tags: [aibrain, taxonomy, category, standard, governance]
 
 ## 5. 구조 변경은 전 카테고리 일괄 (반쪽짜리 금지)
 분류·계층을 바꾸면 **모든 카테고리에 동시 적용**하고 참조를 전수 갱신한다. 한 개만 바꾸고 멈추면 축이 어긋난다.
-→ 상세 = [shared/patterns/holistic-refactor.md](../patterns/holistic-refactor.md).
+→ 상세 = [guides/patterns/holistic-refactor.md](../patterns/holistic-refactor.md).

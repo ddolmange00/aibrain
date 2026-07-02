@@ -24,9 +24,9 @@ tags: [aibrain, index, home, bidirectional]
 
 ## 📤 프로젝트 환류 자산 (CONTRIBUTE — Dataview 자동)
 ```dataview
-TABLE origin, maturity, status FROM "library/shared/patterns" OR "library/domains" WHERE origin AND contains(string(origin), "project") SORT maturity
+TABLE origin, maturity, status FROM "guides/patterns" OR "library/domains" WHERE origin AND contains(string(origin), "project") SORT maturity
 ```
-> 비면 아직 환류 자산 없음. 등재법 = [shared/instructions/CONTRIBUTION_LOOP.md](shared/instructions/CONTRIBUTION_LOOP.md).
+> 비면 아직 환류 자산 없음. 등재법 = [guides/operating/CONTRIBUTION_LOOP.md](guides/operating/CONTRIBUTION_LOOP.md).
 
 ## 📥 최근 추가된 자산 (Dataview 자동 — _vendor 제외)
 ```dataview
@@ -71,9 +71,9 @@ TABLE length(rows) AS 파일수 FROM "library/domains" GROUP BY file.folder SORT
 | [write](crafts/write/README.md) | 글쓰기 (blog/report) | 골격 |
 | [present](crafts/present/README.md) | 발표/덱 (PPT) | 골격 |
 
-## 범용 패턴(shared/patterns) — 프로젝트 환류 SSOT
+## 범용 패턴(guides/patterns) — 프로젝트 환류 SSOT
 
-[shared/patterns/](shared/patterns/) — 도메인 무관 재사용 도리·방법론(프로젝트가 환류). 예: repo-file-organization(레포 파일조직·문서 거버넌스, project:crypto). 등재 도리 = [CONTRIBUTION_LOOP](shared/instructions/CONTRIBUTION_LOOP.md).
+[guides/patterns/](guides/patterns/) — 도메인 무관 재사용 도리·방법론(프로젝트가 환류). 예: repo-file-organization(레포 파일조직·문서 거버넌스, project:crypto). 등재 도리 = [CONTRIBUTION_LOOP](guides/operating/CONTRIBUTION_LOOP.md).
 
 ## 원천(sources)
 
