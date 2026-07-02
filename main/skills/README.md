@@ -1,28 +1,27 @@
-# crafts — 작업형(산출물) 축
+# main/skills — 공용 스킬 (표면 색인)
 
-> **크래프트 = "기계".** 재사용되는 실행법(명령어·프롬프트·서브에이전트 작업방식·전용 팀)을 담는다. **주제 무관.**
-> 도메인(`../domains/` = "재료": 주제 지식·아이디어)과 **직교**한다. 작업 = **크래프트(기계) × 도메인(재료)**.
-> 예: `crypto × analyze`(코인 종목 스캔) · `stocks × analyze × write/blog`(주식분석 블로그) · `ai-models × present`(AI 트렌드 PPT).
+> 재사용 실행법. **핵심 작업방식은 여기 first-class로 보인다**(벤더 raw는 `_vendor/`에 격리, 인덱스 제외 — "있다≠보인다").
+> 작업 = 스킬(기계) × `../../domains`(재료). 도구=`../cli`, 에이전트=`../agents`.
 
-## 왜 도메인과 분리하나
-실행법을 도메인마다 복붙하면 파일이 비대해지고 중복이 쌓인다(점수화→등급화가 stocks·crypto에 각자 있었던 문제). 실행법은 **여기 한 번**, 도메인은 그 기계에 먹일 **재료(입력·판단기준)**만 얇게 유지.
-
-## 크래프트 목록 (동사형)
-| 크래프트 | 무엇 | 산출물 |
+## 🎯 핵심 작업 스킬 (작업 사이클)
+| 스킬 | 무엇 | 언제 |
 |---|---|---|
-| **[analyze](analyze/README.md)** | 스캔→점수화→등급화→등급별 접근 | 등급표·판단 |
-| **[write](write/README.md)** | 글쓰기 공통 위 포맷별(blog/report) | 블로그·보고서 |
-| **[present](present/README.md)** | 스토리라인→슬라이드→비주얼 | PPT/덱 |
+| **[brainstorming](brainstorming/SKILL.md)** | 발상: 겹치지 않는 렌즈로 발산 → 충돌·교배 → 2~3안+추천 → 등급화 → 스펙 | 비자명한 설계/기능 착수 전 |
+| **[investigate](investigate/SKILL.md)** (리서치) | 조사: 다출처 fan-out → 정독 → 적대 교차검증 → 인용 종합 | 리서치·자료조사·팩트체크·경쟁조사 |
+| **[analyze](analyze/README.md)** | 분석: 스캔→점수화→등급화→등급별 접근 | 종목/후보 점수화·판단 |
+| **[write](write/README.md)** | 글쓰기(blog/report) | 블로그·보고서 |
+| **[present](present/README.md)** | 발표/덱(PPT) | 슬라이드 |
+| **검수(review)** → `../agents/REVIEW.md` + [deep-review.js](../agents/deep-review.js) | 적대 검증 하니스(Attack→Refute→Completeness) | 의미있는 코드/설계 변경 후 |
 
-## 각 크래프트 구성 (도메인 팩과 대칭)
-- `README.md` — 정의·범위
-- `PIPELINE.md` — 이 작업형 고유 처리 흐름(있으면 SSOT)
-- `instructions/` — 지침(프롬프트·서브에이전트 작업방식)
-- `skills/ROUTING.md` — **이 작업형 실행 스킬의 단일 집**(작업형 스킬은 도메인이 아니라 여기로 수렴)
-- `playbooks/` — 상황별 레시피
-- `resources/` — 자료·템플릿
+## 🔧 커스텀 엔지니어링 스킬 (프로젝트서 도출)
+| 스킬 | 무엇 |
+|---|---|
+| **[root-cause-trace](root-cause-trace/SKILL.md)** | 증상 아닌 근본까지 추적하는 디버깅(데이터흐름 역추적+런타임 probe) |
+| **[safe-probe](safe-probe/SKILL.md)** | 라이브 상태 오염 없이 진단 probe 실행 |
 
-## 스킬 단일 집 원칙 (sprawl 억제)
-작업형(글쓰기·분석·발표) 스킬은 **main/skills/<c>/ROUTING.md 로 수렴**한다. 도메인 `skills/ROUTING.md`는
-그 주제 **고유 앱·스킬**(예: `invest/stocks`의 UZI-Skill)만 남기고, 작업형 스킬은 여기 참조.
-탐색은 여전히 `INDEX.md`(큐레이트)로. "있다 ≠ 보인다."
+## 🗄️ 벤더 스킬 (`_vendor/`, 인덱스 제외)
+superpowers · agent-skills · cc-thinking-skills(thinking-models) · mattpocock · sovereign · nvidia 등. 큐레이트 표면 = [INDEX.md](INDEX.md). raw는 직접 뒤지지 말 것.
+
+## 원칙
+- **작업방식은 표면에** — 자주 쓰는 스킬은 벤더에 묻지 말고 여기 first-class(brainstorm/research/review처럼).
+- 작업형 스킬은 여기로 수렴(도메인 `skills/`는 주제 고유 앱만). 도입은 8범주 Vetting(../agents/REVIEW §8).

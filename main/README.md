@@ -8,7 +8,7 @@
 |---|---|
 | [agents/](agents/README.md) | **통일 에이전트 표준** — DOCTRINE(규율)·ROLES(원형×방법론)·REVIEW(검수 하니스·독립성·도구검증) |
 | [instructions/](instructions/) | 메인 클로드 지침·방법론 — [engineering-principles](instructions/engineering-principles.md)(A~I)·[goal-contract](instructions/goal-contract.md)·[self-improve-loop](instructions/self-improve-loop.md)·holistic-refactor·repo-file-organization |
-| [skills/](skills/README.md) | 공용 스킬 — 커스텀([root-cause-trace](skills/root-cause-trace/SKILL.md)·[safe-probe](skills/safe-probe/SKILL.md)) + 크래프트(analyze·investigate·write·present) + 벤더(_vendor: superpowers·agent-skills·cc-thinking 등, 인덱스 제외) |
+| [skills/](skills/README.md) | 공용 스킬 — **핵심 작업(brainstorming·investigate/리서치·analyze·write·present + 검수=agents/REVIEW)** + 커스텀([root-cause-trace](skills/root-cause-trace/SKILL.md)·[safe-probe](skills/safe-probe/SKILL.md)) + 벤더(_vendor, 인덱스 제외) |
 | [cli/](cli/README.md) | CLI/MCP 커넥터(agent-reach·exa·mcporter·insane-search·opencli·yt-dlp) |
 | [plugins/](plugins/README.md) | 플러그인(Vetting 통과분) |
 | [installed.yaml](installed.yaml) | 설치·검증·승격 SSOT |
