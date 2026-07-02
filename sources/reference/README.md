@@ -4,7 +4,7 @@
 > 여기서 소화한 내용 중 재사용 가치가 있으면 해당 **도메인(재료)** 또는 **크래프트(기계)**로 승격.
 
 ## 구성
-- `resources/from-likes-2026-06-26.md` — 트위터 좋아요 `reference` key 분류 발췌
+- `from-likes.md` — 트위터 좋아요 `reference` key 분류 발췌 (배치 누적: 06-26·07-02)
 
 ## 분류기 키
 `../twitter/classified/*.index.json`의 `reference` key. (분류기 taxonomy는 불변 — 키는 유지, 위치만 sources로)

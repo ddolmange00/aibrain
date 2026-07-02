@@ -21,6 +21,9 @@
 5. **engine/ 불변** — 가드 변경은 증거+승인. 대량 변경 전 백업(git + tar).
 6. **환류 자산은 일반화 후에만**([guide/CONTRIBUTION_LOOP.md](guide/CONTRIBUTION_LOOP.md)) — 경로·심볼·`대표님` 등은 포터블 변수로.
 
+## 세션 시작 체크 (intake 루프 픽업)
+`sources/twitter/classified/PENDING_CURATION.md`가 존재하면 → INTAKE_STANDARD 3~5단계(큐레이션→분배→archive) 수행을 제안하고, 완료 후 마커를 삭제한다([guide/INTAKE_STANDARD.md](guide/INTAKE_STANDARD.md) §6).
+
 ## 행동 지침 (모든 작업)
 메인 지침 = **[main/instructions/MAIN.md](main/instructions/MAIN.md)**(15원칙+핵심5) · 작업 흐름 = **[PIPELINE.md](main/instructions/PIPELINE.md)**(5단계: 자료조사→설계→구현→검수→보완, 단계별 도구·flow) · 상세 = [engineering-principles](main/instructions/engineering-principles.md)(A~I) · 서브에이전트 = [main/agents/](main/agents/README.md)(규율·소환·검수) · 작업 산출물 = [guide/FLOW_STANDARD.md](guide/FLOW_STANDARD.md).
 전역 에이전트(모든 프로젝트 소환) = `~/.claude/agents/`(researcher·code-reviewer·test-auditor, aibrain SSOT 참조).

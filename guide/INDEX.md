@@ -79,15 +79,17 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 
 | 원천 | 수집 도구 | 최신 스냅샷 | 결과 |
 |---|---|---|---|
-| twitter @ddolmange00 likes | twitter-cli (agent-reach) | [raw/likes-2026-06-26.json](sources/twitter/raw/likes-2026-06-26.json) | [분류본](sources/twitter/classified/likes-2026-06-26.md) · [큐레이션](sources/twitter/classified/likes-2026-06-26.curated.md) |
+| twitter @ddolmange00 likes | twitter-cli (agent-reach) | raw = `sources/archive/twitter-raw-likes.tar.gz`(분류 완료 후 압축 보관) | [분류본](sources/twitter/classified/likes-2026-07-02.md) · [큐레이션](sources/twitter/classified/likes-2026-06-26.curated.md) · 도메인별 `material/from-likes.md`(배치 누적) |
 | twitter bookmarks | — | (0건, 미사용) | — |
+
+> **수명주기**: 수집 raw → 분류·분배 완료 → `sources/archive/`로 압축(위 표의 raw). vendored repo 원본 4종(daily_stock_analysis·Finance·UZI-Skill·awesome-freellm-apis)도 동일 — live 표면엔 `material/<이름>.md` 요약 카드만, 원본은 archive tar.gz. 규약 = [INTAKE_STANDARD §5](INTAKE_STANDARD.md).
 
 ## A등급 설치·검증·승격 (2026-06-26)
 
 전체 기록: [main/installed.yaml](main/installed.yaml)
 
 - **실설치·검증(5)**: no-mistakes, container(apple), knowledge-storm, autohedge(venv), yt-dlp
-- **아카이브 승격(13)**: 스킬 8팩 → [main/skills](main/skills/INDEX.md)(raw=`_vendor/`, 큐레이트 인덱스만 노출), UZI-Skill·daily_stock_analysis·(5min-btc-polymarket 검증만) → stocks/skills, Finance·awesome-freellm-apis → resources
+- **아카이브 승격(13)**: 스킬 8팩 → [main/skills](main/skills/INDEX.md)(raw=`_vendor/`, 큐레이트 인덱스만 노출), UZI-Skill·daily_stock_analysis·Finance → stocks material 카드(원본 `sources/archive/*.tar.gz`), awesome-freellm-apis → ai/models material 카드(본문 인라인), 5min-btc-polymarket → stocks material(소형, live 유지)
 - **등록만(8, 환경 제약)**: vllm(GPU), Horizon·hindsight(docker), firecrawl·lightweight-charts(프로젝트별 npm), loop-engineering, devspace(⚠️ToS), Recordly(앱)
 - **제외(1)**: free-claude-code (약관 위반)
 

@@ -1,0 +1,34 @@
+{
+  "ai-models": [
+    {
+      "idx": 1,
+      "id": "2072432872120615191",
+      "author": "nateherk",
+      "url": "",
+      "text": "Fable 5 is strong, but it's double the price of Opus, and it's only free on your Claude plan through July 7th. So I dug into how to actually correctly when we all have to switch to usage credits. Wort…"
+    },
+    {
+      "idx": 3,
+      "id": "2072338195233255754",
+      "author": "EXM7777",
+      "url": "",
+      "text": "Fable 5 is officially back... and it's going to disappoint a LOT of people everyone's been waiting two weeks for the \"best model\" to come home but we are getting SCAMMED: - they bolted on a new safety…"
+    }
+  ],
+  "ai-coding": [
+    {
+      "idx": 0,
+      "id": "2072425037165150351",
+      "author": "0xwhrrari",
+      "url": "",
+      "text": "Anthropic Engineer: \"Fable 5 is back, and most people will use it wrong\" \"You can set up Sonnet 5 and Fable 5 properly in one afternoon and stop overpaying every single day\" In 29 minutes, he breaks d…"
+    },
+    {
+      "idx": 2,
+      "id": "2072415570624983471",
+      "author": "kirillk_web3",
+      "url": "",
+      "text": "ANTHROPIC JUST DROPPED THE OFFICIAL GUIDE TO PROMPTING FABLE 5. This is the most important prompting framework I've seen. Bookmark this before you forget. Most people treat Fable 5 like a chatbot. Tha…"
+    }
+  ]
+}

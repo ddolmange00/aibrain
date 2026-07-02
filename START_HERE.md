@@ -23,7 +23,7 @@ tags: [aibrain, start-here, navigation, entry-point]
 | **[guide/](guide/README.md)** | 📖 **[1] aibrain 활용 가이드** — [INDEX](guide/INDEX.md)(허브)·[LEDGER](guide/LEDGER.md)(원장)·[CATEGORY_STANDARD](guide/CATEGORY_STANDARD.md)(카테고리 생성)·CONTRIBUTION_LOOP·templates | **항상 먼저 / 새 카테고리 전 필독** |
 | **main/** | 🧰 **[2] 통합 메인 클로드 키트** (전 프로젝트 공용·계속 업그레이드) — instructions·**agents**·skills·plugins·cli | 작업 방식·에이전트·스킬·도구 |
 | **domains/** | 🧠 **[3] 카테고리별 지식(재료)** — invest{stocks,crypto}·ai{coding,models}. 각 4칸(material·ideas·projects·README) | 그 주제 작업 시 |
-| **sources/** | 📥 흡수 원천 — twitter 좋아요 분류 + reference + taxonomy(분류기) | 1차 자료 수집 |
+| **sources/** | 📥 흡수 원천 — twitter 좋아요 분류 + reference + taxonomy(분류기) + **archive/**(분류 완료 raw 압축 보관, live엔 요약 카드만 — INTAKE_STANDARD §5) | 1차 자료 수집 |
 | **engine/** | ⚙️ 자율 루프 코어·가드(POLICY·APPROVAL·EVOLUTION) — **불변** | 도리/가드 |
 | **tools/** · **메모/** | 검증 스크립트 · 설계 노트 | 무결성·배경 |
 

@@ -90,11 +90,11 @@ promoted:   # 아카이브에 자산으로 배치(스킬/레퍼런스)
   - {name: yao-meta-skill, path: main/skills/_vendor/yao-meta-skill, skills: 11}
   - {name: sovereign-skills, path: main/skills/_vendor/sovereign-skills, skills: 12}
   - {name: most-capable-agent-system-prompt, path: main/skills/_vendor/most-capable-agent-system-prompt, skills: 0}
-  - {name: UZI-Skill, path: domains/invest/stocks/skills/UZI-Skill}
+  - {name: UZI-Skill, path: "카드 domains/invest/stocks/material/UZI-Skill.md · 원본 sources/archive/UZI-Skill.tar.gz"}
   - {name: daily_stock_analysis, path: domains/invest/stocks/skills/daily_stock_analysis, note: "SKILL.md 스킬. 풀 앱 실행은 docker 필요"}
   - {name: 5min-btc-polymarket, path: domains/invest/stocks/skills/5min-btc-polymarket, risk: "실거래 봇 — 검증만, 실행/키연결 금지"}
-  - {name: Finance, path: domains/invest/stocks/resources/Finance, note: "150+ 퀀트 스크립트"}
-  - {name: awesome-freellm-apis, path: domains/ai/models/resources/awesome-freellm-apis, note: "무료 LLM API 목록"}
+  - {name: Finance, path: "카드 domains/invest/stocks/material/Finance.md · 원본 sources/archive/Finance.tar.gz", note: "150+ 퀀트 스크립트"}
+  - {name: awesome-freellm-apis, path: "domains/ai/models/material/awesome-freellm-apis.md · 원본 sources/archive/awesome-freellm-apis.tar.gz", note: "무료 LLM API 목록"}
 
 registered:  # 검증됨, 환경상 로컬 풀설치 불가 → 설치/배포법만
   - name: vllm
@@ -139,4 +139,4 @@ excluded:
   - name: free-claude-code
     repo: Alishahryar1/free-claude-code
     reason: "Claude/Codex 유료 접근 무료 우회 — 약관 위반 소지. 설치 거부."
-    alternative: "합법 무료 티어는 ai-models/resources/awesome-freellm-apis 참조"
+    alternative: "합법 무료 티어는 ai/models/material/awesome-freellm-apis.md 참조"

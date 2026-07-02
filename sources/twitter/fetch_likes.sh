@@ -8,6 +8,8 @@ HANDLE="${1:-ddolmange00}"
 MAX="${2:-100}"
 DATE="$(date +%F)"
 OUT="$HERE/raw/likes-$DATE.json"
+# 같은 날 재실행 시 덮어쓰기 방지 (intake_loop.sh와 동일 가드)
+[ -e "$OUT" ] && OUT="$HERE/raw/likes-$DATE-$(date +%H%M).json"
 
 twitter status >/dev/null || { echo "Twitter 미인증. agent-reach doctor 확인"; exit 1; }
 twitter likes "$HANDLE" -n "$MAX" --json -o "$OUT"

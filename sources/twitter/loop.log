@@ -1,0 +1,8 @@
+[2026-07-02 23:25:22] 루프 시작 (handle=ddolmange00 max=50)
+[2026-07-02 23:25:29] 수집 완료: 신규 4 건 (중복 제외)
+[2026-07-02 23:25:29] 1차 분류 완료: classified/likes-2026-07-02.{md,index.json}
+[2026-07-02 23:25:29] 마커 생성: /Users/ljm/aibrain/sources/twitter/classified/PENDING_CURATION.md — 세션 픽업 대기
+[2026-07-02 23:26:50] 루프 시작 (handle=ddolmange00 max=30)
+[2026-07-02 23:26:55] 수집 완료: 신규 0 건 (중복 제외)
+[2026-07-02 23:26:55] 신규 0 → raw 제거, 종료
+[2026-07-02 23:28:38] 세션 픽업: likes-2026-07-02b 4건 분배(ai-models 2·ai-coding 2)·archive 편입·마커 삭제

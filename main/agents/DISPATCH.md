@@ -49,6 +49,8 @@ Claude Code 서브에이전트 = 마크다운(frontmatter: name·description·to
 | **프로젝트** | `<project>/.claude/agents/<name>.md` | 그 프로젝트만 | 도메인 특화(safety-verifier·quant-verifier 등) |
 > 이름 충돌 시 **프로젝트가 전역을 오버라이드.** aibrain `main/agents/`= **SSOT**(규율·원형·로스터). 전역/프로젝트 에이전트는 이 SSOT를 본문에서 참조하는 얇은 래퍼(내용 중복 0).
 
+- **검수자 모델 하한(상향 수렴 장치)**: 검수류(code-reviewer·test-auditor·verifier)는 frontmatter `model: opus` **하한 고정** — 세션이 하위 모델이어도 검수 품질이 세션 모델을 따라 내려가지 않는다. 세션 모델이 하한보다 높으면(예: Fable) lead가 Agent 호출 시 `model` 파라미터로 상향(호출값 > frontmatter). **검수자 모델 < 세션 모델 금지.** 조사류(researcher 등 넓이 작업)는 `inherit` 유지.
+
 - **임시 spawn**(대부분): `Agent(subagent_type=general-purpose 또는 Explore)` + 프롬프트 임베드 — `이 작업: main/agents/DOCTRINE.md 규율 + ROLES.md §<역할>을 따른다(먼저 읽어라).` + **사실만 전달**(결론 주입 금지).
 - **코드화 에이전트**(반복 패턴 관측 시만·과설계 회피): 범용이면 **전역**(`~/.claude/agents/`), 도메인 특화면 **프로젝트**(`.claude/agents/`). frontmatter `tools`로 read-only 구조강제.
 - **결과는 후보**(#19·#24): lead가 실코드 대조 후 채택. 서브는 설계변경 제안 가능, 결정 불가.

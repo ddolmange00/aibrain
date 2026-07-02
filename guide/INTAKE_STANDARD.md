@@ -16,7 +16,8 @@ tags: [aibrain, intake, sources, classify, distribute, pipeline]
 | **1. 수집** fetch | `sources/twitter/fetch_likes.sh ddolmange00 <N>` (twitter CLI 인증 필요) | `sources/twitter/raw/likes-<date>.json` |
 | **2. 1차 분류** classify | `classify.py raw/... --out classified/likes-<date>` (taxonomy 키워드 점수) | `classified/likes-<date>.{md,index.json}` |
 | **3. 2차 큐레이션** curate | manual_map 작성(AI 1패스 또는 대표님 검수) → `classify.py ... --map manual_map-<date>.json` | 정확도↑ index |
-| **4. 분배** distribute | classifier_key → 새 3버킷 위치로 라우팅, 각 카테고리 `material/from-likes-<date>.md` 생성 | 도메인 material 갱신 |
+| **4. 분배** distribute | classifier_key → 3버킷 위치로 라우팅, 각 카테고리 `material/from-likes.md`에 **배치 섹션(`## 배치 <date>`, 최신이 위) 추가** — 날짜별 새 파일 생성 금지 | 도메인 material 갱신 |
+| **5. 압축 보관** archive | 분배 완료된 raw JSON → `sources/archive/twitter-raw-likes.tar.gz`에 추가(`tar` 갱신) 후 `raw/`에서 제거. LEDGER status=absorbed 확인 | live 표면 = 큐레이트 산출물만 |
 
 ## 왜 2단계(1차+2차)인가
 1차 키워드는 빠르지만 **오분류**(예: "Claude=coding" 트윗이 stocks로). manual_map(idx→key)이 **정확도의 핵심** — 사람 검수 우선(`classify.py`가 manual 있으면 최우선 적용, 없으면 키워드). AI 큐레이션 1패스로 대량 교정 후 대표님 최종 확인.
@@ -27,7 +28,7 @@ tags: [aibrain, intake, sources, classify, distribute, pipeline]
 | stocks · crypto | `domains/invest/{stocks,crypto}/material/` |
 | ai-coding · ai-models · **ai-agents** | `domains/ai/{coding,models,agents}/material/` |
 | research · webtools | `main/skills/investigate/resources/` (조사=크래프트) |
-| reference | `sources/reference/resources/` |
+| reference | `sources/reference/` |
 | misc | 미분배(classified 잔류, 재검토) |
 
 ## 카테고리 거버넌스 (신설 = 검수 필수)
@@ -41,5 +42,16 @@ sources/twitter/fetch_likes.sh ddolmange00 200
 python3 sources/twitter/classify.py sources/twitter/raw/likes-<date>.json \
   --map sources/twitter/classified/manual_map-<date>.json \
   --out sources/twitter/classified/likes-<date>
-# 분배: classifier_key → material (수동/스크립트)
+# 분배: classifier_key → material/from-likes.md 배치 섹션 추가 (수동/스크립트)
+# 완료 후: raw JSON을 sources/archive/twitter-raw-likes.tar.gz 에 편입, raw/ 정리 (§5)
 ```
+
+## §6 자동 루프 (2026-07-02 신설 — Loop Engineering 파일럿)
+- **주간 cron**(월 09:00): `sources/twitter/intake_loop.sh` — 수집→**기존 전 배치 dedup(신규만)**→1차 분류→`classified/PENDING_CURATION.md` 마커. 신규 0이면 조용히 종료. 로그 = `sources/twitter/loop.log`.
+- **세션 픽업**: aibrain 세션 시작 시 `PENDING_CURATION.md`가 있으면 3~5단계(큐레이션→분배→archive)를 제안·수행 후 마커 삭제. AI 큐레이션은 무인 실행하지 않는다(권한·품질 — 세션 내에서만).
+- 배치명은 유니크 보장(`likes-<date>[-HHMM]`) — 같은 날 재실행이 기존 분류본을 덮어쓰지 않는다.
+
+## 수명주기 (완료물 정리 규약 — 2026-07-02 신설)
+- **원천 raw**(트위터 JSON, vendored repo clone 등)는 분류·흡수 **완료 후 live 표면에 두지 않는다** → `sources/archive/<이름>.tar.gz` 압축 + live에는 **요약 카드**(`material/<이름>.md`: 무엇/왜 흡수/핵심 참고 지점/archive 경로/풀기 명령)만.
+- **상태 SSOT = LEDGER**(absorbed/pending/context/rejected × maturity A~D). 카드 frontmatter `status: archived`는 "원본이 압축 보관됨" 표시.
+- **중복 배치 파일 금지** — 같은 산출 유형은 파일 하나에 배치 섹션으로 누적(예: `from-likes.md`).

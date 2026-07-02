@@ -14,7 +14,7 @@
 | sovereign-skills | 12 | AlexZio00/sovereign-skills | goal-lock 등 라이프사이클 스킬 |
 | most-capable-agent-system-prompt | 0 | fainir/... | 스킬 아님 — 시스템 프롬프트 1개 + 아키텍처 SVG |
 
-(주식 전용 UZI-Skill은 `domains/invest/stocks/skills/UZI-Skill`로 별도 배치)
+(주식 전용 UZI-Skill은 카드 `domains/invest/stocks/material/UZI-Skill.md`·원본 `sources/archive/UZI-Skill.tar.gz`)
 
 ## 사용법
 - 프로젝트에서 필요한 스킬만 골라 `<project>/.claude/skills/`로 복사하거나 심볼릭. 전역 설치 비권장(컨텍스트 절약 — 좋아요 #19 원칙).

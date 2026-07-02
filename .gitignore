@@ -20,10 +20,7 @@ agent_workspace/
 main/skills/_vendor/*
 !main/skills/_vendor/README.md
 
-# ── Large vendored skill apps (isolation tier — README/_VENDORED.md만 추적) ──
-# daily_stock_analysis: 풀스택 앱 vendored(843파일·79M, docs 64M). 재생성=출처 + tar.
-domains/invest/stocks/material/daily_stock_analysis/*
-!domains/invest/stocks/material/daily_stock_analysis/_VENDORED.md
+# (2026-07-02 정리) vendored 앱 원본은 sources/archive/*.tar.gz 로 압축 보관 — 아래 항목으로 통합.
 
-# ── Large reproducible binaries ──
-domains/invest/stocks/material/Finance/chromedriver
+# 완료 원천 압축본(원본은 git 히스토리에 보존 — 이중 저장 방지)
+sources/archive/*.tar.gz
