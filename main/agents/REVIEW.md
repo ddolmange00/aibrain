@@ -7,8 +7,10 @@ tags: [aibrain, agents, review, verification, deep-review, vetting]
 
 # 검수 표준 (REVIEW — 적대 검증 하니스 + 독립성 + 도구 검증)
 
-> 두 프로젝트가 독립적으로 도달한 검수 체계를 융합. **의미 있는 코드/설계 변경 = 적대 검증 필수.** 참조 구현:
-> `<project>/.claude/workflows/deep-review.js`(양쪽 존재). aibrain에는 **표준·패턴**을 두고, 일반화된 하니스 포팅은 후속.
+> 두 프로젝트가 독립적으로 도달한 검수 체계를 융합. **의미 있는 코드/설계 변경 = 적대 검증 필수.**
+> **이식형 하니스 = [`deep-review.js`](deep-review.js)**(양쪽 deep-review.js 융합·일반화). Workflow로 실행:
+> `Workflow({scriptPath:"main/agents/deep-review.js", args:{files, context, design_refs, focus, domain_lenses, high_risk}})`.
+> `focus`: general / critical-path / data-flow / custom. **도메인 렌즈는 `args.domain_lenses`로 주입**(프로젝트가 자기 red-team 렌즈 공급 — 예: mainnet-leak, stop-loss, lookahead-learning). generic 렌즈(correctness·contract_lie·concurrency·data_integrity·resource_state·error_handling·coverage_critic·boundary·inert_claim)는 내장.
 
 ## 1. 독립성 2축 (핵심 이론)
 적대 검증의 가치 = **독립성**(내 맹점 잡기). 두 축을 혼동하지 말 것:
