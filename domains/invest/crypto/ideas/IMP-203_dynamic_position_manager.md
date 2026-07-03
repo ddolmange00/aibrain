@@ -1,7 +1,7 @@
 # IMP-203 — DynamicPositionManager (핵심)
 
 > Phase 7-4 (Phase 4, 3주). ⭐ 진입보다 100배 중요한 포지션 관리.
-> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../IMP-200_AI_NATIVE_CORE.md)
+> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../projects/IMP-200_AI_NATIVE_CORE.md)
 
 ## 책임
 

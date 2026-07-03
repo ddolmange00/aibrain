@@ -17,4 +17,4 @@ tags: [aibrain, domain, ai]
 - `models/` — AI 모델·API (무료 LLM·로컬 vLLM/Ollama·제공처) — [README](models/README.md)
 
 ## 분류기 키
-`../../sources/twitter/classified/*.index.json`의 `ai-coding`·`ai-models` key. (taxonomy 불변 — 키 유지, 폴더만 중첩)
+원천 분류 파이프(`sources/`)는 2026-07-03 제거 — 재구축 대기. (classifier_key: ai-coding·ai-models·ai-agents 유지)

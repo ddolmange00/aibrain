@@ -4,7 +4,7 @@
 
 ## 코어 (조사·종합)
 - 빌트인: `deep-research`(다출처 fan-out → 적대 교차검증 → 인용 리포트) — 체인 끝단
-- [`nvidia-skills`](../_vendor/nvidia-skills/): aiq-research, data-designer
+- `nvidia-skills`(aiq-research·data-designer): 미설치 — 필요 시 재도입.
 
 ## 지식관리·집필 연계
 - [`mattpocock-skills`](../_vendor/mattpocock-skills/): obsidian-vault, ubiquitous-language

@@ -1,6 +1,6 @@
 ---
 type: curated-likes
-status: absorbed (분류·큐레이션 완료 — raw는 sources/archive/twitter-raw-likes.tar.gz)
+status: raw 착지·큐레이션 대기 (raw archive 2026-07-03 제거)
 updated: 2026-07-02
 ---
 
@@ -18,7 +18,7 @@ updated: 2026-07-02
 
 # from-likes 2026-07-02 — ai-coding (54건)
 
-> 트위터 좋아요 분류(2차 큐레이션 완료·AI 1패스). 승격 가치 있는 것만 ideas/로.
+> ⚠️ 1차 분류 배치 — raw 착지(원문 나열), A~B 큐레이션 대기(아직 백과사전 항목 아님). 승격되면 [../README.md](../README.md) ⭐핵심으로, 나머지는 raw archive에 무손실 보존.
 
 - @exploraX_: video editors are cooked! there's a trending github tool that lets AI agents edit videos like a professional editor. completely FREE. runs locally. requires no 
 - @dani_avila7: Claude Code v2.1.198 ships a new built-in skill: /dataviz It loads chart and dashboard design guidance directly into context: chart type selection, layout rules
@@ -127,7 +127,7 @@ updated: 2026-07-02
 - @fujibee — Grok Build: X Search 직결 수집(agmsg). (스레드)
 - @sdrzn — 20줄 마크다운이 45k★(프롬프트의 알파). (스레드)
 
-> (C급 인용·티저는 A~B급만 보존 정책(guide/GUIDE.md §4, 2026-07-02)에 따라 제거 — 원문은 sources/archive raw에 보존)
+> (C급 인용·티저는 A~B급만 보존 정책(guide/GUIDE.md §4, 2026-07-02)에 따라 제거)
 
 ---
 

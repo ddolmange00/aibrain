@@ -21,4 +21,4 @@ description: 다출처 조사·자료수집·검증. 웹/소셜/논문/코드를
 채널별 병렬 조사원(web/source/social-analyst) + fact-critic → lead 통합. 팀 산출 내부용, 최종물만 노출. 원형·규율 = main/agents.
 
 ## 원천 축적
-조사 결과 재사용 가치 있으면 해당 `../../../domains/<주제>/material`(1차자료) 또는 `ideas`(적용)로 승격. 트위터 좋아요 분류 = `../../../sources/twitter`.
+조사 결과 재사용 가치 있으면 해당 `../../../domains/<주제>/material`(1차자료) 또는 `ideas`(적용)로 승격. (트위터 좋아요 분류 원천 파이프 `sources/`는 2026-07-03 제거 — 재구축 대기.)

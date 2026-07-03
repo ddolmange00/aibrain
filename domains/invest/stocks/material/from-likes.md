@@ -1,6 +1,6 @@
 ---
 type: curated-likes
-status: absorbed (분류·큐레이션 완료 — raw는 sources/archive/twitter-raw-likes.tar.gz)
+status: raw 착지·큐레이션 대기 (raw archive 2026-07-03 제거)
 updated: 2026-07-02
 ---
 
@@ -10,7 +10,7 @@ updated: 2026-07-02
 
 # from-likes 2026-07-02 — stocks (41건)
 
-> 트위터 좋아요 분류(2차 큐레이션 완료·AI 1패스). 승격 가치 있는 것만 ideas/로.
+> ⚠️ 1차 분류 배치 — raw 착지(원문 나열), A~B 큐레이션 대기(아직 백과사전 항목 아님). 승격되면 [../README.md](../README.md) ⭐핵심으로, 나머지는 raw archive에 무손실 보존.
 
 - @SwimBigBeluga: BEST 𝗙𝗥𝗘𝗘 Support &amp; Resistance Zones indicator A market-structure indicator which helps traders find key support and resistance levels Get it for Free here  — https://www.tradingview.com/script/AFbHxgBM-High-Volume-Pivot-Support-Resistance-Zones-BigBeluga/
 - @GitTrend0x: 中国量化交易开源之光： vnpy（VeighNa）42k+ stars 在国内量化交易圈，有一个项目被无数交易员和机构反复提起，它就是 https://t.co/rTHJNEiLed（VeighNa）。 这个由交易员为交易员打造的开源框架，已经走过了10年。从最早的事件驱动核心，到如今的完整生态，再到最新v4.0版本加 — http://vn.py

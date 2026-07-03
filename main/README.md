@@ -10,9 +10,8 @@
 | [instructions/PRINCIPLES.md](instructions/PRINCIPLES.md) | **lead 행동 원칙** — 핵심5·15원칙·엔지니어링 A~I·목표계약·자가발전(구 MAIN·engineering-principles·goal-contract·self-improve-loop·holistic-refactor 통합) |
 | [instructions/PIPELINE.md](instructions/PIPELINE.md) | 5단계 작업 파이프라인(자료조사→설계→구현→검수→보완, 단계별 도구·flow) |
 | [instructions/repo-file-organization.md](instructions/repo-file-organization.md) | 환류 패턴(origin=project:crypto, maturity A) — 레포 파일조직·문서 거버넌스 |
-| [skills/](skills/README.md) | 공용 스킬 — **핵심 작업(brainstorming·investigate/리서치·analyze·write·present + 검수=agents/AGENTS.md §4)** + 커스텀([root-cause-trace](skills/root-cause-trace/SKILL.md)·[safe-probe](skills/safe-probe/SKILL.md)) + 벤더(_vendor, 인덱스 제외) |
-| [cli/](cli/README.md) | CLI/MCP 커넥터(agent-reach·exa·mcporter·insane-search·opencli·yt-dlp) |
-| [plugins/](plugins/README.md) | 플러그인(Vetting 통과분) |
+| [skills/](skills/README.md) | **핵심 명령어·스킬 데크** — 6무브(research·brainstorm·coding·검수·goal·loop) + 2군(analyze·write·present) + 커스텀([root-cause-trace](skills/root-cause-trace/SKILL.md)·[safe-probe](skills/safe-probe/SKILL.md)) + 참고창고(_vendor, 인덱스 제외) |
+| [cli/](cli/README.md) | 환경세팅 — CLI/MCP 커넥터(agent-reach·exa·mcporter·insane-search·opencli·yt-dlp). 플러그인은 채택분 0(빈 카탈로그 금지로 폴더 미유지) — 도입 시 여기 등재 |
 | [installed.yaml](installed.yaml) | 설치·검증·승격 SSOT |
 
 ## 원칙

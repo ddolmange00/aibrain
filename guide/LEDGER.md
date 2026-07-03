@@ -29,10 +29,10 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | mattpocock/skills | external | ai-coding | main/skills/_vendor/mattpocock-skills | B | (대기) 도메인모델·스펙·프로토타입 | 2026-06-26 |
 | AlexZio00/sovereign-skills | external | ai-coding | main/skills/_vendor/sovereign-skills | B | goal-lock·scope·pre-push (대부분 기보유) | 2026-06-26 |
 | yaojingang/yao-meta-skill | external | ai-coding | main/skills/_vendor/yao-meta-skill | C | (대기) 스킬 작성 메타 | 2026-06-26 |
-| @XAMTO_AI (UZI-Skill) | external | stocks | 카드 domains/invest/stocks/material/UZI-Skill.md · 원본 sources/archive/UZI-Skill.tar.gz | B | (참고) 66인 평가단·22차원 설계패턴 | 2026-06-26 |
-| @Bitcoin188/@AYi_AInotes | external | stocks | 카드 domains/invest/stocks/material/daily_stock_analysis.md · 원본 sources/archive/daily_stock_analysis.tar.gz | B | (참고) 멀티마켓 자동분석 구조 | 2026-06-26 |
-| @tom_doerr (shashankvemuri/Finance) | external | stocks | 카드 domains/invest/stocks/material/Finance.md · 원본 sources/archive/Finance.tar.gz | B | (참고) 150+ 퀀트 스크립트·지표·포트폴리오 | 2026-06-26 |
-| ai-models likes (무료 LLM) | external | ai-models | domains/ai/models/material/awesome-freellm-apis.md (README.ko 본문 인라인) · 원본 sources/archive/awesome-freellm-apis.tar.gz | A | crypto `/indie-review` provider 후보 (Groq 등) | 2026-06-26 |
+| @XAMTO_AI (UZI-Skill) | external | stocks | 카드 domains/invest/stocks/material/UZI-Skill.md · 원본 archive(2026-07-03 제거) | B | (참고) 66인 평가단·22차원 설계패턴 | 2026-06-26 |
+| @Bitcoin188/@AYi_AInotes | external | stocks | 카드 domains/invest/stocks/material/daily_stock_analysis.md · 원본 archive(2026-07-03 제거) | B | (참고) 멀티마켓 자동분석 구조 | 2026-06-26 |
+| @tom_doerr (shashankvemuri/Finance) | external | stocks | 카드 domains/invest/stocks/material/Finance.md · 원본 archive(2026-07-03 제거) | B | (참고) 150+ 퀀트 스크립트·지표·포트폴리오 | 2026-06-26 |
+| ai-models likes (무료 LLM) | external | ai-models | domains/ai/models/material/awesome-freellm-apis.md (README.ko 본문 인라인) · 원본 archive(2026-07-03 제거) | A | crypto `/indie-review` provider 후보 (Groq 등) | 2026-06-26 |
 | kunchenguid/no-mistakes | external | tools | main/installed.yaml: no-mistakes | A | (전역 도구) | 2026-06-26 |
 | stanford-oval/storm | external | research | main/installed.yaml: knowledge-storm | B | (리서치 도구) | 2026-06-26 |
 | The-Swarm-Corporation/AutoHedge | external | stocks | main/installed.yaml: autohedge(venv) | C | (참고만, 실거래 금지) | 2026-06-26 |
@@ -59,7 +59,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 
 ## 1-c. CONTRIBUTE — 프로젝트 → library → 타프로젝트 (origin=project:X) ★양방향 신규
 
-> 프로젝트에서 만든 자산이 cross-project 유용하면 **일반화**(프로젝트 특수성 제거)해서 여기 등재 → 타프로젝트가 `adopted_by` 에 추가하며 채택. 절차·도리 = [guide/GUIDE.md](guide/GUIDE.md) §2.
+> 프로젝트에서 만든 자산이 cross-project 유용하면 **일반화**(프로젝트 특수성 제거)해서 여기 등재 → 타프로젝트가 `adopted_by` 에 추가하며 채택. 절차·도리 = [GUIDE.md](GUIDE.md) §2.
 
 | 환류 자산 | origin | 위치 | maturity | adopted_by(채택 프로젝트) | 일자 |
 |---|---|---|---|---|---|
@@ -75,9 +75,9 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 ## 2. 미흡수 (pending) — 좋아요 100건 중 처리 대기
 
 > 06-26 분류(manual_map): ai-coding 46 · stocks 28 · ai-models 13 · research 5 · webtools 5 · reference 1 · misc 2.
-> **큐레이션 상태: 06-26·07-02 두 배치 모두 전 카테고리 분류·분배 완료**(구 CURATION_PROGRESS 흡수, 2026-07-02). 결과 = 각 도메인 `material/from-likes.md`(배치 누적). raw = `sources/archive/twitter-raw-likes.tar.gz`.
+> **큐레이션 상태: 06-26·07-02 두 배치 모두 전 카테고리 분류·분배 완료**(구 CURATION_PROGRESS 흡수, 2026-07-02). 결과 = 각 도메인 `material/from-likes.md`(배치 누적). raw archive는 2026-07-03 제거.
 > 위 §1로 흡수된 핵심 외 **나머지는 pending** — 새 프로젝트/작업에서 필요해질 때 꺼내 흡수→§1로 이동.
-> 세부 핸들·한줄설명 = `sources/twitter/classified/likes-2026-06-26.curated.md`.
+> 세부 핸들·한줄설명 원천(`sources/twitter/classified/`)은 2026-07-03 제거.
 
 | 도메인 | 좋아요 수 | 흡수됨(대략) | pending | 비고 |
 |---|---:|---:|---:|---|
@@ -93,7 +93,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 ## 3. 운영 루프 (양방향)
 
 **INGEST (외부→):**
-1. **신규 좋아요 수집**: `sources/twitter/fetch_likes.sh ddolmange00 200` → `classify.py`.
+1. **신규 좋아요 수집**: 원천 수집 파이프(`sources/twitter/`)는 2026-07-03 제거 — 재구축 대기.
 2. **흡수 판정**: 자료가 아카이브 자산으로 들어가거나 프로젝트에 차용되면 → §1에 행 추가(origin=external, status=absorbed).
 3. **태그(=unlike 대체)**: 흡수된 좋아요는 unlike 안 하고 `absorbed` 기록으로 대체(계정 안전).
 4. **pending 소진**: 새 작업이 특정 도메인을 건드릴 때 §2 해당 도메인 pending 을 꺼내 흡수.

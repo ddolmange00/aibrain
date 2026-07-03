@@ -1,7 +1,7 @@
 # IMP-202 — WeightedSignalAggregator
 
 > Phase 7-3 (Phase 3). 봇 전술 레이어 — AND-gate 폐기.
-> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../IMP-200_AI_NATIVE_CORE.md)
+> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../projects/IMP-200_AI_NATIVE_CORE.md)
 
 ## 책임
 

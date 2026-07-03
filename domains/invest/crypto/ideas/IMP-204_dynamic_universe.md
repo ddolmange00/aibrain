@@ -1,7 +1,7 @@
 # IMP-204 — DynamicUniverseDiscovery
 
 > Phase 7-5 (Phase 5). 동적 화이트리스트.
-> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../IMP-200_AI_NATIVE_CORE.md)
+> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../projects/IMP-200_AI_NATIVE_CORE.md)
 
 ## 책임
 

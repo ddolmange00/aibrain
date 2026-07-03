@@ -1,6 +1,6 @@
 ---
 type: curated-likes
-status: absorbed (분류·큐레이션 완료 — raw는 sources/archive/twitter-raw-likes.tar.gz)
+status: raw 착지·큐레이션 대기 (raw archive 2026-07-03 제거)
 updated: 2026-07-02
 ---
 
@@ -18,7 +18,7 @@ updated: 2026-07-02
 
 # from-likes 2026-07-02 — ai-models (33건)
 
-> 트위터 좋아요 분류(2차 큐레이션 완료·AI 1패스). 승격 가치 있는 것만 ideas/로.
+> ⚠️ 1차 분류 배치 — raw 착지(원문 나열), A~B 큐레이션 대기(아직 백과사전 항목 아님). 승격되면 [../README.md](../README.md) ⭐핵심으로, 나머지는 raw archive에 무손실 보존.
 
 - @AlexZio00: 클로드 공식 Sonnet 5 + Fable 5 프롬프팅 가이드 통합 정리 https://t.co/LRX3qnAnnG
 - @milesdeutscher: Before Fable 5 goes live again, you need to read this. Anthropic recently published its full guide to prompting Fable 5 for the best outputs. Most people have n
@@ -78,7 +78,7 @@ updated: 2026-07-02
 - @so_ainsight / @jahooma — freebuff: 무료 MiniMax M3 CLI(200tok/s). (스레드)
 - @winneravgwin — 카페24 AI 모델 120개 묶음(국내). (스레드)
 
-> (C급 인용·티저는 A~B급만 보존 정책(guide/GUIDE.md §4, 2026-07-02)에 따라 제거 — 원문은 sources/archive raw에 보존)
+> (C급 인용·티저는 A~B급만 보존 정책(guide/GUIDE.md §4, 2026-07-02)에 따라 제거)
 
 ## 다음 액션
 - vLLM·awesome-freellm-apis는 `main/installed.yaml`의 로컬모델 설치가이드 후보.

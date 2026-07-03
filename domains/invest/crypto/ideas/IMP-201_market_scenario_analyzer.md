@@ -1,7 +1,7 @@
 # IMP-201 — MarketScenarioAnalyzer
 
 > Phase 7-2 (Phase 2). LLM 전략 레이어 (5~15분 비동기).
-> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../IMP-200_AI_NATIVE_CORE.md)
+> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../projects/IMP-200_AI_NATIVE_CORE.md)
 
 ## 책임
 

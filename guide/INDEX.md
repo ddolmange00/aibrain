@@ -5,10 +5,10 @@ updated: 2026-06-27
 tags: [aibrain, index, home, bidirectional]
 ---
 
-# INDEX — aibrain 공유뇌 허브 (한눈에 / 양방향)
+# INDEX — aibrain 공유뇌 허브 (Obsidian 동적 뷰)
 
-> Obsidian Homepage = 이 파일. **양방향 공유뇌:** 외부가 들어오고(INGEST) 프로젝트가 내놓는다(CONTRIBUTE).
-> Dataview 동적(설치됨). **탐색 = 이 INDEX + `guide/INDEX`(큐레이트)뿐** — `main/skills/_vendor/`(raw clone 5천여 파일)는 인덱스/그래프 제외(sprawl 억제). 운영규칙 = [GUIDE.md](GUIDE.md).
+> ⚠️ **정본 색인 = [../README.md](../README.md)** (§1.5 자동 생성·GitHub/텍스트 렌더). 이 파일은 Obsidian Dataview 동적 허브(앱 안에서만 목록 렌더).
+> **양방향 공유뇌:** 외부가 들어오고(INGEST) 프로젝트가 내놓는다(CONTRIBUTE). `main/skills/_vendor/`(raw clone)는 인덱스/그래프 제외(sprawl 억제). 운영규칙 = [GUIDE.md](GUIDE.md).
 
 ## 🔀 양방향 한 장 요약
 
@@ -26,7 +26,7 @@ tags: [aibrain, index, home, bidirectional]
 ```dataview
 TABLE origin, maturity, status FROM "main/instructions" OR "domains" WHERE origin AND contains(string(origin), "project") SORT maturity
 ```
-> 비면 아직 환류 자산 없음. 등재법 = [guide/GUIDE.md](guide/GUIDE.md) §2.
+> 비면 아직 환류 자산 없음. 등재법 = [guide/GUIDE.md](GUIDE.md) §2.
 
 ## 📥 최근 추가된 자산 (Dataview 자동 — _vendor 제외)
 ```dataview
@@ -52,12 +52,12 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 
 | 도메인 | 설명 | 좋아요(2026-06-26) | 상태 |
 |---|---|---:|---|
-| [invest](domains/invest/README.md) | 투자 부모 (공통: 리스크·포지션·심리) | — | 활성 |
-| ├ [stocks](domains/invest/stocks/README.md) | 주식·트레이딩 (재무·실적·공시) | 28 | 활성 |
-| └ [crypto](domains/invest/crypto/README.md) | 코인·크립토 (온체인·펀딩·토크노믹스) | — | 활성 — 멀티소스 스윕 1차([intake](domains/invest/crypto/material/CRYPTO_RESEARCH_INTAKE_2026-06-27.md)) |
-| [ai](domains/ai/README.md) | AI 부모 (만들고·쓰고) | — | 활성 |
-| ├ [coding](domains/ai/coding/README.md) | AI 코딩·에이전트 도구 | 46 | 활성 |
-| └ [models](domains/ai/models/README.md) | AI 모델·API | 13 | 활성 |
+| [invest](../domains/invest/README.md) | 투자 부모 (공통: 리스크·포지션·심리) | — | 활성 |
+| ├ [stocks](../domains/invest/stocks/README.md) | 주식·트레이딩 (재무·실적·공시) | 28 | 활성 |
+| └ [crypto](../domains/invest/crypto/README.md) | 코인·크립토 (온체인·펀딩·토크노믹스) | — | 활성 — 멀티소스 스윕 1차([intake](../domains/invest/crypto/material/CRYPTO_RESEARCH_INTAKE_2026-06-27.md)) |
+| [ai](../domains/ai/README.md) | AI 부모 (만들고·쓰고) | — | 활성 |
+| ├ [coding](../domains/ai/coding/README.md) | AI 코딩·에이전트 도구 | 46 | 활성 |
+| └ [models](../domains/ai/models/README.md) | AI 모델·API | 13 | 활성 |
 | (misc) | 기타·미분류 | 2 | — |
 
 > 개편(2026-07-02): `research`·`webtools` → `main/skills/investigate`(조사=방법), `reference` → `sources/reference`(읽을거리=원천). 분류기 키는 유지.
@@ -66,30 +66,29 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 
 | 크래프트 | 무엇 | 상태 |
 |---|---|---|
-| [analyze](main/skills/analyze/README.md) | 스캔→점수화→등급화 ([PIPELINE](main/skills/analyze/PIPELINE.md)) | 활성 |
-| [investigate](main/skills/investigate/README.md) | 다출처 조사·수집 ([web-research-stack](main/skills/investigate/playbooks/web-research-stack.md)) | 활성 |
-| [write](main/skills/write/README.md) | 글쓰기 (blog/report) | 골격 |
-| [present](main/skills/present/README.md) | 발표/덱 (PPT) | 골격 |
+| [analyze](../main/skills/analyze/README.md) | 스캔→점수화→등급화 ([PIPELINE](../main/skills/analyze/PIPELINE.md)) | 활성 |
+| [investigate](../main/skills/investigate/README.md) | 다출처 조사·수집 ([web-research-stack](../main/skills/investigate/playbooks/web-research-stack.md)) | 활성 |
+| [write](../main/skills/write/README.md) | 글쓰기 (blog/report) | 골격 |
+| [present](../main/skills/present/README.md) | 발표/덱 (PPT) | 골격 |
 
 ## 범용 패턴(main/instructions) — 프로젝트 환류 SSOT
 
-[main/instructions/](main/instructions/) — 도메인 무관 재사용 도리·방법론(프로젝트가 환류). 예: repo-file-organization(레포 파일조직·문서 거버넌스, project:crypto). 등재 도리 = [GUIDE.md](guide/GUIDE.md) §2.
+[main/instructions/](../main/instructions/) — 도메인 무관 재사용 도리·방법론(프로젝트가 환류). 예: repo-file-organization(레포 파일조직·문서 거버넌스, project:crypto). 등재 도리 = [GUIDE.md](GUIDE.md) §2.
 
 ## 원천(sources)
 
 | 원천 | 수집 도구 | 최신 스냅샷 | 결과 |
 |---|---|---|---|
-| twitter @ddolmange00 likes | twitter-cli (agent-reach) | raw = `sources/archive/twitter-raw-likes.tar.gz`(분류 완료 후 압축 보관) | [분류본](sources/twitter/classified/likes-2026-07-02.md) · [큐레이션](sources/twitter/classified/likes-2026-06-26.curated.md) · 도메인별 `material/from-likes.md`(배치 누적) |
-| twitter bookmarks | — | (0건, 미사용) | — |
+> ⚠️ 2026-07-03: 원천 수집·분류 파이프(`sources/`)·아카이브 tarball 제거됨. 누적 결과는 각 도메인 `material/from-likes.md`에 남아 있음. 재수집은 재구축 대기.
 
-> **수명주기**: 수집 raw → 분류·분배 완료 → `sources/archive/`로 압축(위 표의 raw). vendored repo 원본 4종(daily_stock_analysis·Finance·UZI-Skill·awesome-freellm-apis)도 동일 — live 표면엔 `material/<이름>.md` 요약 카드만, 원본은 archive tar.gz. 규약 = [GUIDE.md §4](GUIDE.md).
+> 설계·규약 = [GUIDE.md §4](GUIDE.md)(재구축 대기).
 
 ## A등급 설치·검증·승격 (2026-06-26)
 
-전체 기록: [main/installed.yaml](main/installed.yaml)
+전체 기록: [main/installed.yaml](../main/installed.yaml)
 
 - **실설치·검증(5)**: no-mistakes, container(apple), knowledge-storm, autohedge(venv), yt-dlp
-- **아카이브 승격(13)**: 스킬 8팩 → [main/skills](main/skills/README.md)(raw=`_vendor/`, 큐레이트 인덱스만 노출), UZI-Skill·daily_stock_analysis·Finance → stocks material 카드(원본 `sources/archive/*.tar.gz`), awesome-freellm-apis → ai/models material 카드(본문 인라인), 5min-btc-polymarket → stocks material(소형, live 유지)
+- **아카이브 승격(13)**: 스킬 8팩 → [main/skills](../main/skills/README.md)(raw=`_vendor/`, 큐레이트 인덱스만 노출), UZI-Skill·daily_stock_analysis·Finance → stocks material 카드(원본 archive 2026-07-03 제거), awesome-freellm-apis → ai/models material 카드(본문 인라인), 5min-btc-polymarket → stocks material(소형, live 유지)
 - **등록만(8, 환경 제약)**: vllm(GPU), Horizon·hindsight(docker), firecrawl·lightweight-charts(프로젝트별 npm), loop-engineering, devspace(⚠️ToS), Recordly(앱)
 - **제외(1)**: free-claude-code (약관 위반)
 
@@ -97,20 +96,14 @@ PATH 메모: `no-mistakes`·`yt-dlp`는 `~/.local/bin`, `autohedge`는 venv `~/.
 
 ## 스킬 라우팅 (2026-06-26)
 
-공통스킬을 도메인별로 라우팅. raw clone = `main/skills/_vendor/`(인덱스 제외), 큐레이트 = [main/skills/README.md](main/skills/README.md).
-- **작업형 스킬 = main/skills/<c>/ROUTING.md 단일 집**([analyze](main/skills/analyze/ROUTING.md)·[write](main/skills/write/ROUTING.md)·[present](main/skills/present/ROUTING.md)). 도메인 ROUTING은 주제 고유 앱만.
+공통스킬을 도메인별로 라우팅. raw clone = `main/skills/_vendor/`(인덱스 제외), 큐레이트 = [main/skills/README.md](../main/skills/README.md).
+- **작업형 스킬 = main/skills/<c>/ROUTING.md 단일 집**([analyze](../main/skills/analyze/ROUTING.md)·[write](../main/skills/write/ROUTING.md)·[present](../main/skills/present/ROUTING.md)). 도메인 ROUTING은 주제 고유 앱만.
 - 예: invest/stocks 라우팅(주제 앱 UZI 등)·ai/coding(공통스킬 본진) — 도메인 ROUTING.md 는 **미작성**(주제 고유 앱 생기면 생성)
 
 ## 로컬 LLM
 
-Ollama 세팅 완료(오프라인·무료). 코딩용 `qwen2.5-coder:7b`. 상세: [installed.yaml](main/installed.yaml)의 `local_llm`.
+Ollama 세팅 완료(오프라인·무료). 코딩용 `qwen2.5-coder:7b`. 상세: [installed.yaml](../main/installed.yaml)의 `local_llm`.
 
 ## 재실행
 
-```bash
-sources/twitter/fetch_likes.sh ddolmange00 200      # 좋아요 갱신
-python3 sources/twitter/classify.py \
-  sources/twitter/raw/likes-<날짜>.json \
-  --map sources/twitter/classified/manual_map-<날짜>.json \
-  --out sources/twitter/classified/likes-<날짜>
-```
+> 원천 재수집 명령(`sources/twitter/*`)은 파이프와 함께 2026-07-03 제거됨 — 재구축 시 재작성.

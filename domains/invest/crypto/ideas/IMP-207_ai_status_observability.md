@@ -1,7 +1,7 @@
 # IMP-207 — AI Status & Observability
 
 > Phase 7-6 (Phase 6). 운영 가시성.
-> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../IMP-200_AI_NATIVE_CORE.md)
+> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../projects/IMP-200_AI_NATIVE_CORE.md)
 
 ## 책임
 

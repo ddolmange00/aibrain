@@ -1,6 +1,6 @@
 ---
 type: curated-likes
-status: absorbed (research·webtools 분류·큐레이션 완료 — raw는 sources/archive/twitter-raw-likes.tar.gz)
+status: absorbed (research·webtools 분류·큐레이션 완료 — raw archive 2026-07-03 제거)
 updated: 2026-07-03
 ---
 

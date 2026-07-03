@@ -14,11 +14,10 @@ tags: [aibrain, domain, invest]
 - 제외: 주제 고유 지식(재무·온체인 등)은 하위 잎으로. 실행법(점수화 등)은 main/skills/analyze로.
 
 ## 구성
-- `instructions/` — 투자 공통 원칙(하위 전부 상속) — [COMMON.md](instructions/COMMON.md)
-- `playbooks/` — 공통 레시피(손절 규율 등)
-- `stocks/` — 주식(재무·실적·공시) — [README](stocks/README.md) · [PIPELINE](stocks/PIPELINE.md)
+- 공통 원칙(하위 전부 상속) — [COMMON.md](COMMON.md)
+- `stocks/` — 주식(재무·실적·공시) — [README](stocks/README.md) · [PIPELINE](stocks/ideas/PIPELINE.md)
 - `crypto/` — 코인(온체인·펀딩·토크노믹스) — [README](crypto/README.md)
-- `options/` · `prediction/` — 미래(폴리마켓 등). 골격만.
+- `options/`·`prediction/` — 미래(폴리마켓 등). 미생성(생기면 `_TEMPLATE`로 추가).
 
 ## 하위 잎 = "비슷하면서 다르다"
 | 축 | 주식 | 코인 |

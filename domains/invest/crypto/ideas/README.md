@@ -1,19 +1,25 @@
-# crypto ideas — 상태 인덱스 (2026-07-02)
+---
+type: index
+status: active
+updated: 2026-07-03
+tags: [aibrain, crypto, ideas]
+parent: crypto
+---
+# crypto ideas — 상태 인덱스 (idea→case 전이, 2026-07-03)
 
-> CRYPTO_PROJECT에서 넘어온 아이디어·설계 문서. **채택 상태 SSOT는 CRYPTO_PROJECT 자체**(단일 backlog 파일 부재 확인) —
-> 아래 "세션 흔적"은 `~/CRYPTO_PROJECT/pipeline/results/` 230개 세션 결과 본문 grep 휴리스틱(2026-07-02 측정)이며 **채택 확정이 아님**.
-> 흔적 0 = 미구현이 아니라 "그 번호로 기록된 세션 없음"일 수 있음(원칙 E: inspected scope 한정).
+> CRYPTO_PROJECT에서 넘어온 아이디어·설계. 전이 규칙 = [guide/GUIDE.md](../../../../guide/GUIDE.md) §5.
+> **idea = 미적용만.** 적용 확정(실구현 커밋 근거)되면 본문을 [../projects/](../projects/README.md)로 압축 이동하고 여긴 stub 1줄. 상위 아키텍처 IMP-200 = [../projects/IMP-200_AI_NATIVE_CORE.md](../projects/IMP-200_AI_NATIVE_CORE.md).
 
-| 구분 | 파일 | 세션 흔적 |
+## 상태 (증거 기반 — 추측 채택 금지, 원칙 A)
+
+| IMP | status | 실구현 증거 (bounded 확인, 2026-07-03) |
 |---|---|---|
-| **흔적 관측** | IMP-203_dynamic_position_manager | 17건 |
-| **흔적 관측** | IMP-208_bot_orchestrator_integration | 7건 |
-| **흔적 관측** | IMP-356-360_exit_entry_overhaul | 4건 |
-| **흔적 관측** | IMP-201_market_scenario_analyzer | 2건 |
-| **흔적 관측** | IMP-012_grade_sizing | 1건 |
-| 미확인 | IMP-005·011·013·014·020·021·023·027·031·034·035·036·041(×2) — 구세대 번호대 | 0 |
-| 미확인 | IMP-202·204·205·206·207 — AI-native 코어 시리즈 | 0 |
-| 미확인 | IMP-375·376·377 — 시나리오 카탈로그 시리즈 | 0 |
-| 설계문 | ANTICIPATORY_ENTRY_DESIGN · PLAN_experience_data_learning | — |
+| IMP-201 market_scenario_analyzer | idea·구현착수 | CRYPTO_PROJECT 브랜치 소스 `engine/learn/ai_native/scenario_analyzer.py` (worktree, 미머지) |
+| IMP-202 weighted_aggregator | idea·구현착수 | 브랜치 소스 `engine/learn/ai_native/weighted_aggregator.py` (미머지) |
+| IMP-208 bot_orchestrator_integration | idea·구현착수 | 브랜치 소스 `engine/learn/ai_native/orchestrator.py` (미머지) |
+| IMP-203·204·205·206·207 (AI-native 시리즈) | idea | 소스 미확인(bounded) |
+| IMP-005·011·013·014·020·021·023·027·031·034·035·036·041 (구세대) | idea | 미확인 |
+| IMP-375·376·377 (시나리오 카탈로그) | idea | 미확인 |
+| ANTICIPATORY_ENTRY_DESIGN · PLAN_experience_data_learning | idea (설계문) | — |
 
-**정리 규칙**: CRYPTO 작업 세션에서 특정 IMP의 구현·폐기가 확정되면 이 표의 해당 행에 `adopted`/`rejected` 스탬프 + LEDGER 반영. 확정 없이 파일 삭제 금지.
+**전이 대기(대표님 확인 필요)**: 위 "구현착수" 3건은 브랜치 머지·프로덕션 반영이 확인되면 → `applied` 전이(본문 `projects/`로 이동, 여긴 stub 1줄, LEDGER case 등재). **확정 없이 이동 금지(원칙 A)** — worktree 소스 존재는 "착수" 근거이지 "프로덕션 적용" 근거가 아니다. 나머지는 미적용 idea 유지.

@@ -15,12 +15,9 @@
 2. **빈 폴더·중복 카탈로그 금지** — 슬롯은 채울 때 생성. 탐색은 [guide/INDEX.md](guide/INDEX.md)로 수렴.
 3. **구조·횡단 변경은 전 대상 일괄**(반쪽짜리 금지) — grep 참조맵 → 이동 → 참조 전수 갱신 → 검증. [PRINCIPLES.md §6](main/instructions/PRINCIPLES.md).
 4. **핵심 작업방식은 표면 first-class** — `_vendor`(인덱스 제외)에 묻지 말 것("있다≠보인다").
-5. **engine/ 불변** — 가드 변경은 증거+승인. 대량 변경 전 백업(git + tar), `python3 tools/aibrain_doctor.py`로 정합성 확인.
+5. **대량·횡단 변경 전 백업** — git 백업. (구 `engine/` 가드·`tools/` 정합성 스크립트는 2026-07-03 제거 — 재구축 시 재도입.)
 6. **환류 자산은 일반화 후에만**([guide/GUIDE.md](guide/GUIDE.md) §2) — 경로·심볼·`대표님` 등은 포터블 변수로.
 7. **비슷한 문서를 새로 만들지 않는다** — 기존 파일에 절 추가가 기본, 새 파일은 정말 다른 성격일 때만(2026-07-03 대정리 원칙).
-
-## 세션 시작 체크 (intake 루프 픽업)
-`sources/twitter/classified/PENDING_CURATION.md`가 존재하면 → [guide/GUIDE.md](guide/GUIDE.md) §4 3~5단계(큐레이션→분배→archive) 수행을 제안하고, 완료 후 마커를 삭제한다.
 
 ## 전역 배포
 전역 에이전트(모든 프로젝트 소환) = `~/.claude/agents/`(researcher·code-reviewer·test-auditor, aibrain SSOT 참조). `~/.claude/CLAUDE.md`가 `main/instructions/PRINCIPLES.md`를 전 프로젝트에 자동 주입.

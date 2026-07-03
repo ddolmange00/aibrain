@@ -3,14 +3,14 @@ type: material-card
 status: archived (핵심 본문은 아래 인라인 보존)
 origin: external (ai-models 좋아요, 2026-06-26)
 maturity: A
-archive: sources/archive/awesome-freellm-apis.tar.gz
+archive: (2026-07-03 제거)
 adopted_by: crypto /indie-review provider 후보 (Groq 등)
 ---
 
 # awesome-freellm-apis — 무료 LLM API 목록 (live 카드, 원문 README.ko 보존)
 
 > 전체 repo(다국어 README·PR템플릿 등 20파일)는 압축 보관. 실사용 핵심 = 아래 한국어 README 원문.
-> 풀기: `tar -xzf sources/archive/awesome-freellm-apis.tar.gz -C <목적지>`
+> (원본 archive는 2026-07-03 제거 — 재구축 시 재도입)
 
 <p align="center">
   <h1 align="center">awesome-free-llm-apis</h1>

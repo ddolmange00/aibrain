@@ -1,7 +1,7 @@
 # IMP-205 — SelfEvolutionLoop
 
 > Phase 7-5 (Phase 5). Nightly 자가진화.
-> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../IMP-200_AI_NATIVE_CORE.md)
+> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../projects/IMP-200_AI_NATIVE_CORE.md)
 
 ## 책임
 

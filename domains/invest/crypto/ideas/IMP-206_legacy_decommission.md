@@ -1,7 +1,7 @@
 # IMP-206 — Legacy Decommission
 
 > Phase 7-6 (Phase 6). 정적 토글 단계적 폐기.
-> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../IMP-200_AI_NATIVE_CORE.md)
+> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../projects/IMP-200_AI_NATIVE_CORE.md)
 
 ## 책임
 

@@ -1,7 +1,7 @@
 # IMP-208 — bot.py AI Native Orchestrator 통합
 
 > Phase 7 — Sprint 4-C 이후 실 통합 작업.
-> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../IMP-200_AI_NATIVE_CORE.md)
+> SSOT 상위: [IMP-200_AI_NATIVE_CORE.md](../projects/IMP-200_AI_NATIVE_CORE.md)
 > 종속: IMP-201/202/203 코드 완료 후 본 작업 진행.
 
 ## 책임

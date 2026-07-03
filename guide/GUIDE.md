@@ -6,7 +6,8 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 ---
 # GUIDE — aibrain 운영 규칙 (카테고리 생성·환류·산출물·자료수집)
 
-> aibrain을 **쓰고 관리하는 방법** 전부를 담은 한 파일. 살아있는 허브(Dataview) = [INDEX.md](INDEX.md), 자산 원장 = [LEDGER.md](LEDGER.md), 새 프로젝트 골격 = `templates/`.
+> 📖 이 파일 = **운영규칙(how to)**. aibrain **표지·정본 색인 = [../README.md](../README.md)**(§1.5 자동 색인). 이건 표지가 아니다.
+> aibrain을 **쓰고 관리하는 방법** 전부를 담은 한 파일. Obsidian 동적 허브 = [INDEX.md](INDEX.md), 자산 원장 = [LEDGER.md](LEDGER.md), 새 프로젝트 골격 = `templates/`.
 
 ## 1. 새 카테고리 만들기 (CATEGORY_STANDARD)
 
@@ -24,7 +25,7 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 
 **3. 스킬 단일 집**: 작업형 스킬은 `main/skills/<c>/ROUTING.md`로 수렴. 도메인 `skills/`는 주제 고유 앱만.
 
-**4. 등록**: ①도메인 폴더+README 생성 ②분류기 대상이면 `sources/taxonomy.json` 키 확인(불변 — 새 키는 별도 판단).
+**4. 등록**: ①도메인 폴더+README 생성 ②분류기 재구축 시 taxonomy 키 확인(`sources/` 원천 파이프는 2026-07-03 제거).
 
 ## 2. 환류 루프 (CONTRIBUTION_LOOP — 프로젝트 → aibrain → 타프로젝트)
 
@@ -58,27 +59,49 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 ```
 대규모 엔진은 `research/`·`plan/` 폴더로 확장 가능, 소규모는 파일. 규칙: ①새 분산 계획파일 생성 금지(스펙·조사·완료 기록은 이 트리에만) ②단계=파일 채우기 ③plan.md는 승인/스펙 SSOT(placeholder 금지) ④impl-complete=완료 증거(구현 요지+검수 결과+잔여위험, "선언 아닌 증거") ⑤엔진 경계=하나의 목적(비대하면 분해). 프로젝트 CLAUDE.md/AGENTS에서 이 규약 링크. **aibrain 자체 작업 산출은 `메모/`가 아니라 이 GUIDE.md/PRINCIPLES.md에 직접 fold**(2026-07-03부터 — 별도 설계노트 폴더 폐지).
 
-## 4. 자료 분배 파이프라인 (INTAKE_STANDARD — 원천 수집→분류→분배)
+## 4. 자료 분배 파이프라인 (INTAKE_STANDARD — 설계, 재구축 대기)
 
-트위터 좋아요 등 외부 원천을 수집→분류→카테고리별 material로 분배하는 aibrain 전용 프로세스. 도구: `sources/twitter/{fetch_likes.sh,classify.py}` · 분류규칙 `sources/taxonomy.json`.
+> ⚠️ **2026-07-03: 구현부(`sources/` 원천·분류기 + `tools/` 스크립트) 제거됨.** 아래는 **재구축 시 따를 설계**(포터블 개념)만 남긴다 — 삭제된 명령·경로는 걷어냄.
 
-| 단계 | 명령/작업 | 산출 |
+외부 원천(트위터 좋아요 등)을 **수집 → 분류 → 도메인 material로 분배 → 합성(완성) → 원천 압축보관**하는 흐름. 5단계 개념 모델:
+
+| 단계 | 무엇 | 산출 |
 |---|---|---|
-| 1. 수집 | `sources/twitter/fetch_likes.sh ddolmange00 <N>` | `sources/twitter/raw/likes-<date>.json` |
-| 2. 1차 분류 | `classify.py raw/... --out classified/likes-<date>` | `classified/likes-<date>.{md,index.json}` |
-| 3. 2차 큐레이션 | manual_map 작성 → `classify.py ... --map manual_map-<date>.json` + A/B/C 등급화 | 정확도↑ index |
-| 4. 분배 | classifier_key → 3버킷 위치로 라우팅, `material/from-likes.md`에 배치 섹션 추가(날짜별 새 파일 생성 금지) | 도메인 material 갱신 |
-| 5. 압축 보관 | 분배 완료된 raw JSON → `sources/archive/twitter-raw-likes.tar.gz`에 편입 후 `raw/`에서 제거 | live 표면 = 큐레이트 산출물만 |
+| 1. 수집 | 외부 원천 raw 확보 | raw dump |
+| 2. 분류 | classifier_key로 버킷 배정 + A/B/C 등급화 | 분류 index |
+| 3. 분배 | classifier_key → 도메인 `material/from-likes.md`에 배치 누적(날짜별 새 파일 금지) | 도메인 material |
+| 4. **합성(완성)** | **analyze 무브**: from-likes.md raw → 도메인 README `⭐핵심`(ITEM 양식) **추출·중복제거·병합**, 합성분은 '큐레이션 로그' 1줄로 대체 | README 완성 |
+| 5. 압축보관 | 분배 완료 raw는 live 표면에 안 둠 → 압축 아카이브 | live=완성분만 |
 
-**classifier_key → 위치**: stocks·crypto → `domains/invest/{stocks,crypto}/material/` · ai-coding·ai-models·ai-agents → `domains/ai/{coding,models,agents}/material/` · research·webtools → `main/skills/investigate/resources/` · reference → `sources/reference/` · misc → 미분배.
+**classifier_key → 위치**: stocks·crypto → `domains/invest/{stocks,crypto}/material/` · ai-coding·ai-models·ai-agents → `domains/ai/{coding,models,agents}/material/` · research·webtools → `main/skills/investigate/resources/` · reference → domains 외 원천 · misc → 미분배.
 
-**A~B급만 보존**: material에는 A(즉시 사용 도구/데이터)·B(가이드·방법론)만 기재. C급(인용·티저·미검증 수익주장)은 분배 생략(raw가 archive에 있으므로 무손실). 판정: 직접 산출물이 있는가? 없으면 C. 수익 주장은 검증 전 항상 C(생존편향 가정).
+**4단계 합성 절차**([../main/skills/analyze/ROUTING.md](../main/skills/analyze/ROUTING.md) `material 합성`): ①`material/from-likes.md` raw에서 A~B만 추출(C=인용·티저·미검증 수익주장 생략) ②도메인 README `⭐핵심` 기존 항목과 대조 — **중복이면 새 근거(@핸들)만 접붙이고 별도 항목 안 만듦**(대표님 "중복되지 않게 하나로 합치") ③새 주제만 ITEM 양식([../domains/_TEMPLATE/ITEM.md](../domains/_TEMPLATE/ITEM.md))으로 신규 ④합성 끝난 raw 배치는 삭제하고 `> 합성완료 <date>: N건 → ⭐핵심(항목 M개)` 로그 1줄로 대체(from-likes.md = raw 덤프가 아니라 큐레이션 로그). 재구축 시 미합성 잔량(부채) 스캐너를 도구로 재도입해 도메인별 전수 추적.
 
-**카테고리 거버넌스**: 기존 강제끼워맞추기 금지. 한 테마로 ≥10건 반복되면 새 카테고리 후보 — 근거와 함께 제안→승인 후 `taxonomy.json` 키 추가(§1 양식).
+**A~B급만 보존**: material에는 A(즉시 사용 도구/데이터)·B(가이드·방법론)만 기재. C급은 생략. 판정: 직접 산출물이 있는가? 없으면 C. 수익 주장은 검증 전 항상 C(생존편향 가정).
 
-**자동 루프**: 주간 cron(월 09:00) `sources/twitter/intake_loop.sh` — 수집→dedup→1차분류→`classified/PENDING_CURATION.md` 마커. 세션 시작 시 이 마커가 있으면 3~5단계를 제안·수행 후 마커 삭제(AI 큐레이션은 세션 내에서만, 무인 실행 안 함).
+**카테고리 거버넌스**: 기존 강제끼워맞추기 금지. 한 테마 ≥10건 반복 → 새 카테고리 후보(근거와 함께 제안→승인, §1 양식).
 
-**수명주기**: 원천 raw는 분류·흡수 완료 후 live 표면에 두지 않는다 → `sources/archive/<이름>.tar.gz` 압축 + live에는 요약 카드만. 상태 SSOT = LEDGER.
+## 5. idea→case 전이 (IDEA_LIFECYCLE — 적용사례 압축)
+
+아이디어(`ideas/`)는 **미적용만** 사는 곳. 프로젝트에 실제 적용되면 본문을 `projects/`(case축)로 **이동**하고 `ideas/`엔 stub 1줄만 남긴다 — "적용 후 백과사전이 얇아지는" 압축. idea와 case가 중복 병존하지 않는다.
+
+| status | 위치 | 파일 상태 | 전이 트리거 | 전이 동작 |
+|---|---|---|---|---|
+| `idea` | `ideas/<name>.md` | 전문(설계·근거) | — | 신규 아이디어 진입 |
+| `applied` | `projects/<PROJ>/<name>.md` | 전문 + '적용사항' 절 | **실구현 커밋/파일 근거** 확인 | ①본문 `git mv` ideas→projects ②ideas 원본 = stub 1줄 ③LEDGER case 등재 |
+| `rejected` | `ideas/<name>.md` | stub 1줄(사유) | 폐기 확정 | 본문 삭제, `rejected: <사유·세션>` 1줄 |
+| `superseded` | stub 1줄 | 상위 항목 링크 | 후속이 대체 | `superseded by <name>` 1줄 |
+
+**전이 트리거 = 증거주의**(PRINCIPLES §7-5 완료 게이트와 동일). "실구현 커밋/파일 근거" 인용 없이 `applied` 전이 금지 — 추측 채택 방지(원칙 A). 채택 확정을 외부 프로젝트로 미루지 말고 근거를 aibrain 안에 남긴다.
+
+**idea stub 형식**(적용 완료 후 `ideas/`에 남는 전부):
+```markdown
+# <name>
+> applied → domains/<d>/projects/<PROJ>/<name>.md (<날짜>, commit <hash>)
+```
+**case(`projects/`) 항목 양식**: 적용처(파일:라인/커밋) · 핵심사항(이 프로젝트에서 무엇을 어떻게) · 원 아이디어 요지(압축) · 잔여/후속. 전문 SSOT는 `projects/` 유일.
+
+**가드**: 재구축 시 doctor의 idea/case 분리 검사로 `ideas/`에 `status: applied` 전문 잔존을 하드 차단(병존 재발 방지). 지금은 수동 확인 — 확정 없이 파일 삭제 금지.
 
 ## 원칙 (모든 절 공통)
 빈 폴더·중복 카탈로그 금지. 탐색은 [INDEX.md](INDEX.md)로 수렴(sprawl 억제). 구조 변경은 전 카테고리 일괄(반쪽짜리 금지 — 사례·규칙 = [main/instructions/PRINCIPLES.md](../main/instructions/PRINCIPLES.md) §6).
