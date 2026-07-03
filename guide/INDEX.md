@@ -33,11 +33,6 @@ TABLE origin, maturity, status FROM "main/instructions" OR "domains" WHERE origi
 TABLE file.folder AS 위치, file.mtime AS 추가 FROM ("main" OR "domains" OR "guide") AND !"main/skills/_vendor" WHERE file.name != "INDEX" SORT file.mtime DESC LIMIT 15
 ```
 
-## 🪙 crypto 흡수 자산 (ideas + architecture)
-```dataview
-LIST FROM "domains/invest/crypto/ideas" OR "domains/invest/crypto/projects" SORT file.name
-```
-
 ## 🧩 도메인별 자산 수 (Dataview 자동)
 ```dataview
 TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.folder
@@ -54,7 +49,7 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 |---|---|---:|---|
 | [invest](../domains/invest/README.md) | 투자 부모 (공통: 리스크·포지션·심리) | — | 활성 |
 | ├ [stocks](../domains/invest/stocks/README.md) | 주식·트레이딩 (재무·실적·공시) | 28 | 활성 |
-| └ [crypto](../domains/invest/crypto/README.md) | 코인·크립토 (온체인·펀딩·토크노믹스) | — | 활성 — 멀티소스 스윕 1차([intake](../domains/invest/crypto/material/CRYPTO_RESEARCH_INTAKE_2026-06-27.md)) |
+| └ [crypto](../domains/invest/crypto/README.md) | 코인·크립토 (온체인·펀딩·토크노믹스) | — | 활성 |
 | [ai](../domains/ai/README.md) | AI 부모 (만들고·쓰고) | — | 활성 |
 | ├ [coding](../domains/ai/coding/README.md) | AI 코딩·에이전트 도구 | 46 | 활성 |
 | └ [models](../domains/ai/models/README.md) | AI 모델·API | 13 | 활성 |
@@ -79,7 +74,7 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 
 | 원천 | 수집 도구 | 최신 스냅샷 | 결과 |
 |---|---|---|---|
-> ⚠️ 2026-07-03: 원천 수집·분류 파이프(`sources/`)·아카이브 tarball 제거됨. 누적 결과는 각 도메인 `material/from-likes.md`에 남아 있음. 재수집은 재구축 대기.
+> ⚠️ 2026-07-03: 원천 수집·분류 파이프(`sources/`)·아카이브 tarball 제거됨. 누적 결과는 각 도메인 README ⭐핵심에 큐레이트(raw staging 제거). 재수집은 재구축 대기.
 
 > 설계·규약 = [GUIDE.md §4](GUIDE.md)(재구축 대기).
 
@@ -88,7 +83,7 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 전체 기록: [main/installed.yaml](../main/installed.yaml)
 
 - **실설치·검증(5)**: no-mistakes, container(apple), knowledge-storm, autohedge(venv), yt-dlp
-- **아카이브 승격(13)**: 스킬 8팩 → [main/skills](../main/skills/README.md)(raw=`_vendor/`, 큐레이트 인덱스만 노출), UZI-Skill·daily_stock_analysis·Finance → stocks material 카드(원본 archive 2026-07-03 제거), awesome-freellm-apis → ai/models material 카드(본문 인라인), 5min-btc-polymarket → stocks material(소형, live 유지)
+- **아카이브 승격**: 스킬 8팩 → [main/skills](../main/skills/README.md)(raw=`_vendor/`, 큐레이트 인덱스만 노출), awesome-freellm-apis → ai/models material 카드(생존). 그 외 stocks 벤더 카드·5min-btc-polymarket은 2026-07-03 domains 정리 때 제거.
 - **등록만(8, 환경 제약)**: vllm(GPU), Horizon·hindsight(docker), firecrawl·lightweight-charts(프로젝트별 npm), loop-engineering, devspace(⚠️ToS), Recordly(앱)
 - **제외(1)**: free-claude-code (약관 위반)
 

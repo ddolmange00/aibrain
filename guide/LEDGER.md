@@ -29,9 +29,9 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | mattpocock/skills | external | ai-coding | main/skills/_vendor/mattpocock-skills | B | (대기) 도메인모델·스펙·프로토타입 | 2026-06-26 |
 | AlexZio00/sovereign-skills | external | ai-coding | main/skills/_vendor/sovereign-skills | B | goal-lock·scope·pre-push (대부분 기보유) | 2026-06-26 |
 | yaojingang/yao-meta-skill | external | ai-coding | main/skills/_vendor/yao-meta-skill | C | (대기) 스킬 작성 메타 | 2026-06-26 |
-| @XAMTO_AI (UZI-Skill) | external | stocks | 카드 domains/invest/stocks/material/UZI-Skill.md · 원본 archive(2026-07-03 제거) | B | (참고) 66인 평가단·22차원 설계패턴 | 2026-06-26 |
-| @Bitcoin188/@AYi_AInotes | external | stocks | 카드 domains/invest/stocks/material/daily_stock_analysis.md · 원본 archive(2026-07-03 제거) | B | (참고) 멀티마켓 자동분석 구조 | 2026-06-26 |
-| @tom_doerr (shashankvemuri/Finance) | external | stocks | 카드 domains/invest/stocks/material/Finance.md · 원본 archive(2026-07-03 제거) | B | (참고) 150+ 퀀트 스크립트·지표·포트폴리오 | 2026-06-26 |
+| @XAMTO_AI (UZI-Skill) | external | stocks | 카드·원본 2026-07-03 제거 | B | (참고) 66인 평가단·22차원 설계패턴 | 2026-06-26 |
+| @Bitcoin188/@AYi_AInotes | external | stocks | 카드·원본 2026-07-03 제거 | B | (참고) 멀티마켓 자동분석 구조 | 2026-06-26 |
+| @tom_doerr (shashankvemuri/Finance) | external | stocks | 카드·원본 2026-07-03 제거 | B | (참고) 150+ 퀀트 스크립트·지표·포트폴리오 | 2026-06-26 |
 | ai-models likes (무료 LLM) | external | ai-models | domains/ai/models/material/awesome-freellm-apis.md (README.ko 본문 인라인) · 원본 archive(2026-07-03 제거) | A | crypto `/indie-review` provider 후보 (Groq 등) | 2026-06-26 |
 | kunchenguid/no-mistakes | external | tools | main/installed.yaml: no-mistakes | A | (전역 도구) | 2026-06-26 |
 | stanford-oval/storm | external | research | main/installed.yaml: knowledge-storm | B | (리서치 도구) | 2026-06-26 |
@@ -41,7 +41,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | exa.ai (mcp.exa.ai) | external | webtools | main/installed.yaml: exa-mcp (mcporter) | A | crypto 시맨틱 웹검색(web_search_exa/web_fetch_exa) | 2026-06-16 |
 | fivetaku/insane-search | external | webtools | main/installed.yaml: insane-search | B | crypto blocked/WAF URL 폴백 | 2026-06-16 |
 | 산업부 수출입 동향·CBOE 감마레벨·TradingAgents | external | stocks | domains/invest/stocks/ideas/market-data-edges.md | B | (검증 대기) stocks PIPELINE Inputs 후보 | 2026-07-02 |
-| Google TimesFM (+OI 가이드) | external | crypto | domains/invest/crypto/ideas/timesfm-volatility-feature.md | B | (검증 대기) crypto 변동성 feature 후보 | 2026-07-02 |
+| Google TimesFM (+OI 가이드) | external | crypto | (2026-07-03 제거) | B | (검증 대기) crypto 변동성 feature 후보 | 2026-07-02 |
 
 ### 1-b. 이번 세션 crypto 수집 흡수분 (origin=external, 출처=웹/논문)
 | 출처 | origin | 자산 | maturity | adopted_by(프로젝트 모듈) |
@@ -75,7 +75,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 ## 2. 미흡수 (pending) — 좋아요 100건 중 처리 대기
 
 > 06-26 분류(manual_map): ai-coding 46 · stocks 28 · ai-models 13 · research 5 · webtools 5 · reference 1 · misc 2.
-> **큐레이션 상태: 06-26·07-02 두 배치 모두 전 카테고리 분류·분배 완료**(구 CURATION_PROGRESS 흡수, 2026-07-02). 결과 = 각 도메인 `material/from-likes.md`(배치 누적). raw archive는 2026-07-03 제거.
+> **큐레이션 상태: 06-26·07-02 두 배치 모두 전 카테고리 분류·분배 완료**(구 CURATION_PROGRESS 흡수, 2026-07-02). 결과는 각 도메인 README ⭐핵심에 큐레이트. raw staging·archive는 2026-07-03 제거.
 > 위 §1로 흡수된 핵심 외 **나머지는 pending** — 새 프로젝트/작업에서 필요해질 때 꺼내 흡수→§1로 이동.
 > 세부 핸들·한줄설명 원천(`sources/twitter/classified/`)은 2026-07-03 제거.
 
@@ -105,10 +105,10 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 
 ## 4. 프로젝트가 "필요한 정보 싹 가져오기" (개인 RAG 쿼리 예)
 
-- *"crypto 진입신호 방법론 필요"* → §1-b의 ②CVD(버킷·transitory/permanent)·③청산클러스터·논문#2 + `domains/invest/crypto/material/CRYPTO_RESEARCH_INTAKE_2026-06-27.md`.
+- *"crypto 진입신호 방법론 필요"* → §1-b의 ②CVD(버킷·transitory/permanent)·③청산클러스터·논문#2.
 - *"독립 코드검수 도구 필요"* → §1 awesome-freellm-apis(provider) + `/indie-review`(로컬 deepseek-r1).
 - *"새 프로젝트 워크플로 비계 필요"* → §1 superpowers·agent-skills·sovereign-skills + `domains/<d>/skills/ROUTING.md`.
-- *"퀀트 지표/포트폴리오 코드 필요"* → §1 Finance(150+ 스크립트) + qlib.
+- *"퀀트 지표/포트폴리오 코드 필요"* → §1 qlib 등.
 - *"레포 파일조직·문서 거버넌스 필요"* → §1-c repo-file-organization (project:crypto 환류).
 
 > Obsidian Dataview 설치됨 → INDEX.md 가 이 frontmatter/표를 쿼리해 양방향 대시보드 자동생성.

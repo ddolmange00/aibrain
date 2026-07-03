@@ -26,12 +26,12 @@
 | 도메인 | 상태 | 갱신 | material | ideas | projects |
 |---|---|---|---:|---:|---:|
 | [ai](domains/ai/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
-| ├ [agents](domains/ai/agents/README.md) | active | 2026-07-03 | 1 | 0 | 0 |
-| ├ [coding](domains/ai/coding/README.md) | active | 2026-07-03 | 1 | 0 | 0 |
-| └ [models](domains/ai/models/README.md) | active | 2026-07-03 | 2 | 0 | 0 |
+| ├ [agents](domains/ai/agents/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
+| ├ [coding](domains/ai/coding/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
+| └ [models](domains/ai/models/README.md) | active | 2026-07-03 | 1 | 0 | 0 |
 | [invest](domains/invest/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
-| ├ [crypto](domains/invest/crypto/README.md) | active | 2026-07-03 | 2 | 30 | 13 |
-| └ [stocks](domains/invest/stocks/README.md) | active | 2026-07-03 | 5 | 5 | 0 |
+| ├ [crypto](domains/invest/crypto/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
+| └ [stocks](domains/invest/stocks/README.md) | active | 2026-07-03 | 0 | 5 | 0 |
 
 > material=원천 착지(raw staging) · ideas=미적용 아이디어 · projects=적용사례(case). 항목 양식 = `domains/_TEMPLATE/ITEM.md`.
 <!--INDEX_END-->
