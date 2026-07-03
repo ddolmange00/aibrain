@@ -6,10 +6,10 @@
 리뷰어가 diff+기준만 보고(추론과정 배제) 자기 기준으로 채점 → **자기비판보다 우수**(Anthropic 측정). 단 "gap 찾으라"는 리뷰어는 건전해도 findings를 만든다 → **correctness·명시요구 영향만 flag**(모두 쫓으면 over-engineering). 종료뿐 아니라 **중간에도** "[X]마다 스펙 대비 서브에이전트 검증".
 
 ## 2. effort는 정밀 레버 (프롬프트로 우회 말 것)
-코딩/agentic = **xhigh 기본** + 큰 max_tokens. **max는 구조화출력서 overthinking**(이득<비용). shallow reasoning이 보이면 **프롬프트 우회가 아니라 effort를 올린다**(Opus4.7+는 effort 엄격 준수).
+**effort는 모델별**: Opus4.7/4.8 = **코딩 xhigh 기본**, **Fable5 = high 기본**(xhigh는 최고난도 워크로드). 공통: max는 구조화출력서 overthinking(이득<비용) · shallow는 프롬프트 우회가 아니라 effort↑(Opus4.7+ 엄격 준수) · xhigh/high엔 큰 max_tokens.
 
 ## 3. 최상위모델은 리터럴 — acceptance-criteria가 정밀을 만든다
-Opus4.7는 지시를 리터럴 해석: **12 acceptance criteria → 12개 체크, 모호 의도 → 모호 구현**. Fable5는 단계 아닌 **결과+성공기준** 명시. 정밀은 prose 상세가 아니라 **열거된 기준 수**에 비례.
+최상위모델은 지시를 리터럴 해석 → 짧은 브리프 지시로도 스티어된다. Fable5는 단계 아닌 **결과+성공기준**을 명시하면 자체 검증·이행. ("12 criteria→12체크"식 정량 주장은 3rd-party 블로그 출처 — 1차문서 미기재, 미검증. 1차는 '강한 지시이행·성공기준 명시'까지 확정.)
 
 ## 4. context는 길이 자체가 실패축 (rot)
 완벽 검색·유리한 배치에도 **토큰 증가만으로** 추론 정확도 0.92→0.68(Chroma, 18모델·Claude4 포함). lost-in-middle U자는 context <50% 찰 때만. → "무관한 것 제거"보다 강한 규칙: **정밀단계 전 총길이 최소화**(compact·subagent offload).

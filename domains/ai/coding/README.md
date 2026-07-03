@@ -37,8 +37,8 @@ parent: ai
 
 ### Fable/Opus 정밀 운용 — effort·리터럴 지시·reasoning-echo 위험
 - **정의**: 최상위 Claude(Fable5/Opus4.7+)는 effort·리터럴 지시에 민감하고, 추론 재현을 요구하면 조용히 강등된다.
-- **핵심**: 코딩=xhigh 기본, max는 구조화출력서 overthinking · shallow는 effort↑(프롬프트 우회 아님) · 12 acceptance criteria면 12개 체크(정밀=기준 수) · "추론을 텍스트로 재현" 요구 = reasoning_extraction 거부 → Opus4.8 **silent fallback**(구조화 thinking 블록을 읽되 재현 요구 금지).
-- **근거**: Anthropic prompting-claude-fable-5 · effort docs (A)
+- **핵심**: effort는 모델별 — **Opus4.7/4.8=코딩 xhigh 기본, Fable5=high 기본**(xhigh는 최고난도) · max는 구조화출력서 overthinking · shallow는 effort↑(프롬프트 우회 아님) · 결과+성공기준 명시가 정밀(리터럴 지시이행) · "추론을 텍스트로 재현" 요구 = reasoning_extraction 거부 → Opus4.8 **silent fallback**(구조화 thinking 읽되 재현 요구 금지).
+- **근거**: Anthropic prompting-claude-fable-5 · effort docs (A · 1차출처 verbatim 검증 2026-07-03)
 - **적용**: [sources/3-final/실행형](../../../sources/3-final/실행형/aibrain-harness-upgrades.md) Tier1 · PRINCIPLES §7 편입 후보
 
 ### 검증은 fresh-context 서브에이전트 (reviewer-bias 주의)
