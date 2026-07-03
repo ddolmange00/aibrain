@@ -19,8 +19,8 @@ parent: ai
 
 ### superpowers / agent-skills — 시니어 작업순서 주입 스킬
 - **정의**: 요건정의→계획→TDD→서브에이전트 자가검토를 에이전트에 심는 오픈소스 스킬팩.
-- **핵심**: superpowers 227k★ · agent-skills(Addy Osmani/Google) 품질게이트 · 안 하면 "AI 가챠".
-- **근거**: github.com/obra/superpowers · github.com/addyosmani/agent-skills (A) · main/skills/_vendor
+- **핵심**: superpowers ~245k★(6.x = 2단계 리뷰[스펙→품질], ~2× 빠름/-50% 토큰 — 벤더본 stale, 재풀 대상) · agent-skills(Addy Osmani/Google) 품질게이트 · 안 하면 "AI 가챠".
+- **근거**: github.com/obra/superpowers(v6.1.1) · github.com/addyosmani/agent-skills (A) · main/skills/_vendor
 - **적용**: main/skills/_vendor (승격 인덱스 = [../../../main/skills/README.md](../../../main/skills/README.md))
 
 ### cc-thinking-skills — 39 비판적 사고 모델
@@ -34,3 +34,21 @@ parent: ai
 - **핵심**: 에이전트 컨텍스트 창 한정 · 공개 skill 안전성 검증 필요.
 - **근거**: @AI_Caffeine (B)
 - **적용**: main/agents/AGENTS.md Vetting Gate
+
+### Fable/Opus 정밀 운용 — effort·리터럴 지시·reasoning-echo 위험
+- **정의**: 최상위 Claude(Fable5/Opus4.7+)는 effort·리터럴 지시에 민감하고, 추론 재현을 요구하면 조용히 강등된다.
+- **핵심**: 코딩=xhigh 기본, max는 구조화출력서 overthinking · shallow는 effort↑(프롬프트 우회 아님) · 12 acceptance criteria면 12개 체크(정밀=기준 수) · "추론을 텍스트로 재현" 요구 = reasoning_extraction 거부 → Opus4.8 **silent fallback**(구조화 thinking 블록을 읽되 재현 요구 금지).
+- **근거**: Anthropic prompting-claude-fable-5 · effort docs (A)
+- **적용**: [sources/3-final/실행형](../../../sources/3-final/실행형/aibrain-harness-upgrades.md) Tier1 · PRINCIPLES §7 편입 후보
+
+### 검증은 fresh-context 서브에이전트 (reviewer-bias 주의)
+- **정의**: diff+기준만 보는 별 컨텍스트 리뷰어가 자기비판보다 우수(Anthropic 측정).
+- **핵심**: 서브에이전트-refute 기본 + 중간 검증 체크포인트 · 단 "gap 찾으라"는 리뷰어는 건전해도 findings를 만든다 → **correctness·명시요구만 flag**(over-engineering 방지).
+- **근거**: Anthropic best-practices · prompting-claude-fable-5 (A)
+- **적용**: PRINCIPLES §7-2 적대검수 · main/agents/deep-review.js
+
+### 컨텍스트 rot — 길이 자체가 실패축
+- **정의**: 완벽 검색·유리한 배치에도 **토큰 증가만으로** 추론 정확도가 하락(Chroma, 18모델·Claude4 포함).
+- **핵심**: 0.92→0.68(수백→3k토큰) · lost-in-middle U자는 context <50% 찰 때만 · "무관한 것 제거"보다 강한 규칙 = **정밀단계 전 총길이 최소화**(compact·subagent offload). 위 "CLAUDE.md 90%-context" 항목을 날카롭게 하는 상위 규칙.
+- **근거**: research.trychroma.com · arXiv "Context Length Alone Hurts"(2025-10) (B)
+- **적용**: PRINCIPLES §7 context 길이 임계 후보
