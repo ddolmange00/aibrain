@@ -1,0 +1,28 @@
+---
+name: present
+description: 발표/덱 크래프트 — 스토리라인→슬라이드 구조→비주얼. PPT/덱 산출. 산문은 write 상속, present는 구조·비주얼·전달 특화. (aibrain — PPT 양식·발표 팁의 누적 앵커: 새 팁이 생기면 이 파일에 절로 머지)
+---
+
+# 발표의 정석 (present) — 이 한 파일이 전부 (누적 앵커)
+
+> 주제 무관 기계 — 도메인이 내용을 공급. 예: `ai/models × present`(AI 트렌드 PPT) · `invest/stocks × analyze × present`(종목 브리핑 덱). 산문 부분은 [write](../write/SKILL.md) 상속.
+> **누적 규칙**: "이런 PPT 양식이 좋다더라" 같은 팁이 생기면 **새 파일 만들지 말고 이 파일의 해당 절에 머지**(중복이면 기존 절 업그레이드, 출처 접붙이기).
+
+## 1. 스토리라인 원칙
+- **1슬라이드 1메시지** · 피라미드(결론 먼저 → 근거 전개).
+- 청중 관점에서 역설계(map-territory): "듣고 나서 무엇을 결정/기억해야 하나"부터.
+
+## 2. 슬라이드 구조·비주얼 (팁이 쌓이는 곳 — 절 단위 누적)
+### 양식/템플릿
+- (팁 누적 대기 — 좋은 양식 발견 시 이 절에 머지)
+### 차트/데이터 표현
+- 차트는 `/dataviz` 스킬 선참조(내장). (팁 누적 대기)
+
+## 3. 서브에이전트 — 누구를 부르고, 그 에이전트는 어떻게 움직이나
+- **소환**: `writer`(산문 초안) → present 구조화(스토리·비주얼) → lead 승인. 임시 spawn은 프롬프트에 `main/agents/AGENTS.md §1 규율 + §2 역할을 따른다` 임베드.
+- **지침**(규율 SSOT = [../../agents/AGENTS.md](../../agents/AGENTS.md)): 내용은 검증된 실자료에서만(원칙 A). 외부 공유·발행은 lead 승인 후만.
+
+## 4. 벤더 스킬 라우팅 (필요할 때만 `_vendor/`에서 복사)
+- `mattpocock-skills`: writing-beats(스토리 비트)·teach(설명 구조) · `superpowers`: writing-plans(덱 아웃라인)
+- 구성 사고: `cc-thinking-skills` first-principles(핵심 메시지 추출)·map-territory(청중 관점)
+> 발표 전용 벤더 스킬 매칭은 얕음 — 대부분 위 원칙 + 누적 팁으로 운용.

@@ -8,7 +8,7 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 
 > STOCKBOT_V3 + CRYPTO_PROJECT의 성숙한 서브에이전트 시스템을 융합·최적화한 프로젝트 중립 표준.
 > 각 프로젝트는 자기 `.claude/agents/`를 두되 이 규율·역할·검수 표준을 상속한다. lead(메인 Claude)의 행동은 [main/instructions/PRINCIPLES.md](../instructions/PRINCIPLES.md)가 담당 — 이 파일은 **서브에이전트**만 다룬다.
-> aibrain `main/agents/`= **SSOT**(버전관리). 전역 `~/.claude/agents/`·프로젝트 `.claude/agents/`는 이 SSOT를 참조하는 배포 인스턴스(런타임 위치, repo 밖).
+> aibrain `main/agents/`= **SSOT**(버전관리) — 배포 원본 3종 = [researcher.md](researcher.md)·[code-reviewer.md](code-reviewer.md)·[test-auditor.md](test-auditor.md)(2026-07-04 편입). 전역 `~/.claude/agents/`·프로젝트 `.claude/agents/`는 이 SSOT의 배포 사본(수정은 여기서 → 복사 배포).
 > 코드 하니스 = [deep-review.js](deep-review.js) · 도메인 렌즈 예시 = [domain-lenses.example.md](domain-lenses.example.md).
 
 ## 1. 공유 규율 (DOCTRINE — always-on)

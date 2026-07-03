@@ -1,21 +1,41 @@
 # main — 통합 메인 클로드 키트 (전 프로젝트 공용)
 
-> [버킷2] 재사용 실행 역량 — 지침·에이전트·스킬·커넥터. 프로젝트가 여기서 **작업방식을 가져간다**(계속 업그레이드).
+> [버킷2] 재사용 실행 역량 — 지침·에이전트·정석 스킬·커넥터. 프로젝트가 여기서 **작업방식을 가져간다**(계속 업그레이드).
 > 두 성숙 프로젝트(STOCKBOT_V3·CRYPTO_PROJECT)에서 융합·harvest. 도메인 지식은 `../domains`, 활용법은 `../guide`.
 
 ## 구성
 | 폴더 | 무엇 |
 |---|---|
-| [agents/AGENTS.md](agents/AGENTS.md) | **서브에이전트 표준** — 규율·역할원형·소환매핑·검수 하니스(구 DOCTRINE·ROLES·DISPATCH·REVIEW 통합) |
-| [instructions/PRINCIPLES.md](instructions/PRINCIPLES.md) | **lead 행동 원칙** — 핵심5·15원칙·엔지니어링 A~I·목표계약·자가발전(구 MAIN·engineering-principles·goal-contract·self-improve-loop·holistic-refactor 통합) |
-| [instructions/PIPELINE.md](instructions/PIPELINE.md) | 5단계 작업 파이프라인(자료조사→설계→구현→검수→보완, 단계별 도구·flow) |
+| [instructions/PRINCIPLES.md](instructions/PRINCIPLES.md) | **lead 행동 원칙** — 핵심5·15원칙·엔지니어링 A~I·목표계약·자가발전·품질하네스 §7. 전 프로젝트 공용 CLAUDE.md의 본체(전역 `~/.claude/CLAUDE.md`가 @import) |
+| [instructions/PIPELINE.md](instructions/PIPELINE.md) | 5단계 작업 파이프라인(자료조사→설계→구현→검수→보완) — **coding의 정석** |
 | [instructions/repo-file-organization.md](instructions/repo-file-organization.md) | 환류 패턴(origin=project:crypto, maturity A) — 레포 파일조직·문서 거버넌스 |
-| [skills/](skills/README.md) | **핵심 명령어·스킬 데크** — 6무브(research·brainstorm·coding·검수·goal·loop) + 2군(analyze·write·present) + 커스텀([root-cause-trace](skills/root-cause-trace/SKILL.md)·[safe-probe](skills/safe-probe/SKILL.md)) + 참고창고(_vendor, 인덱스 제외) |
-| [cli/](cli/README.md) | 환경세팅 — CLI/MCP 커넥터(agent-reach·exa·mcporter·insane-search·opencli·yt-dlp). 플러그인은 채택분 0(빈 카탈로그 금지로 폴더 미유지) — 도입 시 여기 등재 |
-| [installed.yaml](installed.yaml) | 설치·검증·승격 SSOT |
+| [agents/](agents/AGENTS.md) | **서브에이전트 SSOT** — AGENTS.md(규율·역할·소환·검수 표준) + 배포 원본 3종([researcher](agents/researcher.md)·[code-reviewer](agents/code-reviewer.md)·[test-auditor](agents/test-auditor.md)) + [deep-review.js](agents/deep-review.js) 검수 하니스 |
+| [skills/](skills/README.md) | **정석 데크** — 무브 하나=정석 파일 하나(6무브 + 2군 analyze·write·present) + 참고창고 `_vendor/`(인덱스 제외) |
+| [installed.yaml](installed.yaml) | 도구 설치·검증·승격 SSOT |
+
+## CLI/MCP 커넥터 (구 cli/ 폴더 — 여기로 통합 2026-07-04)
+설치·검증·경로 SSOT = [installed.yaml](installed.yaml). 도입 전 8범주 Vetting([agents/AGENTS.md](agents/AGENTS.md) §4). 사용 워크플로 = [skills/investigate/SKILL.md](skills/investigate/SKILL.md) §4.
+| 커넥터 | 용도 | 검증 |
+|---|---|---|
+| **agent-reach** | 멀티플랫폼 웹/소셜/영상/RSS 검색 라우터(read-only 기본) | `agent-reach doctor --json` |
+| **exa** (MCP, mcporter 경유) | 시맨틱 웹검색+전문 fetch(`web_search_exa`/`web_fetch_exa`) | `mcporter call 'exa.web_search_exa(...)'` |
+| **mcporter** | MCP 서버 셸 호출 진입점 | `mcporter list` |
+| **insane-search** | 402/403/WAF/빈 SPA blocked URL 폴백 | (스킬) |
+| **opencli** | 브라우저 세션 재사용 트위터 검색(⚠️ 광범위 권한 — informed 승인) | `opencli doctor` |
+| **yt-dlp** | 유튜브 자막·메타 | `yt-dlp --version` |
+
+**독립검증 채널**: codex MCP(sunset, 재도입 시 `<indep-model>` 슬롯) · 로컬 ollama `deepseek-r1:7b`(모델독립·zero-exfil — 라벨 말고 추론 읽기).
+**규약**: read-only 기본 · 로그인/쿠키 채널은 task-gated+승인 · "referenced ≠ installed" 명확히.
+
+## 🚚 새 컴퓨터 설치 (이 폴더가 이식 단위)
+1. `git clone github.com/ddolmange00/aibrain ~/aibrain`
+2. 전역 지침: `~/.claude/CLAUDE.md`에 `@~/aibrain/main/instructions/PRINCIPLES.md` @import 한 줄(현 파일 참조).
+3. 스킬 배포: `cp -r main/skills/{investigate,brainstorming,goal-lock,root-cause-trace,safe-probe} ~/.claude/skills/` (SKILL.md 있는 폴더만).
+4. 에이전트 배포: `cp main/agents/{researcher,code-reviewer,test-auditor}.md ~/.claude/agents/` — 파일 내 `/Users/ljm/aibrain` 절대경로는 새 머신 경로로 치환.
+5. 도구: [installed.yaml](installed.yaml) 보고 필요분만 설치(전부 필수 아님 — investigate 정석 §4가 최소 스택).
 
 ## 원칙
-- **skill-aware**: 커스텀 전에 설치된 스킬/커넥터 먼저(AGENTS §1 §8). 도입은 8범주 Vetting(AGENTS §4) 후.
-- **덤프 아닌 큐레이션**: 이미 _vendor에 있는 것(thinking-*·brainstorming·security 등)은 재수집 안 함. 프로젝트 커스텀·융합 가치만 harvest.
+- **skill-aware**: 커스텀 전에 설치된 스킬/커넥터 먼저(AGENTS §1 §8). 도입은 8범주 Vetting 후.
+- **덤프 아닌 큐레이션**: `_vendor`에 있는 것 재수집 안 함. 프로젝트 커스텀·융합 가치만 harvest.
 - **포터블**: `<project-root>`·`<honorific>`·`<indep-model>` 변수. 표준=구조, 프로젝트=내용.
-- **문서 대정리(2026-07-03)**: agents/·instructions/의 소규모 개별 파일들을 AGENTS.md·PRINCIPLES.md 2개로 통합. 새 파일은 정말 다른 성격일 때만 만든다.
+- **한 무브 = 한 파일**: 소규모 개별 파일 남발 금지 — 관련 내용은 정석 파일에 절로 머지(2026-07-03 대정리 + 2026-07-04 정석화).

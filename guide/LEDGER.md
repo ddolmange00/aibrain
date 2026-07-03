@@ -39,7 +39,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | stanford-oval/storm | external | research | main/installed.yaml: knowledge-storm | B | (리서치 도구) | 2026-06-26 |
 | The-Swarm-Corporation/AutoHedge | external | stocks | main/installed.yaml: autohedge(venv) | C | (참고만, 실거래 금지) | 2026-06-26 |
 | jackwener/opencli | external | ai-coding | main/installed.yaml: opencli + Chrome ext | B | crypto 자료수집 long-tail twitter search | 2026-06-27 |
-| Panniantong/Agent-Reach | external | webtools | main/installed.yaml: agent-reach + main/skills/investigate/playbooks/web-research-stack | A | crypto 웹/소셜/영상/RSS 검색(twitter·github·youtube·exa·web) | 2026-06-16 |
+| Panniantong/Agent-Reach | external | webtools | main/installed.yaml: agent-reach + main/skills/investigate/SKILL.md §4(웹 리서치 스택) | A | crypto 웹/소셜/영상/RSS 검색(twitter·github·youtube·exa·web) | 2026-06-16 |
 | exa.ai (mcp.exa.ai) | external | webtools | main/installed.yaml: exa-mcp (mcporter) | A | crypto 시맨틱 웹검색(web_search_exa/web_fetch_exa) | 2026-06-16 |
 | fivetaku/insane-search | external | webtools | main/installed.yaml: insane-search | B | crypto blocked/WAF URL 폴백 | 2026-06-16 |
 | 산업부 수출입 동향·CBOE 감마레벨·TradingAgents | external | stocks | domains/invest/stocks/ideas/market-data-edges.md | B | (검증 대기) stocks PIPELINE Inputs 후보 | 2026-07-02 |
@@ -95,7 +95,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 ## 3. 운영 루프 (양방향)
 
 **INGEST (외부→):**
-1. **신규 자료 유입**: [sources/](../sources/README.md) 3단계 파이프(GUIDE §4) — 1-raw→선별(A/B)→최종.
+1. **신규 자료 유입**: [sources/](../sources/README.md) 2단계 파이프(GUIDE §4) — inbox→최종(지식형=domains 직행 졸업·실행형=final/).
 2. **흡수 판정**: 자료가 아카이브 자산으로 들어가거나 프로젝트에 차용되면 → §1에 행 추가(origin=external, status=absorbed).
 3. **태그(=unlike 대체)**: 흡수된 좋아요는 unlike 안 하고 `absorbed` 기록으로 대체(계정 안전).
 4. **pending 소진**: 새 작업이 특정 도메인을 건드릴 때 §2 해당 도메인 pending 을 꺼내 흡수.

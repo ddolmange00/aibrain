@@ -2,50 +2,50 @@
 
 > **aibrain = 양방향 공유뇌.** 어느 프로젝트든 여기서 지식·작업방식을 꺼내 쓰고(흡수), 자기가 만든 재사용 자산을 되돌려 놓는다(환류). 마스터 위치 = `~/aibrain/`(SSOT, 유일한 원본).
 > 전역 레이어: `~/.claude/CLAUDE.md`가 [main/instructions/PRINCIPLES.md](main/instructions/PRINCIPLES.md)를 전 프로젝트에 자동 주입.
-> 이 파일 하나가 구조·사용법 전부다 — 여기서 시작한다.
->
-> ⚠️ **2026-07-03 정리:** 자율 루프 코어(`engine/`)·검증 스크립트(`tools/`)는 불필요 판단으로 제거. 옛 트위터 원천 파이프는 새 [`sources/`](sources/README.md) 3단계로 재구축. 필요할 때 더 다듬는다.
+> 이 파일 하나가 구조·사용법·현재상태 전부다 — 여기서 시작한다.
+
+## 0. 현재 상태 (이 블록만 갱신 — 설계파일 남발 금지)
+- **마지막 대정리**: 2026-07-04 — 정석화 개편(sources 2단계·무브당 정석 1파일·agents/goal-lock SSOT 편입·grade 골격 삭제). 직전: 2026-07-03 clean slate(engine/·tools/ 제거).
+- **열린 작업**: stocks 등급별 체크리스트(대표님 기준 확정 대기 — [ideas/PIPELINE.md §4](domains/invest/stocks/ideas/PIPELINE.md)) · LEDGER §2 pending 좋아요 소진(필요 시).
+- **다음 세션 진입점**: 이 파일 → 의도별 진입점(§2).
 
 ## 1. 전체 구조 (4버킷)
 
 | 폴더 | 무엇 | 언제 참조 |
 |---|---|---|
 | **[guide/](guide/GUIDE.md)** | 📖 활용 가이드 — [GUIDE.md](guide/GUIDE.md)(운영규칙 전부)·[LEDGER.md](guide/LEDGER.md)(자산 원장)·[INDEX.md](guide/INDEX.md)(Obsidian 허브) | 항상 먼저 / 새 카테고리 전 필독 |
-| **[main/](main/README.md)** | 🧰 메인 클로드 키트 — [PRINCIPLES.md](main/instructions/PRINCIPLES.md)(행동원칙)·[agents/AGENTS.md](main/agents/AGENTS.md)(서브에이전트)·[PIPELINE.md](main/instructions/PIPELINE.md)(5단계)·[skills](main/skills/README.md)·installed.yaml | 작업방식·에이전트·스킬·도구 |
-| **[sources/](sources/README.md)** | 🚚 자료 유입 파이프(작업장) — 1-raw(날것)→2-selected(A/B, 실행형·지식형)→3-final(실행형=구현계획·지식형=종합) | 자료조사 수집·선별 |
-| **[domains/](domains/)** | 🧠 영구 백과사전 — invest{stocks,crypto}·ai{coding,models,agents}, 각 README `⭐핵심`. **지식형 최종의 졸업지**(sources→여기) | 그 주제 지식 참조 |
+| **[main/](main/README.md)** | 🧰 메인 클로드 키트 — [PRINCIPLES.md](main/instructions/PRINCIPLES.md)(행동원칙)·[agents/](main/agents/AGENTS.md)(서브에이전트 SSOT)·[PIPELINE.md](main/instructions/PIPELINE.md)(5단계)·[정석 데크](main/skills/README.md)·installed.yaml. **새 컴퓨터 이식 단위**(main/README §설치) | 작업방식·에이전트·스킬·도구 |
+| **[sources/](sources/README.md)** | 🚚 자료 유입 파이프(2단계) — inbox(날것)→최종(지식형=domains 직행 졸업·실행형=final/ 구현계획) | 자료조사 수집·선별 |
+| **[domains/](domains/)** | 🧠 영구 백과사전 — invest{stocks,crypto}·ai{coding,models,agents}, 각 README `⭐핵심`. **지식형의 유일한 집**(중간 사본 없음) | 그 주제 지식 참조 |
 
 > ⚠️ **탐색 규칙(sprawl 억제)**: 도메인 자산은 아래 **§1.5 색인**으로 찾는다(폴더 직접 뒤지지 말 것). `main/skills/_vendor/`(raw clone)는 인덱스·그래프 제외. maturity A(검증)·B(사용가능)부터 꺼내 쓴다.
 
-## 1.5 도메인 백과사전 색인
+## 1.5 도메인 백과사전 색인 (수동 갱신 — domains 파일 추가/삭제 커밋에서 이 표 동시 갱신)
 
-> 도메인 트리 색인(정적). Obsidian 동적 뷰(Dataview) = [guide/INDEX.md](guide/INDEX.md). 항목 양식 = [domains/_TEMPLATE/ITEM.md](domains/_TEMPLATE/ITEM.md).
-
-<!--INDEX_START-->
-### 🧠 도메인 백과사전 색인
+> 항목 양식 = [domains/_TEMPLATE/ITEM.md](domains/_TEMPLATE/ITEM.md). Obsidian 동적 뷰 = [guide/INDEX.md](guide/INDEX.md).
 
 | 도메인 | 상태 | 갱신 | material | ideas | projects |
 |---|---|---|---:|---:|---:|
 | [ai](domains/ai/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
 | ├ [agents](domains/ai/agents/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
-| ├ [coding](domains/ai/coding/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
+| ├ [coding](domains/ai/coding/README.md) | active | 2026-07-04 | 0 | 0 | 0 |
 | └ [models](domains/ai/models/README.md) | active | 2026-07-03 | 1 | 0 | 0 |
 | [invest](domains/invest/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
 | ├ [crypto](domains/invest/crypto/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
-| └ [stocks](domains/invest/stocks/README.md) | active | 2026-07-03 | 0 | 5 | 0 |
+| └ [stocks](domains/invest/stocks/README.md) | active | 2026-07-04 | 0 | 2 | 0 |
 
-> ideas=미적용 아이디어 · projects=적용사례(case) · material=참고 카드(신규 유입은 sources/). 항목 양식 = `domains/_TEMPLATE/ITEM.md`.
-<!--INDEX_END-->
+> ideas=미적용 아이디어 · projects=적용사례(case) · material=참고 카드. ⭐핵심 항목은 각 README 본문에 산다(파일 수에 안 잡힘).
 
 ## 2. 의도별 진입점
 
 | 하려는 것 | 어디부터 |
 |---|---|
-| 📥 지식/자산 꺼내쓰기(흡수) | [guide/INDEX.md](guide/INDEX.md) → [LEDGER.md](guide/LEDGER.md) → 해당 domain/main 자산 복사·참조 |
+| 📥 지식/자산 꺼내쓰기(흡수) | §1.5 색인 → [LEDGER.md](guide/LEDGER.md) → 해당 domain/main 자산 복사·참조 |
 | 📤 내가 만든 걸 환류(기여) | [guide/GUIDE.md](guide/GUIDE.md) §2 환류 루프 → 일반화 → 배치 → LEDGER 등재 |
 | 🔁 타프로젝트가 만든 패턴 채택 | `main/instructions/`·`domains/`에서 복사·각색 → LEDGER `adopted_by`에 내 프로젝트명 추가 |
-| 🧰 핵심 명령어·스킬 | [main/skills/README.md](main/skills/README.md) 핵심 6무브 데크 |
-| 🔍 무료 도구/스킬/MCP 찾기 | `main/installed.yaml` + 도메인 `skills/ROUTING.md` |
+| 🧰 핵심 명령어·스킬 | [main/skills/README.md](main/skills/README.md) 정석 데크(무브 하나=정석 파일 하나) |
+| 📚 새 완성도 팁 저장(기획서·PPT 등) | 해당 정석 파일에 절로 머지([write](main/skills/write/SKILL.md)·[present](main/skills/present/SKILL.md)) — 새 파일 금지 |
+| 🔍 무료 도구/스킬/MCP 찾기 | `main/installed.yaml` |
 
 ## 3. 양방향 흐름 (한 그림)
 ```
@@ -57,10 +57,10 @@
 ```
 
 ## 4. 핵심 원칙 (문서 위생)
-1. **환류는 일반화 후에만.** 프로젝트 경로·심볼·키 박힌 자산은 등재 금지.
-2. **새 폴더·새 인덱스 남발 금지.** 탐색은 §1.5 색인 하나로 수렴 · Obsidian 동적뷰는 guide/INDEX 보조.
-3. **빈 폴더·중복 카탈로그 금지.** 슬롯은 채울 때 생성.
-4. **비슷한 문서를 새로 만들지 않는다.** 기존 파일에 절 추가가 기본(2026-07-03 대정리 원칙).
+1. **중복은 하나로.** 새 항목·새 파일 전에 기존을 grep — 중복이면 기존을 업그레이드(머지), 구식이면 교체·삭제. 한 자료는 파이프에서 정확히 한 곳.
+2. **환류는 일반화 후에만.** 프로젝트 경로·심볼·키 박힌 자산은 등재 금지.
+3. **새 폴더·새 인덱스 남발 금지.** 탐색은 §1.5 색인 하나로 수렴 · 비슷한 문서는 기존 파일에 절 추가.
+4. **빈 폴더·placeholder(TBD 골격) 금지.** 슬롯은 채울 때 생성.
 5. **대량 변경 전 백업.** git(원격 = `github.com/ddolmange00/aibrain`).
 
 현재 버전: `VERSION` 파일 참조.

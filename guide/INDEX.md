@@ -61,10 +61,10 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 
 | 크래프트 | 무엇 | 상태 |
 |---|---|---|
-| [analyze](../main/skills/analyze/README.md) | 스캔→점수화→등급화 ([PIPELINE](../main/skills/analyze/PIPELINE.md)) | 활성 |
-| [investigate](../main/skills/investigate/README.md) | 다출처 조사·수집 ([web-research-stack](../main/skills/investigate/playbooks/web-research-stack.md)) | 활성 |
-| [write](../main/skills/write/README.md) | 글쓰기 (blog/report) | 골격 |
-| [present](../main/skills/present/README.md) | 발표/덱 (PPT) | 골격 |
+| [analyze](../main/skills/analyze/SKILL.md) | 스캔→점수화→등급화 (정석 단일파일) | 활성 |
+| [investigate](../main/skills/investigate/SKILL.md) | 다출처 조사·수집 (정석 단일파일 — 도구 스택 §4 포함) | 활성 |
+| [write](../main/skills/write/SKILL.md) | 글쓰기 (blog/report/기획서 — 팁 누적 앵커) | 활성 |
+| [present](../main/skills/present/SKILL.md) | 발표/덱 (PPT — 양식 팁 누적 앵커) | 활성 |
 
 ## 범용 패턴(main/instructions) — 프로젝트 환류 SSOT
 
@@ -74,7 +74,7 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 
 | 원천 | 수집 도구 | 최신 스냅샷 | 결과 |
 |---|---|---|---|
-> 원천 유입 = [sources/](../sources/README.md) 3단계 파이프(1-raw→선별→최종, [GUIDE §4](GUIDE.md)). 지식형 최종은 각 도메인 README ⭐핵심으로 졸업.
+> 원천 유입 = [sources/](../sources/README.md) 2단계 파이프(inbox→최종, [GUIDE §4](GUIDE.md)). 지식형은 각 도메인 README ⭐핵심으로 직행 졸업.
 
 > 규약 = [GUIDE.md §4](GUIDE.md).
 
@@ -92,7 +92,7 @@ PATH 메모: `no-mistakes`·`yt-dlp`는 `~/.local/bin`, `autohedge`는 venv `~/.
 ## 스킬 라우팅 (2026-06-26)
 
 공통스킬을 도메인별로 라우팅. raw clone = `main/skills/_vendor/`(인덱스 제외), 큐레이트 = [main/skills/README.md](../main/skills/README.md).
-- **작업형 스킬 = main/skills/<c>/ROUTING.md 단일 집**([analyze](../main/skills/analyze/ROUTING.md)·[write](../main/skills/write/ROUTING.md)·[present](../main/skills/present/ROUTING.md)). 도메인 ROUTING은 주제 고유 앱만.
+- **작업형 스킬 = main/skills/<무브>/SKILL.md 정석 단일파일**(벤더 라우팅도 각 정석 파일 안 절로 통합, 2026-07-04). 도메인 스킬은 주제 고유 앱만.
 - 예: invest/stocks 라우팅(주제 앱 UZI 등)·ai/coding(공통스킬 본진) — 도메인 ROUTING.md 는 **미작성**(주제 고유 앱 생기면 생성)
 
 ## 로컬 LLM
@@ -101,4 +101,4 @@ Ollama 세팅 완료(오프라인·무료). 코딩용 `qwen2.5-coder:7b`. 상세
 
 ## 재실행
 
-> 원천 유입 = [sources/](../sources/README.md) 3단계(GUIDE §4). 세션에서 손으로(스크립트 없음).
+> 원천 유입 = [sources/](../sources/README.md) 2단계(GUIDE §4). 세션에서 손으로(스크립트 없음).

@@ -7,7 +7,7 @@ parent: invest
 ---
 # stocks — 주식·트레이딩 (백과사전 표지)
 
-> 주식·트레이딩 지식 — AI 투자시스템·퀀트/알고·전략·인디케이터·데이터. 부모 공통 = [../COMMON.md](../COMMON.md). 점수화→등급화 실행법 = [../../../main/skills/analyze/PIPELINE.md](../../../main/skills/analyze/PIPELINE.md).
+> 주식·트레이딩 지식 — AI 투자시스템·퀀트/알고·전략·인디케이터·데이터. 부모 공통 = [../COMMON.md](../COMMON.md). 점수화→등급화 실행법 = [../../../main/skills/analyze/SKILL.md](../../../main/skills/analyze/SKILL.md).
 
 ## ⭐ 핵심 (백과사전 항목 — 양식 = [../../_TEMPLATE/ITEM.md](../../_TEMPLATE/ITEM.md))
 
@@ -36,4 +36,4 @@ parent: invest
 - **적용**: analyze PIPELINE 등급 판정 원칙
 
 ## ideas (미적용)
-- [PIPELINE.md](ideas/PIPELINE.md)(점수화→등급화) · [market-data-edges.md](ideas/market-data-edges.md) · 등급 기준 [A](ideas/grade-A.md)·[B](ideas/grade-B.md)·[C](ideas/grade-C.md)
+- [PIPELINE.md](ideas/PIPELINE.md)(점수화→등급화 + 등급별 접근 §4) · [market-data-edges.md](ideas/market-data-edges.md)

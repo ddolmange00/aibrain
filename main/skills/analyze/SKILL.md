@@ -1,0 +1,34 @@
+---
+name: analyze
+description: 스캔 결과를 점수 1줄로 끝내지 않고 점수화→등급화해서 등급별 접근으로 나누는 분석 크래프트. 후보 리스트(종목·도구·아이디어 등)를 평가·선별할 때. (aibrain — 주제 무관 기계, 도메인이 채점 입력·컷오프 공급)
+---
+
+# 분석의 정석 (analyze) — 이 한 파일이 전부
+
+> 원칙: "스캔 결과를 점수 1줄로 끝내지 말고, **점수화 후 등급화**해서 등급별로 접근을 나눈다."(대표님 선호)
+> 주제 무관 기계 — 도메인(`domains/…`)이 채점 입력·가중치·컷오프만 오버라이드한다(파이프라인은 상속). 구 README·ROUTING·PIPELINE 통합(2026-07-04).
+
+## 1. 파이프라인 (SSOT)
+1. **스캔** — 후보 수집
+2. **특징 병합** — 여러 지표를 한 후보 레코드로
+3. **점수화** — 가중합 산출(가중치 = 도메인 튜닝 대상)
+4. **등급화** — 점수 컷오프로 A/B/C 부여. 기본 컷오프(도메인 조정 가능): A ≥ 80 / B 60–79 / C < 60
+5. **분기** — 등급별 접근 실행: A=집중 검토·진입 후보 / B=관찰·조건부 대기 / C=제외·모니터만
+
+**결정 모델**: 단일 점수로 판단 금지. 점수 → 등급 컷오프 → 등급 라벨 → 등급별 접근.
+
+## 2. 서브에이전트 — 누구를 부르고, 그 에이전트는 어떻게 움직이나
+- **소환**: analyze 팀 — `quant-analyst`·`risk-analyst`·`sentiment-analyst`(+도메인 확장 예: onchain-analyst). 대부분 `Agent(general-purpose)`에 방법론을 얹어 임시 spawn — 프롬프트에 `main/agents/AGENTS.md §1 규율 + §2 역할(analyst)을 따른다` 한 줄 임베드.
+- **에이전트 지침**(규율 SSOT = [../../agents/AGENTS.md](../../agents/AGENTS.md)): 실데이터 근거 채점(추측 채점 금지), base-rate 먼저(지표·확률 해석 = thinking-bayesian 라우팅, PRINCIPLES §7-3), 모든 수치에 출처. 산출은 후보 — lead가 통합·등급화·검증 후 최종물만 노출.
+
+## 3. 사고 스킬 라우팅 (의사결정 보조 — `_vendor/cc-thinking-skills`에서 필요분만)
+thinking-bayesian · probabilistic · margin-of-safety · opportunity-cost · regret-minimization · circle-of-competence · fermi-estimation · second-order · inversion · pre-mortem · red-team · theory-of-constraints. 대부분 전역 `/thinking-models` 라우터로 커버.
+
+## 4. 도메인 배선 (재료 주입 — 도메인 오버라이드 파일)
+| 도메인 | 채점 입력(재료) | 오버라이드 |
+|---|---|---|
+| invest/stocks | 재무·실적·지표·수출입 동향 | [domains/invest/stocks/ideas/PIPELINE.md](../../../domains/invest/stocks/ideas/PIPELINE.md)(컷오프·등급별 접근 §4) |
+| invest/crypto | 온체인·펀딩·5컴포넌트 | (crypto 프로젝트 참조) |
+
+## 5. 결과의 축적
+분석에서 나온 **지식**(판단 근거·엣지)은 `domains/<주제>/README ⭐핵심`에 머지(중복이면 기존 항목 업그레이드), **구현 계획**은 `sources/final/<주제>.md` — [guide/GUIDE.md §4](../../../guide/GUIDE.md).

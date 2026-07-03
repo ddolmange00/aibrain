@@ -39,13 +39,28 @@ parent: ai
 - **정의**: 최상위 Claude(Fable5/Opus4.7+)는 effort·리터럴 지시에 민감하고, 추론 재현을 요구하면 조용히 강등된다.
 - **핵심**: effort는 모델별 — **Opus4.7/4.8=코딩 xhigh 기본, Fable5=high 기본**(xhigh는 최고난도) · max는 구조화출력서 overthinking · shallow는 effort↑(프롬프트 우회 아님) · 결과+성공기준 명시가 정밀(리터럴 지시이행) · "추론을 텍스트로 재현" 요구 = reasoning_extraction 거부 → Opus4.8 **silent fallback**(구조화 thinking 읽되 재현 요구 금지).
 - **근거**: Anthropic prompting-claude-fable-5 · effort docs (1차출처 verbatim 검증 2026-07-03)
-- **적용**: [sources/3-final/실행형](../../../sources/3-final/실행형/aibrain-harness-upgrades.md) Tier1 · PRINCIPLES §7 편입 후보
+- **적용**: PRINCIPLES §7-7 편입 완료 · 이행 기록 = [sources/final](../../../sources/final/aibrain-harness-upgrades.md)
 
 ### 검증은 fresh-context 서브에이전트 (reviewer-bias 주의)
 - **정의**: diff+기준만 보는 별 컨텍스트 리뷰어가 자기비판보다 우수(Anthropic 측정).
 - **핵심**: 서브에이전트-refute 기본 + 중간 검증 체크포인트 · 단 "gap 찾으라"는 리뷰어는 건전해도 findings를 만든다 → **correctness·명시요구만 flag**(over-engineering 방지).
 - **근거**: Anthropic best-practices · prompting-claude-fable-5
 - **적용**: PRINCIPLES §7-2 적대검수 · main/agents/deep-review.js
+
+### 환각 방지 grounding — 측정된 기법 3종
+- **정의**: 환각은 "주의"가 아니라 grounding 절차로 막는다(Anthropic·연구 측정 기법).
+- **핵심**: ①**진척 주장 = tool-result 대조** — 보고 전 각 주장을 세션 tool 결과에 대조, 증거 없으면 "미검증" 표기(조작 상태보고 거의 제거) ②**semantic identifier > UUID** — tool 응답에 의미 있는 필드(name·file_type)가 검색 환각 유의미 감소 ③**De-Hallucinator** — 없는/변형 API는 유사이름 실심볼 검색→재프롬프트(read-before-edit의 기계화, arXiv 2401.01701).
+- **근거**: Anthropic writing-tools-for-agents · code.claude.com/best-practices · De-Hallucinator(arXiv)
+- **적용**: PRINCIPLES §7-5 완료게이트·원칙 A와 정합. 자작 tool/MCP 만들 때 ② 적용
+
+### Anthropic 리터럴 운용 블록 (원문 — 패러프레이즈 금지)
+- **정의**: Anthropic이 측정해 verbatim 효과를 확인한 프롬프트 블록. PRINCIPLES §7-7③이 이 원문을 가리킨다.
+- **원문**:
+  - **anti-overengineering**: task 넘는 기능/리팩터/추상 금지, 불가능 시나리오 에러핸들링 금지, 경계에서만 검증.
+  - **assessment-not-action**: 문제 서술/생각 중이면 산출물=평가(요청 전 수정 금지). state-변경 전 증거가 그 행동을 지지하는지 확인 — **패턴매치 신호 ≠ 근본원인**.
+  - **memory 위생**: 파일당 교훈1+1줄요약, 정정·확정 둘 다 이유와 함께, repo/history가 기록한 건 저장금지, 중복말고 갱신, 틀리면 삭제.
+- **근거**: Anthropic prompting-claude-fable-5 · effective-context-engineering (1차출처 verbatim 검증 2026-07-03)
+- **적용**: PRINCIPLES §7-7③ (Fable 사용 시 원문 편입)
 
 ### 컨텍스트 rot — 길이 자체가 실패축
 - **정의**: 완벽 검색·유리한 배치에도 **토큰 증가만으로** 추론 정확도가 하락(Chroma, 18모델·Claude4 포함).

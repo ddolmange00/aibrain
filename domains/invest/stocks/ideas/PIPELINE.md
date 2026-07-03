@@ -1,6 +1,6 @@
 # stocks PIPELINE — 분석 크래프트의 주식 오버라이드
 
-> 실행법(스캔→점수화→등급화) SSOT = `../../../../main/skills/analyze/PIPELINE.md`. **이 파일 = 주식 도메인 오버라이드**(채점 입력·컷오프·grade playbook).
+> 실행법(스캔→점수화→등급화) SSOT = [main/skills/analyze/SKILL.md](../../../../main/skills/analyze/SKILL.md). **이 파일 = 주식 도메인 오버라이드**(채점 입력·컷오프·grade playbook).
 > 메모 원칙: "스캔 결과를 점수 1줄로 끝내지 말고, 점수화 후 **등급화**해서 등급별로 접근 방식을 나눈다."
 
 ## 1. Inputs / Sources
@@ -18,12 +18,14 @@
 - 단일 점수로 판단 금지. 점수 → 등급 컷오프 → 등급 라벨.
 - 컷오프 예(초안, 조정 가능): A ≥ 80 / B 60–79 / C < 60.
 
-## 4. Per-grade approach (playbooks)
-| 등급 | 접근 | playbook |
+## 4. Per-grade approach (등급별 접근 — 구 grade-A/B/C 파일 통합)
+| 등급 | 접근 | 비고 |
 |---|---|---|
-| A | 집중 검토·진입 후보 | [grade-A.md](grade-A.md) |
-| B | 관찰·조건부 대기 | [grade-B.md](grade-B.md) |
-| C | 제외·모니터만 | [grade-C.md](grade-C.md) |
+| A (≥80) | 집중 검토·진입 후보 | 승격 아이디어([market-data-edges](market-data-edges.md))를 진입 기준으로 연결 |
+| B (60–79) | 관찰·조건부 대기 | 조건 충족 시 A 승격 관찰 |
+| C (<60) | 제외·모니터만 | 진입 금지, 재평가 시점만 기록 |
+
+> 등급별 세부 체크리스트는 대표님 기준 확정 시 이 표 아래에 추가(확정 전 별도 파일 생성 금지 — placeholder 금지 원칙).
 
 ## 5. Assets used
-- 원천 자료 유입 = [sources/](../../../../sources/README.md) 3단계(GUIDE §4). 지식형 최종은 이 도메인 README ⭐핵심으로 졸업.
+- 원천 자료 유입 = [sources/](../../../../sources/README.md) 2단계(inbox→최종, GUIDE §4). 지식형은 이 도메인 README ⭐핵심으로 직행 졸업.

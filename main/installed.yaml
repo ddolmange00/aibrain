@@ -28,7 +28,7 @@ installed:
       =Codex/ChatGPT/Cursor 포함). 대표님 informed 승인 2026-06-27(보안 surface 인지). 사용=crypto
       자료수집 long-tail 트위터(opencli twitter search/user-posts). 제거=chrome://extensions 즉시 회수.
 
-  # ── 웹 리서치 검색 스택 (cross-project core — 사용 워크플로 = main/skills/investigate/playbooks/web-research-stack.md) ──
+  # ── 웹 리서치 검색 스택 (cross-project core — 사용 워크플로 = main/skills/investigate/SKILL.md §4) ──
   - name: agent-reach
     repo: Panniantong/Agent-Reach
     how: "core CLI + Codex/Claude skill (2026-06-16). bin=~/.local/bin/agent-reach · venv=~/.agent-reach-venv (twitter-cli==0.8.5) · Codex skill=~/.codex/skills/agent-reach · Claude skill=~/.claude/skills/agent-reach · Exa MCP=<project>/config/mcporter.json"
