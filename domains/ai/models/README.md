@@ -14,23 +14,23 @@ parent: ai
 ### vLLM — 로컬 LLM 고성능 서빙
 - **정의**: Ollama 대안, 처리량·효율 우선 로컬 서빙 엔진.
 - **핵심**: 대량 서빙에 유리 · GPU 필요 · installed.yaml 로컬모델 후보.
-- **근거**: github.com/vllm-project/vllm (A)
+- **근거**: github.com/vllm-project/vllm
 - **적용**: main/installed.yaml local_llm 후보
 
 ### awesome-freellm-apis — 무료 LLM 목록
 - **정의**: 136+ 무료 LLM/API 제공처를 모은 레포.
 - **핵심**: 무료 티어 탐색 시작점 · 제공처 약관·보안 개별 검증 필요.
-- **근거**: github.com/open-free-llm-api/awesome-freellm-apis (A)
+- **근거**: github.com/open-free-llm-api/awesome-freellm-apis
 - **적용**: material/awesome-freellm-apis.md 카드(본문 인라인)
 
 ### 무료 API 우회툴 = APPROVAL 경계
 - **정의**: "무료 Claude Code/API 무제한"류(free-claude-code 등) 리다이렉트 도구.
 - **핵심**: ⚠️ 약관 위반·코드 외부송출 보안 리스크 · 보관만, 사용은 승인 경계. free-claude-code는 제외(약관 위반).
-- **근거**: @enoch4306 등 (C→보관)
+- **근거**: @enoch4306 등 (보관)
 - **적용**: `미적용` (가드 대상)
 
 ### 로컬 LLM 실전 (하드웨어 현실)
 - **정의**: 로컬 모델 실사용 후기 — 어떤 하드웨어에서 쓸 만한가.
 - **핵심**: M2 Mac 64GB에서 최근 모델 체감 급상승 · Ollama qwen2.5-coder 세팅됨.
-- **근거**: @iwashi86 (B)
+- **근거**: @iwashi86
 - **적용**: main/installed.yaml local_llm(Ollama qwen2.5-coder:7b)

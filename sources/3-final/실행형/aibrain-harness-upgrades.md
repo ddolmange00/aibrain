@@ -14,7 +14,7 @@
 | cross-model 독립성 정직화 + ToB 렌즈 3종(fp_check·variant_analysis·differential) | deep-review.js |
 | superpowers v6.1.1 · trailofbits 5 · anthropics 2 | _vendor 설치 |
 
-## A — 조건부 규칙 (도구·MCP 만들 때 적용, 지금 대상 없음)
+## 조건부 규칙 (도구·MCP 만들 때 적용, 지금 대상 없음)
 - tool 응답 = semantic identifier(`name`, not `uuid`) + actionable error message(올바른 호출형식 제시).
 - 커스텀 MCP tool = `outputSchema`/`structuredContent`(prose 아닌 검증된 JSON).
 

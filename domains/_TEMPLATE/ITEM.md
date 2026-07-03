@@ -16,14 +16,12 @@ tags: [aibrain, template, item, encyclopedia]
 ### <항목명>
 - **정의**: 한 문장 — 이게 무엇인가.
 - **핵심**: 2~4 bullet — 왜 중요 / 어떻게 씀 / 함정·base-rate.
-- **근거**: 출처 링크 or @핸들 + 등급(A/B). C급(인용·티저·미검증 수익주장)은 백과사전에 안 남긴다(raw는 원천 archive).
+- **근거**: 출처 링크 or @핸들. 인용·티저·미검증 수익주장은 백과사전에 안 남긴다(raw는 원천 archive).
 - **적용**: `[프로젝트:파일]` 실적용 위치 or `미적용`. 적용되면 → projects/ 케이스로 압축 이동(idea축엔 stub 1줄).
 ```
 
-## 등급 (material→항목 승격 기준 — guide/GUIDE.md §4 A~B 정책)
-- **A** — 즉시 쓰는 도구·데이터·레포(직접 산출물 있음).
-- **B** — 가이드·방법론·전략(반-실행).
-- **C** — 인용·티저·미검증 수익주장 → **항목화 안 함**(raw archive에만 무손실 보존).
+## 승격 기준
+도구·데이터·레포·방법론은 항목화. 인용·티저·미검증 수익주장은 안 함(raw archive만).
 
 ## 상태값 (idea→case 전이 — guide/GUIDE.md §5 규칙표)
 `idea`(ideas/ 전문·미적용) · `applied`(projects/ 전문+적용사항, ideas엔 stub 1줄) · `rejected`(stub+사유) · `superseded`(상위 항목 링크).

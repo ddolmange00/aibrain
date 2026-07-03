@@ -1,8 +1,8 @@
-# 2-selected · 실행형 — aibrain 하네스 업그레이드 (A/B 선별)
+# 2-selected · 실행형 — aibrain 하네스 업그레이드 (선별)
 
-> [1-raw](../../1-raw/2026-07-03_fable-precision-upgrades.md)에서 aibrain에 **실제 적용 가능한 것**만. 실행형=구현 계획(3-final에서 종결). C·미검증 매트릭스 버전주장 제외.
+> [1-raw](../../1-raw/2026-07-03_fable-precision-upgrades.md)에서 aibrain에 **실제 적용 가능한 것**만. 실행형=구현 계획(3-final에서 종결). 미검증 매트릭스 버전주장 제외.
 
-## A급 (즉시 적용, 소유자산/공식근거)
+## 즉시 적용 (소유자산/공식근거)
 - **A1. Fable/Opus 운용 블록(리터럴 스니펫)** — Anthropic이 측정한 프롬프트 텍스트 4종을 PRINCIPLES §7에 리터럴로 편입(패러프레이즈 말고): 진척 tool-result 대조(#진척) · anti-overengineering 가드 · assessment-not-action(패턴매치≠근본원인) · reviewer-bias 캐비엇.
 - **A2. reasoning-echo 위험 감사** — §7-1 skeleton-first·show-work 게이트가 "추론을 텍스트로 재현"을 요구 → Fable서 reasoning_extraction 거부→Opus4.8 silent 강등. 게이트를 "구조화 증거/thinking-block 읽기"로 교정. **우선(조용한 회귀)**.
 - **A3. effort-티어 라우팅** — §7에 정책 추가: 코딩/agentic→xhigh+큰 max_tokens · 구조화출력→max 회피(overthinking) · shallow는 effort↑(프롬프트 우회 금지).
@@ -12,7 +12,7 @@
 - **A7. anthropics/skills skill-creator** — self-improve §5.2 스킬자작의 정본 생성기.
 - **A8. acceptance-criteria 체크리스트** — goal-contract 완료조건 → 첫 턴에 번호매긴 acceptance criteria N개(최상위모델은 리터럴로 N개 체크).
 
-## B급 (선택 적용, delta만)
+## 선택 적용 (delta만)
 - **B1. context 길이 임계** — §7에 "정밀단계 전 working context <50% 유지"(길이 자체가 실패축, Chroma). 현 "bloat 금지"보다 강한 규칙.
 - **B2. effort-scaling 표** — AGENTS §3에 콜예산 명문화(simple=1/3-10, 비교=2-4/10-15, 복잡=10+; 멀티는 tightly-coupled 코딩서 해로움).
 - **B3. Prompt-tier hook 중간단** — shell 게이트 ↔ full deep-review 사이 LLM 보안/시크릿 스캔 단(<100ms·fail-open).
