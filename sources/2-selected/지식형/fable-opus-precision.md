@@ -1,6 +1,6 @@
 # 2-selected · 지식형 — Fable/Opus 정밀 운용 (선별)
 
-> [1-raw](../../1-raw/2026-07-03_fable-precision-upgrades.md)에서 **꺼내 쓰는 지식**(최상위모델 동작·정밀 원리). 지식형=종합(3-final → domains 졸업). 출처=Anthropic 1차문서 위주.
+> 수집분(1-raw 은퇴)에서 **꺼내 쓰는 지식**(최상위모델 동작·정밀 원리). 지식형=종합(3-final → domains 졸업). 출처=Anthropic 1차문서 위주.
 
 ## 즉시 적용 원리 (측정된 동작)
 - **fresh-context 검증 > 자기비판** — 리뷰어가 diff+기준만 보면(추론과정 배제) 자기 기준으로 채점 → 자기비판보다 우수(Anthropic 측정). 서브에이전트-refute를 기본으로.

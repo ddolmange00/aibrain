@@ -1,6 +1,6 @@
 # 2-selected · 실행형 — aibrain 하네스 업그레이드 (선별)
 
-> [1-raw](../../1-raw/2026-07-03_fable-precision-upgrades.md)에서 aibrain에 **실제 적용 가능한 것**만. 실행형=구현 계획(3-final에서 종결). 미검증 매트릭스 버전주장 제외.
+> 수집분(1-raw 은퇴)에서 aibrain에 **실제 적용 가능한 것**만. 실행형=구현 계획(3-final에서 종결). 미검증 매트릭스 버전주장 제외.
 
 ## 즉시 적용 (소유자산/공식근거)
 - **A1. Fable/Opus 운용 블록(리터럴 스니펫)** — Anthropic이 측정한 프롬프트 텍스트 4종을 PRINCIPLES §7에 리터럴로 편입(패러프레이즈 말고): 진척 tool-result 대조(#진척) · anti-overengineering 가드 · assessment-not-action(패턴매치≠근본원인) · reviewer-bias 캐비엇.
