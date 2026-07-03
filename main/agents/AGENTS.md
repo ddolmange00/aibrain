@@ -58,7 +58,7 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 | 발표/덱 | writer(산문) → present(스토리·비주얼) → [lead] | present |
 | 적대 검수 | deep-review 하니스(Attack∥→Refute→Completeness) + 고위험 `<indep-model>` | REVIEW |
 
-병렬 규칙: 개수 3~5 제한 · 범위 분리·중복 조사 금지 · 동일 파일 동시 수정 금지 · 역할 명확화("이거 조사해봐" 금지 → 구체 범위 지정).
+병렬 규칙: 개수 3~5 제한(**fan-out은 lead가 실코드로 대조 가능한 만큼만** — 개수↑ = 토큰·리뷰부담↑, tightly-coupled 코딩은 멀티가 해로움) · 범위 분리·중복 조사 금지(렌즈 orthogonal) · 동일 파일 동시 수정 금지 · 역할 명확화("이거 조사해봐" 금지 → 구체 범위 지정) · **서브 조사로 lead 컨텍스트를 짧게 유지**(context가 차면 정확도 저하 — 정밀단계 전 compact/offload).
 
 **소환 방법(2층)**: 전역(`~/.claude/agents/<name>.md`, 모든 프로젝트 소환) vs 프로젝트(`<project>/.claude/agents/<name>.md`, 그 프로젝트만). 이름 충돌 시 프로젝트가 전역 오버라이드. 현재 전역 배포됨(2026-07-02): `researcher`·`code-reviewer`·`test-auditor`. **검수자 모델 하한**: 검수류(code-reviewer·test-auditor·verifier)는 `model: opus` 하한 고정 — 검수자 모델 < 세션 모델 금지. 임시 spawn 대부분은 `Agent(subagent_type=general-purpose/Explore)` + 프롬프트에 §1/§2 참조 한 줄 임베드.
 
