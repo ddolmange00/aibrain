@@ -93,7 +93,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 ## 3. 운영 루프 (양방향)
 
 **INGEST (외부→):**
-1. **신규 좋아요 수집**: 원천 수집 파이프(`sources/twitter/`)는 2026-07-03 제거 — 재구축 대기.
+1. **신규 자료 유입**: [sources/](../sources/README.md) 3단계 파이프(GUIDE §4) — 1-raw→선별(A/B)→최종.
 2. **흡수 판정**: 자료가 아카이브 자산으로 들어가거나 프로젝트에 차용되면 → §1에 행 추가(origin=external, status=absorbed).
 3. **태그(=unlike 대체)**: 흡수된 좋아요는 unlike 안 하고 `absorbed` 기록으로 대체(계정 안전).
 4. **pending 소진**: 새 작업이 특정 도메인을 건드릴 때 §2 해당 도메인 pending 을 꺼내 흡수.

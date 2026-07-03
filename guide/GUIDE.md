@@ -16,16 +16,16 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 |---|---|---|---|---|
 | 주제 지식·아이디어 | 도메인=재료 | `domains/` | 명사 | invest, ai |
 | 재사용 실행법(명령어·프롬프트) | 크래프트=기계 | `main/skills/` | 동사 | analyze, write |
-| 읽을거리·흡수 대기 | 원천 | `sources/` | 명사 | reference, twitter |
+| 원천 자료(수집→선별→최종) | 원천 파이프 | `sources/` | 3단계 | 1-raw · 2-selected · 3-final |
 > 헷갈리면: "산출물을 만드나(craft)? 산출물의 대상 지식인가(domain)? 그냥 읽을 것인가(source)?" 도구(CLI·MCP)는 카테고리가 아니라 `main/installed.yaml` 장비.
 
 **1. 부모로 묶는 기준**: 같은 상위주제를 공유하는 잎이 2개 이상이면 부모 폴더로 묶는다(예: stocks+crypto→`invest/`). 공통 지식은 부모 `COMMON.md`, 고유 지식은 잎.
 
-**2. 표준 슬롯**(양식 = `domains/_TEMPLATE/`): `README.md`(필수) + 내용이 생길 때만 생성 — `material/`(1차 자료) · `ideas/`(프로젝트 적용 아이디어) · `projects/`(정리된 프로젝트 정보). **빈 폴더 금지** — 슬롯은 채울 때 만든다.
+**2. 표준 슬롯**(양식 = `domains/_TEMPLATE/`): `README.md ⭐핵심`(필수·백과사전) + 내용 생길 때만 `ideas/`(미적용 아이디어)·`projects/`(적용사례)·`material/`(참고 카드). 신규 원천 유입은 [sources/](../sources/README.md)(§4). **빈 폴더 금지**.
 
 **3. 스킬 단일 집**: 작업형 스킬은 `main/skills/<c>/ROUTING.md`로 수렴. 도메인 `skills/`는 주제 고유 앱만.
 
-**4. 등록**: ①도메인 폴더+README 생성 ②분류기 재구축 시 taxonomy 키 확인(`sources/` 원천 파이프는 2026-07-03 제거).
+**4. 등록**: ①도메인 폴더+README 생성 ②원천 자료면 [sources/](../sources/README.md) 파이프(§4)로 유입 → 지식형 최종은 이 도메인 `⭐핵심`으로 졸업.
 
 ## 2. 환류 루프 (CONTRIBUTION_LOOP — 프로젝트 → aibrain → 타프로젝트)
 
@@ -59,27 +59,23 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 ```
 대규모 엔진은 `research/`·`plan/` 폴더로 확장 가능, 소규모는 파일. 규칙: ①새 분산 계획파일 생성 금지(스펙·조사·완료 기록은 이 트리에만) ②단계=파일 채우기 ③plan.md는 승인/스펙 SSOT(placeholder 금지) ④impl-complete=완료 증거(구현 요지+검수 결과+잔여위험, "선언 아닌 증거") ⑤엔진 경계=하나의 목적(비대하면 분해). 프로젝트 CLAUDE.md/AGENTS에서 이 규약 링크. **aibrain 자체 작업 산출은 `메모/`가 아니라 이 GUIDE.md/PRINCIPLES.md에 직접 fold**(2026-07-03부터 — 별도 설계노트 폴더 폐지).
 
-## 4. 자료 분배 파이프라인 (INTAKE_STANDARD — 설계, 재구축 대기)
+## 4. 자료 유입 파이프 (INTAKE — sources/ 3단계)
 
-> ⚠️ **2026-07-03: 구현부(`sources/` 원천·분류기 + `tools/` 스크립트) 제거됨.** 아래는 **재구축 시 따를 설계**(포터블 개념)만 남긴다 — 삭제된 명령·경로는 걷어냄.
+자료조사·트위터 수집 → 선별 → 최종. 실체 = [../sources/](../sources/README.md) (스크립트 없음, 세션에서 손으로). 단순 유지.
 
-외부 원천(트위터 좋아요 등)을 **수집 → 분류 → 도메인 material로 분배 → 합성(완성) → 원천 압축보관**하는 흐름. 5단계 개념 모델:
-
-| 단계 | 무엇 | 산출 |
+| 단계 | 위치 | 무엇 |
 |---|---|---|
-| 1. 수집 | 외부 원천 raw 확보 | raw dump |
-| 2. 분류 | classifier_key로 버킷 배정 + A/B/C 등급화 | 분류 index |
-| 3. 분배 | classifier_key → 도메인 `material/from-likes.md`에 배치 누적(날짜별 새 파일 금지) | 도메인 material |
-| 4. **합성(완성)** | **analyze 무브**: from-likes.md raw → 도메인 README `⭐핵심`(ITEM 양식) **추출·중복제거·병합**, 합성분은 '큐레이션 로그' 1줄로 대체 | README 완성 |
-| 5. 압축보관 | 분배 완료 raw는 live 표면에 안 둠 → 압축 아카이브 | live=완성분만 |
+| 1. 수집 | `sources/1-raw/` | 자료조사·트위터 날것 덤프(구분 전) |
+| 2. 선별 | `sources/2-selected/<실행형\|지식형>/<주제>.md` | **A/B만** 골라 카테고리별(C 버림) |
+| 3. 최종 | `sources/3-final/<실행형\|지식형>/<주제>.md` | 실행형=**구현 계획**(종결) · 지식형=**종합 정리** |
 
-**classifier_key → 위치**: stocks·crypto → `domains/invest/{stocks,crypto}/material/` · ai-coding·ai-models·ai-agents → `domains/ai/{coding,models,agents}/material/` · research·webtools → `main/skills/investigate/resources/` · reference → domains 외 원천 · misc → 미분배.
+**큰 갈래**: **실행형**(뭘 어떻게 만들지 → 구현 계획, sources에서 종결) · **지식형**(꺼내 쓰는 지식 → 종합 정리).
 
-**4단계 합성 절차**([../main/skills/analyze/ROUTING.md](../main/skills/analyze/ROUTING.md) `material 합성`): ①`material/from-likes.md` raw에서 A~B만 추출(C=인용·티저·미검증 수익주장 생략) ②도메인 README `⭐핵심` 기존 항목과 대조 — **중복이면 새 근거(@핸들)만 접붙이고 별도 항목 안 만듦**(대표님 "중복되지 않게 하나로 합치") ③새 주제만 ITEM 양식([../domains/_TEMPLATE/ITEM.md](../domains/_TEMPLATE/ITEM.md))으로 신규 ④합성 끝난 raw 배치는 삭제하고 `> 합성완료 <date>: N건 → ⭐핵심(항목 M개)` 로그 1줄로 대체(from-likes.md = raw 덤프가 아니라 큐레이션 로그). 재구축 시 미합성 잔량(부채) 스캐너를 도구로 재도입해 도메인별 전수 추적.
+**지식형 → domains 졸업**: `3-final/지식형/<주제>`의 종합본은 해당 `domains/<주제>/README.md ⭐핵심`(백과사전, 양식 = [ITEM](../domains/_TEMPLATE/ITEM.md))으로 올린다 — 기존 항목과 대조해 **중복이면 근거(@핸들)만 접붙이고, 새 주제만 신규 항목**(대표님 "중복되지 않게 하나로 합치"). **domains = 지식형 최종의 영구 home.** 실행형(구현 계획)은 sources에서 종결(도메인 지식 아님).
 
-**A~B급만 보존**: material에는 A(즉시 사용 도구/데이터)·B(가이드·방법론)만 기재. C급은 생략. 판정: 직접 산출물이 있는가? 없으면 C. 수익 주장은 검증 전 항상 C(생존편향 가정).
+**A/B만 보존**: A(즉시 쓰는 도구·데이터)·B(가이드·방법론)만. C(인용·티저·미검증 수익주장)는 버림 — 수익 주장은 검증 전 항상 C(생존편향 가정). 빈 폴더 안 만듦(주제=파일 하나).
 
-**카테고리 거버넌스**: 기존 강제끼워맞추기 금지. 한 테마 ≥10건 반복 → 새 카테고리 후보(근거와 함께 제안→승인, §1 양식).
+**카테고리 거버넌스**: 기존 강제끼워맞추기 금지. 한 테마 반복 누적 → 새 카테고리 후보(근거와 함께 제안→승인, §1 양식).
 
 ## 5. idea→case 전이 (IDEA_LIFECYCLE — 적용사례 압축)
 
@@ -101,7 +97,7 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 ```
 **case(`projects/`) 항목 양식**: 적용처(파일:라인/커밋) · 핵심사항(이 프로젝트에서 무엇을 어떻게) · 원 아이디어 요지(압축) · 잔여/후속. 전문 SSOT는 `projects/` 유일.
 
-**가드**: 재구축 시 doctor의 idea/case 분리 검사로 `ideas/`에 `status: applied` 전문 잔존을 하드 차단(병존 재발 방지). 지금은 수동 확인 — 확정 없이 파일 삭제 금지.
+**가드**: `ideas/`에 `status: applied` 전문이 남으면 병존(idea/case 중복) — `projects/`로 옮긴다. 지금은 수동 확인, 확정 없이 파일 삭제 금지.
 
 ## 원칙 (모든 절 공통)
 빈 폴더·중복 카탈로그 금지. 탐색은 [INDEX.md](INDEX.md)로 수렴(sprawl 억제). 구조 변경은 전 카테고리 일괄(반쪽짜리 금지 — 사례·규칙 = [main/instructions/PRINCIPLES.md](../main/instructions/PRINCIPLES.md) §6).

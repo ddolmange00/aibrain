@@ -26,5 +26,4 @@
 | C | 제외·모니터만 | [grade-C.md](grade-C.md) |
 
 ## 5. Assets used
-- AI 투자 시스템·퀀트 스크립트: `../material/` (좋아요 stocks 분류본에서 승격)
-- 분류 원천(`sources/`)은 2026-07-03 제거 — 재구축 대기 (stocks key, 28건).
+- 원천 자료 유입 = [sources/](../../../../sources/README.md) 3단계(GUIDE §4). 지식형 최종은 이 도메인 README ⭐핵심으로 졸업.

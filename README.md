@@ -4,15 +4,16 @@
 > 전역 레이어: `~/.claude/CLAUDE.md`가 [main/instructions/PRINCIPLES.md](main/instructions/PRINCIPLES.md)를 전 프로젝트에 자동 주입.
 > 이 파일 하나가 구조·사용법 전부다 — 여기서 시작한다.
 >
-> ⚠️ **2026-07-03 정리:** 자율 루프 코어(`engine/`)·흡수 원천 파이프(`sources/`)·검증 스크립트(`tools/`)는 불필요 판단으로 제거됨. 현재 aibrain = **지식·작업방식 창고(3버킷)**. 필요할 때 깨끗이 재구축한다.
+> ⚠️ **2026-07-03 정리:** 자율 루프 코어(`engine/`)·검증 스크립트(`tools/`)는 불필요 판단으로 제거. 옛 트위터 원천 파이프는 새 [`sources/`](sources/README.md) 3단계로 재구축. 필요할 때 더 다듬는다.
 
-## 1. 전체 구조 (핵심 3버킷)
+## 1. 전체 구조 (4버킷)
 
-| 폴더                           | 무엇                                                                                                                                                                                                                                     | 언제 참조               |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| **[guide/](guide/GUIDE.md)** | 📖 aibrain 활용 가이드 — [GUIDE.md](guide/GUIDE.md)(운영규칙 전부)·[LEDGER.md](guide/LEDGER.md)(자산 원장)·[INDEX.md](guide/INDEX.md)(Obsidian 허브)                                                                                         | 항상 먼저 / 새 카테고리 전 필독 |
-| **[main/](main/README.md)**  | 🧰 통합 메인 클로드 키트(전 프로젝트 공용) — [PRINCIPLES.md](main/instructions/PRINCIPLES.md)(행동원칙)·[agents/AGENTS.md](main/agents/AGENTS.md)(서브에이전트)·[PIPELINE.md](main/instructions/PIPELINE.md)(5단계)·[skills](main/skills/README.md)·installed.yaml | 작업 방식·에이전트·스킬·도구    |
-| **[domains/](domains/)**     | 🧠 카테고리별 지식(재료) — invest{stocks,crypto}·ai{coding,models,agents}. 각 폴더: README·material·ideas·projects                                                                                                                                 | 그 주제 작업 시           |
+| 폴더 | 무엇 | 언제 참조 |
+|---|---|---|
+| **[guide/](guide/GUIDE.md)** | 📖 활용 가이드 — [GUIDE.md](guide/GUIDE.md)(운영규칙 전부)·[LEDGER.md](guide/LEDGER.md)(자산 원장)·[INDEX.md](guide/INDEX.md)(Obsidian 허브) | 항상 먼저 / 새 카테고리 전 필독 |
+| **[main/](main/README.md)** | 🧰 메인 클로드 키트 — [PRINCIPLES.md](main/instructions/PRINCIPLES.md)(행동원칙)·[agents/AGENTS.md](main/agents/AGENTS.md)(서브에이전트)·[PIPELINE.md](main/instructions/PIPELINE.md)(5단계)·[skills](main/skills/README.md)·installed.yaml | 작업방식·에이전트·스킬·도구 |
+| **[sources/](sources/README.md)** | 🚚 자료 유입 파이프(작업장) — 1-raw(날것)→2-selected(A/B, 실행형·지식형)→3-final(실행형=구현계획·지식형=종합) | 자료조사 수집·선별 |
+| **[domains/](domains/)** | 🧠 영구 백과사전 — invest{stocks,crypto}·ai{coding,models,agents}, 각 README `⭐핵심`. **지식형 최종의 졸업지**(sources→여기) | 그 주제 지식 참조 |
 
 > ⚠️ **탐색 규칙(sprawl 억제)**: 도메인 자산은 아래 **§1.5 색인**으로 찾는다(폴더 직접 뒤지지 말 것). `main/skills/_vendor/`(raw clone)는 인덱스·그래프 제외. maturity A(검증)·B(사용가능)부터 꺼내 쓴다.
 
@@ -33,7 +34,7 @@
 | ├ [crypto](domains/invest/crypto/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
 | └ [stocks](domains/invest/stocks/README.md) | active | 2026-07-03 | 0 | 5 | 0 |
 
-> material=원천 착지(raw staging) · ideas=미적용 아이디어 · projects=적용사례(case). 항목 양식 = `domains/_TEMPLATE/ITEM.md`.
+> ideas=미적용 아이디어 · projects=적용사례(case) · material=참고 카드(신규 유입은 sources/). 항목 양식 = `domains/_TEMPLATE/ITEM.md`.
 <!--INDEX_END-->
 
 ## 2. 의도별 진입점

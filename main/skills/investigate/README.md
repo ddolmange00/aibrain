@@ -12,7 +12,7 @@
 agent-reach·exa-mcp·mcporter·insane-search·deep-research·opencli·firecrawl·yt-dlp·knowledge-storm — 설치·경로 = [main/installed.yaml](../../installed.yaml).
 
 ## 원천 (분류기 키 매핑)
-트위터 좋아요 분류(원천 파이프 `sources/`)는 2026-07-03 제거 — 재구축 대기.
+자료조사 결과는 [sources/1-raw](../../../sources/README.md)로 유입 → 선별 → 지식형은 domains ⭐핵심 졸업(GUIDE §4).
 
 ## 서브에이전트 팀 (내부용)
 다모달 스윕(채널별 병렬 조사원) → 메인 통합·적대 교차검증 → 최종물만 노출. deep-research 하니스와 정합.

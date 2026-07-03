@@ -74,9 +74,9 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 
 | 원천 | 수집 도구 | 최신 스냅샷 | 결과 |
 |---|---|---|---|
-> ⚠️ 2026-07-03: 원천 수집·분류 파이프(`sources/`)·아카이브 tarball 제거됨. 누적 결과는 각 도메인 README ⭐핵심에 큐레이트(raw staging 제거). 재수집은 재구축 대기.
+> 원천 유입 = [sources/](../sources/README.md) 3단계 파이프(1-raw→선별→최종, [GUIDE §4](GUIDE.md)). 지식형 최종은 각 도메인 README ⭐핵심으로 졸업.
 
-> 설계·규약 = [GUIDE.md §4](GUIDE.md)(재구축 대기).
+> 규약 = [GUIDE.md §4](GUIDE.md).
 
 ## A등급 설치·검증·승격 (2026-06-26)
 
@@ -101,4 +101,4 @@ Ollama 세팅 완료(오프라인·무료). 코딩용 `qwen2.5-coder:7b`. 상세
 
 ## 재실행
 
-> 원천 재수집 명령(`sources/twitter/*`)은 파이프와 함께 2026-07-03 제거됨 — 재구축 시 재작성.
+> 원천 유입 = [sources/](../sources/README.md) 3단계(GUIDE §4). 세션에서 손으로(스크립트 없음).
