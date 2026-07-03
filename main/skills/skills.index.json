@@ -181,6 +181,30 @@
     "v1",
     "yao-meta-skill"
    ]
+  },
+  {
+   "name": "trailofbits-skills",
+   "path": "main/skills/_vendor/trailofbits-skills",
+   "skill_count": 7,
+   "skills": [
+    "audit-context-building",
+    "differential-review",
+    "fp-check",
+    "codeql",
+    "sarif-parsing",
+    "semgrep",
+    "variant-analysis"
+   ]
+  },
+  {
+   "name": "anthropics-skills",
+   "path": "main/skills/_vendor/anthropics-skills",
+   "skill_count": 2,
+   "skills": [
+    "skill-creator",
+    "mcp-builder"
+   ]
   }
- ]
+ ],
+ "updated": "2026-07-03"
 }

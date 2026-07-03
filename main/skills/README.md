@@ -33,14 +33,16 @@
 - **[root-cause-trace](root-cause-trace/SKILL.md)** — 증상 아닌 근본까지 데이터흐름 역추적 · **[safe-probe](safe-probe/SKILL.md)** — 라이브 상태 오염 없이 진단 probe
 
 ## 🗄️ 참고 창고 `_vendor/` (인덱스 제외 — 뒤지지 말고 필요분만 복사)
-> 트위터 좋아요 A급 스킬팩(2026-06-26 설치·구조검증). raw는 직접 안 뒤진다 — 위 6무브로 대개 커버되고, 없을 때만 해당 팩에서 스킬 하나를 복사한다.
+> 스킬팩(2026-06-26 초기 설치·구조검증, 2026-07-03 3팩 추가). raw는 직접 안 뒤진다 — 위 6무브로 대개 커버되고, 없을 때만 해당 팩에서 스킬 하나를 복사한다.
 
 | 팩 | 수 | 쓸모 |
 |---|---:|---|
-| `superpowers` | 14 | 요건→계획→TDD→서브에이전트 자가검토(aibrain 루프와 직접 호환) |
+| `superpowers` | 14 | 요건→계획→TDD→서브에이전트 자가검토(v6.1.1, 2단계 리뷰[스펙→품질]) |
 | `mattpocock-skills` | 35 | 현역 엔지니어 .claude 디렉터리 |
 | `agent-skills` | 24 | 시니어 작업순서·품질게이트 |
 | `cc-thinking-skills` | 39 | 사고 프레임워크 원자(전역 `thinking-models` 라우터가 대개 커버) |
+| `trailofbits-skills` | 7 | 검수 렌즈(2026-07-03 선별): fp-check·variant-analysis·differential-review·audit-context-building·static-analysis(codeql/semgrep/sarif) — deep-review.js 후보 |
+| `anthropics-skills` | 2 | Anthropic 공식(2026-07-03 선별): skill-creator(SKILL.md 정본 생성)·mcp-builder |
 | `yao-meta-skill` | 11 | 스킬 작성용 메타 스킬 |
 | `sovereign-skills` | 12 | goal-lock 등 라이프사이클 스킬 |
 | `most-capable-agent-system-prompt` | 0 | 스킬 아님 — 시스템 프롬프트 1개 |

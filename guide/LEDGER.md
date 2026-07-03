@@ -23,12 +23,14 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 
 | 출처(like 핸들/repo/paper) | origin | 도메인 | 아카이브 자산 | maturity | adopted_by(먹이는 모듈) | 일자 |
 |---|---|---|---|---|---|---|
-| obra/superpowers | external | ai-coding | main/skills/_vendor/superpowers | B | crypto (전역 워크플로) writing-plans·TDD·self-review | 2026-06-26 |
+| obra/superpowers | external | ai-coding | main/skills/_vendor/superpowers | B | crypto (전역 워크플로) writing-plans·TDD·self-review (v6.1.1 재풀 2026-07-03) | 2026-06-26 |
 | addyosmani/agent-skills | external | ai-coding | main/skills/_vendor/agent-skills | B | crypto `.claude/skills` observability·security·doubt-driven | 2026-06-26 |
 | tjboudreaux/cc-thinking-skills | external | ai-coding | main/skills/_vendor/cc-thinking-skills | B | crypto thinking-systems·feedback-loops·second-order·ooda | 2026-06-26 |
 | mattpocock/skills | external | ai-coding | main/skills/_vendor/mattpocock-skills | B | (대기) 도메인모델·스펙·프로토타입 | 2026-06-26 |
 | AlexZio00/sovereign-skills | external | ai-coding | main/skills/_vendor/sovereign-skills | B | goal-lock·scope·pre-push (대부분 기보유) | 2026-06-26 |
 | yaojingang/yao-meta-skill | external | ai-coding | main/skills/_vendor/yao-meta-skill | C | (대기) 스킬 작성 메타 | 2026-06-26 |
+| trailofbits/skills | external | ai-coding | main/skills/_vendor/trailofbits-skills (선별 5) | A | 검수 렌즈 fp-check·variant-analysis·differential-review·audit-context-building·static-analysis → deep-review.js 후보 | 2026-07-03 |
+| anthropics/skills | external | ai-coding | main/skills/_vendor/anthropics-skills (선별 2) | A | 공식 skill-creator(SKILL.md 정본 생성)·mcp-builder | 2026-07-03 |
 | @XAMTO_AI (UZI-Skill) | external | stocks | 카드·원본 2026-07-03 제거 | B | (참고) 66인 평가단·22차원 설계패턴 | 2026-06-26 |
 | @Bitcoin188/@AYi_AInotes | external | stocks | 카드·원본 2026-07-03 제거 | B | (참고) 멀티마켓 자동분석 구조 | 2026-06-26 |
 | @tom_doerr (shashankvemuri/Finance) | external | stocks | 카드·원본 2026-07-03 제거 | B | (참고) 150+ 퀀트 스크립트·지표·포트폴리오 | 2026-06-26 |
