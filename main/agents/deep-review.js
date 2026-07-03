@@ -12,7 +12,7 @@ export const meta = {
 //   files:         string[]  absolute paths under review (REQUIRED)
 //   context:       string    one-paragraph: what the change does + the contract/invariants it must uphold
 //   design_refs:   string[]  absolute paths (+ optional §refs) of design/architecture SSOTs to read
-//   focus:         "general" | "critical-path" | "data-flow" | "custom"  (selects the lens set; default "general")
+//   focus:         "general" | "critical-path" | "data-flow" | "audit" | "custom"  (selects the lens set; default "general")
 //   domain_lenses: object    { key: "lens prompt text" } — project-supplied DOMAIN failure-mode lenses (merged in)
 //   lens_set:      string[]  explicit lens keys to run (built-in + domain); overrides focus. Use with focus:"custom".
 //   high_risk:     boolean   force multi-vote refute + 2 attack rounds (auto-true for focus:"critical-path")
@@ -110,12 +110,23 @@ claim that breaks, a test whose name promises more than it asserts (false comfor
 failure, new coupling introduced, config/env footguns and whether misconfig fails SAFE or fails into harm (fail-closed?).`,
   inert_claim: `INERT-CLAIM auditor. If the code claims "observe-only / no effect / read-only / behind a flag", PROVE or
 BREAK it: any write-back edge into the active path? mutates shared state (aliasing)? a flag that doesn't actually gate?`,
+  differential: `DIFFERENTIAL reviewer (Trail of Bits). Review the DIFF in the context of what changed vs the prior state /
+git history — a value/guard/order that was correct before and this change breaks, a removed check, a
+vulnerability-introducing edit. Hold the change to the call-chain/dependencies it touches (원칙4 파일 하나만 보고 수정 금지),
+not the file in isolation.`,
+  variant_analysis: `VARIANT-ANALYSIS hunter (Trail of Bits). When you find ONE defect, search the WHOLE changeset/codebase
+for the SAME bug CLASS — the same mistake repeated elsewhere (원칙11 숨은 버그 전수검사). Report each sibling occurrence
+with its own repro, not only the first instance.`,
+  fp_check: `FALSE-POSITIVE GATE (Trail of Bits). Before reporting ANY finding, prove its concrete_repro actually triggers
+the claimed defect. If the trigger cannot occur (guarded, unreachable, wrong assumption) DROP it — report only findings you
+independently confirmed. No speculative/unproven findings (hardens the UNPROVEN→drop discipline).`,
 }
 const LENSES = { ...BUILTIN_LENSES, ...domainLenses }
 
 const LENS_SETS = {
   general: ['correctness', 'contract_lie', 'concurrency', 'coverage_critic', 'boundary'],
-  'critical-path': ['correctness', 'concurrency', 'error_handling', 'contract_lie', 'coverage_critic', 'boundary'],
+  'critical-path': ['correctness', 'concurrency', 'error_handling', 'contract_lie', 'coverage_critic', 'boundary', 'differential', 'variant_analysis', 'fp_check'],
+  audit: ['differential', 'variant_analysis', 'fp_check', 'correctness', 'contract_lie', 'boundary'],
   'data-flow': ['correctness', 'data_integrity', 'resource_state', 'contract_lie', 'coverage_critic'],
 }
 // focus:"custom" → args.lens_set. Otherwise the focus set, then append any domain lens keys not already included.
