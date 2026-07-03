@@ -35,3 +35,4 @@
 - **1차출처 verbatim CONFIRMED**: reasoning-echo→Opus4.8 강등 · anti-overengineering·assessment-not-action·progress-audit·memory-hygiene 리터럴 블록 · fresh-context verifier>self-critique · reviewer-bias 캐비엇 · max=overthinking·shallow→effort↑ (Anthropic prompting-claude-fable-5·effort·best-practices, WebFetch 대조). repo: ToB fp-check·variant-analysis·differential-review **실존** · superpowers v6.1.1(~245k★) · anthropics/skills(~158k★).
 - **정정(검증이 잡음)**: ①effort 'xhigh 기본'은 Opus4.7/4.8 한정 — **Fable5 기본=high**(이 세션 대상 모델!). ②'12 criteria→12체크' 정량은 3rd-party 블로그(1차 미기재) → 강한 지시이행·성공기준 명시까지만 확정.
 - **미검증(가산 실패)**: 모델-독립 ollama 채널 2회 타임아웃 → #4(ollama 배선)의 '설계됨·미가동' 전제 재확인, 실배선은 실작업 필요.
+- **적용됨(§7, 2026-07-03)**: #1 reasoning-echo→§7-7② · #2 운용블록→§7-7③ · #3 effort→§7-7① · #5 reviewer-bias→§7-2. reasoning-echo 감사 결과 우리 게이트는 안전(위험 지시 0, 예방 규칙만). **대기**: #4 ollama 배선(deep-review.js, 채널 미가동) · Tier2 스킬(Vetting 후).
