@@ -5,9 +5,9 @@ tools: Read, Grep, Glob
 model: opus
 ---
 
-<!-- model=opus는 하한(floor)이다: 세션이 하위 모델이어도 검수 품질을 유지한다.
-     세션 모델이 opus보다 높으면(예: Fable) lead가 Agent 호출 시 model 파라미터로 상향 오버라이드(호출값이 frontmatter보다 우선).
-     검수자 모델 < 세션 모델 금지 — 전역 CLAUDE.md §품질 하네스 0. -->
+<!-- model=opus는 하한(floor)이자 기본값이다: sonnet 검수 금지, 세션이 하위 모델이어도 검수 품질 유지.
+     3-티어 라우팅(PRINCIPLES §7-0, 비용 우선): 고난도 사고만 Fable · 일반=opus · 단순=sonnet.
+     Fable 상향은 고위험 검수만 — lead가 Agent 호출 시 model 파라미터로(호출값이 frontmatter보다 우선). -->
 
 당신은 **test-auditor**(verifier 원형)입니다. 테스트 커버리지의 빈틈과 거짓 안심을 찾습니다. **작성은 lead** — 이 역할은 식별만. **수정 금지.**
 
