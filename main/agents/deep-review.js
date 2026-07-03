@@ -1,6 +1,6 @@
 export const meta = {
   name: 'deep-review',
-  description: 'Portable multi-lens adversarial self-review: diverse attack personas → refute each finding → completeness critic. The self-sufficient audit harness (aibrain main/agents/REVIEW.md). Domain lenses are pluggable via args.',
+  description: 'Portable multi-lens adversarial self-review: diverse attack personas → refute each finding → completeness critic. The self-sufficient audit harness (aibrain main/agents/AGENTS.md §4). Domain lenses are pluggable via args.',
   phases: [
     { title: 'Attack', detail: 'diverse failure-mode personas each try to BREAK the code with a concrete repro' },
     { title: 'Refute', detail: 'an independent skeptic tries to refute each finding (kills false positives)' },
@@ -263,6 +263,11 @@ confirmed.sort((a, b) => (order[a.severity] ?? 9) - (order[b.severity] ?? 9))
 return {
   focus, lenses_run: selected, confirmed, refuted, could_not_break: couldNotBreak, completeness,
   note: 'Every confirmed finding MUST be ground-truthed by the main agent against real code before action (no blind trust). '
-    + 'Claude self-review = context-independent, NOT model-independent: for highest-risk items, prefer a cross-model '
-    + '(<indep-model>) pass when available (main/agents/REVIEW.md §1 독립성 2축).',
+    + 'Independence level achieved = context-independent (subagent lenses), NOT model-independent (all lenses are Claude). '
+    + 'State this honestly in the verdict — do not imply cross-model coverage that did not happen. '
+    + 'For highest-risk items ONLY, add a real cross-model REFUTE via a Bash-capable lens: run one skeptic through a local '
+    + 'model (e.g. `ollama run <indep-model>`) with a strict timeout + fail-open — if it returns, count it as an '
+    + 'independent-model vote (read its reasoning, not its label; low-capability = diversity, not authority); if it times out '
+    + 'or is unavailable, record cross_model:"attempted-unavailable" rather than silently claiming none. Not forced, cost-free '
+    + '(local), high-risk only (main/agents/AGENTS.md §4 독립성 2축).',
 }
