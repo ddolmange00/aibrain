@@ -44,6 +44,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | fivetaku/insane-search | external | webtools | main/installed.yaml: insane-search | B | crypto blocked/WAF URL 폴백 | 2026-06-16 |
 | 산업부 수출입 동향·CBOE 감마레벨·TradingAgents | external | stocks | domains/invest/stocks/ideas/market-data-edges.md | B | (검증 대기) stocks PIPELINE Inputs 후보 | 2026-07-02 |
 | Google TimesFM (+OI 가이드) | external | crypto | (2026-07-03 제거) | B | (검증 대기) crypto 변동성 feature 후보 | 2026-07-02 |
+| codebase MCP 3종(serena 26k★·cocoindex 10.6k★·claude-context 12k★) | external | ai-coding | main/installed.yaml: codebase_mcp_candidates | B | (대기) **대형 실코드 프로젝트**용 시맨틱/심볼 코드검색. 로컬경로만(코드 외부전송 금지). 채택 시 여기 프로젝트명 추가 | 2026-07-04 |
 
 ### 1-b. 이번 세션 crypto 수집 흡수분 (origin=external, 출처=웹/논문)
 | 출처 | origin | 자산 | maturity | adopted_by(프로젝트 모듈) |
