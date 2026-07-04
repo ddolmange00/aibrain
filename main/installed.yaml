@@ -156,6 +156,19 @@ local_llm:   # 오프라인·무료 로컬 추론 (2026-06-26 세팅)
   guidance: "16GB에선 7~8B(Q4)가 쾌적, 14B까지 가능(빠듯), 32B+ 무리. 일상·오프라인용. 어려운 작업은 Claude(Max 20x)로."
   call_example: "echo 'prompt' | ollama run qwen2.5-coder:7b"
 
+evaluated:  # 조사·검토했으나 미도입 — 재조사 방지용 결론 기록(재검토 트리거 명시)
+  - name: "codebase MCP (카테고리)"
+    date: 2026-07-04
+    verdict: 미도입 (보류)
+    candidates: "RAG류=zilliztech/claude-context(12k★)·cocoindex-io/cocoindex(10.6k★, 로컬임베딩) / LSP류=oraios/serena(26k★, 로컬·외부전송0). ('codebase-mcp' 동명 repo 20+개는 star 0~80 개인프로젝트 — 이름값 무의미)"
+    why_not: >-
+      ①aibrain=md/yaml 지식창고지 대형 코드베이스 아님(RAG 이득 조건=수십만줄, 리뷰어도 "5K줄↓는 grep 충분")
+      ②MCP 상시 툴정의=컨텍스트 비용(mcp: 절 "적을수록 좋다") ③완전로컬(코드유출0) 경로=self-host Milvus=docker 필요(환경 missing)
+      ④Anthropic이 이 접근 버림 — Boris Cherny "RAG+벡터DB 초기버전 폐기, agentic 검색이 더 낫다" / Amazon Science "agentic 키워드검색이 벡터DB 없이 RAG 90%+ 달성". Claude Code 내장 Grep/Glob/Explore와 정면 중복.
+    unverified: "널리 인용되는 '40% 토큰절감' = Zilliz 자사 벤치 단독출처 → load-bearing 금지"
+    re_adopt_if: "crypto/stockbot 등 대형 실코드(수만줄+) 장기세션 토큰비용이 실측으로 아플 때. 그때 1순위 serena(로컬 LSP·외부전송0) 또는 cocoindex(로컬임베딩·API키불요), 2순위 claude-context(생태계·MIT). 도입 시 self-host 로컬경로로 실측 후 결정 — vendor 40% 수치 근거로 쓰지 말 것."
+    sources: "github.com/{zilliztech/claude-context,cocoindex-io/cocoindex,oraios/serena}(gh api star 실측) · vadim.blog/claude-code-no-indexing · andrew.ooo(독립리뷰) · Durafen/Claude-code-codebase-mcp=404(부재)"
+
 excluded:
   - name: free-claude-code
     repo: Alishahryar1/free-claude-code
