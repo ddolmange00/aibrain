@@ -25,6 +25,10 @@ description: 글쓰기 크래프트 — 블로그/보고서/기획서. 구조·�
 - **소환**: `writer`(원형=writer, +Write·Edit) 초안 → `blog-reviewer`(verifier, read-only 팩트체크) → lead 승인. 임시 spawn은 프롬프트에 `main/agents/AGENTS.md §1 규율 + §2 역할을 따른다` 임베드.
 - **지침**(규율 SSOT = [../../agents/AGENTS.md](../../agents/AGENTS.md)): 검증된 실파일·실자료에서만 초안. 발산 시 겹치지 않는 렌즈(역발상·유추·제1원리·사용자공감)로 편성, lead가 충돌·교배 후 최종물만 노출. **발행(외부 업로드)은 lead 승인 후만**(AGENTS §4 안전 경계).
 
-## 4. 벤더 스킬 라우팅 (필요할 때만 `_vendor/`에서 복사)
-- `mattpocock-skills`: edit-article·writing-beats·writing-fragments·writing-shape·to-prd·teach · `agent-skills`: documentation-and-adrs
-- 논지 강화: `cc-thinking-skills` steel-manning·socratic·map-territory
+## 4. 장비 (4분류)
+| 분류 | 무엇 | 비고 |
+|---|---|---|
+| **명령어** | (전용 없음 — 자연어 "써줘/정리해줘/보고서로") | 팩트체크는 `/investigate` 연계 |
+| **스킬** | `mattpocock-skills`(edit-article·writing-beats·writing-fragments·writing-shape·to-prd·teach) · `agent-skills`(documentation-and-adrs) · 논지 강화 `cc-thinking`(steel-manning·socratic·map-territory) | 필요분만 `_vendor`에서 복사 |
+| **MCP** | Notion(발행·노트 — **업로드는 승인 후**) · Google Drive(원고·자료 접근) | installed.yaml `mcp:` 절 |
+| **CLI** | (전용 없음) | |

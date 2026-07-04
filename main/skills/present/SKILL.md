@@ -22,7 +22,12 @@ description: 발표/덱 크래프트 — 스토리라인→슬라이드 구조�
 - **소환**: `writer`(산문 초안) → present 구조화(스토리·비주얼) → lead 승인. 임시 spawn은 프롬프트에 `main/agents/AGENTS.md §1 규율 + §2 역할을 따른다` 임베드.
 - **지침**(규율 SSOT = [../../agents/AGENTS.md](../../agents/AGENTS.md)): 내용은 검증된 실자료에서만(원칙 A). 외부 공유·발행은 lead 승인 후만.
 
-## 4. 벤더 스킬 라우팅 (필요할 때만 `_vendor/`에서 복사)
-- `mattpocock-skills`: writing-beats(스토리 비트)·teach(설명 구조) · `superpowers`: writing-plans(덱 아웃라인)
-- 구성 사고: `cc-thinking-skills` first-principles(핵심 메시지 추출)·map-territory(청중 관점)
+## 4. 장비 (4분류)
+| 분류 | 무엇 | 비고 |
+|---|---|---|
+| **명령어** | (전용 없음 — 자연어 "PPT/덱/발표자료 만들어줘") · `/dataviz`(내장, 차트 설계 선참조) | |
+| **스킬** | `mattpocock-skills`(writing-beats·teach) · `superpowers`(writing-plans 덱 아웃라인) · `cc-thinking`(first-principles·map-territory) | 필요분만 `_vendor`에서 복사 |
+| **MCP** | Figma(디자인·슬라이드 목업) · Canva(디자인) · Goodnotes(다이어그램·mermaid) | installed.yaml `mcp:` 절 |
+| **CLI** | (전용 없음) | |
+
 > 발표 전용 벤더 스킬 매칭은 얕음 — 대부분 위 원칙 + 누적 팁으로 운용.

@@ -21,7 +21,15 @@ description: 스캔 결과를 점수 1줄로 끝내지 않고 점수화→등급
 - **소환**: analyze 팀 — `quant-analyst`·`risk-analyst`·`sentiment-analyst`(+도메인 확장 예: onchain-analyst). 대부분 `Agent(general-purpose)`에 방법론을 얹어 임시 spawn — 프롬프트에 `main/agents/AGENTS.md §1 규율 + §2 역할(analyst)을 따른다` 한 줄 임베드.
 - **에이전트 지침**(규율 SSOT = [../../agents/AGENTS.md](../../agents/AGENTS.md)): 실데이터 근거 채점(추측 채점 금지), base-rate 먼저(지표·확률 해석 = thinking-bayesian 라우팅, PRINCIPLES §7-3), 모든 수치에 출처. 산출은 후보 — lead가 통합·등급화·검증 후 최종물만 노출.
 
-## 3. 사고 스킬 라우팅 (의사결정 보조 — `_vendor/cc-thinking-skills`에서 필요분만)
+## 3. 장비 (4분류)
+| 분류 | 무엇 | 비고 |
+|---|---|---|
+| **명령어** | (전용 없음 — 자연어 "분석/점수화/등급화해줘") · `/thinking-models`(사고 라우터) | |
+| **스킬** | cc-thinking 원자(아래 §3b — 필요분만 `_vendor`에서) | 내부 사용 |
+| **MCP** | Wolfram(수치·통계 계산) · Crypto.com(코인 시세, invest 한정) | installed.yaml `mcp:` 절 |
+| **CLI** | (전용 없음 — 데이터는 도메인/프로젝트가 공급) | |
+
+## 3b. 사고 스킬 라우팅 (의사결정 보조 — `_vendor/cc-thinking-skills`에서 필요분만)
 thinking-bayesian · probabilistic · margin-of-safety · opportunity-cost · regret-minimization · circle-of-competence · fermi-estimation · second-order · inversion · pre-mortem · red-team · theory-of-constraints. 대부분 전역 `/thinking-models` 라우터로 커버.
 
 ## 4. 도메인 배선 (재료 주입 — 도메인 오버라이드 파일)

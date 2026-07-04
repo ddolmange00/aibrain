@@ -41,6 +41,7 @@
 | `most-capable-agent-system-prompt` | 0 | 시스템 프롬프트 1개 |
 
 ## 원칙
+- **정석 표준 절** = 언제 → 절차 → 서브에이전트(누구+지침) → **장비 4분류(명령어·스킬·MCP·CLI)** → 누적 규칙. 장비는 **호출 계약만 인라인**(트리거 조건+호출 1줄+폴백 순서), 도구 전문 복사 금지(드리프트·컨텍스트 rot). MCP 현황 = [../installed.yaml](../installed.yaml) `mcp:` 절.
 - **핵심 무브는 표면 first-class** — `_vendor`에 묻지 않는다("있다≠보인다").
 - **작업형 스킬은 여기로 수렴** — 도메인 `skills/`는 주제 고유 앱만. 도입은 8범주 Vetting([../agents/AGENTS.md](../agents/AGENTS.md) §4).
 - **정석 파일 수정 후 전역 재배포** — `cp main/skills/<name>/SKILL.md ~/.claude/skills/<name>/SKILL.md`(드리프트 방지).
