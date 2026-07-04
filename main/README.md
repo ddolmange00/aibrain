@@ -30,7 +30,7 @@
 ## 🚚 새 컴퓨터 설치 (이 폴더가 이식 단위)
 1. `git clone github.com/ddolmange00/aibrain ~/aibrain`
 2. 전역 지침: `~/.claude/CLAUDE.md`에 `@~/aibrain/main/instructions/PRINCIPLES.md` @import 한 줄(현 파일 참조).
-3. 스킬 배포: `cp -r main/skills/{investigate,brainstorming,goal-lock,root-cause-trace,safe-probe} ~/.claude/skills/` (SKILL.md 있는 폴더만).
+3. 스킬 배포(표준 세트 11 — 2026-07-04 감사로 29→11 정리): aibrain 정석 5(`cp -r main/skills/{investigate,brainstorming,goal-lock,root-cause-trace,safe-probe} ~/.claude/skills/`) + `_vendor`에서 6(`superpowers`의 systematic-debugging·test-driven-development·writing-skills, `sovereign-skills`의 pre-push·project-init, `cc-thinking-skills` 라우터 thinking-models). 이 밖의 전역 스킬 추가는 트리거 과밀 — 정석에 절로 흡수가 기본.
 4. 에이전트 배포: `cp main/agents/{researcher,code-reviewer,test-auditor}.md ~/.claude/agents/` — 파일 내 `/Users/ljm/aibrain` 절대경로는 새 머신 경로로 치환.
 5. 도구: [installed.yaml](installed.yaml) 보고 필요분만 설치(전부 필수 아님 — investigate 정석 §4가 최소 스택).
 
