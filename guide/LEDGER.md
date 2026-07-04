@@ -44,7 +44,8 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | fivetaku/insane-search | external | webtools | main/installed.yaml: insane-search | B | crypto blocked/WAF URL 폴백 | 2026-06-16 |
 | 산업부 수출입 동향·CBOE 감마레벨·TradingAgents | external | stocks | domains/invest/stocks/ideas/market-data-edges.md | B | (검증 대기) stocks PIPELINE Inputs 후보 | 2026-07-02 |
 | Google TimesFM (+OI 가이드) | external | crypto | (2026-07-03 제거) | B | (검증 대기) crypto 변동성 feature 후보 | 2026-07-02 |
-| codebase MCP 3종(serena 26k★·cocoindex 10.6k★·claude-context 12k★) | external | ai-coding | main/installed.yaml: codebase_mcp_candidates | B | (대기) **대형 실코드 프로젝트**용 시맨틱/심볼 코드검색. 로컬경로만(코드 외부전송 금지). 채택 시 여기 프로젝트명 추가 | 2026-07-04 |
+| **serena** (oraios/serena 26k★, codebase MCP 선정) | external | ai-coding | main/installed.yaml: installed(serena) | **A** | ✅ aibrain 실설치·스모크 검증(v1.5.3, 크로스파일 참조검색 성공). **대형 실코드 프로젝트**가 `serena setup claude-code`로 배선. 로컬 LSP·외부전송0. 채택 시 프로젝트명 추가 | 2026-07-04 |
+| RAG 대안(cocoindex 10.6k★·claude-context 12k★) | external | ai-coding | main/installed.yaml: codebase_mcp_candidates.rag_alternatives | C | (미설치·미검증) serena로 부족(개념검색·중복탐지)할 때 재평가. claude-context 기본경로=코드 외부전송 주의 | 2026-07-04 |
 
 ### 1-b. 이번 세션 crypto 수집 흡수분 (origin=external, 출처=웹/논문)
 | 출처 | origin | 자산 | maturity | adopted_by(프로젝트 모듈) |

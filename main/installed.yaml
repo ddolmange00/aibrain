@@ -25,6 +25,8 @@ mcp:
     - {name: Wolfram, via: claude.ai 커넥터, move: analyze, note: "수치·통계 계산"}
     - {name: Crypto.com, via: claude.ai 커넥터, move: analyze(invest), note: "코인 시세·오더북·캔들"}
     - {name: duckdb-skills, via: Claude Code plugin, move: analyze(예비), note: "대용량 데이터 SQL 분석"}
+  project_ready:  # aibrain서 설치·검증 완료 → 프로젝트가 배선만 하면 되는 완제품(코드베이스 도구)
+    - {name: serena, move: coding, status: "✅ 검증완료 2026-07-04 (설치 details=installed: 절)", note: "대형 코드 프로젝트용 심볼 검색 MCP. aibrain엔 상시 배선 안 함(코드베이스 아님) — 프로젝트 디렉토리서 `serena setup claude-code`"}
   unused_candidates:  # 현 무브 매핑 없음 — 연결 해제 후보(claude.ai 설정·플러그인, 대표님 액션)
     - {name: Canva, note: "present는 Figma로 충분 — 중복"}
     - {name: Zapier, note: "9000앱 자동화 — 미사용, 필요 시 재연결"}
@@ -35,8 +37,8 @@ mcp:
 env:
   os: macOS (darwin arm64)
   python: 3.9 (system) + 3.11 (brew, venv ~/.aibrain-tools)
-  have: [git, gh, npm, node, swift, brew]
-  missing: [docker, pipx, go, uv, cargo, gpu/cuda]
+  have: [git, gh, npm, node, swift, brew, uv, uvx]   # uv/uvx 실측 확인 2026-07-04 (~/.local/bin)
+  missing: [docker, pipx, go, cargo, gpu/cuda]
 
 installed:
   - name: opencli
@@ -101,6 +103,14 @@ installed:
     repo: yt-dlp/yt-dlp
     how: 기설치 ~/.local/bin/yt-dlp (agent-reach)
     verify: "yt-dlp --version"
+  - name: serena
+    repo: oraios/serena
+    how: "uv tool install -p 3.13 serena-agent  (2026-07-04 실설치 v1.5.3, 실행파일=serena/serena-agent/serena-hooks @ ~/.local/bin). ⚠️ 마켓플레이스 설치 말 것(README 경고=outdated)"
+    verify: "serena --version  # Serena 1.5.3 · 스모크: `serena project index <path>` + `serena project health-check <path>` → ✅ FindReferencingSymbols 크로스파일 참조 검색 성공(2026-07-04 샘플 검증 로그)"
+    note: >-
+      대형 코드 프로젝트용 심볼 코드검색 MCP(LSP 심볼 그래프, 40+ 언어). **로컬 LSP·외부전송0·API키 불요**(대표님 코드유출 금지 지침 부합).
+      배선(프로젝트 디렉토리서): `serena setup claude-code` (자동) 또는 `claude mcp add serena -- serena start-mcp-server --context claude-code --project $(pwd)` (수동, context=claude-code 지원 확인).
+      aibrain 자체엔 상시 배선 안 함(md창고=코드베이스 아님) — crypto·stockbot 등 실코드 프로젝트가 필요 시 위 1줄로 붙인다. RAG 대안(cocoindex·claude-context)은 아래 codebase_mcp_candidates 참조.
 
 promoted:   # 아카이브에 자산으로 배치(스킬/레퍼런스)
   - {name: superpowers, path: main/skills/_vendor/superpowers, skills: 14}
@@ -156,40 +166,23 @@ local_llm:   # 오프라인·무료 로컬 추론 (2026-06-26 세팅)
   guidance: "16GB에선 7~8B(Q4)가 쾌적, 14B까지 가능(빠듯), 32B+ 무리. 일상·오프라인용. 어려운 작업은 Claude(Max 20x)로."
   call_example: "echo 'prompt' | ollama run qwen2.5-coder:7b"
 
-# ── codebase MCP (카테고리) — 프로젝트 도입 후보 (aibrain 자체는 미사용: md창고라 무의미) ──
-# 조사 2026-07-04. aibrain에는 안 깐다(코드베이스 아님) — 대형 실코드 프로젝트(crypto·stockbot)가 꺼내 쓸 장비로 등록.
-# 어느 프로젝트가 실제 채택하면 guide/LEDGER.md §1 해당 행 adopted_by에 프로젝트명 추가.
+# ── codebase MCP (카테고리) 조사·검증 결론 (2026-07-04) ──
+# 선정·검증 완료: serena 실설치 + 스모크 통과(위 installed: serena). RAG 대안 2종은 미설치 참고.
+# aibrain엔 상시 배선 안 함(코드베이스 아님) — 실코드 프로젝트가 installed: serena의 배선 1줄로 꺼내 씀.
 codebase_mcp_candidates:
-  when_worth_it: "대형 실코드(수만줄+) monorepo + 장기세션 토큰비용이 실측으로 아플 때만. 5K줄↓·소형 repo는 Claude Code 내장 Grep/Glob/Explore로 충분(리뷰어 다수 동의)."
-  security_rule: "대표님 지침=repo 코드 외부전송 금지 → 로컬 임베딩/LSP 경로만 채택. OpenAI·Zilliz Cloud 등 외부 임베딩 경로는 코드 유출."
-  caveat_unverified: "널리 도는 '40% 토큰절감'=Zilliz 자사 벤치 단독출처 → 미검증. 채택 판단은 self-host 로컬경로 실측으로."
-  anthropic_stance: "Anthropic은 RAG를 의도적으로 폐기 — Boris Cherny '초기 RAG+벡터DB 버리고 agentic 검색 채택' / Amazon Science 'agentic 키워드검색이 벡터DB 없이 RAG 90%+ 달성'. 즉 RAG류는 내장검색과 중복 소지, LSP류(serena)가 차별점 큼."
-  options:  # 보안 지침상 로컬 우선순위
-    - name: serena
-      repo: oraios/serena
-      rank: "1순위 (로컬 LSP·외부전송0·심볼 정밀 네비게이션)"
-      stars: 26081   # gh api 실측 2026-07-04
-      lang: Python / license MIT
-      approach: "LSP(language server) 심볼 그래프 — 임베딩·벡터DB 없음. 40+ 언어. find symbol·references·cross-file refactor."
-      how: "uv 관리. ⚠️ 마켓플레이스 설치 말 것(README 경고, outdated). 정확한 Claude Code 배선 = 공식 문서 https://oraios.github.io/serena (프로젝트별 claude mcp add). 명령 원문 미확인 → 도입 시 공식 문서 복붙."
-      env_fit: "uv 필요(환경 missing:uv지만 pipx/brew로 설치 가능) · 코드 외부전송 0 → 지침 부합"
-    - name: cocoindex-code
-      repo: cocoindex-io/cocoindex
-      rank: "2순위 (로컬 임베딩 RAG·API키 불요)"
-      stars: 10598   # gh api 실측 2026-07-04
-      lang: Rust / license Apache-2.0
-      approach: "AST 인지 청킹 + 로컬 SentenceTransformers 임베딩 + 증분 인덱싱(Δ-only). flagship=cocoindex-code."
-      how: "코어 `pip install -U cocoindex`(확인). MCP 서버(cocoindex-code) 배선 = 공식 문서 https://cocoindex.io/cocoindex-code (명령 원문 미확인 → 복붙)."
-      env_fit: "로컬 임베딩 기본 → 외부전송 0(지침 부합). vellum 없이 로컬 동작."
-    - name: claude-context
-      repo: zilliztech/claude-context
-      rank: "3순위 (생태계 크나 기본경로가 코드 외부전송 — 주의)"
-      stars: 12051   # gh api 실측 2026-07-04
-      lang: TypeScript / license MIT
-      approach: "임베딩 RAG + 벡터DB(Milvus/Zilliz). 하이브리드 검색(BM25+dense)."
-      how: "`claude mcp add ... -- npx @zilliz/claude-context-mcp@latest`(Node≥20, 확인). 임베딩=OpenAI/Voyage/Ollama/Gemini · 벡터DB=Zilliz Cloud 또는 self-host Milvus(docker)."
-      env_fit: "⚠️ 기본경로=OpenAI 임베딩+Zilliz Cloud로 코드 외부전송(지침 위반). 로컬화=Ollama+self-host Milvus=docker 필요(환경 missing:docker). 채택 시 로컬 조합 강제."
-  sources: "github.com/{oraios/serena,cocoindex-io/cocoindex,zilliztech/claude-context}(gh api star 실측) · vadim.blog/claude-code-no-indexing(Anthropic 스탠스) · andrew.ooo(독립리뷰·한계) · 'codebase-mcp' 동명 20+repo는 star 0~80 개인프로젝트로 무의미 · Durafen/Claude-code-codebase-mcp=HTTP404(부재)"
+  selected: "✅ serena — 실설치·검증 완료(installed: 절 참조). 로컬 LSP·외부전송0·심볼 정밀·26k★·MIT. 스모크=크로스파일 참조검색 성공."
+  when_worth_it: "대형 실코드(수만줄+) monorepo + 장기세션 토큰비용이 실측으로 아플 때. 5K줄↓·소형 repo는 Claude Code 내장 Grep/Glob/Explore로 충분(리뷰어 다수 동의)."
+  anthropic_stance: "Anthropic은 RAG를 의도적으로 폐기 — Boris Cherny '초기 RAG+벡터DB 버리고 agentic 검색' / Amazon Science 'agentic 키워드검색이 벡터DB 없이 RAG 90%+ 달성'. → RAG류는 내장검색과 중복 소지, LSP류(serena) 선정이 옳음."
+  rag_alternatives_unverified:  # 미설치·미검증 — serena로 부족(개념검색·중복탐지)할 때만 재평가
+    - name: cocoindex-code (cocoindex-io/cocoindex, 10598★ Rust/Apache-2.0)
+      approach: "AST 청킹 + 로컬 SentenceTransformers 임베딩(API키 불요) + 증분 인덱싱"
+      how: "`pip install -U cocoindex`(코어 확인). MCP 배선=공식문서 cocoindex.io/cocoindex-code (미검증)"
+      note: "로컬 임베딩=외부전송0 → 지침 부합. 2순위 재평가 대상."
+    - name: claude-context (zilliztech/claude-context, 12051★ TS/MIT)
+      approach: "임베딩 RAG + 벡터DB(Milvus/Zilliz), 하이브리드 검색"
+      how: "`claude mcp add ... -- npx @zilliz/claude-context-mcp@latest`(Node≥20)"
+      note: "⚠️ 기본경로=OpenAI+Zilliz Cloud로 코드 외부전송(지침 위반). 로컬화=Ollama+self-host Milvus(docker 필요, 환경 missing). '40% 절감'=Zilliz 자사벤치 미검증."
+  sources: "github.com/{oraios/serena,cocoindex-io/cocoindex,zilliztech/claude-context}(gh api star 실측) · vadim.blog/claude-code-no-indexing(Anthropic 스탠스) · andrew.ooo(독립리뷰) · 'codebase-mcp' 동명 20+repo=star 0~80 개인프로젝트 무의미 · Durafen/Claude-code-codebase-mcp=HTTP404(부재)"
 
 excluded:
   - name: free-claude-code
