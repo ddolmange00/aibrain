@@ -8,14 +8,17 @@ description: 다출처 조사·자료수집·검증. 웹/소셜/논문/코드를
 > 이 무브의 절차·에이전트·지침·도구·CLI가 전부 이 파일에 있다. 다른 컴퓨터로 옮길 때 이 파일(+`main/agents/`·`main/installed.yaml`)만 있으면 재현된다.
 > 구 README·ROUTING·playbooks/web-research-stack·resources/from-likes 통합(2026-07-04). CRYPTO_PROJECT 실전 검증(2026-06-16~27).
 
-## 1. 언제
-"X가 뭐지/최신 상태/근거 자료" · 경쟁·도구 조사 · 팩트체크. 도메인(재료 = `domains/`)에 대해 조사할 때 이 기계를 쓴다. 예: `invest/crypto × investigate`(코인 자료수집), `ai/models × investigate`(무료 API 조사).
+## 1. 언제 — 두 모드
+조사는 **어디를 파느냐**로 두 모드다(같은 무브, 절차 공유):
+- **① 외부 모드**(기본) — "X가 뭐지/최신 상태/근거 자료" · 경쟁·도구 조사 · 팩트체크. 웹·소셜·논문·repo를 fan-out. 예: `invest/crypto × investigate`(코인 자료수집), `ai/models × investigate`(무료 API 조사).
+- **② 코드베이스 모드** — "이 프로젝트가 어떻게 돌아가나 / 이 동작이 이미 있나 / 이 심볼 어디서 쓰나". 낯선/대형 repo 진입·리팩터 전 구조 파악(PRINCIPLES 원칙4 "수정 전 전체 구조 분석"의 실행 무브). 도구 = 로컬 코드검색(Read/Grep/Glob·Explore 에이전트) + **serena**(설치·검증완료, 심볼·크로스파일 참조 — installed.yaml). 외부 웹이 아니라 **자기 코드**가 대상. 결과는 sources 파이프 아님(그 프로젝트 이해로 소비).
 
 ## 2. 절차 (fan-out → 정독 → 검증 → 종합)
+0. **도구 가용성 먼저 확인**(자가발전 2026-07-05 — 리서치가 미등록 도구에 막힌 사고 방지): 외부 모드면 `agent-reach doctor --json`(채널 ok/off)·`mcporter list`(exa 등 MCP 등록됐나). **없는 도구는 없다고 인정하고 대체 채널로 진행**(WebSearch/WebFetch 폴백) — 미등록 도구를 있다고 가정해 시간 낭비 금지. 코드베이스 모드면 serena 배선 여부(`serena --version`) 확인.
 1. **질문 구체화** — 모호하면 범위·판정기준 먼저. 넓으면 하위 질문으로 분해.
-2. **다모달 스윕**(병렬, 채널별 조사원): 웹 시맨틱(exa `web_search_exa`) · 코드/repo(`gh search`) · 논문 · 소셜/영상(agent-reach: twitter·youtube·reddit·rss) · blocked URL 폴백(insane-search). 한 각도 0건 ≠ 부재(원칙 E).
-3. **정독** — 후보를 실제로 fetch·정독(exa `web_fetch_exa`/Jina). 요약이 아니라 1차 출처.
-4. **적대적 교차검증** — 주장마다 반증 시도(다출처 합의 확인, 단일출처 단정 금지). `/deep-research` 빌트인 하니스 활용.
+2. **다모달 스윕**(병렬, 채널별 조사원): [외부] 웹 시맨틱(exa `web_search_exa`) · 코드/repo(`gh search`) · 논문 · 소셜/영상(agent-reach: twitter·youtube·reddit·rss) · blocked URL 폴백(insane-search). [코드베이스] Grep/Glob 심볼검색 + serena `find_symbol`·`find_referencing_symbols`(크로스파일). 한 각도 0건 ≠ 부재(원칙 E).
+3. **정독** — 후보를 실제로 fetch·정독(exa `web_fetch_exa`/Jina) 또는 실제 코드 Read. 요약이 아니라 1차 출처.
+4. **적대적 교차검증** — 주장마다 반증 시도(다출처 합의 확인, 단일출처 단정 금지). `/deep-research` 빌트인 하니스 활용. ⚠️ **수치는 1차 페이지에서 재확인**(aggregator·환경 API의 star/다운로드 등 절대값은 이상치 가능 — 상대 순위만 load-bearing; 2026-07-05 gh star 이상치 사고).
 5. **인용 종합** — 결론 + 각 주장에 **출처 링크·근거**. 미확인은 `unverified` 표기(AGENTS §1).
 
 ## 3. 서브에이전트 — 누구를 부르고, 그 에이전트는 어떻게 움직이나
@@ -30,7 +33,7 @@ description: 다출처 조사·자료수집·검증. 웹/소셜/논문/코드를
 | **명령어** | `/investigate`(이 정석) · `/deep-research`(내장, 종합 하니스) | 자연어 "조사해줘/찾아줘"로도 발동 |
 | **스킬** | `agent-reach`(채널 라우터) · `insane-search`(Codex, blocked 폴백) | 내부 사용 — 대표님이 직접 부를 필요 없음 |
 | **MCP** | `exa`(mcporter 경유, 시맨틱 검색+fetch) · `claude-in-chrome`(브라우저 자동화 — 로그인 필요 페이지 폴백) · Google Drive(대표님 문서 접근) | installed.yaml `mcp:` 절 |
-| **CLI** | `agent-reach` · `mcporter` · `yt-dlp` · `gh search` · `opencli`(트위터 폴백, 승인) | read-only 전용 |
+| **CLI** | [외부] `agent-reach` · `mcporter` · `yt-dlp` · `gh search` · `opencli`(트위터 폴백, 승인) · [코드베이스] `serena`(심볼·크로스파일 참조, 설치·검증완료) + Read/Grep/Glob | read-only 전용 |
 
 > 원칙: **호출 계약은 인라인, 도구 본문은 참조** — 아래 표의 "언제+호출 1줄+폴백 순서"가 실행에 필요한 전부고, 도구 전문은 복사하지 않는다(드리프트·컨텍스트 rot 방지).
 ```

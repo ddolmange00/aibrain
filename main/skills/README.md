@@ -26,6 +26,22 @@
 | write 글쓰기 | [write/SKILL.md](write/SKILL.md) | 블로그/보고서/기획서 — 글 팁 누적 앵커 |
 | present 발표 | [present/SKILL.md](present/SKILL.md) | 슬라이드/덱 — PPT 양식 팁 누적 앵커 |
 
+## 🚧 무브 신설 게이트 (2026-07-05 리서치 근거 — 함부로 늘리지 않는다)
+> 발전 = 무브를 늘리는 게 아니라 **기존 무브를 깊게**([no-over-engineering] 철학). 신설은 아래 3게이트를 **전부** 통과할 때만.
+1. **반복 임계** — 같은 작업을 **주 3~4회 이상 같은 맥락**에서 반복하는가? (아니면 자연어로 그때그때 처리 — 정량 임계는 단일 블로그 출처라 참고값, 정신만 채용)
+2. **중복 아님** — 기존 6무브+2군·지침(PRINCIPLES §7·PIPELINE)에 매핑 안 되는가? 절반이라도 커버되면 **신설 대신 그 무브에 절 추가**.
+3. **부채 감내** — 스킬을 늘리면 **description이 글자 예산에 맞춰 잘려 매칭 정확도가 떨어진다**(리서치 확증, code.claude.com/docs/skills). 이 손실보다 이득이 큰가? auto-발동 스킬은 통제 어려움 → 예측가능 워크플로는 명시적 명령이 낫다.
+
+**비채택 기록**(재조사 방지 — 위 게이트로 거른 것):
+| 후보 | 생태계 빈도 | 비채택 사유 |
+|---|---|---|
+| git `ship`(commit/PR/issue) | 최다(6+팩·네이티브) | `pre-push` 스킬 이미 존재 + aibrain=md창고 커밋 경량 + 자동커밋은 승인 원칙 위반. 코드 프로젝트는 pre-push로 충분 |
+| `map`(codebase 이해) | 4팩 | 신설 대신 **investigate 코드베이스 모드로 흡수**(2026-07-05) + serena 연계 |
+| context/session handoff | 3팩 | MEMORY.md + 완료게이트 증거기록(§7-5)이 절반 커버 — 신설 이득 낮음 |
+| deps/보안 감사 | 3팩 | `safe-probe` 인접 + 도메인 특수 → 범용 데크 아닌 프로젝트 QA 에이전트에 |
+| refactor 전용 | 3팩 | §7-6 via-negativa + 원칙3·6이 커버 |
+| docs·deploy·perf | 각 3팩 | docs=`write` 중복 · deploy=배포 프로젝트 부재 · perf=단일팩 편중(교차 약함) |
+
 ## 🗄️ 참고 창고 `_vendor/` (인덱스 제외 — 뒤지지 말고 필요분만 복사)
 스킬팩 raw clone. 6무브로 대개 커버, 없을 때만 해당 팩에서 하나 복사. 목록 = [skills.index.json](skills.index.json).
 | 팩 | 수 | 쓸모 |
