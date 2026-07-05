@@ -7,7 +7,7 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 # GUIDE — aibrain 운영 규칙 (카테고리 생성·환류·산출물·자료수집)
 
 > 📖 이 파일 = **운영규칙(how to)**. aibrain **표지·정본 색인 = [../README.md](../README.md)**(§1.5 자동 색인). 이건 표지가 아니다.
-> aibrain을 **쓰고 관리하는 방법** 전부를 담은 한 파일. Obsidian 동적 허브 = [INDEX.md](INDEX.md), 자산 원장 = [LEDGER.md](LEDGER.md).
+> aibrain을 **쓰고 관리하는 방법** 전부를 담은 한 파일. Obsidian 동적 허브 = [INDEX.md](INDEX.md), 자산 원장 = [LEDGER.md](LEDGER.md), 작업 지시 치트시트(대표님용) = [COMMANDING.md](COMMANDING.md).
 
 ## 1. 새 카테고리 만들기 (CATEGORY_STANDARD)
 

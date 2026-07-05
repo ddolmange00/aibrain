@@ -5,7 +5,7 @@
 > 이 파일 하나가 구조·사용법·현재상태 전부다 — 여기서 시작한다.
 
 ## 0. 현재 상태 (이 블록만 갱신 — 설계파일 남발 금지)
-- **마지막 대정리**: 2026-07-04 — 정석화 개편(sources 2단계·무브당 정석 1파일·agents/goal-lock SSOT 편입·grade 골격 삭제). 직전: 2026-07-03 clean slate(engine/·tools/ 제거).
+- **마지막 대정리**: 2026-07-04 — 정석화 개편(sources 2단계·무브당 정석 1파일·agents/goal-lock SSOT 편입·grade 골격 삭제) + 모델 3-티어·장비 4분류·serena 검증완료·작업지시 치트시트(COMMANDING). 직전: 2026-07-03 clean slate.
 - **열린 작업**: stocks 등급별 체크리스트(대표님 기준 확정 대기 — [ideas/PIPELINE.md §4](domains/invest/stocks/ideas/PIPELINE.md)) · LEDGER §2 pending 좋아요 소진(필요 시).
 - **다음 세션 진입점**: 이 파일 → 의도별 진입점(§2).
 
@@ -44,6 +44,7 @@
 | 📤 내가 만든 걸 환류(기여) | [guide/GUIDE.md](guide/GUIDE.md) §2 환류 루프 → 일반화 → 배치 → LEDGER 등재 |
 | 🔁 타프로젝트가 만든 패턴 채택 | `main/instructions/`·`domains/`에서 복사·각색 → LEDGER `adopted_by`에 내 프로젝트명 추가 |
 | 🧰 핵심 명령어·스킬 | [main/skills/README.md](main/skills/README.md) 정석 데크(무브 하나=정석 파일 하나) |
+| 🗣️ 어떤 작업에 뭘 얹고 어떻게 시킬까 | [guide/COMMANDING.md](guide/COMMANDING.md) 작업 지시 치트시트(대표님용 입력 가이드) |
 | 📚 새 완성도 팁 저장(기획서·PPT 등) | 해당 정석 파일에 절로 머지([write](main/skills/write/SKILL.md)·[present](main/skills/present/SKILL.md)) — 새 파일 금지 |
 | 🔍 무료 도구/스킬/MCP 찾기 | `main/installed.yaml` |
 
