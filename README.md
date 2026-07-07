@@ -31,7 +31,7 @@
 | ├ [coding](domains/ai/coding/README.md) | active | 2026-07-04 | 0 | 0 | 0 |
 | └ [models](domains/ai/models/README.md) | active | 2026-07-03 | 1 | 0 | 0 |
 | [invest](domains/invest/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
-| ├ [crypto](domains/invest/crypto/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
+| ├ [crypto](domains/invest/crypto/README.md) | active | 2026-07-04 | 0 | 0 | 0 |
 | └ [stocks](domains/invest/stocks/README.md) | active | 2026-07-04 | 0 | 2 | 0 |
 
 > ideas=미적용 아이디어 · projects=적용사례(case) · material=참고 카드. ⭐핵심 항목은 각 README 본문에 산다(파일 수에 안 잡힘).
