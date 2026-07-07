@@ -6,7 +6,7 @@
 
 ## 0. 현재 상태 (이 블록만 갱신 — 설계파일 남발 금지)
 - **마지막 대정리**: 2026-07-07 — **Fable 종료 대비 모델중립화**(티어=역할 정의·§7-0-b 절차 보정 신설·운용블록 상시화 — 이행 기록 = [sources/final](sources/final/aibrain-harness-upgrades.md)). 직전: 2026-07-04 정석화 개편(sources 2단계·무브당 정석 1파일·모델 3-티어·serena 검증·COMMANDING) · 2026-07-03 clean slate.
-- **열린 작업**: stocks 등급별 체크리스트(대표님 기준 확정 대기 — [ideas/PIPELINE.md §4](domains/invest/stocks/ideas/PIPELINE.md)). (구 LEDGER §2 pending 좋아요 = 2026-07-07 소진 종결.)
+- **열린 작업**: stocks 블록⑤ 승격 백테스트(수출입 상관·GEX — [market-data-edges](domains/invest/stocks/ideas/market-data-edges.md), 데이터 확보 시). (stocks 등급별 체크리스트 = 2026-07-07 기준 확정 완료 · LEDGER §2 pending = 소진 종결.)
 - **다음 세션 진입점**: 이 파일 → 의도별 진입점(§2).
 
 ## 1. 전체 구조 (4버킷)
