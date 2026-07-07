@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-03
+updated: 2026-07-07
 tags: [aibrain, domain, stocks]
 parent: invest
 ---
@@ -28,6 +28,12 @@ parent: invest
 - **핵심**: 4병렬 분석가(기본·감정·뉴스·기술) · ⚠️ 실거래 연결은 APPROVAL 경계(엔진 가드), 참고만.
 - **근거**: @SgLittlesmart(TradingAgents) · github AutoHedge (실거래 금지)
 - **적용**: `미적용` (검증 대상)
+
+### 스윙 셋업 차트 아카이브 (Qullamaggie 계열)
+- **정의**: Qullamaggie 해설 자료 + Hogtrades 셋업 1200장 + 수년치 차트 모음(공개 구글드라이브) — 셋업 눈 훈련용 아카이브.
+- **핵심**: 패턴 반복 노출로 셋업 인식 훈련 · 'How to Make Money in Stocks'(오닐) 고전 차트 다수 포함.
+- **근거**: @TheShortBear(2024-04 좋아요, 2026-07-07 pending 소진서 흡수) — drive.google.com/drive/mobile/folders/1BEOHVJvxHFLvHYoxEeR1v5WJNP5LAWaW · drive.google.com/file/d/1cymfgHXs4pozcfrdOcKxy34Q-Ood2C7g · drive.google.com/drive/folders/1bDTVvBi1Ur83xkFPfw3T2W5x9y9yUAy8
+- **적용**: `미적용` (등급별 체크리스트 작업 시 참고 후보)
 
 ### 백테스트 과최적화 함정 (base-rate)
 - **정의**: 리테일 89% 손실 · "12 규칙 중 10개는 가짜"라는 반복 경고.

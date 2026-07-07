@@ -45,7 +45,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | 산업부 수출입 동향·CBOE 감마레벨·TradingAgents | external | stocks | domains/invest/stocks/ideas/market-data-edges.md | B | (검증 대기) stocks PIPELINE Inputs 후보 | 2026-07-02 |
 | Google TimesFM (+OI 가이드) | external | crypto | (2026-07-03 제거) | B | (검증 대기) crypto 변동성 feature 후보 | 2026-07-02 |
 | **serena** (oraios/serena 26k★, codebase MCP 선정) | external | ai-coding | main/installed.yaml: installed(serena) | **A** | ✅ aibrain 실설치·스모크 검증(v1.5.3, 크로스파일 참조검색 성공). **대형 실코드 프로젝트**가 `serena setup claude-code`로 배선. 로컬 LSP·외부전송0. 채택 시 프로젝트명 추가 | 2026-07-04 |
-| RAG 대안(cocoindex 10.6k★·claude-context 12k★·codebase-memory-mcp[2026-07-07 좋아요 @sexyguy 추가]) | external | ai-coding | main/installed.yaml: codebase_mcp_candidates.rag_alternatives | C | (미설치·미검증) serena로 부족(개념검색·중복탐지)할 때 재평가. claude-context 기본경로=코드 외부전송 주의 | 2026-07-04 |
+| RAG 대안(cocoindex 10.6k★·claude-context 12k★·codebase-memory-mcp·understand-anything[2026-07-07 좋아요 @sexyguy·@daniel_mac8 추가]) | external | ai-coding | main/installed.yaml: codebase_mcp_candidates.rag_alternatives | C | (미설치·미검증) serena로 부족(개념검색·중복탐지)할 때 재평가. claude-context 기본경로=코드 외부전송 주의 | 2026-07-04 |
 | dzhng/skills — explore-unknowns(미지 4분면 워크) | external | ai-coding | main/skills/brainstorming/SKILL.md §프로세스1 절 흡수(파일 설치 아님·기법만) | B | (전 프로젝트 — brainstorming 경유) | 2026-07-07 |
 | 기각 2건(status=rejected): sherlockholmesyes/fable-agent-orchestration(repo·계정 404 — 허위/하이프) · "Loop Engineering" 프레임워크(Anthropic 1차출처 미확인·신생 repo 부자연 star — 바이럴 의심) | external | ai-coding | 없음 — 재조사 방지 기록 | — | (기각 — §7-2 근거 검증서 걸러짐, 2026-07-07 좋아요 배치) | 2026-07-07 |
 
@@ -79,21 +79,13 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 
 ---
 
-## 2. 미흡수 (pending) — 좋아요 100건 중 처리 대기
+## 2. pending 종결 (2026-07-07 소진 완료 — 구 "미흡수 좋아요" 백로그)
 
-> 06-26 분류(manual_map): ai-coding 46 · stocks 28 · ai-models 13 · research 5 · webtools 5 · reference 1 · misc 2.
-> **큐레이션 상태: 06-26·07-02 두 배치 모두 전 카테고리 분류·분배 완료**(구 CURATION_PROGRESS 흡수, 2026-07-02). 결과는 각 도메인 README ⭐핵심에 큐레이트. raw staging·archive는 2026-07-03 제거.
-> 위 §1로 흡수된 핵심 외 **나머지는 pending** — 새 프로젝트/작업에서 필요해질 때 꺼내 흡수→§1로 이동.
-> 세부 핸들·한줄설명 원천(`sources/twitter/classified/`)은 2026-07-03 제거.
-
-| 도메인 | 좋아요 수 | 흡수됨(대략) | pending | 비고 |
-|---|---:|---:|---:|---|
-| ai-coding | 46 | ~6 (스킬팩) | ~40 | 개별 워크플로/툴 — 필요 시 흡수 |
-| stocks | 28 | ~4 | ~24 | AI투자시스템·퀀트 — crypto와 교차 흡수 여지 |
-| ai-models | 13 | ~1 (freellm) | ~12 | 무료 LLM/로컬모델 — indie-review provider 후보 |
-| research | 5 | ~1 (storm) | ~4 | Obsidian·리서치 에이전트 |
-| webtools | 5 | 0 | 5 | 스크래핑·유틸 |
-| reference·misc | 3 | 0 | 3 | PDF·다이어그램 |
+> 06-26·07-02 배치 잔여 pending(~85건)은 **2026-07-07 전수 재검토로 종결**. 방법: twitter-cli likes 최대 도달분(200건, 2026-06-18~07-06)에서 당일 기처리 100건 제외한 100건 전수 분류(대표님 지시 "이참에 싹 정리").
+> - **신규 흡수 2 + 후보 1**: 에이전트 루프 운용 실질/브랜드 구분([ai/coding ⭐](../domains/ai/coding/README.md)) · 스윙 셋업 차트 아카이브([stocks ⭐](../domains/invest/stocks/README.md)) · understand-anything(§1 RAG 후보 행 추가).
+> - **중복 확인 30건+(추가 조치 없음)**: superpowers·agent-skills·cc-thinking·mattpocock·yao-meta·no-mistakes·STORM·UZI·AutoHedge·산업부 수출입·freellm·yt-dlp·firecrawl 계열·subagent 5-level(@dani_avila7)·3단 크로스 루프(@Krongggggg)·CLAUDE.md 4-rule(@mikenevermiss)·Skill 위생(@AI_Caffeine)·most-capable-agent-system-prompt 등 — 기존 §1 행·도메인 ⭐항목·installed.yaml이 커버(20건 표본 grep 대조 2026-07-07). 단 shashankvemuri/Finance·TimesFM은 §1 행의 처리 기록만 남고 원본은 07-03 정리로 제거된 상태(재필요 시 §1 행에서 재수집), CBOE GEX는 ⭐가 아닌 [stocks ideas/market-data-edges](../domains/invest/stocks/ideas/market-data-edges.md)에 있음.
+> - **기각/부적합**: 'Loop Engineering' 브랜드(§1 rejected)·매매 수익주장(EMA50 월2천만·$300→$14k 등, 생존편향)·ToS 우회(무료 Claude 프록시·웹쿼터 MCP 터널)·하이프 리스트글·유료 note 팔이.
+> - **잔여 종결**: 2026-06-18 이전 좋아요는 likes API 도달 불가(200건 한도) + 원천 상세(`sources/twitter/classified/`) 07-03 제거 — 핵심은 두 차례 큐레이션(06-26·07-02)에서 이미 도메인 README로 추출됐으므로 **재개 없이 종결**. 필요 시 트위터 likes 페이지에서 직접 재수집.
 
 ---
 

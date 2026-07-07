@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-03
+updated: 2026-07-07
 tags: [aibrain, domain, ai-coding]
 parent: ai
 ---
@@ -61,6 +61,12 @@ parent: ai
   - **memory 위생**: 파일당 교훈1+1줄요약, 정정·확정 둘 다 이유와 함께, repo/history가 기록한 건 저장금지, 중복말고 갱신, 틀리면 삭제.
 - **근거**: Anthropic prompting-claude-fable-5 · effective-context-engineering (1차출처 verbatim 검증 2026-07-03)
 - **적용**: PRINCIPLES §7-7③ (상시 편입 — 구 "Fable 사용 시만" 게이트는 2026-07-07 모델중립화로 해제)
+
+### 에이전트 루프 운용 — 실질 vs 'Loop Engineering' 브랜드
+- **정의**: "프롬프트 대신 루프를 설계한다" 흐름 — plan→build→judge 순환·정지조건·메모리·서브에이전트 분업.
+- **핵심**: 실질 요소(plan/build/judge 3에이전트 순환 · 명시 정지조건+독립검증 · 메모리 파일 · 서브에이전트 분업)는 **aibrain에 이미 내재화**(PIPELINE 5단계·goal-lock·PRINCIPLES §7-2·memory). 반면 **'Loop Engineering' 브랜드**(11p PDF·Schedule→Discover→Build→Verify→Repeat)는 1차출처 미확인·신생 repo 부자연 star로 **기각**(LEDGER rejected 2026-07-07) — 새 이름에 낚여 재조사하지 말 것.
+- **근거**: @sairahul1·@AnatoliKopadze·@0xMovez 등 Anthropic 토크 인용 교차 6건+(2026-06-20~25 좋아요) — 토크 원영상 1차출처는 미대조(인용 성격)
+- **적용**: 기존 하네스가 커버 — 신규 작업 불요(재조사 방지 기록)
 
 ### 컨텍스트 rot — 길이 자체가 실패축
 - **정의**: 완벽 검색·유리한 배치에도 **토큰 증가만으로** 추론 정확도가 하락(Chroma, 18모델·Claude4 포함).
