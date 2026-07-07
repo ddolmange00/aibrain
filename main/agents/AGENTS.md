@@ -60,7 +60,7 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 
 병렬 규칙: 개수 3~5 제한(**fan-out은 lead가 실코드로 대조 가능한 만큼만** — 개수↑ = 토큰·리뷰부담↑, tightly-coupled 코딩은 멀티가 해로움) · 범위 분리·중복 조사 금지(렌즈 orthogonal) · 동일 파일 동시 수정 금지 · 역할 명확화("이거 조사해봐" 금지 → 구체 범위 지정) · **서브 조사로 lead 컨텍스트를 짧게 유지**(context가 차면 정확도 저하 — 정밀단계 전 compact/offload).
 
-**소환 방법(2층)**: 전역(`~/.claude/agents/<name>.md`, 모든 프로젝트 소환) vs 프로젝트(`<project>/.claude/agents/<name>.md`, 그 프로젝트만). 이름 충돌 시 프로젝트가 전역 오버라이드. 현재 전역 배포됨(2026-07-02): `researcher`·`code-reviewer`·`test-auditor`. **모델 배정 = 3-티어 라우팅**(PRINCIPLES §7-0, 비용 우선): 고난도 사고만 Fable · 일반=opus · 단순 기계작업=sonnet. 검수류(code-reviewer·test-auditor·verifier)는 `model: opus` 하한 고정(sonnet 검수 금지), Fable 상향은 고위험 검수만. 임시 spawn 대부분은 `Agent(subagent_type=general-purpose/Explore)` + 프롬프트에 §1/§2 참조 한 줄 임베드.
+**소환 방법(2층)**: 전역(`~/.claude/agents/<name>.md`, 모든 프로젝트 소환) vs 프로젝트(`<project>/.claude/agents/<name>.md`, 그 프로젝트만). 이름 충돌 시 프로젝트가 전역 오버라이드. 현재 전역 배포됨(2026-07-02): `researcher`·`code-reviewer`·`test-auditor`. **모델 배정 = 3-티어 라우팅**(PRINCIPLES §7-0, 비용 우선·모델중립): 고난도 사고만 최상위 가용 모델(Fable 종료 2026-07-07 후=opus+절차 보정 §7-0-b) · 일반=opus · 단순 기계작업=sonnet. 검수류(code-reviewer·test-auditor·verifier)는 `model: opus` 하한 고정(sonnet 검수 금지), 최상위 상향은 고위험 검수만. 임시 spawn 대부분은 `Agent(subagent_type=general-purpose/Explore)` + 프롬프트에 §1/§2 참조 한 줄 임베드.
 
 ## 4. 검수 표준 (REVIEW — 적대 검증 하니스)
 의미 있는 코드/설계 변경 = 적대 검증 필수. 이식형 하니스 = [deep-review.js](deep-review.js). `focus`: general/critical-path/data-flow/custom. 도메인 렌즈는 `args.domain_lenses`로 주입(프로젝트가 자기 red-team 렌즈 공급). generic 렌즈(correctness·contract_lie·concurrency·data_integrity·resource_state·error_handling·coverage_critic·boundary·inert_claim)는 내장.
