@@ -39,7 +39,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | stanford-oval/storm | external | research | main/installed.yaml: knowledge-storm | B | (리서치 도구) | 2026-06-26 |
 | The-Swarm-Corporation/AutoHedge | external | stocks | main/installed.yaml: autohedge(venv) | C | (참고만, 실거래 금지) | 2026-06-26 |
 | jackwener/opencli | external | ai-coding | main/installed.yaml: opencli + Chrome ext | B | crypto 자료수집 long-tail twitter search | 2026-06-27 |
-| Panniantong/Agent-Reach | external | webtools | main/installed.yaml: agent-reach + main/skills/investigate/SKILL.md §4(웹 리서치 스택) | A | crypto 웹/소셜/영상/RSS 검색(twitter·github·youtube·exa·web) | 2026-06-16 |
+| Panniantong/Agent-Reach | external | webtools | main/installed.yaml: agent-reach + main/skills/investigate/SKILL.md §4·§4-A(웹 리서치 스택) | A | crypto 웹/소셜/영상/RSS 검색(twitter·github·youtube·exa·web). **2026-07-09 업그레이드**: §4-A 유튜브 1급 승격(검색→랭크→자막→인용 레시피) + 무자막 Whisper 폴백 개통(groq-key + venv yt-dlp 2026.07.04 — `--js-runtimes` 미지원 구버전 교체). 실증=불장단타왕 4영상 자막 정독→traders_crypto §1-12 | 2026-06-16 |
 | exa.ai (mcp.exa.ai) | external | webtools | main/installed.yaml: exa-mcp (mcporter) | A | crypto 시맨틱 웹검색(web_search_exa/web_fetch_exa) | 2026-06-16 |
 | fivetaku/insane-search | external | webtools | main/installed.yaml: insane-search | B | crypto blocked/WAF URL 폴백 | 2026-06-16 |
 | 산업부 수출입 동향·CBOE 감마레벨·TradingAgents | external | stocks | domains/invest/stocks/ideas/market-data-edges.md | B | (검증 대기) stocks PIPELINE Inputs 후보 | 2026-07-02 |
@@ -48,6 +48,21 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | RAG 대안(cocoindex 10.6k★·claude-context 12k★·codebase-memory-mcp·understand-anything[2026-07-07 좋아요 @sexyguy·@daniel_mac8 추가]) | external | ai-coding | main/installed.yaml: codebase_mcp_candidates.rag_alternatives | C | (미설치·미검증) serena로 부족(개념검색·중복탐지)할 때 재평가. claude-context 기본경로=코드 외부전송 주의 | 2026-07-04 |
 | dzhng/skills — explore-unknowns(미지 4분면 워크) | external | ai-coding | main/skills/brainstorming/SKILL.md §프로세스1 절 흡수(파일 설치 아님·기법만) | B | (전 프로젝트 — brainstorming 경유) | 2026-07-07 |
 | 기각 2건(status=rejected): sherlockholmesyes/fable-agent-orchestration(repo·계정 404 — 허위/하이프) · "Loop Engineering" 프레임워크(Anthropic 1차출처 미확인·신생 repo 부자연 star — 바이럴 의심) | external | ai-coding | 없음 — 재조사 방지 기록 | — | (기각 — §7-2 근거 검증서 걸러짐, 2026-07-07 좋아요 배치) | 2026-07-07 |
+| @donsan_4 눌림매매 전업 X 아티클 2건 | external | stocks | STOCKBOT_V3 `flow_V2/02_external_ideas.md` §1-A1 (규칙 추출 전문) | A | stockbot S3 D3 눌림목 3-tier 매트릭스 + `PULLBACK_MOMENTUM_LEADER` 스캔 신설(급등일-되돌림 눌림 — V3 부재 확인) | 2026-07-11 |
+| virattt/ai-hedge-fund v2 (61k★·MIT) | external | stocks | STOCKBOT_V3 `flow_V2/02_external_ideas.md` §1-A2 | A | stockbot S3 `Signal` 단일 인터페이스(conviction[-1,1]+thesis+abstain·date-as-of lookahead 계약화). PEAD·조직도는 기보유 수렴(중복 차용 안 함) | 2026-07-11 |
+| BigBeluga HVP S/R Zones (TradingView) | external | stocks | STOCKBOT_V3 `flow_V2/02_external_ideas.md` §1-A3 | B | stockbot S1 levels 거래량 임계 피벗 게이트 + 종가 돌파 S/R 역할 반전(기존 VAP/level_map 중복 대조 선행) | 2026-07-11 |
+| ksimback/tech-debt-skill (529★·무라이선스→아이디어만) | external | ai-coding | STOCKBOT_V3 `flow_V2/02_external_ideas.md` §1-A4 | B | stockbot S7 위생 감사 레시피(9차원+vulture/pip-audit/madge) — deep-review 상보(위생 인벤토리 축) | 2026-07-11 |
+| 2026-07-11 좋아요 배치 참고/기각: 참고=Kronos(AAAI·GPU/KR-finetune 별도트랙)·vnpy.alpha(cs 팩터 수렴확인)·RL regime 3×3 표(arxiv 2605.27848 — 해석가능 lookup 원칙)·DeerFlow planner 노드·ECC instinct+strategic-compact(self-improve 개선 후보) / 기각=nose(실레포 미확인)·355 skills·215 library·SNS MCP·last30days 통짜(유료 API 게이트)·크립토 3종(ccxt·hyperliquid·tavily) | external | stocks·ai-coding | STOCKBOT_V3 `flow_V2/02_external_ideas.md` §2~§3 — 재조사 방지 기록 | — | (참고/기각 — 트윗 과장 대비 실레포 검증) | 2026-07-11 |
+
+### 1-d. 파킹된 마켓플레이스 플러그인 (2026-07-10 /doctor 정리 — 활성 context엔 무익, 해당 도메인 프로젝트서 재활성)
+> 크립토·기본 세션에선 0회 사용 → 스킬 목록 부풀림만 유발해 user scope(`~/.claude/settings.json`)에서 **비활성**. 유실 아님 — 아래대로 재활성. 재활성 = `/plugin` 또는 `enabledPlugins`에 `<plugin>@claude-plugins-official: true`.
+
+| 플러그인 | 무엇(스킬수) | 재활성 트리거(어느 작업) | 상태 |
+|---|---|---|---|
+| fiftyone@claude-plugins-official | 컴퓨터비전 데이터셋(임베딩 시각화·모델평가·zoo·중복탐지, 16) | **CV/이미지 데이터셋 큐레이션** 프로젝트 착수 시 | 비활성(파킹) |
+| huggingface-skills@claude-plugins-official | ML 학습·호스팅(LLM/LoRA trainer·transformers·spaces·gradio·datasets, 22) | **LLM 파인튜닝·HF Hub·모델 배포** 작업 시 | 비활성(파킹) |
+| github@claude-plugins-official | GitHub MCP/명령(스킬 없음) | `gh` CLI를 Bash로 이미 사용 → 중복. 대량 GH 자동화 시만 | 비활성(중복) |
+| duckdb-skills@claude-plugins-official | 로컬 파일 SQL 분석(query·convert-file·read-file·attach-db·s3-explore, 9) | **유지·활성** — crypto trade_log/백테 CSV/ledger 즉석 SQL 분석에 유용(가져옴) | ✅ 활성 유지 |
 
 ### 1-b. 이번 세션 crypto 수집 흡수분 (origin=external, 출처=웹/논문)
 | 출처 | origin | 자산 | maturity | adopted_by(프로젝트 모듈) |
@@ -76,6 +91,8 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | `root-cause-trace` 스킬 — 증상 아닌 근본원인 추적(데이터흐름 역추적 + mtime/경로/런타임 probe 대조, 표면패치 차단) | project:crypto | main/skills/root-cause-trace/SKILL.md (일반형) · crypto .claude/skills/root-cause-trace (원본) | B | crypto(원본, 2026-06-21 L-0003 도출) · (전 프로젝트 대기) | 2026-07-02 |
 | `safe-probe` 스킬 — 진단 probe를 라이브 상태 오염 없이 실행(broker/store/logger 상태-영속 컴포넌트 인스턴스화 전 적용) | project:crypto | main/skills/safe-probe/SKILL.md (일반형) · crypto .claude/skills/safe-probe (원본) | B | crypto(원본, 2026-06-21 L-0001 사고 도출) · (전 프로젝트 대기) | 2026-07-02 |
 | 코인 매매 지식 베이스: 참고문헌100선·차트분석11원칙(PDF)·5채널 리서치(클래식/코인 트레이더·온체인·오더플로·센티먼트매크로) — 프로젝트 구현상태 제거 일반화 | project:crypto | domains/invest/crypto/{references,research} (원본 docs/ 삭제·이관) | A | crypto(원본) · (전 프로젝트 대기) | 2026-07-04 |
+| `brainstorming` 스킬 Grok 연계: `<indep-model>` 슬롯을 발산(2단계)·red-team(4단계)에 실배선(모델-독립 병렬 발산 + 적대 pre-mortem, invoke-grok resolve). 단일모델 렌즈 상관 깨기 | project:crypto | main/skills/brainstorming/SKILL.md §헤더·프로세스2·4 | B | crypto(원본, 2026-07-09) · (전 프로젝트 대기, SuperGrok 있으면 즉시) | 2026-07-09 |
+| `investigate` 스킬 §4-B **국내 소비자·제품 pain 리서치 채널 팩**: App Store RSS·**Play(google-play-scraper)**·YouTube·지식iN→a-ha 대체·네이버·국내커뮤니티·공식FAQ(브라우저 렌더)·뉴스 병렬 fan-out + 팩트체크 규율(진위 판정·"이미 있는 기능 오해" 필터). 한국 제품 문제입증을 한 번에 깊이 | project:primer-hackathon | main/skills/investigate/SKILL.md §4-B | B | primer-hackathon(원본, 2026-07-10 카페증 실전 검증) · (전 프로젝트 대기) | 2026-07-10 |
 
 ---
 
