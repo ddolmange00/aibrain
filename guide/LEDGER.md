@@ -53,6 +53,8 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | BigBeluga HVP S/R Zones (TradingView) | external | stocks | STOCKBOT_V3 `flow_V2/02_external_ideas.md` §1-A3 | B | stockbot S1 levels 거래량 임계 피벗 게이트 + 종가 돌파 S/R 역할 반전(기존 VAP/level_map 중복 대조 선행) | 2026-07-11 |
 | ksimback/tech-debt-skill (529★·무라이선스→아이디어만) | external | ai-coding | STOCKBOT_V3 `flow_V2/02_external_ideas.md` §1-A4 | B | stockbot S7 위생 감사 레시피(9차원+vulture/pip-audit/madge) — deep-review 상보(위생 인벤토리 축) | 2026-07-11 |
 | 2026-07-11 좋아요 배치 참고/기각: 참고=Kronos(AAAI·GPU/KR-finetune 별도트랙)·vnpy.alpha(cs 팩터 수렴확인)·RL regime 3×3 표(arxiv 2605.27848 — 해석가능 lookup 원칙)·DeerFlow planner 노드·ECC instinct+strategic-compact(self-improve 개선 후보) / 기각=nose(실레포 미확인)·355 skills·215 library·SNS MCP·last30days 통짜(유료 API 게이트)·크립토 3종(ccxt·hyperliquid·tavily) | external | stocks·ai-coding | STOCKBOT_V3 `flow_V2/02_external_ideas.md` §2~§3 — 재조사 방지 기록 | — | (참고/기각 — 트윗 과장 대비 실레포 검증) | 2026-07-11 |
+| 2026-07-11 배치 US 승계분: US 소스맵 9종(Finviz·FRED 등)·BostonRob regime 사이징 오버레이(vol×VWAP 정렬 → 유닛 ±1·전략 불변)·ZorveX 포트폴리오>전략·Heston(옵션 진출 시) | external | stocks | STOCKBOT_V3 `us_flow/research.md` §15 | B | stockbot us_flow(§7 소스·§8 최적화 입력·shadow 실측 게이트) | 2026-07-11 |
+| 2026-07-11 배치 ai-coding 승계분: 위생 감사 축(tech-debt 9차원+vulture/pip-audit 레시피)·하네스 자동화 3종(instinct 학습·strategic-compact·planner 노드) | external | ai-coding | `domains/ai/coding/README.md` 백과사전 항목 2건 | B | (후보) deep-review 위생 렌즈·main §5 self-improve·investigate 개선 | 2026-07-11 |
 
 ### 1-d. 파킹된 마켓플레이스 플러그인 (2026-07-10 /doctor 정리 — 활성 context엔 무익, 해당 도메인 프로젝트서 재활성)
 > 크립토·기본 세션에선 0회 사용 → 스킬 목록 부풀림만 유발해 user scope(`~/.claude/settings.json`)에서 **비활성**. 유실 아님 — 아래대로 재활성. 재활성 = `/plugin` 또는 `enabledPlugins`에 `<plugin>@claude-plugins-official: true`.
@@ -111,7 +113,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 **INGEST (외부→):**
 1. **신규 자료 유입**: [sources/](../sources/README.md) 2단계 파이프(GUIDE §4) — inbox→최종(지식형=domains 직행 졸업·실행형=final/).
 2. **흡수 판정**: 자료가 아카이브 자산으로 들어가거나 프로젝트에 차용되면 → §1에 행 추가(origin=external, status=absorbed).
-3. **태그(=unlike 대체)**: 흡수된 좋아요는 unlike 안 하고 `absorbed` 기록으로 대체(계정 안전).
+3. **태그 + unlike(관례 갱신 — owner 2026-07-11)**: 흡수/기각 판정이 LEDGER에 기록된 **검토 완료 배치는 좋아요 취소(unlike) 집행**(owner 지시 — 좋아요함 = 미검토 inbox 역할 유지). 구 관례("unlike 안 하고 absorbed 기록으로 대체")는 override. absorbed 기록이 선행 조건(기록 없이 unlike 금지).
 4. **pending 소진**: 새 작업이 특정 도메인을 건드릴 때 §2 해당 도메인 pending 을 꺼내 흡수.
 
 **CONTRIBUTE (프로젝트→) ★신규:**

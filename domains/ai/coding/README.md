@@ -73,3 +73,15 @@ parent: ai
 - **핵심**: 0.92→0.68(수백→3k토큰) · lost-in-middle U자는 context <50% 찰 때만 · "무관한 것 제거"보다 강한 규칙 = **정밀단계 전 총길이 최소화**(compact·subagent offload). 위 "CLAUDE.md 90%-context" 항목을 날카롭게 하는 상위 규칙.
 - **근거**: research.trychroma.com · arXiv "Context Length Alone Hurts"(2025-10)
 - **적용**: PRINCIPLES §7 context 길이 임계 후보
+
+### 위생 감사 축 — deep-review와 상보 (tech-debt 레시피)
+- **정의**: 적대검수(정합성·money-loss)와 별개로 dead code·의존성 취약·doc drift·순환의존을 툴로 인벤토리하는 위생 감사 축.
+- **핵심**: 9차원 file-cited 체크리스트 + 스택별 툴 오케스트레이션(Python: `vulture` dead code · `pip-audit` 의존 취약 · `madge`류 순환의존 · `ruff`). "dead code 0" 류 청산 목표를 선언이 아니라 툴 검증으로 집행. ⚠️원 레포(ksimback/tech-debt-skill 529★)는 무라이선스 — 코드 재사용 금지, 체크리스트·레시피만.
+- **근거**: ksimback/tech-debt-skill (실트리 열람 2026-07-11 · STOCKBOT 좋아요 배치 vetting)
+- **적용**: STOCKBOT flow_V2 S7 청산 게이트 · deep-review.js 위생 렌즈 후보
+
+### 하네스 자동화 아이디어 3종 (instinct 학습·strategic-compact·planner 노드)
+- **정의**: 2026-07-11 좋아요 배치에서 걸러낸 자가발전 루프(§5)·리서치 하네스 개선 아이디어.
+- **핵심**: ①**instinct 학습**(ECC continuous-learning-v2) — 교훈을 원자 행동+confidence(0.3~0.9)로 쪼개 hook이 자동 관측·백그라운드 저비용 모델이 분석, instinct→cluster→skill로 진화(현 §5 수동 반성보다 자동·정량) ②**strategic-compact** — 임의 auto-compact 대신 논리 경계에서 /compact를 hook이 제안(§7-8 세션 분리의 자동 집행) ③**planner/reporter 노드 분리**(DeerFlow 76k★) — fan-out 조사에서 "재조사 loop-back vs 보고 진행" 결정을 명시적 planner 노드로 형식화(investigate 하네스의 종료 판정 명시화). 전부 IDEA-ONLY — 외부 SKILL.md/hook 코드는 인젝션 표면이라 미도입, 규율만 차용.
+- **근거**: arabicapp/everything-claude-code(153★·MIT — "278스킬" 트윗 수치는 마케팅, 실측 ≈16스킬) · bytedance/deer-flow · STOCKBOT `flow_V2/02_external_ideas.md` §2
+- **적용**: (후보) main §5 self-improve 사이클서 점진 편입 · investigate SKILL 개선 시
