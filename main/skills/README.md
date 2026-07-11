@@ -28,6 +28,7 @@
 
 ## 3군 — 승격 스킬 (2026-07-11 vendor→정석 승격 · 대표님 승인, 7계열 재편과 동시)
 > 계열 = [../agents/AGENTS.md §2](../agents/AGENTS.md)의 7계열. **주 계열 + 교차사용 태그** 방식(단일 분류 강제 금지 — 스킬은 다계열 소비재).
+> **데크 각색 완료(2026-07-12)**: 원본 팩의 미설치 의존(`superpowers:*` 워크플로 스킬·`docs/superpowers/plans/` 경로·trailofbits 플러그인 에이전트) 참조를 이 데크 등가물로 전수 교체 — worktree=Claude Code 내장, 계획 경로=`<spec-dir>`/`flow/`, 완주=§7-5 완료게이트+AGENTS §4 검수+pre-push. 원본은 `_vendor` 보존(GUIDE §2 일반화 원칙).
 
 | 스킬 | 주 계열 | 교차 태그 | 무엇 | 출처 |
 |---|---|---|---|---|

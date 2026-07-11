@@ -39,7 +39,7 @@ parent: ai
 - **정의**: 최상위 Claude(Fable5/Opus4.7+)는 effort·리터럴 지시에 민감하고, 추론 재현을 요구하면 조용히 강등된다.
 - **핵심**: effort는 모델별 — **Opus4.7/4.8=코딩 xhigh 기본, Fable5=high 기본**(xhigh는 최고난도) · max는 구조화출력서 overthinking · shallow는 effort↑(프롬프트 우회 아님) · 결과+성공기준 명시가 정밀(리터럴 지시이행) · "추론을 텍스트로 재현" 요구 = reasoning_extraction 거부 → Opus4.8 **silent fallback**(구조화 thinking 읽되 재현 요구 금지).
 - **근거**: Anthropic prompting-claude-fable-5 · effort docs (1차출처 verbatim 검증 2026-07-03) · 커뮤니티 교차합의(2026-07-07 좋아요 수집 6건 — @EXM7777·@VaibhavSisinty·@0x_kaize·@masaki_aihack·@aniketapanjwani·@kemu_aii): "상위모델 판단을 파일·스킬·지침으로 추출해 하위모델에 탑재"가 Fable 종료 대응의 지배적 전략 — 본 aibrain 모델중립화(§7-0-b)와 동일 방향
-- **적용**: PRINCIPLES §7-7 편입 완료 · **2026-07-07 Fable 서비스 종료 → §7-0 모델중립화(티어=역할 정의)·§7-0-b 절차 보정 신설·②③ 상시화** · 이행 기록 = [sources/final](../../../sources/final/aibrain-harness-upgrades.md)
+- **적용**: PRINCIPLES §7-7 편입 완료 · **2026-07-07 Fable 서비스 종료 → §7-0 모델중립화(티어=역할 정의)·§7-0-b 절차 보정 신설·②③ 상시화** · **2026-07-12 Fable 5 복귀 → §7-0 T1 고난도·지휘=Fable 5 재배선, §7-0-b는 공백기 전용 보존(운용 블록은 여전히 상시)** · 이행 기록 = [sources/final](../../../sources/final/aibrain-harness-upgrades.md)
 
 ### 검증은 fresh-context 서브에이전트 (reviewer-bias 주의)
 - **정의**: diff+기준만 보는 별 컨텍스트 리뷰어가 자기비판보다 우수(Anthropic 측정).

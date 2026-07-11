@@ -1,7 +1,7 @@
 ---
 type: instruction
 status: active
-updated: 2026-07-11
+updated: 2026-07-12
 tags: [aibrain, agents, doctrine, roles, dispatch, review]
 ---
 # AGENTS — 서브에이전트 표준 (규율·원형·소환·검수, 이식형)
@@ -20,8 +20,8 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 - **§2 역할 분업**: 서브에이전트 = 넓이·속도·병렬. 단 lead와 같은 모델계열이면 맹점 공유 → 최고위험 최종 사인오프 아님. 적대적 검증은 독립성이 핵심 — 맥락 독립(다른 컨텍스트 Claude) + 모델 독립(`<indep-model>`) 2축. 서브에이전트 결과 = 후보(lead가 실코드 대조 후 채택). **구현은 lead 책임** — 서브는 탐색·검증·초안·병렬 기계작업. 검증류는 read-only(tools에서 Edit/Write 제외).
 - **§3 맹신 금지**: 모든 finding(출처 무관)을 실코드로 대조. ①사실인가 ②이 프로젝트 맥락에 옳은가, 2단계 게이트 통과만 채택. 채택도 기각도 각 1줄 근거.
 - **§4 안전 경계(불가침)**: 되돌릴 수 없는 실세계 행위(실거래·자금이동·프로덕션 파괴·외부 발행)는 사전승인 없이 추가/제안 금지. read-only/공개 carve-out 허용. LLM은 제안, 결정론적 정책이 처분. 안전 도구 자체 수정은 승인 필요.
-- **§5 출력 계약**(모든 서브에이전트 필수): ①Role/goal ②Inspected scope ③Facts checked ④Files changed(검증류는 항상 none) ⑤Findings(`[CRITICAL/MAJOR/MINOR/NIT] file:line — 증상 — 근본원인 — 권고`, concrete repro 없으면 UNPROVEN=MINOR 캡) ⑥Absence-claim 검증 ⑦Verdict(FULL/PROVISIONAL + 채택/기각 1줄) ⑧Recommendation. 칭찬·요약 멘트 금지, 발견만.
-- **§6 심각도 게이트**: CRITICAL(즉시 하드블록) / MAJOR(우선 보완) / MINOR(보완) / NIT(유예 가능). 임계 티어 내용은 도메인이 정의, 4티어 구조는 표준.
+- **§5 출력 계약**(모든 서브에이전트 필수): ①Role/goal ②Inspected scope ③Facts checked ④Files changed(검증류는 항상 none) ⑤Findings(`[CRITICAL/MAJOR/MINOR/NIT] file:line — 증상 — 근본원인 — 권고`, concrete repro 없으면 UNPROVEN=MINOR 캡) ⑥Absence-claim 검증 ⑦Verdict(FULL/PROVISIONAL + 채택/기각 1줄) ⑧Recommendation. 칭찬·요약 멘트 금지, 발견만. **수신 게이트**: 위임 프롬프트의 4요소(목표·출력형식·도구/출처·경계)가 불완전하면 임의로 범위를 넓히지 말고 출력 상단에 `가정: …` 명시 후 최소 범위로 진행.
+- **§6 심각도 게이트**: CRITICAL(즉시 하드블록) / MAJOR(우선 보완) / MINOR(보완) / NIT(유예 가능). 임계 티어 내용은 도메인이 정의, 4티어 구조는 표준. PRINCIPLES §7-2의 S축과 동일 축 — 표기 매핑: **S0=CRITICAL · S1=MAJOR · S2=MINOR · S3=NIT**(혼용 시 이 매핑으로 해석).
 - **§7 드리프트 방지**: 하드코딩된 값보다 live-read(grep/Read) 지시 선호. 인용 라인은 인용 시점 값만.
 - **§8 스킬 인식**: 커스텀 워크플로 전에 설치된 스킬/플러그인/MCP/커넥터 먼저(`main/skills`·`main/installed.yaml`). 외부 도구 도입은 §4(아래 8범주 Vetting) 통과 후에만.
 - **§9 과설계 회피**: 방법론은 generic Explore/general-purpose에 얹는다. 진짜 반복 spawn 패턴이 관측될 때만 코드화 에이전트 신설. 새 SSOT·중복 문서 만들지 않는다.
@@ -71,7 +71,7 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 
 **에이전트 정의 표준(frontmatter·본문 — 2026-07-11)**: ①description = 위임 라우팅의 유일 신호 — 템플릿 `[무엇의 전문가]. [핵심 능력 2~3]. Use PROACTIVELY when [트리거] / Use immediately after [사건].` ②tools = 접미사 계약대로 최소권한(검수·조사류에 Edit/Write 금지 — 구조 강제) ③판단형 검수류는 `model: opus` frontmatter 명시 의무 ④본문 구조 = 역할 1문단 → 체크리스트 → 출력 계약(§5) 참조. **위임 프롬프트 4요소 의무**(Anthropic multi-agent): 목표 · 출력 형식 · 도구/출처 지침 · 경계 — 없으면 중복·갭 발생.
 
-**소환 방법(2층)**: 전역(`~/.claude/agents/<name>.md`, 모든 프로젝트 소환) vs 프로젝트(`<project>/.claude/agents/<name>.md`, 그 프로젝트만). 이름 충돌 시 프로젝트가 전역 오버라이드. 현재 전역 배포됨(2026-07-02): `researcher`·`code-reviewer`·`test-auditor`. **모델 배정 = 3-티어 라우팅**(PRINCIPLES §7-0, 비용 우선·모델중립): 고난도 사고만 최상위 가용 모델(Fable 종료 2026-07-07 후=opus+절차 보정 §7-0-b) · 일반=opus · 단순 기계작업=sonnet. 검수류(-reviewer/-auditor 판단형)는 `model: opus` 하한 고정(sonnet 검수 금지), 최상위 상향은 고위험 검수만. 임시 spawn 대부분은 `Agent(subagent_type=general-purpose/Explore)` + 프롬프트에 §1/§2 참조 한 줄 임베드.
+**소환 방법(2층)**: 전역(`~/.claude/agents/<name>.md`, 모든 프로젝트 소환) vs 프로젝트(`<project>/.claude/agents/<name>.md`, 그 프로젝트만). 이름 충돌 시 프로젝트가 전역 오버라이드. 현재 전역 배포됨(2026-07-02): `researcher`·`code-reviewer`·`test-auditor`. **모델 배정 = 3-티어 라우팅**(PRINCIPLES §7-0, 비용 우선·모델중립): T1 고난도·지휘=최상위 가용(**현재 Fable 5** — 서브 상향은 호출 `model: fable`; 공백기=opus+§7-0-b 절차 보정) · T2 일반=opus · T3 단순 기계작업=sonnet. 검수류(-reviewer/-auditor 판단형)는 `model: opus` 하한 고정(sonnet 검수 금지) · `researcher`는 `model: opus` 기본값(inherit 금지 — 최상위 세션에서 조사 fan-out 통째 과금 방지, 단순 스캔만 호출 시 sonnet 하향), 최상위(fable) 상향은 T1 판정 작업만(예: 고위험 검수·비자명 설계 보조 — 호출 `model` 파라미터가 frontmatter보다 우선). 임시 spawn 대부분은 `Agent(subagent_type=general-purpose/Explore)` + 프롬프트에 §1/§2 참조 한 줄 임베드 + 위임 4요소(위 표준).
 
 ## 4. 검수 표준 (REVIEW — 적대 검증 하니스)
 의미 있는 코드/설계 변경 = 적대 검증 필수. 이식형 하니스 = [deep-review.js](deep-review.js). `focus`: general/critical-path/data-flow/custom. 도메인 렌즈는 `args.domain_lenses`로 주입(프로젝트가 자기 red-team 렌즈 공급). generic 렌즈(correctness·contract_lie·concurrency·data_integrity·resource_state·error_handling·coverage_critic·boundary·inert_claim·**premise_audit**)는 내장.

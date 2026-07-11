@@ -19,10 +19,10 @@ Use this skill when:
 ## When NOT to Use
 
 Do NOT use this skill for:
-- Initial vulnerability discovery (use audit-context-building or domain-specific audits instead)
+- Initial vulnerability discovery (그건 code-reviewer/deep-review 적대검수 — AGENTS §4)
 - General code review without a known pattern to search for
-- Writing fix recommendations (use issue-writer instead)
-- Understanding unfamiliar code (use audit-context-building for deep comprehension first)
+- Writing fix recommendations (수정·권고는 lead — PRINCIPLES 원칙 C 근본 해결)
+- Understanding unfamiliar code (먼저 investigate 코드베이스 모드/researcher로 지형 매핑)
 
 ## The Five-Step Process
 
@@ -80,6 +80,8 @@ For deeper strategic guidance, see [METHODOLOGY.md](METHODOLOGY.md).
 | Data flow tracking | Semgrep taint / CodeQL | Follows values across functions |
 | Cross-function analysis | CodeQL | Best interprocedural analysis |
 | Non-building code | Semgrep | Works on incomplete code |
+
+> **이 환경 실측(installed.yaml)**: 기본 가용 = ripgrep(rg)·Grep 내장(+대형 repo는 serena 심볼검색). CodeQL/Semgrep은 **미설치** — 필요해지면 8범주 Vetting(AGENTS §4) 후 도입하고, 그 전엔 rg 패턴 + 수동 분류로 진행(없는 도구를 있다고 가정 금지).
 
 ## Key Principles
 

@@ -26,7 +26,7 @@ description: 발표/덱 크래프트 — 스토리라인→슬라이드 구조�
 | 분류 | 무엇 | 비고 |
 |---|---|---|
 | **명령어** | (전용 없음 — 자연어 "PPT/덱/발표자료 만들어줘") · `/dataviz`(내장, 차트 설계 선참조) | |
-| **스킬** | `mattpocock-skills`(writing-beats·teach) · `superpowers`(writing-plans 덱 아웃라인) · `cc-thinking`(first-principles·map-territory) | 필요분만 `_vendor`에서 복사 |
+| **스킬** | `mattpocock-skills`(writing-beats·teach) · [writing-plans](../writing-plans/SKILL.md)(덱 아웃라인 — 승격판) · `cc-thinking`(first-principles·map-territory) | mattpocock·cc-thinking은 필요분만 `_vendor`에서 복사 |
 | **MCP** | Figma(디자인·슬라이드 목업) · Canva(디자인) · Goodnotes(다이어그램·mermaid) | installed.yaml `mcp:` 절 |
 | **CLI** | (전용 없음) | |
 

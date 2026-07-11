@@ -13,10 +13,9 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
-**Context:** If working in an isolated worktree, it should have been created via the `superpowers:using-git-worktrees` skill at execution time.
+**Context:** 격리 작업이 필요하면 Claude Code 내장 worktree 격리(EnterWorktree 또는 Agent `isolation: worktree`)를 실행 시점에 사용한다 — 별도 스킬 불요.
 
-**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
-- (User preferences for plan location override this default)
+**Save plans to:** 프로젝트 계획 SSOT `<spec-dir>`(프로젝트 규약이 있으면 그것이 우선) — 없으면 `flow/<engine>/plan.md`([PIPELINE](../../instructions/PIPELINE.md) 규약). 분산 계획파일 생성 금지.
 
 ## Scope Check
 
@@ -58,7 +57,7 @@ independently testable deliverable.
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** 이 계획은 `/executing-plans`(이 데크)로 태스크 단위 실행한다. Steps use checkbox (`- [ ]`) syntax for tracking. 구현 주체는 lead — 기계적 반복 작업만 `coder` 위임(AGENTS §3·PIPELINE 구현행), 서브에이전트는 탐색·검증·병렬 기계작업만.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -155,20 +154,9 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 ## Execution Handoff
 
-After saving the plan, offer execution choice:
+계획 저장 후 실행 경로(이 데크 규약 — 구현은 lead·기계적 반복만 coder, 서브는 탐색·검증·병렬 기계작업만, AGENTS §3):
 
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Two execution options:**
+1. **같은 세션 실행(기본)** — `/executing-plans`로 체크포인트 배치 실행. 태스크 사이 체크포인트에서 fresh-context 서브에이전트 REFUTE(PRINCIPLES §7-2)를 끼운다.
+2. **새 세션 핸드오프** — 계획 파일 경로만 전달하면 새 세션이 zero-context로 실행 가능해야 한다. 이 기준이 계획 완성도의 정의다(No Placeholders 절이 그래서 있다).
 
-**1. Subagent-Driven (recommended)** - I dispatch a fresh subagent per task, review between tasks, fast iteration
-
-**2. Inline Execution** - Execute tasks in this session using executing-plans, batch execution with checkpoints
-
-**Which approach?"**
-
-**If Subagent-Driven chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
-- Fresh subagent per task + two-stage review
-
-**If Inline Execution chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:executing-plans
-- Batch execution with checkpoints for review
+명확·저위험이면 1을 묻지 않고 진행(§7-4 능동 직진). 정책급·비가역·외부 발행만 승인 대기.

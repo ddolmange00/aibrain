@@ -5,7 +5,7 @@
 > 이 파일 하나가 구조·사용법·현재상태 전부다 — 여기서 시작한다.
 
 ## 0. 현재 상태 (이 블록만 갱신 — 설계파일 남발 금지)
-- **마지막 대정리**: 2026-07-07 — **Fable 종료 대비 모델중립화**(티어=역할 정의·§7-0-b 절차 보정 신설·운용블록 상시화 — 이행 기록 = [sources/final](sources/final/aibrain-harness-upgrades.md)). 직전: 2026-07-04 정석화 개편(sources 2단계·무브당 정석 1파일·모델 3-티어·serena 검증·COMMANDING) · 2026-07-03 clean slate.
+- **마지막 대정리**: 2026-07-12 — **Fable 5 복귀 반영 + 하네스 정밀화**(T1 고난도·지휘=Fable 5·T2 opus·T3 sonnet 재배선[PRINCIPLES §7-0]·§7-0-b는 공백기 전용 보존·researcher inherit→opus 기본값·에이전트 3종 정밀화[전제감사 렌즈·수신게이트·needs-run]·승격 스킬 각색[superpowers 의존 제거]·goal-lock symlink 통일·S0~S3↔CRITICAL 매핑 명문화). 직전: 2026-07-07 모델중립화([sources/final](sources/final/aibrain-harness-upgrades.md)) · 2026-07-04 정석화 개편 · 2026-07-03 clean slate.
 - **열린 작업**: stocks 블록⑤ 승격 백테스트(수출입 상관·GEX — [market-data-edges](domains/invest/stocks/ideas/market-data-edges.md), 데이터 확보 시). (stocks 등급별 체크리스트 = 2026-07-07 기준 확정 완료 · LEDGER §2 pending = 소진 종결.)
 - **다음 세션 진입점**: 이 파일 → 의도별 진입점(§2).
 

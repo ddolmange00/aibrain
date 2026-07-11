@@ -23,7 +23,7 @@ description: 다출처 조사·자료수집·검증. 웹/소셜/논문/코드를
 5. **인용 종합** — 결론 + 각 주장에 **출처 링크·근거**. 미확인은 `unverified` 표기(AGENTS §1).
 
 ## 3. 서브에이전트 — 누구를 부르고, 그 에이전트는 어떻게 움직이나
-- **소환**: `researcher` 에이전트(전역 배포, 원형=analyst·read-only). 채널별 병렬 조사원(web/source/social-analyst) + fact-critic → lead 통합. 팀 산출은 내부용, 최종물만 노출.
+- **소환**: `researcher` 에이전트(전역 배포, DISCOVER 계열·read-only — model: opus 기본값, 단순 스캔만 sonnet 하향). 채널별 병렬 조사원(web/source/social-analyst) + fact-critic → lead 통합. 팀 산출은 내부용, 최종물만 노출.
 - **에이전트 지침**(SSOT = [../../agents/researcher.md](../../agents/researcher.md), 규율 = [../../agents/AGENTS.md](../../agents/AGENTS.md) §1·§2): 코드 조사=Read/Grep/Glob, 외부 조사=WebSearch/WebFetch + **Bash는 read-only 리서치 CLI 전용**(코드 편집 금지). 추측 금지·"없음" 주장 전 전수 검색·모든 주장에 `file:line`/출처·미확인은 `unverified`. 결과는 **후보** — lead가 실코드/공식문서 대조 후 채택.
 - **병렬 규칙**: 3~5 제한, 렌즈 orthogonal(중복 조사 금지), 범위 구체 지정("이거 조사해봐" 금지) — AGENTS §3.
 

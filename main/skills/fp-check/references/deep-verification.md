@@ -55,21 +55,21 @@ For each bug (Bug #N), create one task per phase with the dependency structure b
 ## Execution Rules
 
 - Mark each task as in-progress when starting, completed only with concrete evidence
-- **Parallel sub-phases**: Launch independent sub-phases concurrently using the plugin's agents. Collect all results before proceeding to the next dependency gate.
+- **Parallel sub-phases**: Launch independent sub-phases concurrently using this deck's verify stack (아래 §Agents의 데크 등가 spawn — read-only, `AGENTS §1 규율` 임베드). Collect all results before proceeding to the next dependency gate.
 - **Dependency gates**: Never start a phase until all tasks it depends on are completed.
 - Apply all 13 checklist items from [false-positive-patterns.md]({baseDir}/references/false-positive-patterns.md) to each bug
 
-## Agents
+## Agents (데크 등가 — 2026-07-12 각색)
 
-Delegate these agents to their respective phases. Pass the bug description and any prior phase results as context.
+> 원본 팩의 `data-flow-analyzer`·`exploitability-verifier`·`poc-builder` 플러그인 에이전트는 이 데크에 **미설치**(`_vendor/trailofbits-skills` 보존) — 아래 등가 spawn으로 대체한다(SKILL.md의 "this deck's verify stack" 지시와 동일). Pass the bug description and any prior phase results as context.
 
-| Agent | Phases | Purpose |
+| 데크 등가 spawn | Phases | Purpose |
 |-------|--------|---------|
-| `data-flow-analyzer` | 1.1–1.4 | Trace data flow, map trust boundaries, check API contracts and environment protections |
-| `exploitability-verifier` | 2.1–2.4 | Prove attacker control, mathematical bounds, race condition feasibility |
-| `poc-builder` | 4.1–4.5 | Create pseudocode, executable, unit test, and negative PoCs |
+| `Agent(general-purpose)` read-only spawn + 프롬프트에 `main/agents/AGENTS.md §1 규율` 임베드 — 데이터플로 역추적 방법론(root-cause-trace §2) | 1.1–1.4 | Trace data flow, map trust boundaries, check API contracts and environment protections |
+| `code-reviewer`(전역, opus 하한) 또는 적대 spawn — exploitability REFUTE(concrete repro 요구) | 2.1–2.4 | Prove attacker control, mathematical bounds, race condition feasibility |
+| PoC 초안 spawn(텍스트 스케치까지) — **실행 검증은 lead가 `safe-probe` 준수 하에 직접**(검증류 read-only 규율) | 4.1–4.5 | Create pseudocode, executable, unit test, and negative PoCs |
 
-Phases 3 (Impact Assessment), 5 (Devil's Advocate), and the Gate Review are handled directly — they require synthesizing results across phases and should not be delegated.
+Phases 3 (Impact Assessment), 5 (Devil's Advocate), and the Gate Review are handled directly by lead — they require synthesizing results across phases and should not be delegated.
 
 ## Phase Requirements
 

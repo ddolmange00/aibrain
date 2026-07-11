@@ -11,7 +11,7 @@ Load plan, review critically, execute all tasks, report when complete.
 
 **Announce at start:** "I'm using the executing-plans skill to implement this plan."
 
-**Note:** Tell your human partner that Superpowers works much better with access to subagents. The quality of its work will be significantly higher if run on a platform with subagent support (Claude Code, Codex CLI, Codex App, and Copilot CLI all qualify; see the per-platform tool refs in `../using-superpowers/references/`). If subagents are available, use superpowers:subagent-driven-development instead of this skill.
+**Note(이 데크 규약):** 서브에이전트가 가용해도 구현 주체는 lead다 — 기계적 반복 작업만 `coder` 위임(AGENTS §3 구현 위임 금지·PIPELINE 구현행). 서브에이전트는 태스크 간 검수 체크포인트(fresh-context REFUTE, PRINCIPLES §7-2)·탐색·병렬 기계작업에 쓴다.
 
 ## The Process
 
@@ -32,9 +32,9 @@ For each task:
 ### Step 3: Complete Development
 
 After all tasks complete and verified:
-- Announce: "I'm using the finishing-a-development-branch skill to complete this work."
-- **REQUIRED SUB-SKILL:** Use superpowers:finishing-a-development-branch
-- Follow that skill to verify tests, present options, execute choice
+- **완료 게이트**(PRINCIPLES §7-5): 검증 명령을 실제 실행하고 출력을 인용 — 인용 없는 완료 선언 = 미완료.
+- **검수**: 의미 있는 변경이면 code-reviewer/deep-review 적대 검수(AGENTS §4) → CRITICAL 0 확인 후 종료.
+- 커밋·푸시가 지시된 경우 `/pre-push` 파이프라인 경유.
 
 ## When to Stop and Ask for Help
 
@@ -62,9 +62,8 @@ After all tasks complete and verified:
 - Stop when blocked, don't guess
 - Never start implementation on main/master branch without explicit user consent
 
-## Integration
+## Integration (이 데크)
 
-**Required workflow skills:**
-- **superpowers:using-git-worktrees** - Ensures isolated workspace (creates one or verifies existing)
-- **superpowers:writing-plans** - Creates the plan this skill executes
-- **superpowers:finishing-a-development-branch** - Complete development after all tasks
+- 계획 작성 = [`/writing-plans`](../writing-plans/SKILL.md)(이 데크 각색판)
+- 격리 필요 시 = Claude Code 내장 worktree(EnterWorktree / Agent `isolation: worktree`)
+- 완료 = PRINCIPLES §7-5 완료 게이트 + AGENTS §4 적대 검수 + (푸시 시) `/pre-push`
