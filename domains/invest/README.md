@@ -27,4 +27,4 @@ tags: [aibrain, domain, invest]
 | 밸류에이션 | PER/DCF | NVT/토크노믹스 |
 
 ## 서브에이전트 팀
-invest × analyze 팀 = main/agents 표준(analyze 팀: quant-analyst·risk-analyst·sentiment-analyst + onchain-analyst 확장).
+invest × ANALYZE 계열 = main/agents 표준 §2(임시 spawn 역할명: quant-analyst·risk-analyst·sentiment-analyst + onchain-analyst 확장 — 코드화 에이전트 아님).

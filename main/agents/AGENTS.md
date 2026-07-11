@@ -1,7 +1,7 @@
 ---
 type: instruction
 status: active
-updated: 2026-07-03
+updated: 2026-07-11
 tags: [aibrain, agents, doctrine, roles, dispatch, review]
 ---
 # AGENTS — 서브에이전트 표준 (규율·원형·소환·검수, 이식형)
@@ -27,21 +27,30 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 - **§9 과설계 회피**: 방법론은 generic Explore/general-purpose에 얹는다. 진짜 반복 spawn 패턴이 관측될 때만 코드화 에이전트 신설. 새 SSOT·중복 문서 만들지 않는다.
 - **§10 문체**: 정밀 > 장황. 직접 호칭 = 프로젝트 지정, 격식 유지.
 
-## 2. 역할 원형 × 방법론 (ROLES)
-이름 규칙: `<전문>-<원형>` 소문자(`quant-analyst`·`safety-verifier`). 역할=전문분야면 단일어(`researcher`·`coder`·`qa`). 대부분은 generic Explore/general-purpose에 방법론을 얹어 돌린다.
+## 2. 계열·역할 체계 (ROLES — 7계열 × 접미사 계약, 2026-07-11 재편)
+모든 작업은 7계열 중 하나에 떨어진다(완결 기준 — 어떤 프로젝트든). 이름 규칙: `<전문>-<원형접미사>` 소문자, 역할=전문분야면 단일어(`researcher`·`coder`·`qa`). **이름=하는 일 1:1 — 접미사가 권한(tools 티어)까지 계약한다.** 대부분은 generic Explore/general-purpose에 방법론을 얹어 돌린다(§9).
 
-| 원형 | tools 티어 | 행동 | 실제 예 |
-|---|---|---|---|
-| `lead` | (메인 Claude) | 프레이밍·범위분해·통합·최종판단·구현 | 메인 |
-| `analyst` | Read·Grep·Glob(+Web) | 조사·분석·증거수집, read-only | researcher·quant-analyst |
-| `verifier` | Read·Grep·Glob(+Bash) | 적대검증·테스트 실행, 수정 금지 | safety-verifier·qa |
-| `maker` | +Edit·Write·Bash | 좁은범위 최소diff 구현(lead 파일목록 기반) | coder |
-| `writer` | +Write·Edit(+Web) | 집필·문서 정리 | blog-writer |
-| `publisher` | Read·Grep·Glob(+Web) | 발행 준비·검증(업로드는 lead 승인 후) | notion-publisher |
+| 계열 | 질문 | 원형 접미사(=권한 계약) | tools 티어 | 실물 예 |
+|---|---|---|---|---|
+| **DISCOVER 조사** | 무엇이 있나? | `researcher`(내부 지형 전용·단독어) · 외부 자료조사=`investigate`/`deep-research` **스킬**(에이전트 아님) · `material-analyst`(제공자료 채굴) | read-only(+Web은 자료계만) | researcher·material-analyst |
+| **ANALYZE 분석** | 데이터가 무엇을 말하나? | `-analyst`(해석·점수화·base-rate 우선) | read-only | quant-analyst류(프로젝트 정의) |
+| **BUILD 구현** | 어떻게 만드나? | `coder`(범용) · `-engineer`(전문 구축) | +Edit·Write·Bash | coder |
+| **VERIFY 검수** | 이게 맞나? (적대) | `-reviewer`(변경 diff 중심 적대검수) · `-auditor`(시스템 전수 감사) · 실행형(`qa`·`backtester`류) · 코드 하니스(deep-review.js) | read-only(실행형만 +Bash). **판단형(-reviewer/-auditor)=`model: opus` 하한(frontmatter 명시 의무), 실행형은 3티어(§7-0)** | code-reviewer·test-auditor·safety-auditor·qa |
+| **CREATE 집필·산출** | 무엇을 내놓나? | `-writer` · `-planner` · `-curator` · `-publisher`(발행 준비=read-only, 업로드는 lead 승인 후) | +Write·Edit(+Web) | blog-writer·doc-curator·notion-publisher |
+| **OPERATE 운영** | 잘 돌고 있나? | 런처·감시·cron·재기동 — 스킬/스크립트(loop·schedule·run·restart류) 우선. 에이전트 원형(`-operator`)은 반복 spawn 수요 관측 시만(§9) | +Bash | (스킬 소관) |
+| **ORCHESTRATE 메타** | 누가 어떻게 일하나? | lead(메인 — 프레이밍·범위분해·통합·최종판단·구현) + 워크플로 하니스 · `-orchestrator` 신설 자제 | (lead 소관) | lead·deep-review.js |
+
+**경계 규칙 (침범 금지 — 2026-07-11 명문):**
+- **DISCOVER = 결함 verdict 금지.** 존재 판정(DONE/PARTIAL/MISSING)·조사 산출의 자체 사실확인(실코드 교차대조)은 조사 산출의 일부로 정당(§3과 정합). 산출=**지도**. 결함/품질/승인 verdict가 필요하면 VERIFY로 넘긴다. 역으로 VERIFY는 광역 매핑을 조사에 위임하고 **결함 findings**만 낸다.
+- **reviewer vs auditor = 1차 의도(주 렌즈) 기준.** reviewer=변경(diff) 중심 적대검수, auditor=전수(시스템 단위) 감사. finding-class 교차(reviewer가 안전 S0을 잡거나 auditor가 품질 빈틈을 잡음)는 **정상이며 개명 사유 아님**.
+- **`verifier` 어휘 폐기(2026-07-11)** — reviewer/auditor로 이분. 신규 문서·표·프롬프트에서 사용 금지.
+- **개명 판정 기준 = "이름이 어휘 계약을 위반하는가"**(참조 수 아님). 중립어는 유지, 계약 위반만 개명.
+- **memory frontmatter**: DISCOVER류만 파일럿(`memory: local` — project 스코프는 repo에 git-추적 커밋되는 부작용 실측). **VERIFY류 memory 금지** — fresh-context 원칙(PRINCIPLES §7-2)과 충돌(과거 finding anchoring).
+- **skills preload**: 원형 본문은 얇게, 도메인 지식은 frontmatter `skills:` 주입. 단 `disable-model-invocation: true` 스킬은 preload 불가(상호배제 실측) — 부여 전 교차 확인.
 
 방법론 요지: **explore**(넓이 필요, 여러 각도 동시 검색, 안티패턴="아마 여기") · **analyze**(실데이터 근거 채점, base-rate 우선) · **test-gap**(분기표로 무테스트 케이스 찾기, mock 안티패턴 카탈로그 활용) · **parallel-impl**(불변 규약 먼저 고정 후 N일꾼 병렬) · **adversarial-review**(deep-review 하니스 1순위, 최고위험엔 `<indep-model>` 병행) · **write/publish**(검증된 실파일에서만 초안, 업로드는 lead 승인 후).
 
-팀 매핑(starter 로스터): research(researcher·material-analyst) · build(coder·qa·backtester·safety-verifier) · content(blog-writer·blog-reviewer·notion-publisher) · analyze(quant-analyst·risk-analyst).
+계열 로스터(starter): DISCOVER(researcher·material-analyst) · BUILD(coder) · VERIFY(code-reviewer·test-auditor·safety-auditor·quant-reviewer·blog-reviewer·qa·backtester) · CREATE(blog-writer·media-planner·notion-publisher·doc-curator) · OPERATE/ORCHESTRATE(스킬·lead 소관).
 
 ## 3. 소환·분배 (DISPATCH)
 서브에이전트는 기본 행동이 아니다. **아래 4경우에만 소환**: 독립적 코드 조사·병렬 파일 분석·대규모 검색·상호(적대) 검증. 단순 구현·수정은 lead가 직접. **구현 위임 금지** — 서브 = 조사·분석·검증·초안·병렬 기계작업, 최종 코드는 lead.
@@ -49,10 +58,10 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 작업유형 → 팀 → 순서:
 | 작업유형 | 순서 | 팀/스킬 |
 |---|---|---|
-| 코딩(기능/수정) | researcher(조사) → [lead 계획] → coder → qa∥backtester → 검증자 → deep-review(고위험) | build + investigate |
-| 버그 수정 | researcher(역추적, root-cause-trace) → [lead 근본원인] → coder → qa → deep-review | build + root-cause-trace |
+| 코딩(기능/수정) | researcher(조사) → [lead 계획] → coder → qa∥backtester → 검수자 → deep-review(고위험) | BUILD+VERIFY |
+| 버그 수정 | researcher(역추적, root-cause-trace) → [lead 근본원인] → coder → qa → deep-review | BUILD + root-cause-trace |
 | 리서치/자료조사 | web∥source∥social-analyst → fact-critic → [lead 종합] | investigate |
-| 분석/점수화 | quant∥risk∥sentiment-analyst → [lead 통합·등급화] | analyze |
+| 분석/점수화 | quant∥risk∥sentiment-analyst → [lead 통합·등급화] | ANALYZE(analyze 스킬) |
 | 설계/아이디어 | ideator 렌즈 병렬(역발상∥유추∥제1원리∥공감) → [lead 충돌·교배] | brainstorming |
 | 글쓰기 | writer 초안 → blog-reviewer(팩트체크) → [lead 승인] | write |
 | 발표/덱 | writer(산문) → present(스토리·비주얼) → [lead] | present |
@@ -60,10 +69,14 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 
 병렬 규칙: 개수 3~5 제한(**fan-out은 lead가 실코드로 대조 가능한 만큼만** — 개수↑ = 토큰·리뷰부담↑, tightly-coupled 코딩은 멀티가 해로움) · 범위 분리·중복 조사 금지(렌즈 orthogonal) · 동일 파일 동시 수정 금지 · 역할 명확화("이거 조사해봐" 금지 → 구체 범위 지정) · **서브 조사로 lead 컨텍스트를 짧게 유지**(context가 차면 정확도 저하 — 정밀단계 전 compact/offload).
 
-**소환 방법(2층)**: 전역(`~/.claude/agents/<name>.md`, 모든 프로젝트 소환) vs 프로젝트(`<project>/.claude/agents/<name>.md`, 그 프로젝트만). 이름 충돌 시 프로젝트가 전역 오버라이드. 현재 전역 배포됨(2026-07-02): `researcher`·`code-reviewer`·`test-auditor`. **모델 배정 = 3-티어 라우팅**(PRINCIPLES §7-0, 비용 우선·모델중립): 고난도 사고만 최상위 가용 모델(Fable 종료 2026-07-07 후=opus+절차 보정 §7-0-b) · 일반=opus · 단순 기계작업=sonnet. 검수류(code-reviewer·test-auditor·verifier)는 `model: opus` 하한 고정(sonnet 검수 금지), 최상위 상향은 고위험 검수만. 임시 spawn 대부분은 `Agent(subagent_type=general-purpose/Explore)` + 프롬프트에 §1/§2 참조 한 줄 임베드.
+**에이전트 정의 표준(frontmatter·본문 — 2026-07-11)**: ①description = 위임 라우팅의 유일 신호 — 템플릿 `[무엇의 전문가]. [핵심 능력 2~3]. Use PROACTIVELY when [트리거] / Use immediately after [사건].` ②tools = 접미사 계약대로 최소권한(검수·조사류에 Edit/Write 금지 — 구조 강제) ③판단형 검수류는 `model: opus` frontmatter 명시 의무 ④본문 구조 = 역할 1문단 → 체크리스트 → 출력 계약(§5) 참조. **위임 프롬프트 4요소 의무**(Anthropic multi-agent): 목표 · 출력 형식 · 도구/출처 지침 · 경계 — 없으면 중복·갭 발생.
+
+**소환 방법(2층)**: 전역(`~/.claude/agents/<name>.md`, 모든 프로젝트 소환) vs 프로젝트(`<project>/.claude/agents/<name>.md`, 그 프로젝트만). 이름 충돌 시 프로젝트가 전역 오버라이드. 현재 전역 배포됨(2026-07-02): `researcher`·`code-reviewer`·`test-auditor`. **모델 배정 = 3-티어 라우팅**(PRINCIPLES §7-0, 비용 우선·모델중립): 고난도 사고만 최상위 가용 모델(Fable 종료 2026-07-07 후=opus+절차 보정 §7-0-b) · 일반=opus · 단순 기계작업=sonnet. 검수류(-reviewer/-auditor 판단형)는 `model: opus` 하한 고정(sonnet 검수 금지), 최상위 상향은 고위험 검수만. 임시 spawn 대부분은 `Agent(subagent_type=general-purpose/Explore)` + 프롬프트에 §1/§2 참조 한 줄 임베드.
 
 ## 4. 검수 표준 (REVIEW — 적대 검증 하니스)
-의미 있는 코드/설계 변경 = 적대 검증 필수. 이식형 하니스 = [deep-review.js](deep-review.js). `focus`: general/critical-path/data-flow/custom. 도메인 렌즈는 `args.domain_lenses`로 주입(프로젝트가 자기 red-team 렌즈 공급). generic 렌즈(correctness·contract_lie·concurrency·data_integrity·resource_state·error_handling·coverage_critic·boundary·inert_claim)는 내장.
+의미 있는 코드/설계 변경 = 적대 검증 필수. 이식형 하니스 = [deep-review.js](deep-review.js). `focus`: general/critical-path/data-flow/custom. 도메인 렌즈는 `args.domain_lenses`로 주입(프로젝트가 자기 red-team 렌즈 공급). generic 렌즈(correctness·contract_lie·concurrency·data_integrity·resource_state·error_handling·coverage_critic·boundary·inert_claim·**premise_audit**)는 내장.
+
+**`premise_audit` = 설계·전제 수준 렌즈**(라인 버그가 아니라 *깔고 있는 전제가 이 문제에 참인가* — 코드-수준 렌즈들의 한 층 위): 거짓 불변식(scale-invariant인 척하는 scale-variant)·안 맞는 통계전제(ergodic·i.i.d.·exchangeable·정상성)·**꺼진 센서**(자기 전제를 측정해 실패를 구조적으로 못 봄, 예: `arrival:=fill`→IS 잔차≡0)·closed-loop를 open-loop로 취급(자기행위 피드백 무시)·**측정→의사결정→측정 오염 피드백**·타분야 proven 패턴을 안 맞는 문제에 이식. **브레인스토밍 b-도전의 "기존 시스템 결함 찾기"가 여기로 라우팅**(생성은 브레인스토밍, 기존 artifact 비판은 검수 — 경계). thinking-models 렌즈(bayesian·first-principles·second-order·inversion)와 합성. 근거=코드/실측 필수(전제 반증도 concrete repro·수치 없으면 UNPROVEN→MINOR 캡). *실증 2026-07-11 STOCKBOT: 위 6종 전부 실제 결함으로 적발.*
 
 **독립성 2축**: 맥락 독립(다른 컨텍스트 Claude, 얻기 쉬움) vs 모델 독립(`<indep-model>`, 진짜 독립). Claude 스택만이면 verdict에 `self-reviewed, no cross-model` 정직 표기.
 
@@ -71,7 +84,7 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 
 **페르소나 = thinking-models 정식 렌즈**(ad-hoc 금지): 고위험/실행경로=pre-mortem·red-team·inversion·margin-of-safety·via-negativa / 분석=bayesian·first-principles·second-order·steel-manning / 디버깅=systematic·five-whys·scientific-method.
 
-**대체 채널 티어**(모델독립 상실 대비): ①규율/체크리스트(모델무관) ②Claude narrow-verifier(맥락독립) ③deep-review(다렌즈 Claude) ④로컬 `<indep-model>`(모델독립·저역량, 라벨 말고 추론) ⑤인간 최종 백스톱(최고위험만).
+**대체 채널 티어**(모델독립 상실 대비): ①규율/체크리스트(모델무관) ②Claude narrow-reviewer(맥락독립) ③deep-review(다렌즈 Claude) ④로컬 `<indep-model>`(모델독립·저역량, 라벨 말고 추론) ⑤인간 최종 백스톱(최고위험만).
 
 **도구층 강제**: read-only 구조강제(검증류 tools에서 Edit/Write 제외) · PreToolUse 게이트(fail-open, 되돌릴 수 없는 실세계 행위 DENY) · PostToolUse(편집 후 compile/불변식 검사).
 
@@ -81,4 +94,4 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 경로 `<project-root>`·`<skills-root>` · 호칭 `<honorific>` · 독립검증 `<indep-model>`(플러그블). 하드코딩·특정벤더·도메인용어는 프로젝트가 주입. 표준은 *구조*, 프로젝트는 *내용*(심각도 임계·review_priority 존·red line·impact-class 매핑).
 
 ## 출처
-융합 대상: `STOCKBOT_V3/.claude/agents/{_SHARED_DOCTRINE,_ROLE_PLAYBOOKS}` · `CRYPTO_PROJECT/pipeline/prompts/_SHARED_DOCTRINE` + `.claude/rules/codex_delegation` + `deep-review.js`(양쪽).
+융합 대상: `STOCKBOT_V3/.claude/agents/{_SHARED_DOCTRINE,_ROLE_PLAYBOOKS}` · `CRYPTO_PROJECT/pipeline/prompts/_SHARED_DOCTRINE` + `deep-review.js`(양쪽). (구 `codex_delegation`은 2026-07-02 제거 — 현행 검수 SSOT는 각 프로젝트 review_stack류.) 2026-07-11 7계열 재편 근거 = 외부 3트랙 조사(Anthropic 공식·커뮤니티 컬렉션 수렴 8축·스킬 생태계) + 2-lens REFUTE.

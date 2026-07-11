@@ -22,7 +22,7 @@ description: 글쓰기 크래프트 — 블로그/보고서/기획서. 구조·�
 - (팁 누적 대기 — 예: 교수님 피드백 등 도착 시 이 절에 머지)
 
 ## 3. 서브에이전트 — 누구를 부르고, 그 에이전트는 어떻게 움직이나
-- **소환**: `writer`(원형=writer, +Write·Edit) 초안 → `blog-reviewer`(verifier, read-only 팩트체크) → lead 승인. 임시 spawn은 프롬프트에 `main/agents/AGENTS.md §1 규율 + §2 역할을 따른다` 임베드.
+- **소환**: `writer`(원형=writer, +Write·Edit) 초안 → `blog-reviewer`(VERIFY 계열 -reviewer, read-only 팩트체크) → lead 승인. 임시 spawn은 프롬프트에 `main/agents/AGENTS.md §1 규율 + §2 역할을 따른다` 임베드.
 - **지침**(규율 SSOT = [../../agents/AGENTS.md](../../agents/AGENTS.md)): 검증된 실파일·실자료에서만 초안. 발산 시 겹치지 않는 렌즈(역발상·유추·제1원리·사용자공감)로 편성, lead가 충돌·교배 후 최종물만 노출. **발행(외부 업로드)은 lead 승인 후만**(AGENTS §4 안전 경계).
 
 ## 4. 장비 (4분류)

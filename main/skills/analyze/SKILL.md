@@ -18,7 +18,7 @@ description: 스캔 결과를 점수 1줄로 끝내지 않고 점수화→등급
 **결정 모델**: 단일 점수로 판단 금지. 점수 → 등급 컷오프 → 등급 라벨 → 등급별 접근. 도메인은 채점 **이전**에 하드 게이트를 전치할 수 있다(예: stocks 시장방향·리스크 확정 — 정의는 도메인 오버라이드 파일, 2026-07-07).
 
 ## 2. 서브에이전트 — 누구를 부르고, 그 에이전트는 어떻게 움직이나
-- **소환**: analyze 팀 — `quant-analyst`·`risk-analyst`·`sentiment-analyst`(+도메인 확장 예: onchain-analyst). 대부분 `Agent(general-purpose)`에 방법론을 얹어 임시 spawn — 프롬프트에 `main/agents/AGENTS.md §1 규율 + §2 역할(analyst)을 따른다` 한 줄 임베드.
+- **소환**: ANALYZE 계열(-analyst 접미사·read-only) — `quant-analyst`·`risk-analyst`·`sentiment-analyst`(+도메인 확장 예: onchain-analyst)는 코드화 에이전트가 아니라 임시 spawn 역할명. 대부분 `Agent(general-purpose)`에 방법론을 얹어 spawn — 프롬프트에 `main/agents/AGENTS.md §1 규율 + §2 계열(ANALYZE)을 따른다` 한 줄 임베드.
 - **에이전트 지침**(규율 SSOT = [../../agents/AGENTS.md](../../agents/AGENTS.md)): 실데이터 근거 채점(추측 채점 금지), base-rate 먼저(지표·확률 해석 = thinking-bayesian 라우팅, PRINCIPLES §7-3), 모든 수치에 출처. 산출은 후보 — lead가 통합·등급화·검증 후 최종물만 노출.
 
 ## 3. 장비 (4분류)

@@ -16,9 +16,10 @@ description: 다출처 조사·자료수집·검증. 웹/소셜/논문/코드를
 ## 2. 절차 (fan-out → 정독 → 검증 → 종합)
 0. **도구 가용성 먼저 확인**(자가발전 2026-07-05 — 리서치가 미등록 도구에 막힌 사고 방지): 외부 모드면 `agent-reach doctor --json`(채널 ok/off)·`mcporter list`(exa 등 MCP 등록됐나). **없는 도구는 없다고 인정하고 대체 채널로 진행**(WebSearch/WebFetch 폴백) — 미등록 도구를 있다고 가정해 시간 낭비 금지. 코드베이스 모드면 serena 배선 여부(`serena --version`) 확인.
 1. **질문 구체화** — 모호하면 범위·판정기준 먼저. 넓으면 하위 질문으로 분해.
-2. **다모달 스윕**(병렬, 채널별 조사원): [외부] 웹 시맨틱(exa `web_search_exa`) · 코드/repo(`gh search`) · 논문 · 소셜/영상(agent-reach: twitter·youtube·reddit·rss) · blocked URL 폴백(insane-search). [코드베이스] Grep/Glob 심볼검색 + serena `find_symbol`·`find_referencing_symbols`(크로스파일). 한 각도 0건 ≠ 부재(원칙 E).
+2. **다모달 스윕**(병렬, 채널별 조사원): [외부] 웹 시맨틱(exa `web_search_exa`) · 코드/repo(`gh search`) · 논문 · 소셜(agent-reach: twitter·reddit·rss) · **영상/YouTube(§4-A 서브플로우 — 곁가지 아닌 1급 채널)** · blocked URL 폴백(insane-search). [코드베이스] Grep/Glob 심볼검색 + serena `find_symbol`·`find_referencing_symbols`(크로스파일). 한 각도 0건 ≠ 부재(원칙 E). **채널 선택 = 도메인이 정한다**: 실무 노하우·툴 사용법·트레이더/개발자 구술지식·최신(논문·블로그 지연) 도메인은 **텍스트 1차자료가 얇으니 영상을 웹·논문과 병렬로 반드시 스윕**(§4-A) — "웹+논문만 보고 영상 스킵"이 유튜브 저활용의 근본원인.
+   - **창의적 소싱(뻔한 조사 탈출 — 무료 창의 레버 2026-07-11)**: 기본(모두가 보는 상위 소스)은 당연히 하되 그 너머 3채널을 병렬로 판다 — ①**인접 분야 전이**(다른 산업·학문이 같은 문제를 어떻게 푸나 — 예상 밖 해법의 원천) ②**반대편/1차 목소리**(합의·2차 요약 말고 실무자·비판자·원저자 직접) ③**"아무도 안 찾아볼 곳"**(폐기 특허·오래된 포럼·비영어권·각주·raw 데이터셋). "일반 AI가 무조건 볼 소스"만 보면 결론도 뻔해진다 — **소스 다양성이 통찰 참신성을 만든다**(brainstorming 무작위자극·반합의 렌즈와 동일 원리).
 3. **정독** — 후보를 실제로 fetch·정독(exa `web_fetch_exa`/Jina) 또는 실제 코드 Read. 요약이 아니라 1차 출처.
-4. **적대적 교차검증** — 주장마다 반증 시도(다출처 합의 확인, 단일출처 단정 금지). `/deep-research` 빌트인 하니스 활용. ⚠️ **수치는 1차 페이지에서 재확인**(aggregator·환경 API의 star/다운로드 등 절대값은 이상치 가능 — 상대 순위만 load-bearing; 2026-07-05 gh star 이상치 사고).
+4. **적대적 교차검증** — 주장마다 반증 시도(다출처 합의 확인, 단일출처 단정 금지). 산출은 주장별 verdict 형식: **CONFIRMED(≥2 독립출처)/단일출처/반증됨/미확인** + 증거 1줄(fp-check 스킬의 evidence-based verdict 패턴 차용, 2026-07-11). `/deep-research` 빌트인 하니스 활용. ⚠️ **수치는 1차 페이지에서 재확인**(aggregator·환경 API의 star/다운로드 등 절대값은 이상치 가능 — 상대 순위만 load-bearing; 2026-07-05 gh star 이상치 사고).
 5. **인용 종합** — 결론 + 각 주장에 **출처 링크·근거**. 미확인은 `unverified` 표기(AGENTS §1).
 
 ## 3. 서브에이전트 — 누구를 부르고, 그 에이전트는 어떻게 움직이나
@@ -47,10 +48,44 @@ description: 다출처 조사·자료수집·검증. 웹/소셜/논문/코드를
 | ④ 종합 | **deep-research** | `/deep-research` (Claude 내장 skill) | 다출처 fan-out + 적대 교차검증 + 인용 리포트 |
 | 소셜/영상/코드/RSS | **agent-reach** | `agent-reach <channel> …` | 아래 채널표 |
 
-**agent-reach 채널** (2026-06-27 `agent-reach doctor --json` 라이브): exa_search·web(ok) · twitter(ok — `feed`/`search`/`user-posts`/`article`/`likes ddolmange00` 자기것만, ⛔ post/like/follow/retweet/bookmark/delete 금지) · github(ok, `gh search`) · youtube(ok, `yt-dlp --write-subs` 자막) · reddit·bilibili·xiaohongshu·v2ex·rss(ok) · linkedin·xiaoyuzhou(off) · xueqiu(warn).
+**agent-reach 채널** (2026-07-09 `agent-reach doctor --json` 실측): exa_search·web·github·v2ex·rss(ok) · twitter(ok, `twitter-cli` — `feed`/`search`/`user-posts`/`article`/`likes ddolmange00` 자기것만, ⛔ post/like/follow/retweet/bookmark/delete 금지) · **youtube(ok, yt-dlp — 검색·자막·댓글, §4-A)** · bilibili(ok, 검색만 — 전체기능 `pipx install bilibili-cli`) · reddit·xiaohongshu(warn — OpenCLI Chrome 확장 미설치, 검색만은 대체채널로) · linkedin·xiaoyuzhou(off — 미설정) · xueqiu(warn — 로그인 쿠키 필요).
 > twitter-cli search 404(ClientTransaction 깨짐) 시 **opencli + Chrome 확장**(installed.yaml)으로 브라우저 세션 재사용 폴백. ⚠️ 확장 권한 광범위 — 사용 후 회수 고려.
 
 **진단**: `agent-reach doctor --json`(채널 헬스) · `mcporter list`(MCP 헬스) · Exa 괄호문법 깨지면 `mcporter call exa.web_search_exa --query "..." --numResults 8`.
+
+### 4-A. 영상/YouTube 서브플로우 (2026-07-09 — 유튜브를 1급 채널로)
+**언제 주력인가**: 실무 노하우·툴 사용법·how-to·트레이더/개발자 구술지식·최신(논문/블로그 지연) 등 **텍스트 1차자료가 얇은 도메인**. 이럴 땐 웹·논문과 **병렬로** 반드시 영상 스윕(웹만 보고 스킵 금지 = 유튜브 저활용 근본).
+**4단계 레시피** (검색 → 랭크 → 자막 정독 → 인용 종합):
+```bash
+# ① 검색: 관련도순 후보 (조회수·업로더로 신뢰 1차 필터, --flat 로 메타만 빠르게)
+yt-dlp --flat-playlist --dump-json "ytsearch10:<질의>" \
+  | python3 -c "import sys,json;[print(d.get('view_count'),'|',d.get('channel') or d.get('uploader'),'|',d.get('id'),'|',(d.get('title') or '')[:70]) for d in (json.loads(l) for l in sys.stdin)]"
+# ② 랭크: 상위 3~5개를 조회수 × 관련도로 (클릭베이트·얕은 홍보 배제)
+# ③ 자막 정독 (수동자막 우선, 없으면 auto-sub) — 자막이 1차출처
+yt-dlp --write-sub --write-auto-sub --sub-lang "en,ko" --skip-download -o "/tmp/%(id)s" "https://youtu.be/<ID>"
+cat /tmp/<ID>.*.vtt      # 타임스탬프 포함 → 근거 인용 시 mm:ss 명시
+# ④ 무자막 폴백: agent-reach transcribe "<URL>"   # groq Whisper — 설치·검증완료(2026-07-09)
+```
+- **인용**: 종합 시 영상 제목·업로더·타임스탬프(mm:ss)를 웹 URL과 동급 근거로 명시. 자동생성 자막은 행간중복 후처리.
+- **적대검증**(절차 4)은 영상에도 적용 — 한 유튜버 주장 ≠ 합의. 다채널 교차 + 텍스트 1차자료 대조(원칙 A).
+- ✅ **무자막 Whisper 폴백 설치·검증완료**(2026-07-09): groq 키 설정 + `agent-reach install --channels xiaoyuzhou` + agent-reach venv yt-dlp 2026.07.04 업그레이드(구 2025.05.22 는 transcribe 가 쓰는 `--js-runtimes` 미지원 → 크래시). end-to-end 검증 = 자막없는 영상 실전사 성공. ⚠️ agent-reach 는 `~/.agent-reach-venv/` 격리 yt-dlp 를 쓴다 — transcribe 깨지면 `~/.agent-reach-venv/bin/pip install -U yt-dlp`(시스템 yt-dlp 아님).
+
+### 4-B. 국내 소비자·제품·기업 pain 리서치 채널 팩 (2026-07-10 — 카페증 해커톤 실전 검증)
+**언제**: 한국 기업/제품/앱의 실제 **고객 불만·초보 질문·pain**을 "한 번에 깊이" 조사할 때(제품 문제입증·경쟁 UX·고객 목소리). 아래 채널을 **병렬 fan-out(3~5 researcher, 채널-orthogonal)**로 동시에 판다 — 한 채널 0건 ≠ 부재(원칙 E). 리뷰는 "수집"이 아니라 **채널 교차 + 진위 판정**까지 간다.
+
+| 채널 | 무엇 | 호출·도구(실측 검증) | 함정(실측) |
+|---|---|---|---|
+| App Store 리뷰 | iOS 불만 | `itunes.apple.com/kr/rss/customerreviews/id=<앱id>/sortby=mostrecent/json`(JSON·WebFetch OK) | 최신순=불만편향, 전체 별점과 괴리 |
+| **Google Play 리뷰** | Android 불만(가장 풍부) | `npx -y google-play-scraper` NEWEST·RATING·HELPFULNESS 정렬×N페이지 → 수천건 덤프 | Play 웹은 JS라 WebFetch 실패 → **scraper 필수** |
+| YouTube | 후기·단점 영상+댓글 | yt-dlp 검색+자막+`--write-comments`(§4-A) | 소규모 채널 댓글 얇음·auto자막 오탈자 |
+| 지식iN | 초보 질문 | ❌ `kin.naver` 크롤러 차단 → **a-ha.io로 대체** | 직접 크롤 불가 |
+| a-ha.io | Q&A 초보 질문(지식iN 대체) | WebFetch(본문 열림) | 작성시점 미표시(현행 UI와 시점차 가능) |
+| 네이버 블로그·카페 | 후기·비교 | WebSearch 색인 → 되는 것 WebFetch | 카페 본문 로그인벽·블로그 부분만 |
+| 국내 커뮤니티 | 불만·단점 스레드 | 디시·클리앙·뽐뿌·보배·펨코·리멤버·루리웹 WebFetch | 디시 본갤·나무위키 흔히 403 → 다른 스레드/캐시 우회 |
+| 공식 FAQ·공지 | **회사가 인정한 pain·정책** | **브라우저 렌더링**(claude-in-chrome `get_page_text`) | JS라 WebFetch 실패 · 일부(support.kakaopay 등) 브라우저 안전차단 → 법인 도메인으로 · 이미지 표는 텍스트 추출 불가→보도로 교차 |
+| 뉴스 | 장애·통계·제재 | WebSearch+WebFetch | 절대수치는 1차 페이지 재확인 |
+
+**팩트체크 규율(수집으로 끝내지 말 것)**: 진위 판정 = ✅사실(1차확인)/◐부분/❌거짓·오해/❓미확인. **"많이 언급됨 ≠ 사실"** · **이미 있는 기능을 "부재"로 오해한 불만**은 그 회사 공식 FAQ·공지로 대조해 골라낸다 · 수치는 1차 페이지 재확인(aggregator 절대값 불신).
 
 ## 5. 가드
 - read-only 기본. 쓰기/로그인/쿠키 채널은 task-specific + 대표님 승인.

@@ -121,6 +121,8 @@ promoted:   # 아카이브에 자산으로 배치(스킬/레퍼런스)
   - {name: yao-meta-skill, path: main/skills/_vendor/yao-meta-skill, skills: 11}
   - {name: sovereign-skills, path: main/skills/_vendor/sovereign-skills, skills: 12}
   - {name: most-capable-agent-system-prompt, path: main/skills/_vendor/most-capable-agent-system-prompt, skills: 0}
+  - {name: trailofbits-skills, path: main/skills/_vendor/trailofbits-skills, skills: 7, note: "2026-07-11 등재 누락 봉합. fp-check·variant-analysis는 main/skills로 승격(스킬 본체만)"}
+  - {name: anthropics-skills, path: main/skills/_vendor/anthropics-skills, skills: 2, note: "공식. skill-creator는 main/skills로 승격(2026-07-11)"}
   - {name: UZI-Skill, path: "카드 domains/invest/stocks/material/UZI-Skill.md · 원본 sources/archive/UZI-Skill.tar.gz"}
   - {name: daily_stock_analysis, path: domains/invest/stocks/skills/daily_stock_analysis, note: "SKILL.md 스킬. 풀 앱 실행은 docker 필요"}
   - {name: 5min-btc-polymarket, path: domains/invest/stocks/skills/5min-btc-polymarket, risk: "실거래 봇 — 검증만, 실행/키연결 금지"}

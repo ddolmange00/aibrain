@@ -26,6 +26,22 @@
 | write 글쓰기 | [write/SKILL.md](write/SKILL.md) | 블로그/보고서/기획서 — 글 팁 누적 앵커 |
 | present 발표 | [present/SKILL.md](present/SKILL.md) | 슬라이드/덱 — PPT 양식 팁 누적 앵커 |
 
+## 3군 — 승격 스킬 (2026-07-11 vendor→정석 승격 · 대표님 승인, 7계열 재편과 동시)
+> 계열 = [../agents/AGENTS.md §2](../agents/AGENTS.md)의 7계열. **주 계열 + 교차사용 태그** 방식(단일 분류 강제 금지 — 스킬은 다계열 소비재).
+
+| 스킬 | 주 계열 | 교차 태그 | 무엇 | 출처 |
+|---|---|---|---|---|
+| [fp-check](fp-check/SKILL.md) | VERIFY | — | 검수 finding을 증거 기반 TRUE/FALSE-POSITIVE verdict로 판별(3분류 accepted/rejected/uncertain의 절차 SSOT) | trailofbits(스킬 본체만 — 플러그인 agents/hooks 미설치) |
+| [variant-analysis](variant-analysis/SKILL.md) | VERIFY | BUILD(디버깅) | 발견 버그의 동류 변종 전수 사냥 — PRINCIPLES 원칙 11 물질화, root-cause-trace 종결부에서 호출 | trailofbits |
+| [writing-plans](writing-plans/SKILL.md) | ORCHESTRATE | CREATE | 스펙→상세 구현계획 작성(딴 세션 핸드오프 전제) | superpowers |
+| [executing-plans](executing-plans/SKILL.md) | ORCHESTRATE | BUILD | 작성된 계획을 체크포인트 배치 실행 | superpowers |
+| [skill-creator](skill-creator/SKILL.md) | ORCHESTRATE | — | 스킬 정량 eval(evals.json·blind A/B·description 히트율) — writing-skills의 검증 단계 보강 | anthropics 공식 |
+
+## 프로젝트 배포 매핑 (전역 vs 프로젝트 — 2026-07-11 복원)
+- **전역 `~/.claude/skills/`** = 표준 세트(핵심 6무브 배포분 + thinking-models 라우터 + 승격 5종 + agent-reach) — 어느 프로젝트서든 즉시.
+- **프로젝트 `.claude/skills/`** = 도메인 고유만: CRYPTO(thinking-* 원자 11 + doubt-driven + observability + security-hardening) · STOCKBOT_V3(v3-quant-design·brainstorming 사본) · 그 외 프로젝트 = 필요분만.
+- 규칙: SSOT는 여기(main/skills), 전역·프로젝트는 배포 사본. 수정은 SSOT에서 → `cp` 재배포(하단 원칙 절).
+
 ## 🚧 무브 신설 게이트 (2026-07-05 리서치 근거 — 함부로 늘리지 않는다)
 > 발전 = 무브를 늘리는 게 아니라 **기존 무브를 깊게**([no-over-engineering] 철학). 신설은 아래 3게이트를 **전부** 통과할 때만.
 1. **반복 임계** — 같은 작업을 **주 3~4회 이상 같은 맥락**에서 반복하는가? (아니면 자연어로 그때그때 처리 — 정량 임계는 단일 블로그 출처라 참고값, 정신만 채용)
@@ -60,5 +76,5 @@
 - **정석 표준 절** = 언제 → 절차 → 서브에이전트(누구+지침) → **장비 4분류(명령어·스킬·MCP·CLI)** → 누적 규칙. 장비는 **호출 계약만 인라인**(트리거 조건+호출 1줄+폴백 순서), 도구 전문 복사 금지(드리프트·컨텍스트 rot). MCP 현황 = [../installed.yaml](../installed.yaml) `mcp:` 절.
 - **핵심 무브는 표면 first-class** — `_vendor`에 묻지 않는다("있다≠보인다").
 - **작업형 스킬은 여기로 수렴** — 도메인 `skills/`는 주제 고유 앱만. 도입은 8범주 Vetting([../agents/AGENTS.md](../agents/AGENTS.md) §4).
-- **전역 배포 = 표준 세트 11만**(2026-07-04 감사, 29→11 — 목록·재배포법 = [../README.md §설치](../README.md)): 은퇴 18(superpowers 워크플로 8·sovereign 잔재 7·agent-reach·verification-before-completion·trade-note)은 지침·정석이 커버, 원본은 `_vendor` 보존. 전역 스킬을 늘리는 건 트리거 과밀 — 새 방법론은 정석 파일에 절로 흡수가 기본.
-- **정석 파일 수정 후 전역 재배포** — `cp main/skills/<name>/SKILL.md ~/.claude/skills/<name>/SKILL.md`(드리프트 방지).
+- **전역 배포 = 표준 세트만**(2026-07-04 감사 29→11 · 2026-07-11 재편: +승격 5종 +agent-reach 복권 = 17): 은퇴 17(superpowers 워크플로 8·sovereign 잔재 7·verification-before-completion·trade-note)은 지침·정석이 커버, 원본은 `_vendor` 보존. **agent-reach 복권(2026-07-11 대표님 결정)** — 13플랫폼 외부 fetch 게이트웨이로 실사용 관측, DISCOVER 계열 장비로 정식 등재(investigate 하니스의 1단 도구). 전역 스킬을 늘리는 건 트리거 과밀 — 새 방법론은 정석 파일에 절로 흡수가 기본.
+- **전역 배포 = symlink**(2026-07-11 실물 확인·통일) — `ln -s ~/aibrain/main/skills/<name> ~/.claude/skills/<name>`. SSOT 수정이 자동 전파돼 재배포 불필요(구 "cp 재배포" 서술은 폐기). 프로젝트 배포만 사본(cp)일 수 있음 — 그 경우만 수정 후 재복사.
