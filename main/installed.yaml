@@ -198,6 +198,45 @@ ai_ml_stack:
     - {name: smolagents, repo: huggingface/smolagents, how: "pip install smolagents", grade: B, note: "⚠️코드실행=sandbox(E2B/Docker) 필수"}
     - {name: langfuse, repo: langfuse/langfuse, how: "docker self-host", grade: A, note: "에이전트 관측·eval 로컬 1순위(MIT)"}
 
+# ── 창작 스택 (2026-07-12 조사·큐레이트, domains/create/* — 전부 미설치·등록만, 설치는 승인 후) ──
+# 대상 = M4 16GB, 로컬-우선. 등급·워크플로·라이선스 상세 = 각 domains/create README ⭐핵심.
+create_stack:
+  status: "registered (조사·검증 완료, 미설치 — 설치는 대표님 승인 후)"
+  video:   # domains/create/video
+    - {name: ffmpeg, how: "brew install ffmpeg", grade: A, note: "편집 핵심·로컬"}
+    - {name: auto-editor, repo: WyattBlue/auto-editor, how: "brew install auto-editor (pip 중단)", grade: A, note: "무음 자동컷·public domain"}
+    - {name: mlx-whisper, how: "pip install mlx-whisper", grade: A, note: "M4 GPU 자막(agent-reach transcribe 대안)"}
+    - {name: remotion, repo: remotion-dev/remotion, how: "npx create-video", grade: A, note: "⚠️유료 라이선스(회사규모별). React 코드→영상"}
+    - {name: obs-studio, how: "obsproject.com", grade: A, note: "화면녹화·GPL-2.0"}
+    - {name: "opus-clip/descript/capcut", how: "SaaS", grade: A, note: "⚠️유료·클라우드 전송. 바이럴 짧폼"}
+  web:   # domains/create/web (배선=vercel 스킬)
+    - {name: "shadcn/tailwind/radix", how: "vercel:shadcn 스킬", grade: A, note: "컴포넌트 표준·소유권100%·무료"}
+    - {name: v0, how: "v0.dev ($20/mo 무료티어)", grade: A, note: "AI UI빌더·code export ✅"}
+    - {name: bolt.new, how: "bolt.new ($25/mo)", grade: A, note: "AI 풀스택 프로토·GitHub sync ✅·토큰과금"}
+    - {name: "astro/vite", how: "npm", grade: A, note: "마케팅=Astro(JS0), SPA=Vite. 앱=Next.js(vercel:nextjs)"}
+  app:   # domains/create/app
+    - {name: expo, repo: expo/expo, how: "npx create-expo-app", grade: A, note: "RN 크로스플랫폼 1순위·EAS 무료티어·M4 iOS빌드"}
+    - {name: flutter, repo: flutter/flutter, how: "flutter.dev", grade: A, note: "UI 일관성·데스크탑. Dart"}
+    - {name: tauri, repo: tauri-apps/tauri, how: "npm create tauri-app", grade: A, note: "경량 데스크탑<10MB. 모바일=alpha"}
+    - {name: supabase, repo: supabase/supabase, how: "supabase.com (무료 50k MAU)", grade: A, note: "BaaS 1순위·Postgres. Pro $25/mo"}
+  game:   # domains/create/game
+    - {name: godot, how: "godotengine.org", grade: A, note: "2D 최강·MIT 완전무료·M4 네이티브. 1순위"}
+    - {name: phaser, how: "phaser.io (npm)", grade: A, note: "웹 2D·JS·MIT"}
+    - {name: pico-8, how: "lexaloffle.com ($15 영구)", grade: A, note: "입문·제약미학"}
+    - {name: unity, how: "unity.com (Personal 무료<$200k)", grade: B, note: "대형·모바일. Runtime Fee 폐지. 2D 오버스펙"}
+    - {name: "kenney(에셋)", how: "kenney.nl", grade: A, note: "CC0·6만+·상업자유·최우선 에셋"}
+  slides:   # domains/create/slides (present 스킬 보강)
+    - {name: marp, repo: marp-team/marp-cli, how: "npm i -g @marp-team/marp-cli", grade: A, note: "마크다운→PPTX/PDF·MIT·재현"}
+    - {name: python-pptx, how: "pip install python-pptx", grade: A, note: "데이터→PPTX·dataviz 페어링·MIT"}
+    - {name: presenton, repo: presenton/presenton, how: "docker (Apache 2.0)", grade: A, note: "셀프호스트 AI 슬라이드·소유·편집가능"}
+    - {name: gamma, how: "gamma.app", grade: B, note: "⚠️무료=워터마크·PPTX export 유료"}
+  automation:   # domains/create/automation
+    - {name: n8n, repo: n8n-io/n8n, how: "docker self-host", grade: A, note: "노코드 워크플로 1순위·fair-code·커뮤니티노드 신뢰주의"}
+    - {name: activepieces, repo: activepieces/activepieces, how: "docker self-host", grade: A, note: "MIT·비개발자 친화"}
+    - {name: windmill, repo: windmill-labs/windmill, how: "docker self-host", grade: A, note: "코드-우선 워크플로·AGPLv3"}
+    - {name: playwright, repo: microsoft/playwright, how: "npm i playwright", grade: A, note: "브라우저 자동화·MIT·로컬(claude-in-chrome 상보)"}
+    - {name: hammerspoon, repo: Hammerspoon/hammerspoon, how: "brew install hammerspoon", grade: A, note: "macOS OS 자동화·Lua"}
+
 # ── codebase MCP (카테고리) 조사·검증 결론 (2026-07-04) ──
 # 선정·검증 완료: serena 실설치 + 스모크 통과(위 installed: serena). RAG 대안 2종은 미설치 참고.
 # aibrain엔 상시 배선 안 함(코드베이스 아님) — 실코드 프로젝트가 installed: serena의 배선 1줄로 꺼내 씀.

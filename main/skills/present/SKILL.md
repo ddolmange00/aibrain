@@ -28,6 +28,6 @@ description: "발표자료/PPT/덱/슬라이드 산출의 정석 — 스토리�
 | **명령어** | (전용 없음 — 자연어 "PPT/덱/발표자료 만들어줘") · `/dataviz`(내장, 차트 설계 선참조) | |
 | **스킬** | `mattpocock-skills`(writing-beats·teach) · [writing-plans](../writing-plans/SKILL.md)(덱 아웃라인 — 승격판) · `cc-thinking`(first-principles·map-territory) | mattpocock·cc-thinking은 필요분만 `_vendor`에서 복사 |
 | **MCP** | Figma(디자인·슬라이드 목업) · Canva(디자인) · Goodnotes(다이어그램·mermaid) | installed.yaml `mcp:` 절 |
-| **CLI** | (전용 없음) | |
+| **CLI** | **Marp**(마크다운→PPTX/PDF·재현·버전관리) · **python-pptx**(데이터→PPTX 프로그램 생성, dataviz 페어링) · **Slidev**(개발자 기술 덱) · AI 초안=**Presenton**(셀프호스트·소유) / Gamma(⚠️export lock) | 도구 갭 SSOT = [domains/create/slides](../../../domains/create/slides/README.md) — 언제 뭘·라이선스 |
 
-> 발표 전용 벤더 스킬 매칭은 얕음 — 대부분 위 원칙 + 누적 팁으로 운용.
+> **도구 선택**: 빠른 초안·디자인감각=AI(Presenton 우선), 정밀·재현·대량=코드(Marp=텍스트·python-pptx=데이터). AI 후 export/lock 확인. 상세 = [create/slides 큐레이트](../../../domains/create/slides/README.md).

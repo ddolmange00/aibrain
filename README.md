@@ -31,6 +31,13 @@
 | ├ [coding](domains/ai/coding/README.md) | active | 2026-07-07 | 0 | 0 | 0 |
 | ├ [ml](domains/ai/ml/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
 | └ [models](domains/ai/models/README.md) | active | 2026-07-12 | 1 | 0 | 0 |
+| [create](domains/create/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
+| ├ [video](domains/create/video/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
+| ├ [web](domains/create/web/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
+| ├ [app](domains/create/app/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
+| ├ [game](domains/create/game/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
+| ├ [slides](domains/create/slides/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
+| └ [automation](domains/create/automation/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
 | [invest](domains/invest/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
 | ├ [crypto](domains/invest/crypto/README.md) | active | 2026-07-04 | 0 | 0 | 0 |
 | └ [stocks](domains/invest/stocks/README.md) | active | 2026-07-07 | 0 | 2 | 0 |
