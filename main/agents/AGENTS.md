@@ -33,9 +33,9 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 | 계열 | 질문 | 원형 접미사(=권한 계약) | tools 티어 | 실물 예 |
 |---|---|---|---|---|
 | **DISCOVER 조사** | 무엇이 있나? | `researcher`(내부 지형 전용·단독어) · 외부 자료조사=`investigate`/`deep-research` **스킬**(에이전트 아님) · `material-analyst`(제공자료 채굴) | read-only(+Web은 자료계만) | researcher·material-analyst |
-| **ANALYZE 분석** | 데이터가 무엇을 말하나? | `-analyst`(해석·점수화·base-rate 우선) | read-only | quant-analyst류(프로젝트 정의) |
+| **ANALYZE 분석** | 데이터가 무엇을 말하나? | `-analyst`(해석·점수화·base-rate 우선) | read-only | quant-analyst·onchain-analyst(invest 도메인 템플릿 — [domains/invest/agents](../../domains/invest/agents/README.md), 프로젝트 pull) |
 | **BUILD 구현** | 어떻게 만드나? | `coder`(범용) · `-engineer`(전문 구축) | +Edit·Write·Bash | coder |
-| **VERIFY 검수** | 이게 맞나? (적대) | `-reviewer`(변경 diff 중심 적대검수) · `-auditor`(시스템 전수 감사) · 실행형(`qa`·`backtester`류) · 코드 하니스(deep-review.js) | read-only(실행형만 +Bash). **판단형(-reviewer/-auditor)=`model: opus` 하한(frontmatter 명시 의무), 실행형은 3티어(§7-0)** | code-reviewer·test-auditor·safety-auditor·qa |
+| **VERIFY 검수** | 이게 맞나? (적대) | `-reviewer`(변경 diff **또는 생성 산출물**[전략·설계 등] 적대 반증) · `-auditor`(시스템 전수 감사) · 실행형(`qa`·`backtester`류) · 코드 하니스(deep-review.js) | read-only(실행형만 +Bash). **판단형(-reviewer/-auditor)=`model: opus` 하한(frontmatter 명시 의무), 실행형은 3티어(§7-0)** | code-reviewer·test-auditor·safety-auditor·strategy-reviewer·qa |
 | **CREATE 집필·산출** | 무엇을 내놓나? | `-writer` · `-planner` · `-curator` · `-publisher`(발행 준비=read-only, 업로드는 lead 승인 후) | +Write·Edit(+Web) | blog-writer·doc-curator·notion-publisher |
 | **OPERATE 운영** | 잘 돌고 있나? | 런처·감시·cron·재기동 — 스킬/스크립트(loop·schedule·run·restart류) 우선. 에이전트 원형(`-operator`)은 반복 spawn 수요 관측 시만(§9) | +Bash | (스킬 소관) |
 | **ORCHESTRATE 메타** | 누가 어떻게 일하나? | lead(메인 — 프레이밍·범위분해·통합·최종판단·구현) + 워크플로 하니스 · `-orchestrator` 신설 자제 | (lead 소관) | lead·deep-review.js |
@@ -50,7 +50,7 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 
 방법론 요지: **explore**(넓이 필요, 여러 각도 동시 검색, 안티패턴="아마 여기") · **analyze**(실데이터 근거 채점, base-rate 우선) · **test-gap**(분기표로 무테스트 케이스 찾기, mock 안티패턴 카탈로그 활용) · **parallel-impl**(불변 규약 먼저 고정 후 N일꾼 병렬) · **adversarial-review**(deep-review 하니스 1순위, 최고위험엔 `<indep-model>` 병행) · **write/publish**(검증된 실파일에서만 초안, 업로드는 lead 승인 후).
 
-계열 로스터(starter): DISCOVER(researcher·material-analyst) · BUILD(coder) · VERIFY(code-reviewer·test-auditor·safety-auditor·quant-reviewer·blog-reviewer·qa·backtester) · CREATE(blog-writer·media-planner·notion-publisher·doc-curator) · OPERATE/ORCHESTRATE(스킬·lead 소관).
+계열 로스터(starter): DISCOVER(researcher·material-analyst) · ANALYZE(quant-analyst·onchain-analyst — invest 도메인 템플릿) · BUILD(coder) · VERIFY(code-reviewer·test-auditor·safety-auditor·strategy-reviewer·blog-reviewer·qa·backtester) · CREATE(blog-writer·media-planner·notion-publisher·doc-curator) · OPERATE/ORCHESTRATE(스킬·lead 소관). 도메인 특화 에이전트(quant·onchain·strategy-reviewer)는 전역 아님 = aibrain 보관·프로젝트 pull([domains/invest/agents](../../domains/invest/agents/README.md)). ※ 적대 반증형(전략·산출물 REFUTE)은 별도 `-critic` 접미사를 만들지 않고 **`-reviewer`로 통일**(§2 이분 유지 — reviewer=diff 또는 산출물 적대검수).
 
 ## 3. 소환·분배 (DISPATCH)
 서브에이전트는 기본 행동이 아니다. **아래 4경우에만 소환**: 독립적 코드 조사·병렬 파일 분석·대규모 검색·상호(적대) 검증. 단순 구현·수정은 lead가 직접. **구현 위임 금지** — 서브 = 조사·분석·검증·초안·병렬 기계작업, 최종 코드는 lead.
@@ -62,6 +62,7 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 | 버그 수정 | researcher(역추적, root-cause-trace) → [lead 근본원인] → coder → qa → deep-review | BUILD + root-cause-trace |
 | 리서치/자료조사 | web∥source∥social-analyst → fact-critic → [lead 종합] | investigate |
 | 분석/점수화 | quant∥risk∥sentiment-analyst → [lead 통합·등급화] | ANALYZE(analyze 스킬) |
+| 매매전략 생성 | brainstorming(③트랙) → quant∥onchain-analyst → [lead 스펙] → backtester(OOS) → strategy-reviewer(적대반증: 과최적화·룩어헤드·사이징파산, S0=라이브금지) → [lead 판정: 홀드아웃 예산 확인] | [domains/invest/agents](../../domains/invest/agents/README.md) 팀 |
 | 설계/아이디어 | ideator 렌즈 병렬(역발상∥유추∥제1원리∥공감) → [lead 충돌·교배] | brainstorming |
 | 글쓰기 | writer 초안 → blog-reviewer(팩트체크) → [lead 승인] | write |
 | 발표/덱 | writer(산문) → present(스토리·비주얼) → [lead] | present |
