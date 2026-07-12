@@ -38,10 +38,13 @@
 | [executing-plans](executing-plans/SKILL.md) | ORCHESTRATE | BUILD | 작성된 계획을 체크포인트 배치 실행 | superpowers |
 | [skill-creator](skill-creator/SKILL.md) | ORCHESTRATE | — | 스킬 정량 eval(evals.json·blind A/B·description 히트율) — writing-skills의 검증 단계 보강 | anthropics 공식 |
 
-## 프로젝트 배포 매핑 (전역 vs 프로젝트 — 2026-07-11 복원)
-- **전역 `~/.claude/skills/`** = 표준 세트(핵심 6무브 배포분 + thinking-models 라우터 + 승격 5종 + agent-reach) — 어느 프로젝트서든 즉시.
+## 프로젝트 배포 매핑 (전역 vs 프로젝트 — 2026-07-12 확장 · 대표님 지시)
+- **판정 기준(대표님 2026-07-12)**: 모든 프로젝트에서 공통으로 쓰일 것 = **전역 배포(symlink)** · 특징적·개성적(도메인/프로젝트 특수) = **aibrain에 보관**(main/skills·domains)하고 필요할 때 끌어다 쓴다.
+- **전역 `~/.claude/skills/` = aibrain SSOT symlink 14종**: 6무브 배포분(investigate·brainstorming·goal-lock·root-cause-trace·safe-probe) + **2군 산출물(analyze·write·present — 2026-07-12 편입**: 점수화→등급화 등 공통 기계인데 미배포라 자동 발동 불가함이 트리거 실측으로 확인) + **thinking-models(§7-3 라우터 — 2026-07-12 SSOT 흡수·성과/확률 트리거 보강)** + 승격 5종(fp-check·variant-analysis·writing-plans·executing-plans·skill-creator).
+- **전역 자체 관리 7종**(aibrain SSOT 아님 — 관리 주체 명시): agent-reach(자체 인스톨러) · invoke-grok · pre-push · project-init · systematic-debugging · test-driven-development · writing-skills(벤더 생존자, 원본 `_vendor` 보존). 재작성이 필요해지면 SSOT 흡수 후 symlink 전환이 표준 경로(thinking-models 선례).
 - **프로젝트 `.claude/skills/`** = 도메인 고유만: CRYPTO(thinking-* 원자 11 + doubt-driven + observability + security-hardening) · STOCKBOT_V3(v3-quant-design·brainstorming 사본) · 그 외 프로젝트 = 필요분만.
-- 규칙: SSOT는 여기(main/skills), 전역·프로젝트는 배포 사본. 수정은 SSOT에서 → `cp` 재배포(하단 원칙 절).
+- **끌어다 쓰기(pull) 레시피**: 공통이면 이미 전역에 있다. 특수 자산이 필요하면 `cp -R ~/aibrain/main/skills/<s> <project>/.claude/skills/<s>`(도메인 자산은 `domains/<d>/`에서) — 프로젝트 사본은 cp라 SSOT 수정 후 재복사 필요. 채택 시 [LEDGER](../../guide/LEDGER.md) `adopted_by` 갱신.
+- 규칙: SSOT는 여기(main/skills). **전역=symlink(수정 자동 전파) · 프로젝트=cp 사본**(구 "전역 cp 재배포" 서술은 폐기 — 하단 원칙 절과 통일).
 
 ## 📏 트리거 실측 (2026-07-12 도입 — 정의가 아니라 수치로 깎는다)
 데크 트리거 정확도는 [trigger-evals.json](trigger-evals.json) 뱅크(43문항, **경쟁 모드** — 전역 로드된 실스킬 전체가 선택지)를 [skill-creator/scripts/run_deck_eval.py](skill-creator/scripts/run_deck_eval.py)로 실측한다(중립 아레나 + clean env — 부모 세션 CLAUDE* 변수 잔존 시 중첩 `claude -p` 교착, 2026-07-12 실측). **1차 사이클**: 74%(32/43) → 실패 증거 기반 description 6종 재작성 → **93%**(측정군 36/38 · 오발동 0 유지). 규칙: description 수정 = 뱅크 재측정 통과가 채택 조건(과적합 주의 — 쿼리 1개에 맞춘 수정 금지).

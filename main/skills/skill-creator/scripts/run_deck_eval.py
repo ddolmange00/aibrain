@@ -173,10 +173,9 @@ def main():
     for eid, runs in sorted(runs_by_id.items()):
         item = by_id[eid]
         exp = item["expected"]
-        matches = [
-            (r["triggered_skill"] is None) if exp == "none" else (r["triggered_skill"] == exp)
-            for r in runs
-        ]
+        # accept = 대안 정답 목록(내장 스킬 등 통제 밖 항목의 정직한 채점용). 미지정 시 expected만.
+        accept = set(item.get("accept") or [exp])
+        matches = [((r["triggered_skill"] or "none") in accept) for r in runs]
         rate = sum(matches) / len(matches)
         results.append({
             "id": eid, "query": item["query"], "expected": exp, "note": item.get("note", ""),
@@ -184,7 +183,7 @@ def main():
         })
         for r in runs:
             got = r["triggered_skill"] or "none"
-            if (exp == "none" and got != "none") or (exp != "none" and got != exp):
+            if got not in accept:
                 confusion.setdefault(exp, Counter())[got] += 1
 
     groups: dict[str, dict] = {}

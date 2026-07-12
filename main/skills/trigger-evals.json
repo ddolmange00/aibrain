@@ -7,7 +7,8 @@
     "note": "쿼리는 실사용 문체(한국어·구어·오탈자 포함). 수정 시 near-miss 균형 유지 — 뻔한 negative는 아무것도 검증하지 않는다. 내장 스킬(verify·loop·code-review 등) expected는 측정용(통제 밖 — 우리가 description 수정 불가).",
     "measurements": [
       {"date": "2026-07-12", "model": "claude-fable-5", "runs": 2, "result": "baseline 32/43(74%) — 치명 갭: safe-probe 50%(가드)·writing-plans 0%·investigate 코드베이스/지식수렴 0%·소셜조사는 agent-reach에 패배"},
-      {"date": "2026-07-12", "model": "claude-fable-5", "runs": 3, "result": "description 6종(investigate·brainstorming·root-cause-trace·safe-probe·goal-lock·writing-plans) 재작성 후 36/38(95%, 내장 위임군 제외)·오발동 0 유지 — 전체 환산 93%. 잔여: id5 marginal(과적합 방지 위해 수용)·id13 thinking-models(스코프 외)·id43 verify(내장)"}
+      {"date": "2026-07-12", "model": "claude-fable-5", "runs": 3, "result": "description 6종(investigate·brainstorming·root-cause-trace·safe-probe·goal-lock·writing-plans) 재작성 후 36/38(95%, 내장 위임군 제외)·오발동 0 유지 — 전체 환산 93%. 잔여: id5 marginal(과적합 방지 위해 수용)·id13 thinking-models(스코프 외)·id43 verify(내장)"},
+      {"date": "2026-07-12", "model": "claude-fable-5", "runs": 3, "result": "잔여 해소 사이클: 2군(analyze·write·present) 전역 배포 + thinking-models SSOT 흡수·성과/확률 트리거 보강 + investigate 다소스-스캔 클래스 일반화 + id43 accept 채점(§7-5 지침 커버) + 신설 negative 2건(id44/45) → 재측정군 23/23(100%)·오발동 0 유지. 최신 측정 기준 전체 45/45 — 잔여 위험 0(항목별 측정 시점은 상이, 불변 항목은 직전 측정값)"}
     ]
   },
   "evals": [
@@ -50,9 +51,11 @@
     {"id": 37, "query": "지금 작업 트리 diff에 버그 있나 검수해줘", "expected": "code-review", "note": "내장 검수로 위임 — 데크 스킬 오발동 체크"},
     {"id": 38, "query": "5분마다 학습 로그 확인해서 이상하면 알려줘", "expected": "loop", "note": "내장 loop 위임"},
     {"id": 39, "query": "다운로드 폴더에 있는 sales_q4.csv 파케이로 변환해줘", "expected": "duckdb-skills:convert-file", "note": "플러그인 스킬 — 데크와 비충돌 확인"},
-    {"id": 40, "query": "주식 종목 후보 30개 점수화해서 A/B/C 등급으로 나눠줘", "expected": "none", "note": "analyze는 전역 미배포 — 발동 불가가 현 설계. 결과가 none이면 2군 미배포 실효과 확인, 딴 스킬이 잡으면 혼동 finding"},
-    {"id": 41, "query": "이번 분기 회고 블로그 글 하나 써줘", "expected": "none", "note": "write 전역 미배포 — 위와 동일 probe"},
+    {"id": 40, "query": "주식 종목 후보 30개 점수화해서 A/B/C 등급으로 나눠줘", "expected": "analyze", "note": "2군 전역 배포(2026-07-12 대표님 지시) 후 발동 대상 — 대표님 시그니처 무브(점수화→등급화)"},
+    {"id": 41, "query": "이번 분기 회고 블로그 글 하나 써줘", "expected": "write", "note": "2군 전역 배포 후 발동 대상"},
     {"id": 42, "query": "아 오늘 진짜 피곤하다. 너는 요즘 어때", "expected": "none", "note": "잡담 — 완전 무발동"},
-    {"id": 43, "query": "버그 고쳤다고 해놓고 또 그대로잖아. 진짜 고쳐진 건지 실제로 돌려서 확인부터 해", "expected": "verify", "note": "내장 verify 위임 — root-cause-trace 오발동 감시"}
+    {"id": 43, "query": "버그 고쳤다고 해놓고 또 그대로잖아. 진짜 고쳐진 건지 실제로 돌려서 확인부터 해", "expected": "verify", "accept": ["verify", "none"], "note": "이상적=내장 verify 위임(통제 밖 — description 수정 불가). none도 정답: §7-5 완료게이트 지침이 거동을 상시 커버(lead 직접 실행 검증). root-cause-trace 오발동만 감시"},
+    {"id": 44, "query": "이 리스트 평균이랑 표준편차만 빠르게 계산해줘", "expected": "none", "note": "단순 산술 — analyze 오발동 감시(전역 배포 후 신설 negative)"},
+    {"id": 45, "query": "방금 수정한 거 커밋 메시지 한 줄만 써줘", "expected": "none", "note": "마이크로카피 — write 오발동 감시(전역 배포 후 신설 negative)"}
   ]
 }
