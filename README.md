@@ -26,10 +26,11 @@
 
 | 도메인 | 상태 | 갱신 | material | ideas | projects |
 |---|---|---|---:|---:|---:|
-| [ai](domains/ai/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
-| ├ [agents](domains/ai/agents/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
+| [ai](domains/ai/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
+| ├ [agents](domains/ai/agents/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
 | ├ [coding](domains/ai/coding/README.md) | active | 2026-07-07 | 0 | 0 | 0 |
-| └ [models](domains/ai/models/README.md) | active | 2026-07-03 | 1 | 0 | 0 |
+| ├ [ml](domains/ai/ml/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
+| └ [models](domains/ai/models/README.md) | active | 2026-07-12 | 1 | 0 | 0 |
 | [invest](domains/invest/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
 | ├ [crypto](domains/invest/crypto/README.md) | active | 2026-07-04 | 0 | 0 | 0 |
 | └ [stocks](domains/invest/stocks/README.md) | active | 2026-07-07 | 0 | 2 | 0 |

@@ -52,3 +52,32 @@ parent: ai
 - **핵심**: "앱 만들어줘"식 모호 목표=야근(烂尾)의 원인 · 검증·재시도·정지조건이 목표계약의 핵심 · aibrain goal-lock / PRINCIPLES §4 목표계약과 동일.
 - **근거**: @so_ainsight(/goal 2단계 루프)·@gkxspace(goal 문서→skill)
 - **적용**: `/goal-lock` 스킬 · PRINCIPLES §4 목표 실행 계약
+
+---
+## ⭐ 에이전트 구축 프레임워크 (2026-07-12 조사 — 위 항목=패턴/원리, 여긴 구현 프레임워크로 상보)
+
+> 대표님이 이미 Claude Code 하네스(이 aibrain 서브에이전트 체계)를 운용 중 → 그 연장으로 "코드로 에이전트 빌드". 실행 표준(7계열·소환·검수) = [../../../main/agents/AGENTS.md](../../../main/agents/AGENTS.md)는 **Claude Agent SDK로 코드화할 대상**(중복 신설 아님, 크로스링크).
+
+### 프레임워크 로스터 (A급=실채택·성숙만)
+- **정의**: 현행 에이전트 빌드 프레임워크 — 언제 각각이 맞나(마케팅 아닌 실무 기준).
+- **핵심**:
+  - **Claude Agent SDK**(A, `anthropics/claude-agent-sdk-python`) — 대표님 스택 직결, MCP 최심 통합. 현 하네스를 코드화하는 최소전이 경로.
+  - **LangGraph**(A, `langchain-ai/langgraph`) — 프로덕션 기본값. 그래프+조건분기+체크포인트/크래시복구. "step 7 실패하면?"에 1급 답(의존성 무거움).
+  - **CrewAI**(A, `crewAIInc/crewAI`) — 역할기반 멀티에이전트 빠른 프로토타입(텔레메트리 opt-out 확인).
+  - **Pydantic AI**(A, `pydantic/pydantic-ai`) — 타입안전·구조화출력 단일에이전트.
+  - **smolagents**(B, HF) — 오케스트레이션 없는 최속 셋업 ⚠️코드실행=sandbox(E2B/Docker) 필수.
+  - OpenAI Agents SDK(A/B, GPT 종속) · MS Agent Framework(B, 신생 관망) · AutoGen→AG2(파편화 주의).
+- **근거**: 각 공식 repo 실존·현행 확인(2026). MS Agent Framework GA 일자 `unverified`.
+- **적용**: installed.yaml 등록 후보. 학습경로 = 하네스→①Claude Agent SDK(현 서브에이전트 코드화)→②LangGraph(상태/분기/복구)→③로컬 하이브리드.
+
+### 핵심 패턴 (aibrain 하네스와 크로스링크)
+- **정의**: 검증된 에이전트 설계 패턴 — 대부분 이미 AGENTS.md에 내재.
+- **핵심**: ReAct(reason→act→observe, tool-use 기본루프) · tool-use/function-calling(능력 실체) · **reflection/self-critique**(=적대검수 [PRINCIPLES §7-2]) · multi-agent orchestration(tightly-coupled엔 해로움, 병렬 독립작업만 — AGENTS §3) · memory(단기+장기, =aibrain 파일 memory) · planning(지평 길수록 소형모델 실패 급증).
+- **근거**: 다출처 컨센서스(2026).
+- **적용**: AGENTS.md §2/§3/§4에 이미 물질화 — 신규가 아니라 명칭 매핑.
+
+### 로컬 에이전트 한계 + 관측 (실측 규율)
+- **정의**: M4 로컬 모델로 에이전트를 돌릴 때의 실측 한계 + eval/tracing 도구.
+- **핵심**: **복리 실패가 핵심 함정** — 호출당 95%도 8스텝이면 ~66% 성공. 소형모델은 플래너 아님(tool-calling은 Qwen3 ≈14B급이 dropped-call 최저, 8B는 개발용). 규율=계획 지평 짧게·승인게이트·**하이브리드**(로컬=실행/요약, 프론티어=계획). 관측 = **Langfuse**(MIT, self-host 1순위)·Arize Phoenix(OTel, 벤더중립) · ⚠️LangSmith self-host=Enterprise 전용(클라우드 종속).
+- **근거**: 로컬 LLM 벤치 다출처(2026).
+- **적용**: 로컬 에이전트 설계 시 base-rate 회의(PRINCIPLES §7-3) + Langfuse 관측.

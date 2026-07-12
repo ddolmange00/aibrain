@@ -168,6 +168,36 @@ local_llm:   # 오프라인·무료 로컬 추론 (2026-06-26 세팅)
   guidance: "16GB에선 7~8B(Q4)가 쾌적, 14B까지 가능(빠듯), 32B+ 무리. 일상·오프라인용. 어려운 작업은 Claude(Max 20x)로."
   call_example: "echo 'prompt' | ollama run qwen2.5-coder:7b"
 
+# ── AI/ML 스택 (2026-07-12 조사·큐레이트, domains/ai/{ml,models,agents} — 전부 미설치·등록만, 설치는 승인 후) ──
+# 대상 = M4 16GB CUDA 없음 → Apple Silicon(MLX/Metal/MPS) 우선. 등급·M4적합성·vetting = 각 domains README ⭐핵심.
+ai_ml_stack:
+  status: "registered (조사·검증 완료, 미설치 — 설치는 대표님 승인 후. how=설치법)"
+  ml_dl_cv:   # domains/ai/ml
+    - {name: mlx, repo: ml-explore/mlx, how: "pip install mlx", grade: A, note: "Apple 공식 학습 프레임워크·M4 1급·로컬"}
+    - {name: pytorch-mps, how: "developer.apple.com/metal/pytorch (pip, MPS beta)", grade: A, note: "⚠️macOS26 MPS 미탐지 이슈 — 버전조합 확인"}
+    - {name: scikit-learn, how: "pip install scikit-learn", grade: A, note: "고전 ML·CPU"}
+    - {name: huggingface, how: "pip install transformers datasets", grade: A, note: "모델·데이터 허브(모델 다운=원격 fetch 정상)"}
+    - {name: opencv, how: "pip install opencv-python", grade: A, note: "CV 기본기·CPU"}
+    - {name: ultralytics-yolo, repo: ultralytics/ultralytics, how: "pip install ultralytics", grade: A, note: "⚠️AGPL-3.0(상용 검토). YOLO11=프로덕션 권장. 소형만 M4 로컬학습"}
+    - {name: coremltools, repo: apple/coremltools, how: "pip install coremltools", grade: A, note: "→CoreML 변환·ANE"}
+    - {name: mlflow, how: "pip install mlflow", grade: A, note: "실험추적 로컬 OSS(유출0). 클라우드 W&B는 B(메타데이터 전송)"}
+  local_llm_build:   # domains/ai/models
+    - {name: mlx-lm, repo: ml-explore/mlx-lm, how: "pip install mlx-lm", grade: "A+", note: "M4 1급 추론+LoRA/QLoRA 파인튜닝·로컬완결. 로컬 파인튜닝 실질 유일 A급"}
+    - {name: llama.cpp, repo: ggml-org/llama.cpp, how: "brew install llama.cpp 또는 빌드", grade: A, note: "GGUF 범용·Metal"}
+    - {name: lm-studio, how: "lmstudio.ai 다운로드", grade: A, note: "⚠️앱 폐쇄소스(추론 로컬·텔레메트리 미검증). GUI+OpenAI호환 서버"}
+    - {name: openwebui, repo: open-webui/open-webui, how: "docker (⚠️docker 미설치 — env missing)", grade: A, note: "팀 챗 UI·로컬"}
+    - {name: anythingllm, repo: Mintplex-Labs/anything-llm, how: "데스크탑 앱 또는 docker", grade: A, note: "문서RAG+에이전트·LanceDB 내장·로컬완결"}
+    - {name: llama-index, how: "pip install llama-index", grade: A, note: "RAG·하이브리드 검색"}
+    - {name: sentence-transformers, how: "pip install sentence-transformers", grade: A, note: "로컬 임베딩·유출0"}
+    - {name: unsloth, repo: unslothai/unsloth, how: "pip (2026 Apple Silicon 지원 착수·성숙 진행중)", grade: B, note: "고속 파인튜닝. 커뮤니티 unsloth-mlx=unverified"}
+  agent_frameworks:   # domains/ai/agents
+    - {name: claude-agent-sdk, repo: anthropics/claude-agent-sdk-python, how: "pip install claude-agent-sdk", grade: A, note: "대표님 스택 직결·MCP 통합. 현 하네스 코드화 경로"}
+    - {name: langgraph, repo: langchain-ai/langgraph, how: "pip install langgraph", grade: A, note: "프로덕션 기본값·체크포인트/복구. 의존성 무거움"}
+    - {name: crewai, repo: crewAIInc/crewAI, how: "pip install crewai", grade: A, note: "역할기반 멀티에이전트. 텔레메트리 opt-out 확인"}
+    - {name: pydantic-ai, repo: pydantic/pydantic-ai, how: "pip install pydantic-ai", grade: A, note: "타입안전·구조화출력"}
+    - {name: smolagents, repo: huggingface/smolagents, how: "pip install smolagents", grade: B, note: "⚠️코드실행=sandbox(E2B/Docker) 필수"}
+    - {name: langfuse, repo: langfuse/langfuse, how: "docker self-host", grade: A, note: "에이전트 관측·eval 로컬 1순위(MIT)"}
+
 # ── codebase MCP (카테고리) 조사·검증 결론 (2026-07-04) ──
 # 선정·검증 완료: serena 실설치 + 스모크 통과(위 installed: serena). RAG 대안 2종은 미설치 참고.
 # aibrain엔 상시 배선 안 함(코드베이스 아님) — 실코드 프로젝트가 installed: serena의 배선 1줄로 꺼내 씀.
