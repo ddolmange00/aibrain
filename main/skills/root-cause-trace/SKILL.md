@@ -1,6 +1,6 @@
 ---
 name: root-cause-trace
-description: 증상에서 멈추지 않고 진짜 근본원인까지 추적하는 디버깅 절차. 데이터 흐름 역추적 + mtime/경로/런타임 probe 대조로 표면 패치를 피한다. (aibrain harvest — CRYPTO_PROJECT 사고 L-0003 도출, 일반화)
+description: "'값이 안 나와/이상해/왜 이러지' 증상, 특정 환경(CI·프로덕션)에서만 깨지는 테스트, 간헐 재현 버그 — 원인을 찾아달라는 모든 디버깅 요청의 정석 절차. 증상에서 멈추지 않고 데이터 흐름 역추적 + mtime/경로/런타임 probe 대조로 진짜 근본원인까지(표면 패치 방지). 에러 메시지 뜻풀이 같은 단순 설명엔 불필요. (aibrain harvest — CRYPTO_PROJECT L-0003 일반화)"
 ---
 
 # root-cause-trace — 근본까지 추적하는 디버깅

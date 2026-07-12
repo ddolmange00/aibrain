@@ -43,6 +43,9 @@
 - **프로젝트 `.claude/skills/`** = 도메인 고유만: CRYPTO(thinking-* 원자 11 + doubt-driven + observability + security-hardening) · STOCKBOT_V3(v3-quant-design·brainstorming 사본) · 그 외 프로젝트 = 필요분만.
 - 규칙: SSOT는 여기(main/skills), 전역·프로젝트는 배포 사본. 수정은 SSOT에서 → `cp` 재배포(하단 원칙 절).
 
+## 📏 트리거 실측 (2026-07-12 도입 — 정의가 아니라 수치로 깎는다)
+데크 트리거 정확도는 [trigger-evals.json](trigger-evals.json) 뱅크(43문항, **경쟁 모드** — 전역 로드된 실스킬 전체가 선택지)를 [skill-creator/scripts/run_deck_eval.py](skill-creator/scripts/run_deck_eval.py)로 실측한다(중립 아레나 + clean env — 부모 세션 CLAUDE* 변수 잔존 시 중첩 `claude -p` 교착, 2026-07-12 실측). **1차 사이클**: 74%(32/43) → 실패 증거 기반 description 6종 재작성 → **93%**(측정군 36/38 · 오발동 0 유지). 규칙: description 수정 = 뱅크 재측정 통과가 채택 조건(과적합 주의 — 쿼리 1개에 맞춘 수정 금지).
+
 ## 🚧 무브 신설 게이트 (2026-07-05 리서치 근거 — 함부로 늘리지 않는다)
 > 발전 = 무브를 늘리는 게 아니라 **기존 무브를 깊게**([no-over-engineering] 철학). 신설은 아래 3게이트를 **전부** 통과할 때만.
 1. **반복 임계** — 같은 작업을 **주 3~4회 이상 같은 맥락**에서 반복하는가? (아니면 자연어로 그때그때 처리 — 정량 임계는 단일 블로그 출처라 참고값, 정신만 채용)

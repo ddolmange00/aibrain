@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: "Use when you have a spec or requirements for a multi-step task, before touching code — 스펙/요구사항이 확정된 뒤 상세 구현 계획 문서를 만들 때('구현 계획 세워줘/계획 문서로 정리해줘/다른 세션에서 그대로 실행할 수 있게 플랜 짜줘'). 산출물은 zero-context 작업자가 그대로 실행 가능한 태스크 단위 계획서(핸드오프 전제). 단순 할 일 목록 정리는 아님."
 ---
 
 # Writing Plans

@@ -77,10 +77,10 @@ def run_single_query(
         if model:
             cmd.extend(["--model", model])
 
-        # Remove CLAUDECODE env var to allow nesting claude -p inside a
-        # Claude Code session. The guard is for interactive terminal conflicts;
-        # programmatic subprocess usage is safe.
-        env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
+        # Strip ALL CLAUDE* env vars to allow nesting claude -p inside a
+        # Claude Code session. Stripping only CLAUDECODE is insufficient —
+        # 실측(2026-07-12, macOS): 잔여 CLAUDE* 변수로 중첩 세션이 무한 교착.
+        env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE")}
 
         process = subprocess.Popen(
             cmd,

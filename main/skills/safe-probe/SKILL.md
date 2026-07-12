@@ -1,6 +1,6 @@
 ---
 name: safe-probe
-description: 진단·디버깅용 일회성 probe를 라이브 상태를 오염시키지 않고 안전하게 실행하는 절차. broker/store/logger/db 등 상태-영속 컴포넌트를 인스턴스화하기 전에 반드시 적용. (aibrain harvest — CRYPTO_PROJECT 사고 L-0001 도출, 일반화)
+description: "라이브/운영 상태를 건드릴 수 있는 진단·확인 작업 전 필수 가드 — 돌고 있는 봇/서비스 옆에서 상태 확인 스크립트 실행, broker·state store·logger·kill switch·운영 DB 등 상태-영속 컴포넌트의 인스턴스화·직접 호출·조회 전에 반드시 적용(read-only/temp dir/persist-off 격리로 라이브 오염 방지). '라이브인데 확인해봐/운영 DB에서 조회만/실제로 한번 호출해봐' 류 요청이면 이 스킬. 순수 계산·read-only 함수 확인엔 불필요. (aibrain harvest — CRYPTO_PROJECT L-0001 일반화)"
 ---
 
 # safe-probe — 라이브 오염 없는 진단 probe
