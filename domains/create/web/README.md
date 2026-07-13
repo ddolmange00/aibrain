@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-12
+updated: 2026-07-13
 tags: [aibrain, domain, create, web]
 parent: create
 ---
@@ -40,6 +40,16 @@ parent: create
 - **핵심**: ①**UI 초안**: v0 생성→shadcn 정리→Next.js 배선→Vercel 배포. ②**빠른 검증**: bolt.new 30분 프로토→GitHub export→로컬 정제. ③**마케팅 사이트**: Astro+Tailwind.
 - **근거**: 조사팀 검증(2026-07-12).
 - **적용**: 기존 vercel 스킬 스택과 정합.
+
+### 웹 모션·애니메이션 — Kinetics + Emil Kowalski 스킬 (A·무료 · @좋아요 수확 2026-07-13)
+- **정의**: 인터페이스 모션의 "무엇을·어떻게·언제". 두 축 = ①복붙 이펙트 소스 ②taste(판단) 규칙. 정적 UI를 "살아있게" 만드는 층 — 단, 목적 있을 때만.
+- **핵심**:
+  - **Kinetics** (kinetics.colorion.co · @csaba_kissi) — **스프링 물리** 기반 인터페이스 애니 99종. 각 효과가 **CSS / React / AI프롬프트** 3형으로 복사 + `stiffness`/`damping` 실시간 튜닝 readout. fixed-duration easing 대신 spring(무게감·자연스러움). 예: Card Resize = height spring, JS layout thrash 0.
+  - **Emil Kowalski skills** (github.com/emilkowalski/skills · Vercel·Linear 출신 design engineer) — 설치 `npx skills@latest add emilkowalski/skills`. 5종: **improve-animations**(코드베이스 모션 audit→우선순위 plan, read-only·capable model이 판단→cheap model이 실행), **review-animations**(단일 diff 리뷰), **animation-vocabulary**, **apple-design**, **emil-design-eng**. improve-animations의 **8 audit 축** = 목적&빈도 · easing&duration · physicality&origin · interruptibility · performance · accessibility · cohesion&tokens · missed-opportunities. 블로그 emilkowal.ski/ui(7 practical animation tips · agents-with-taste) · 코스 animations.dev.
+  - **taste 규칙 요체**(emilkowalski, 실측): enter 애니 = ease-**out**(ease-in 금지 — sluggish) · solid border 대신 **semi-transparent shadow** · **100+/day 고빈도 요소**(hover·command·list)일수록 더 미세·빠름 · keyboard action은 애니 금지 · `prefers-reduced-motion` + interruptible 필수 · 기존 easing/duration/spring 토큰을 **확장**(병렬 신설 금지).
+  - (참고·운영엔 과함) GSAP+Lenis 스크롤 시네마틱(@zeuuss_01) · Three.js hover-card(@Oluwaphilemon1) = 랜딩/마케팅용. 운영 대시보드엔 **glass card·부드러운 전환만** 선별 채용. Claude `/design-sync`(@ClaudeDevs) = 디자인시스템↔repo 양방향 동기화.
+- **근거**: kinetics.colorion.co(정독) · github.com/emilkowalski/skills(improve-animations SKILL.md 정독) — 현행. 원천 = @ddolmange00 X 좋아요 수확 2026-07-13.
+- **적용**: **STOCKBOT 주식·크립토 대시보드 = "crisp dashboard" 성격**(improve-animations 분류) → **절제된 운영형**: 값 변화 flash · 상태 pill glow · 행 enter spring · skeleton 로더만. 고빈도(자동갱신 10초)는 미세·조용·빠르게, 나머지 무동작. Kinetics에서 spring CSS 복붙 → emilkowalski 8축으로 audit. [dataviz](차트)·[artifact-design](판단 기준)과 정합.
 
 ## 기존 aibrain 매핑 (중복 회피)
 - artifact-design(전역)=디자인 판단 기준 · dataviz(전역)=차트 · vercel:{shadcn,nextjs,react-best-practices}(플러그인)=배선 · Figma 커넥터=디자인 진입. 이 문서=그 위 *큐레이트 지도*(무엇을 언제).
