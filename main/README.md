@@ -14,7 +14,7 @@
 | [installed.yaml](installed.yaml) | 도구 설치·검증·승격 SSOT |
 
 ## CLI/MCP 커넥터 (구 cli/ 폴더 — 여기로 통합 2026-07-04)
-설치·검증·경로 SSOT = [installed.yaml](installed.yaml). 도입 전 8범주 Vetting([agents/AGENTS.md](agents/AGENTS.md) §4). 사용 워크플로 = [skills/investigate/SKILL.md](skills/investigate/SKILL.md) §4.
+설치·검증·경로 SSOT = [installed.yaml](installed.yaml). 도입 전 9범주 Vetting([agents/AGENTS.md](agents/AGENTS.md) §4). 사용 워크플로 = [skills/investigate/SKILL.md](skills/investigate/SKILL.md) §4.
 | 커넥터 | 용도 | 검증 |
 |---|---|---|
 | **agent-reach** | 멀티플랫폼 웹/소셜/영상/RSS 검색 라우터(read-only 기본) | `agent-reach doctor --json` |
@@ -35,7 +35,7 @@
 5. 도구: [installed.yaml](installed.yaml) 보고 필요분만 설치(전부 필수 아님 — investigate 정석 §4가 최소 스택).
 
 ## 원칙
-- **skill-aware**: 커스텀 전에 설치된 스킬/커넥터 먼저(AGENTS §1 §8). 도입은 8범주 Vetting 후.
+- **skill-aware**: 커스텀 전에 설치된 스킬/커넥터 먼저(AGENTS §1 §8). 도입은 9범주 Vetting 후.
 - **덤프 아닌 큐레이션**: `_vendor`에 있는 것 재수집 안 함. 프로젝트 커스텀·융합 가치만 harvest.
 - **포터블**: `<project-root>`·`<honorific>`·`<indep-model>` 변수. 표준=구조, 프로젝트=내용.
 - **한 무브 = 한 파일**: 소규모 개별 파일 남발 금지 — 관련 내용은 정석 파일에 절로 머지(2026-07-03 대정리 + 2026-07-04 정석화).

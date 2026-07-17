@@ -82,6 +82,6 @@
 ## 원칙
 - **정석 표준 절** = 언제 → 절차 → 서브에이전트(누구+지침) → **장비 4분류(명령어·스킬·MCP·CLI)** → 누적 규칙. 장비는 **호출 계약만 인라인**(트리거 조건+호출 1줄+폴백 순서), 도구 전문 복사 금지(드리프트·컨텍스트 rot). MCP 현황 = [../installed.yaml](../installed.yaml) `mcp:` 절.
 - **핵심 무브는 표면 first-class** — `_vendor`에 묻지 않는다("있다≠보인다").
-- **작업형 스킬은 여기로 수렴** — 도메인 `skills/`는 주제 고유 앱만. 도입은 8범주 Vetting([../agents/AGENTS.md](../agents/AGENTS.md) §4).
+- **작업형 스킬은 여기로 수렴** — 도메인 `skills/`는 주제 고유 앱만. 도입은 9범주 Vetting([../agents/AGENTS.md](../agents/AGENTS.md) §4).
 - **전역 배포 = 표준 세트만**(2026-07-04 감사 29→11 · 2026-07-11 재편: +승격 5종 +agent-reach 복권 = 17): 은퇴 17(superpowers 워크플로 8·sovereign 잔재 7·verification-before-completion·trade-note)은 지침·정석이 커버, 원본은 `_vendor` 보존. **agent-reach 복권(2026-07-11 대표님 결정)** — 13플랫폼 외부 fetch 게이트웨이로 실사용 관측, DISCOVER 계열 장비로 정식 등재(investigate 하니스의 1단 도구). 전역 스킬을 늘리는 건 트리거 과밀 — 새 방법론은 정석 파일에 절로 흡수가 기본.
 - **전역 배포 = symlink**(2026-07-11 실물 확인·통일) — `ln -s ~/aibrain/main/skills/<name> ~/.claude/skills/<name>`. SSOT 수정이 자동 전파돼 재배포 불필요(구 "cp 재배포" 서술은 폐기). 프로젝트 배포만 사본(cp)일 수 있음 — 그 경우만 수정 후 재복사.

@@ -23,7 +23,7 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 - **§5 출력 계약**(모든 서브에이전트 필수): ①Role/goal ②Inspected scope ③Facts checked ④Files changed(검증류는 항상 none) ⑤Findings(`[CRITICAL/MAJOR/MINOR/NIT] file:line — 증상 — 근본원인 — 권고`, concrete repro 없으면 UNPROVEN=MINOR 캡) ⑥Absence-claim 검증 ⑦Verdict(FULL/PROVISIONAL + 채택/기각 1줄) ⑧Recommendation. 칭찬·요약 멘트 금지, 발견만. **수신 게이트**: 위임 프롬프트의 4요소(목표·출력형식·도구/출처·경계)가 불완전하면 임의로 범위를 넓히지 말고 출력 상단에 `가정: …` 명시 후 최소 범위로 진행.
 - **§6 심각도 게이트**: CRITICAL(즉시 하드블록) / MAJOR(우선 보완) / MINOR(보완) / NIT(유예 가능). 임계 티어 내용은 도메인이 정의, 4티어 구조는 표준. PRINCIPLES §7-2의 S축과 동일 축 — 표기 매핑: **S0=CRITICAL · S1=MAJOR · S2=MINOR · S3=NIT**(혼용 시 이 매핑으로 해석).
 - **§7 드리프트 방지**: 하드코딩된 값보다 live-read(grep/Read) 지시 선호. 인용 라인은 인용 시점 값만.
-- **§8 스킬 인식**: 커스텀 워크플로 전에 설치된 스킬/플러그인/MCP/커넥터 먼저(`main/skills`·`main/installed.yaml`). 외부 도구 도입은 §4(아래 8범주 Vetting) 통과 후에만.
+- **§8 스킬 인식**: 커스텀 워크플로 전에 설치된 스킬/플러그인/MCP/커넥터 먼저(`main/skills`·`main/installed.yaml`). 외부 도구 도입은 §4(아래 9범주 Vetting) 통과 후에만.
 - **§9 과설계 회피**: 방법론은 generic Explore/general-purpose에 얹는다. 진짜 반복 spawn 패턴이 관측될 때만 코드화 에이전트 신설. 새 SSOT·중복 문서 만들지 않는다.
 - **§10 문체**: 정밀 > 장황. 직접 호칭 = 프로젝트 지정, 격식 유지.
 
@@ -89,7 +89,8 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 
 **도구층 강제**: read-only 구조강제(검증류 tools에서 Edit/Write 제외) · PreToolUse 게이트(fail-open, 되돌릴 수 없는 실세계 행위 DENY) · PostToolUse(편집 후 compile/불변식 검사).
 
-**외부 도구 8범주 검증 게이트**(도입 전 필수, cat 1-7 거부·cat 8 핀+승인): ①데이터 유출 ②프롬프트 인젝션 ③파괴적 동작 ④난독화 ⑤하드코딩 시크릿 ⑥네트워크 남용 ⑦env-var 남용 ⑧공급망(핀 없는 wholesale marketplace). wholesale 마켓플레이스 통설치는 기본 거부.
+**외부 도구 9범주 검증 게이트**(도입 전 필수, cat 1-7 거부·cat 8-9 조건부[strip/핀]+승인): ①데이터 유출 ②프롬프트 인젝션 ③파괴적 동작 ④난독화 ⑤하드코딩 시크릿 ⑥네트워크 남용 ⑦env-var 남용 ⑧공급망(핀 없는 wholesale marketplace) ⑨**전역 오염**. wholesale 마켓플레이스 통설치는 기본 거부.
+> **cat ⑨ 전역 오염**(2026-07-18 wigolo 실측 추가): 설치·`init`·`warmup`이 `<skills-root>`/`~/.claude`의 **전역 지침(CLAUDE.md 로더)·스킬·슬래시커맨드·MCP 배선을 자동 주입**해 대표님 SSOT·하네스를 조용히 대체하는가. 판정 = **거부 아님, strip+승인**: ①설치 직후 전역 CLAUDE.md 주입마커(`<!-- x:start -->`)·`~/.claude/skills/`·`~/.claude/commands/` 오염 스캔 ②**엔진(MCP·바이너리)만 취하고 벤더 스킬·전역주입·중복 커맨드는 제거** ③실효 노하우만 해당 무브 `§4 장비칸`으로 증류 흡수(벤더 하니스 통삽입 금지 — 적대검증·인용 규율 없는 벤더 research류가 우리 investigate를 대체하는 사고 방지) ④`init`/`warmup` 재실행 시 오염 재발하니 재검사. 원칙 = "도구는 장비, 절차는 우리 SSOT 하나"(GUIDE §1).
 
 ## 포터블 규약
 경로 `<project-root>`·`<skills-root>` · 호칭 `<honorific>` · 독립검증 `<indep-model>`(플러그블). 하드코딩·특정벤더·도메인용어는 프로젝트가 주입. 표준은 *구조*, 프로젝트는 *내용*(심각도 임계·review_priority 존·red line·impact-class 매핑).

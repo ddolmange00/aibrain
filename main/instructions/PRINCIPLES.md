@@ -72,7 +72,7 @@ tags: [aibrain, principles, main, always-on]
 1. **Reflect**(증거 기반): transcript/journal/git log 근거로 실수(부작용·회귀)·마찰(반복 수동작업)·역량 갭(도구·스킬 부재)을 각 1~3개로 좁힌다.
 2. **Triage**: 규칙/가드→해당 지침 파일(PRINCIPLES/프로젝트 CLAUDE.md)·memory에 fold, 반복 워크플로→전용 스킬 자작(`main/skills/<name>/SKILL.md`), 역할 갭→에이전트 자작, 도구 부재→아래 4.
 3. **Act**: 산출물을 실제로 생성하고 즉시 검증(구조 유효+호출 테스트, 코드=pytest/compile). 검증 못 하면 "추가됨" 선언 금지.
-4. **도구 획득**: 검색스택으로 후보 발굴 → 위시리스트 등록 → 8범주 Vetting Gate(main/agents/AGENTS.md §검수) 통과 후 설치. 보안민감은 surface 후 승인 대기(silent 설치 금지).
+4. **도구 획득**: 검색스택으로 후보 발굴 → 위시리스트 등록 → 9범주 Vetting Gate(main/agents/AGENTS.md §검수) 통과 후 설치. 보안민감은 surface 후 승인 대기(silent 설치 금지).
 5. **Record**: 사이클 결과를 기록 — 항구 규칙=지침/memory로 fold, 재사용 자산=LEDGER 등재, 미해결은 프로젝트 STATUS·flow에 open으로 유지. (전용 LESSONS 파일은 2026-07-03 clean slate로 부재 — 별도 파일을 새로 만들지 않는다.)
 
 ## 6. 패턴 사례 — 구조 리팩터는 전체 일괄(반쪽짜리 금지)
