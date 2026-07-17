@@ -42,13 +42,24 @@ description: "다출처 조사·자료수집·검증의 정석 — ①외부 모
 ```
 | 단계 | 도구 | 호출 | 언제 |
 |---|---|---|---|
-| ① 후보 발굴 | **Exa**(mcporter) | `mcporter call 'exa.web_search_exa(query: "이상적 페이지를 묘사", numResults: 8)'` | 키워드 아닌 "이런 페이지를 원한다" 시맨틱 검색 |
-| ② 전문 추출 | **Exa fetch** / **Jina** | `exa.web_fetch_exa(urls:[…])` 또는 `curl -s https://r.jina.ai/<URL>` | 후보 URL 본문 읽기 |
+| ⓪ 캐시 먼저 | **wigolo** `cache` | `mcp__wigolo__cache(query:"…")` | **검색 전 항상** — 이미 받아둔 것 즉시·무료(네트워크 0) |
+| ① 후보 발굴(**기본**) | **Exa** (전역 배선 2026-07-17·무키·무료) | `mcporter call 'exa.web_search_exa(query: "이상적 페이지를 묘사", numResults: 8)'` | **검색 1순위 — head-to-head 실측 승자**. **키워드 아닌 "이런 페이지를 원한다" 서술로 던질 것**(벤더 공식 팁). 본문 발췌(Highlights)까지 반환 → 후보발굴+정독 1스텝 단축 |
+| ① 후보 발굴(폴백) | **wigolo** `search` | `mcp__wigolo__search(query:["키워드 3~5변형"], include_domains:["공식사이트"])` | **exa가 rate limit/장애일 때만**. ⚠️ **자연어 질문 금지 — 키워드만**(실측: "why…" 질문에 영어사전·가요 반환 = 0/8). 캐시 히트 노릴 때도 유효 |
+| ② 전문 추출 | **wigolo** `fetch` → Exa fetch / Jina | `mcp__wigolo__fetch(url:…, render_js:true)` · 폴백 `exa.web_fetch_exa(urls:[…])` / `curl -s https://r.jina.ai/<URL>` | 본문 읽기. wigolo=로컬·JS렌더·인증세션·캐시적재 |
 | ③ blocked 폴백 | **insane-search** | (Codex skill) | ②가 402/403/WAF/빈 SPA로 막힐 때 |
 | ④ 종합 | **deep-research** | `/deep-research` (Claude 내장 skill) | 다출처 fan-out + 적대 교차검증 + 인용 리포트 |
-| 소셜/영상/코드/RSS | **agent-reach** | `agent-reach <channel> …` | 아래 채널표 |
+| 소셜/영상/코드/RSS | **agent-reach** | `agent-reach <channel> …` | 아래 채널표 — **wigolo 불가 영역**(트위터·유튜브·레딧) |
+| 사이트통째·구조화·유사·변경 | **wigolo** `crawl`·`extract`·`find_similar`·`diff`/`watch` | `mcp__wigolo__crawl(url:…, strategy:"sitemap")` · `extract(mode:"tables")` · `find_similar(url:…)` · `watch(url:…)` | 문서 전체 인덱싱 / 표·JSON-LD 추출 / 관련문서 / 페이지 변경감지 (기존 스택 미보유 = 신규 능력) |
 
-**agent-reach 채널** (2026-07-09 `agent-reach doctor --json` 실측): exa_search·web·github·v2ex·rss(ok) · twitter(ok, `twitter-cli` — `feed`/`search`/`user-posts`/`article`/`likes ddolmange00` 자기것만, ⛔ post/like/follow/retweet/bookmark/delete 금지) · **youtube(ok, yt-dlp — 검색·자막·댓글, §4-A)** · bilibili(ok, 검색만 — 전체기능 `pipx install bilibili-cli`) · reddit·xiaohongshu(warn — OpenCLI Chrome 확장 미설치, 검색만은 대체채널로) · linkedin·xiaoyuzhou(off — 미설정) · xueqiu(warn — 로그인 쿠키 필요).
+**wigolo 호출 규칙** (2026-07-17 엔진 흡수 — 벤더 스킬 710줄·전역주입 58줄에서 실효 노하우만 증류, 나머지 폐기): ①**캐시 먼저**(`cache` 히트=즉시·무료) ②**질문 아닌 키워드 배열 3~5개**(재현율) ③**라이브러리·프레임워크는 `include_domains` 필수**(공식사이트 스코프 — 없으면 블로그 노이즈) ④**에러메시지·인용구는 `exact_match:true`** ⑤**뉴스·시세는 `force_refresh:true` + `time_range`(day/week/month/year)** ⑥`search_depth`=ultra-fast(캐시만)/fast/balanced(기본)/deep ⑦`category`=news·code·docs·papers ⑧`find_similar`는 crawl로 캐시 데운 뒤라야 정확(`cold_start` 뜨면 근거 약함). ⚠️ 벤더 광고 **"zero cloud round-trips"는 거짓**(실측 2026-07-17: 쿼리는 bing·duckduckgo로 나감 — 로컬인 건 집계·리랭킹·임베딩·캐시·브라우저이지 검색 자체가 아님). ⚠️ wigolo `research` 도구·`wigolo-research` 스킬은 **미채택** — 적대 교차검증·인용 규율이 없어 이 하니스(§2·§3)가 상위. 엔진만 쓰고 절차는 여기가 SSOT. ⚠️ SearXNG는 py≥3.10 필요(installed.yaml 참조).
+> **검색 = exa 1순위, wigolo는 폴백 (2026-07-17 head-to-head 실측으로 확정 — CONFIRMED, 추정 아님)**
+> 동일 쿼리 2종 실측: ①**서술형** "why layer streaming inference is slow for large LLMs" → exa=arxiv LayerKV 논문 정확 적중 / wigolo=**0/8 전멸**(`Why-Wikipedia`·`WHY|Cambridge Dictionary`·`WHY?(Feat.AISH) 장예찬` — "why" 단어 매칭). ②**키워드형**(wigolo 권장 형태 = wigolo 최상 조건) "layer offloading LLM inference latency bottleneck" → exa=5건 전부 고유·적중(ScoutAttention·DAK·LayerKV·SpecOffload 등) / wigolo=4건 중 **1건 중복**(동일 arxiv를 score 1.00으로 2회) → 실질 3건. **두 형태 모두 exa 우세.**
+> **구조가 원인**: exa=자체 뉴럴 인덱스(의미 이해) · wigolo=인덱스 없음(bing·ddg 키워드 결과에 로컬 리랭킹만) → wigolo는 의도를 키워드로 번역해줘야 겨우 작동, exa는 의도를 그대로 받는다.
+> **폐기된 근거**(2026-07-17 철회): "wigolo가 무키·$0라 우월" → **exa도 무키·무료**(`mcp.exa.ai` 공개 엔드포인트, 키 없이 ✔Connected 확인) = 차별점 아님. "exa rate limit" → installed.yaml 자체가 **"가정"**으로 적은 미측정치, load-bearing 금지(§7-2). **wigolo의 진짜 가치는 검색이 아니라 fetch·cache·crawl·extract·find_similar·diff/watch**(exa 미보유 능력) — 거기서만 1순위로 쓴다.
+> **best-of-both 파이프라인**(합병 아님·라우팅 = 각 단계를 이긴 도구에 넘김): **exa search(발견)** → 깊게 팔 땐 후보 URL을 **wigolo로 넘긴다** — `wigolo fetch`(로컬 캐시 적재 = 재조회 공짜) · `wigolo crawl`(문서사이트 통째 인덱싱) · `wigolo extract`(표·JSON-LD 구조화) · `wigolo find_similar`(캐시 데운 뒤 관련문서). exa의 약점(영속캐시·크롤·구조화추출 없음)을 wigolo 부품이 메운다. **⚠️ 이 둘을 한 도구로 합치지 말 것**(exa=원격 호스티드 / wigolo=로컬 엔진 → 물리적으로 별개, 억지 래핑 = 미사용 추상 부채 = §7-6 위반). wigolo `agent`(자율 수집) 도구도 자기 약한 검색 위에 있어 미채택 — wigolo는 **데이터 레이어로만**.
+
+**agent-reach 채널** (**2026-07-17 재실측** — aibrain cwd 기준. ⚠️ 채널 상태는 **cwd·프로젝트별 설정에 따라 달라진다** → 표를 믿지 말고 스텝0에서 `agent-reach doctor --json`을 실제로 칠 것): web·github·v2ex·rss·**xiaoyuzhou**(ok) · twitter(ok, `twitter-cli` — `feed`/`search`/`user-posts`/`article`/`likes ddolmange00` 자기것만, ⛔ post/like/follow/retweet/bookmark/delete 금지) · **youtube(ok, yt-dlp — 검색·자막·댓글, §4-A)** · bilibili(ok, 검색만 — 전체기능 `pipx install bilibili-cli`) · reddit·xiaohongshu(warn — OpenCLI Chrome 확장 미설치, 검색만은 대체채널로) · xueqiu(warn — 로그인 쿠키 필요) · linkedin(off — 미설정) · **exa_search(off — 미배선, 위 ① 참조)**.
+> **드리프트 주의(2026-07-17 교훈)**: 직전 판(2026-07-09 실측)은 `exa_search=ok`·`xiaoyuzhou=off`로 적혀 있었으나 **둘 다 틀렸다** — 한 프로젝트(CRYPTO_PROJECT) 안에서 잰 값을 전역 사실로 기록해 굳은 것. **장비표는 스냅샷일 뿐 권위가 아니다**(스텝0 실측이 권위).
 > twitter-cli search 404(ClientTransaction 깨짐) 시 **opencli + Chrome 확장**(installed.yaml)으로 브라우저 세션 재사용 폴백. ⚠️ 확장 권한 광범위 — 사용 후 회수 고려.
 
 **진단**: `agent-reach doctor --json`(채널 헬스) · `mcporter list`(MCP 헬스) · Exa 괄호문법 깨지면 `mcporter call exa.web_search_exa --query "..." --numResults 8`.

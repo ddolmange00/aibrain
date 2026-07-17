@@ -62,9 +62,13 @@ installed:
       xiaohongshu, v2ex, rss, exa_search, web(Jina Reader 전문추출). 로그인/쿠키 채널 자동 import 금지(task-specific + 승인).
   - name: exa-mcp
     repo: "exa.ai (hosted mcp.exa.ai)"
-    how: "<project>/config/mcporter.json 에 배선(agent-reach 설치 시). Claude-native mcp__exa__* 아님 — mcporter 경유"
-    verify: "mcporter call 'exa.web_search_exa(query: \"...\", numResults: 5)'"
-    note: 시맨틱 검색("이상적 페이지 묘사", 키워드 아님) + web_fetch_exa 전문추출. 공유 호스티드(rate limit 가정). 괄호문법 깨지면 `mcporter call exa.web_search_exa --query "..."`.
+    how: "**2026-07-17 전역 배선**: `claude mcp add --transport http --scope user exa https://mcp.exa.ai/mcp` → ~/.claude.json (Claude Code + mcporter 양쪽이 읽음). **API 키 불요**(공개 엔드포인트). 구 배선=CRYPTO_PROJECT/config/mcporter.json (프로젝트 전용이라 타 프로젝트서 `Unknown MCP server 'exa'` 실패 → 전역화로 해소)"
+    verify: "claude mcp list  # exa: https://mcp.exa.ai/mcp (HTTP) - ✔ Connected · mcporter call 'exa.web_search_exa(query: \"...\", numResults: 5)'"
+    note: >-
+      도구 2종: web_search_exa(query,numResults) · web_fetch_exa(urls,maxCharacters). **검색 1순위**(2026-07-17 head-to-head 실측:
+      서술형·키워드형 두 형태 모두 wigolo 압도 — 상세 = investigate §4). 자체 뉴럴 인덱스 → **"이상적 페이지 묘사"로 던질 것, 키워드 아님**(벤더 공식 팁).
+      결과에 본문 Highlights 포함. 출력=평문(Title:/URL:/Highlights:), JSON 아님 — 파싱 주의. 괄호문법 깨지면 `mcporter call exa.web_search_exa --query "..."`.
+      "공유 호스티드 rate limit"은 **미측정 가정**(2026-07-17 현재 무키로 정상 동작 — 한도 걸리면 wigolo search로 폴백).
   - name: mcporter
     repo: "(homebrew/npm)"
     how: "/opt/homebrew/bin/mcporter (v0.12.0)"
@@ -75,6 +79,18 @@ installed:
     how: "guarded Codex skill (2026-06-16) = ~/.codex/skills/insane-search"
     verify: "(skill) blocked-URL fetch-chain 진단"
     note: 402/403/WAF/빈 SPA blocked URL 폴백(curl_cffi fetch-chain). star automation·Playwright·login-bypass=로컬 가드 비활성.
+  - name: wigolo
+    repo: KnockOutEZ/wigolo
+    how: "npx wigolo init --non-interactive --agents=claude-code (2026-07-17 실설치 v0.1.43-beta.2). 엔진=~/.wigolo(browser 3종·fastembed BGE-small·reranker MiniLM·SearXNG·sqlite-vec). Claude Code MCP 배선=`claude mcp add wigolo --scope user -- npx -y wigolo`. **도구 정본 10종**(MCP tools/list 실측): search·fetch·crawl·cache·extract·find_similar·research·agent·diff·watch → `mcp__wigolo__<tool>`"
+    verify: "npx wigolo doctor  # Overall: OK · claude mcp list # ✔ Connected · 라이브검색 실측 2026-07-17: 'Apple MLX quantization' → 9 results 3172ms engines=bing,duckduckgo, ML리랭킹 스코어"
+    note: >-
+      로컬 검색·페치·크롤·캐시 엔진(다엔진+ML리랭킹·API키0·$0/query). exa(호스티드·rate limit)·Jina(외부경유)의 로컬·무키 대안
+      → **호출 계약·사용 규칙 = investigate/SKILL.md §4(SSOT)**. **라이선스=AGPL-3.0**(개인·내부 무방, 배포/SaaS화 시 소스공개 의무). ⚠️ beta.
+      ⚠️ **벤더 오염 제거함(2026-07-17)**: init이 전역 ~/.claude/CLAUDE.md에 58줄 주입 + 벤더 스킬 8종(710줄) + slash command 설치 →
+      실효 노하우만 investigate §4로 증류 흡수 후 **전부 제거**(백업 /tmp/wigolo-vendor-skills-backup.tar.gz). 엔진=장비, 절차=우리 SSOT 원칙(GUIDE §1).
+      **init/warmup 재실행 시 오염이 되살아나니 재제거 필요**(마커 `<!-- wigolo:start -->`~`<!-- wigolo:end -->` + ~/.claude/skills/wigolo*).
+      ⚠️ SearXNG는 Python≥3.10 필요 — 시스템 py3.9로는 bootstrap 실패, PATH에 python3=3.13 shim 주고 `warmup --force`로 해결(venv=3.13 고정).
+      ⚠️ 벤더 광고 "zero cloud round-trips"=거짓(실측: 쿼리는 bing·duckduckgo로 나감). `research` 도구=미채택(적대검증·인용 규율 없음). (2026-07-17 좋아요 흡수·실설치·검증)
   - name: deep-research
     repo: "(Claude 빌트인 스킬)"
     how: "/deep-research — 설치 불요"
@@ -103,6 +119,14 @@ installed:
     repo: yt-dlp/yt-dlp
     how: 기설치 ~/.local/bin/yt-dlp (agent-reach)
     verify: "yt-dlp --version"
+  - name: OfficeCLI
+    repo: iOfficeAI/OfficeCLI
+    how: "릴리스 바이너리 officecli-mac-arm64 v1.0.136 → ~/.local/bin/officecli (2026-07-17 실설치, SHA256 검증 b8582853…6e7 일치, chmod +x). Apache-2.0·C#·단일바이너리·Office 설치 불요"
+    verify: "officecli --version  # 1.0.136"
+    risk: "로컬 파일 직접 read/edit=파괴적 동작(Vetting cat③) — 실파일 대상 전 백업 필수"
+    note: >-
+      AI 에이전트가 자연어로 Word/Excel/PPT 조작. 신규 델타=Word/Excel(PPT는 present 스킬·python-pptx 기보유).
+      present/write 스킬 §4 문서·표 장비 갭 충당. (2026-07-17 좋아요 흡수·실설치·검증)
   - name: serena
     repo: oraios/serena
     how: "uv tool install -p 3.13 serena-agent  (2026-07-04 실설치 v1.5.3, 실행파일=serena/serena-agent/serena-hooks @ ~/.local/bin). ⚠️ 마켓플레이스 설치 말 것(README 경고=outdated)"

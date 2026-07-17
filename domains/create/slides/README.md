@@ -29,5 +29,11 @@ parent: create
 - **근거**: 조사팀 검증(2026-07-12). Slidev 신기능·Gamma 가격은 `unverified`(공식 미대조).
 - **적용**: present 스킬 §2·§4에 도구 매핑.
 
+### Office 파일 에이전트 조작 — OfficeCLI (B·로컬 바이너리)
+- **정의**: AI 에이전트가 자연어로 Word/Excel/PPT를 read/edit/automate하는 단일 바이너리(Apache-2.0·Office 설치 불요).
+- **핵심**: PPT는 present/python-pptx가 이미 커버 → **신규 가치=Word·Excel 조작**(aibrain 미보유 갭). 로컬 파일 직접 편집이라 **실파일 전 백업 필수**(파괴적 동작·Vetting cat③).
+- **근거**: github.com/iOfficeAI/OfficeCLI(★18k, 2026 현행 Apache-2.0) · installed.yaml: OfficeCLI(registered).
+- **적용**: 등록만(미설치) — 승인 후 설치. present/write 스킬 §4 문서·표 장비 갭. (2026-07-17 좋아요 흡수)
+
 ## 기존 aibrain 매핑 (중복 회피)
 - **present 스킬** = 스토리라인(§1)·구조(§2)·발표 SSOT → 이 도구들이 §4 "CLI(전용 없음)" 갭을 채움(present §4 갱신 완료) · **dataviz** = 차트 입력 공급 · **커넥터**(Figma/Canva/Goodnotes) = 디자인 다듬기 상보 · **artifact-design** = HTML 덱(reveal.js) 웹 배포 시.

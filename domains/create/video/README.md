@@ -29,6 +29,12 @@ parent: create
 - **근거**: pypi `mlx-whisper`(ml-explore) · github.com/ggml-org/whisper.cpp.
 - **적용**: 기존 agent-reach transcribe(설치됨)가 자막 커버 → mlx-whisper는 **M4 가속 대안**으로만(속도 우위 시 승계, 중복 신설 아님).
 
+### 키프레임 추출 → 시각 분석 (A·로컬)
+- **정의**: 영상에서 장면전환·대표 프레임을 이미지로 뽑아 멀티모달 분석(자막만으론 못 읽는 화면 정보 확보).
+- **핵심**: ffmpeg로 장면전환 추출 `ffmpeg -i in.mp4 -vf "select='gt(scene,0.4)'" -vsync vfr frames/%04d.png` 또는 N초 간격 샘플 → 프레임을 자막과 **병행 분석**. 다운로드(yt-dlp)·자막(mlx-whisper)은 기보유 → **프레임추출이 신규 갭**.
+- **근거**: bradautomates/claude-video(★8.7k `/watch` 패턴의 프레임추출 아이디어, 2026-07-17 흡수) · ffmpeg scene filter.
+- **적용**: 자막+프레임 병행 영상분석. ⚠️ `/watch` 통합 커맨드 신설은 과설계 — investigate 영상모드(§4-A)+ffmpeg 조합으로 충분(중복 신설 아님).
+
 ### Remotion — React 코드→영상 (A·로컬 렌더)
 - **정의**: React 코드로 영상을 프로그래매틱 생성(데이터·자막·모션 배선).
 - **핵심**: 앱 홍보영상·데이터 영상 최적 · Effects(v4.0.464+) 50+ 효과를 Claude Code로 제어 · ⚠️ **유료 라이선스**(회사 규모별 — 실사용 전 공식 약관 확인). 로컬 렌더는 안전.
