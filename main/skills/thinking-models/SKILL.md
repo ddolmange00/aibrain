@@ -1,6 +1,6 @@
 ---
 name: thinking-models
-description: "Mental-model router for design review, risk analysis, hard decisions, and outcome/probability judgments. Use when a problem calls for a deliberate thinking framework (pre-mortem, red-team, inversion, first-principles, second-order, systems, Bayesian base-rate, margin-of-safety, theory-of-constraints, etc.) rather than ad-hoc reasoning — reviewing a design, stress-testing a plan, choosing between options, and especially '이거 하면 얼마나 벌릴까/승률·성공률 어느 정도일까/될까 안 될까' 같은 성과·확률·수익 예측 질문(감이 아니라 base-rate부터 — PRINCIPLES §7-3 자동 라우팅). Entry point to 38 frameworks held in references/. (aibrain SSOT 편입 2026-07-12 — 전역은 symlink 배포 사본)"
+description: "성과·확률·수익 예측 질문은 감이 아니라 base-rate부터 — 이 라우터로. '이 매매전략/사업/아이템으로 하면 얼마나 벌릴까·한 달에 얼마 벌 수 있어·승률(성공률) 어느 정도 나올까·될까 안 될까·감 좀 잡아줘' 류가 대표 트리거(PRINCIPLES §7-3 자동 라우팅). 그리고 설계 리뷰·리스크 분석·어려운 결정·계획 스트레스테스트·옵션 선택에 신중한 사고 프레임워크(pre-mortem, red-team, inversion, first-principles, second-order, systems, Bayesian base-rate, margin-of-safety, theory-of-constraints 등)가 필요할 때 — ad-hoc 추론 대신. Mental-model router, entry point to 38 frameworks in references/. (aibrain SSOT 2026-07-12 — 전역은 symlink 배포 사본)"
 ---
 
 # Thinking Models — Router

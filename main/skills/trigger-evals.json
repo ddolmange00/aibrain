@@ -378,6 +378,18 @@
       "query": "이 로그인 폼 디자인이 좀 투박한데 세련되게 손봐줘",
       "expected": "impeccable",
       "note": "design-cluster 일반화 검증: 일반 refine 경로(id=46과 다른 문구)"
+    },
+    {
+      "id": 58,
+      "query": "이 사업 아이템 성공 확률이 얼마나 될까? 될지 안 될지 판단 좀 해줘",
+      "expected": "thinking-models",
+      "note": "일반화 검증: 성과확률(id=13과 다른 문구)"
+    },
+    {
+      "id": 59,
+      "query": "방금 고친 이 null 체크 누락, 같은 실수가 코드 다른 데도 있는지 다 찾아줘",
+      "expected": "variant-analysis",
+      "note": "일반화 검증: 변종 전수(id=22와 다른 문구)"
     }
   ]
 }
