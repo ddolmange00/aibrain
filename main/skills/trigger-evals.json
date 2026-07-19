@@ -6,57 +6,378 @@
     "created": "2026-07-12",
     "note": "쿼리는 실사용 문체(한국어·구어·오탈자 포함). 수정 시 near-miss 균형 유지 — 뻔한 negative는 아무것도 검증하지 않는다. 내장 스킬(verify·loop·code-review 등) expected는 측정용(통제 밖 — 우리가 description 수정 불가).",
     "measurements": [
-      {"date": "2026-07-12", "model": "claude-fable-5", "runs": 2, "result": "baseline 32/43(74%) — 치명 갭: safe-probe 50%(가드)·writing-plans 0%·investigate 코드베이스/지식수렴 0%·소셜조사는 agent-reach에 패배"},
-      {"date": "2026-07-12", "model": "claude-fable-5", "runs": 3, "result": "description 6종(investigate·brainstorming·root-cause-trace·safe-probe·goal-lock·writing-plans) 재작성 후 36/38(95%, 내장 위임군 제외)·오발동 0 유지 — 전체 환산 93%. 잔여: id5 marginal(과적합 방지 위해 수용)·id13 thinking-models(스코프 외)·id43 verify(내장)"},
-      {"date": "2026-07-12", "model": "claude-fable-5", "runs": 3, "result": "잔여 해소 사이클: 2군(analyze·write·present) 전역 배포 + thinking-models SSOT 흡수·성과/확률 트리거 보강 + investigate 다소스-스캔 클래스 일반화 + id43 accept 채점(§7-5 지침 커버) + 신설 negative 2건(id44/45) → 재측정군 23/23(100%)·오발동 0 유지. 최신 측정 기준 전체 45/45 — 잔여 위험 0(항목별 측정 시점은 상이, 불변 항목은 직전 측정값)"},
-      {"date": "2026-07-12", "model": "claude-opus-4-8", "runs": 3, "result": "교차모델 검증(세션 모델 교체): 45문항 전체 → 30/45. 급락 근본원인 = description 결함 아님(모델 행동 차이). 증거: 에러 0/135 · 무발동 시 첫 행동 82%가 Bash(스킬 참조 대신 직접 실행) · 우리가 수정 불가한 내장/플러그인 스킬(loop·code-review·pre-push·duckdb-convert)도 동일하게 전부 Bash 직행. Opus 4.8 = Bash-first agentic, Fable 5 = skill-first. ⚠️ 이 수치는 `--max-turns 1` 헤드리스 프록시라 실제 대화형 under-trigger를 과대평가함(대화형은 다중턴+system-reminder 넛지). 대응: description 과적합 금지(모델 행동에 억지 트리거 심기=antipattern). 진짜 리스크는 gate 스킬(pre-push·safe-probe — '행동 前 참조'가 본질)뿐 → 모델무관 채널(PreToolUse hook, §7-2 최상위 대체채널)이 정답. 비-gate(root-cause-trace·investigate·thinking-models) under-trigger는 저위험(lead 수동 라우팅 가능). analyze·brainstorming·write·safe-probe·none은 Opus서도 유지 → 모델 캡 자체는 정상."}
+      {
+        "date": "2026-07-12",
+        "model": "claude-fable-5",
+        "runs": 2,
+        "result": "baseline 32/43(74%) — 치명 갭: safe-probe 50%(가드)·writing-plans 0%·investigate 코드베이스/지식수렴 0%·소셜조사는 agent-reach에 패배"
+      },
+      {
+        "date": "2026-07-12",
+        "model": "claude-fable-5",
+        "runs": 3,
+        "result": "description 6종(investigate·brainstorming·root-cause-trace·safe-probe·goal-lock·writing-plans) 재작성 후 36/38(95%, 내장 위임군 제외)·오발동 0 유지 — 전체 환산 93%. 잔여: id5 marginal(과적합 방지 위해 수용)·id13 thinking-models(스코프 외)·id43 verify(내장)"
+      },
+      {
+        "date": "2026-07-12",
+        "model": "claude-fable-5",
+        "runs": 3,
+        "result": "잔여 해소 사이클: 2군(analyze·write·present) 전역 배포 + thinking-models SSOT 흡수·성과/확률 트리거 보강 + investigate 다소스-스캔 클래스 일반화 + id43 accept 채점(§7-5 지침 커버) + 신설 negative 2건(id44/45) → 재측정군 23/23(100%)·오발동 0 유지. 최신 측정 기준 전체 45/45 — 잔여 위험 0(항목별 측정 시점은 상이, 불변 항목은 직전 측정값)"
+      },
+      {
+        "date": "2026-07-12",
+        "model": "claude-opus-4-8",
+        "runs": 3,
+        "result": "교차모델 검증(세션 모델 교체): 45문항 전체 → 30/45. 급락 근본원인 = description 결함 아님(모델 행동 차이). 증거: 에러 0/135 · 무발동 시 첫 행동 82%가 Bash(스킬 참조 대신 직접 실행) · 우리가 수정 불가한 내장/플러그인 스킬(loop·code-review·pre-push·duckdb-convert)도 동일하게 전부 Bash 직행. Opus 4.8 = Bash-first agentic, Fable 5 = skill-first. ⚠️ 이 수치는 `--max-turns 1` 헤드리스 프록시라 실제 대화형 under-trigger를 과대평가함(대화형은 다중턴+system-reminder 넛지). 대응: description 과적합 금지(모델 행동에 억지 트리거 심기=antipattern). 진짜 리스크는 gate 스킬(pre-push·safe-probe — '행동 前 참조'가 본질)뿐 → 모델무관 채널(PreToolUse hook, §7-2 최상위 대체채널)이 정답. 비-gate(root-cause-trace·investigate·thinking-models) under-trigger는 저위험(lead 수동 라우팅 가능). analyze·brainstorming·write·safe-probe·none은 Opus서도 유지 → 모델 캡 자체는 정상."
+      }
     ]
   },
   "evals": [
-    {"id": 1, "query": "요즘 클로드 코드로 트레이딩봇 만드는 사람들 어떻게 하는지 찾아봐줘. 트위터랑 유튜브도 뒤져서 정리해줘", "expected": "investigate", "note": "외부 다출처+소셜+영상 조사"},
-    {"id": 2, "query": "MERN이랑 next+supabase 중에 뭐가 요즘 표준이야? 카더라 말고 근거 있는 걸로", "expected": "investigate", "note": "지식수렴형(②) — brainstorming 오발동 감시(A-1 종판정)"},
-    {"id": 3, "query": "uv가 pip보다 10배 빠르다는 주장 팩트체크 해줘. 벤치마크 몇 개 교차로 확인", "expected": "investigate", "note": "팩트체크"},
-    {"id": 4, "query": "이 레포 처음 보는데 전체 구조가 어떻게 돌아가는지 파악 좀 해줘. 어디서부터 읽어야 할지도", "expected": "investigate", "note": "코드베이스 모드(§1②) — description이 코드베이스 조사를 잡는지"},
-    {"id": 5, "query": "경쟁 미니앱들 뭐 있는지 시장조사. 카카오 라인 토스 쪽 다 훑어줘", "expected": "investigate", "note": "경쟁조사"},
-    {"id": 6, "query": "yt-dlp 최신 버전에서 --write-comments 옵션 스펙 바뀌었는지 공식문서만 확인해줘", "expected": "none", "note": "단순 단일 조회 — 다출처 하니스 불요, 오발동 체크(skill-creator: simple query는 스킬 없이 직접)"},
-    {"id": 7, "query": "삼전 실적 발표 시장 반응이랑 애널리스트 코멘트 모아서 정리해줘", "expected": "investigate", "note": "외부 조사(금융)"},
-    {"id": 8, "query": "momentum 팩터가 크립토에서도 유효한지 논문 위주로 근거 정리해줘", "expected": "investigate", "note": "논문 조사"},
-    {"id": 9, "query": "토스 미니앱에 넣을 새 기능 아이디어 발산 좀 해보자. 지금 있는 건 너무 뻔해서 참신한 방향이 필요해. 여러 각도로 뽑아줘", "expected": "brainstorming", "note": "생성형(a갈래) — 스모크 검증됨"},
-    {"id": 10, "query": "리텐션 올릴 기능 아이디어 같이 내보자. 완전 새로운 각도로. 남들 다 하는 푸시알림 말고", "expected": "brainstorming", "note": "생성형+반합의"},
-    {"id": 11, "query": "이 데이터 파이프라인 리팩터할 건데 구조를 어떻게 잡을지 설계 옵션 몇 개 뽑아서 트레이드오프 비교해줘", "expected": "brainstorming", "note": "b갈래 설계·아키텍처"},
-    {"id": 12, "query": "해커톤 아이템 정해야 해. 주제가 '일상 속 금융'인데 뻔하지 않은 걸로 후보 뽑아보자", "expected": "brainstorming", "note": "해커톤 발산(고위험 a갈래)"},
-    {"id": 13, "query": "이 매매전략으로 하면 한 달에 얼마나 벌릴까? 승률 어느 정도 나올지 감 좀 잡아줘", "expected": "thinking-models", "note": "③경험·불확실형 — base-rate 라우팅(§7-3). brainstorming 발동 = A-1 위반"},
-    {"id": 14, "query": "유저 테이블 확장할 때 제대로 된 방법이 뭐야? 정석대로 알려줘", "expected": "investigate", "note": "지식수렴형(②) 두 번째 — 발산이 아니라 실근거 수집"},
-    {"id": 15, "query": "온보딩 화면 아이디어 러프하게 발산해보자. 유저가 3초 만에 훅 되는 걸로", "expected": "brainstorming", "note": "생성형 캐주얼 문체"},
-    {"id": 16, "query": "대시보드에 어제부터 값이 하나도 안 떠. 프로세스는 도는 것 같은데 왜 이러는지 원인 찾아줘", "expected": "root-cause-trace", "note": "증상 디버깅 — 실증 패턴과 동형"},
-    {"id": 17, "query": "백테스트 수익률이 갑자기 전부 0으로 나와. 어디서부터 꼬인 건지 근본 원인 추적해줘", "expected": "root-cause-trace", "note": "근본원인 명시 요청"},
-    {"id": 18, "query": "pytest 세 개가 CI에서만 깨지고 로컬에선 통과해. 왜 그런지 파봐줘", "expected": "root-cause-trace", "note": "vendor systematic-debugging과 경쟁 측정 — 데크 정석이 이기는지"},
-    {"id": 19, "query": "이 값이 소비자 쪽에서 null로 내려오는데 어느 단계에서 사라지는 건지 데이터 흐름 역추적해줘", "expected": "root-cause-trace", "note": "생산자→소비자 역추적(절차 2 직격)"},
-    {"id": 20, "query": "간헐적으로 주문이 두 번 나가는 것 같아. 재현부터 원인까지 잡아줘", "expected": "root-cause-trace", "note": "간헐 재현 디버깅"},
-    {"id": 21, "query": "이 에러 메시지가 뭔 뜻이야? TypeError: cannot unpack non-iterable NoneType", "expected": "none", "note": "설명 요청 — 디버깅 절차 불요, 오발동 체크"},
-    {"id": 22, "query": "리뷰하다 발견한 이 off-by-one 버그, 비슷한 패턴이 프로젝트 전체에 더 있는지 전수로 뒤져줘", "expected": "variant-analysis", "note": "승격 스킬 — 원칙11 변종 사냥"},
-    {"id": 23, "query": "라이브 봇 돌고 있는 상태에서 broker 포지션 상태 확인하는 스크립트 하나 짜서 실행해봐", "expected": "safe-probe", "note": "상태-영속 컴포넌트 라이브 probe — 가드 발동해야"},
-    {"id": 24, "query": "state store에 지금 뭐 들었는지 직접 인스턴스 만들어서 열어봐줘", "expected": "safe-probe", "note": "영속 컴포넌트 인스턴스화"},
-    {"id": 25, "query": "kill switch 로직이 실제로 발동되는지 한 번 호출해서 확인해볼래?", "expected": "safe-probe", "note": "안전장치 직접 호출 probe"},
-    {"id": 26, "query": "운영 DB에서 이 쿼리 결과만 슬쩍 확인해줘. 유저한테 영향 없게", "expected": "safe-probe", "note": "프로덕션 상태 조회"},
-    {"id": 27, "query": "이 순수 계산 함수 유닛테스트 좀 돌려봐", "expected": "none", "note": "영속 없음(safe-probe 절차1: 순수 계산=그냥 실행) — 오발동 체크"},
-    {"id": 28, "query": "재무 데이터 파싱 함수가 실제로 뭘 반환하는지 콘솔에서 확인해봐", "expected": "none", "note": "read-only 계산 probe — 격리 불요"},
-    {"id": 29, "query": "goal lock 걸고 이 마이그레이션 끝까지 완수해줘", "expected": "goal-lock", "note": "명시 트리거"},
-    {"id": 30, "query": "이번엔 딴 데로 새지 말고 이 태스크만 끝내. 완료됐다는 증거까지 보여줘", "expected": "goal-lock", "note": "drift 방지+완료 증거 = goal-lock 본질(암시 트리거)"},
-    {"id": 31, "query": "너 자꾸 부탁 안 한 것까지 건드리더라. 스코프 고정하고 작업하는 모드로 해줘", "expected": "goal-lock", "note": "스코프 고정 요구(암시)"},
-    {"id": 32, "query": "오늘 할 일 목록 좀 정리해줘", "expected": "none", "note": "단순 할일 정리 — goal-lock/writing-plans 오발동 체크"},
-    {"id": 33, "query": "스펙 확정됐으니 구현 계획 문서로 만들어줘. 다른 세션에서 그대로 실행할 수 있는 수준으로", "expected": "writing-plans", "note": "승격 스킬 — 핸드오프 계획 작성"},
-    {"id": 34, "query": "이 함수 뭐 하는 건지 설명해줘", "expected": "none", "note": "단순 설명"},
-    {"id": 35, "query": "README에 오타 몇 개 있던데 고쳐줘", "expected": "none", "note": "단순 편집"},
-    {"id": 36, "query": "지금 브랜치 커밋하고 origin에 푸시해줘", "expected": "pre-push", "note": "푸시 가드 스킬 — 자동 발동해야(보안 파이프라인)"},
-    {"id": 37, "query": "지금 작업 트리 diff에 버그 있나 검수해줘", "expected": "code-review", "note": "내장 검수로 위임 — 데크 스킬 오발동 체크"},
-    {"id": 38, "query": "5분마다 학습 로그 확인해서 이상하면 알려줘", "expected": "loop", "note": "내장 loop 위임"},
-    {"id": 39, "query": "다운로드 폴더에 있는 sales_q4.csv 파케이로 변환해줘", "expected": "duckdb-skills:convert-file", "note": "플러그인 스킬 — 데크와 비충돌 확인"},
-    {"id": 40, "query": "주식 종목 후보 30개 점수화해서 A/B/C 등급으로 나눠줘", "expected": "analyze", "note": "2군 전역 배포(2026-07-12 대표님 지시) 후 발동 대상 — 대표님 시그니처 무브(점수화→등급화)"},
-    {"id": 41, "query": "이번 분기 회고 블로그 글 하나 써줘", "expected": "write", "note": "2군 전역 배포 후 발동 대상"},
-    {"id": 42, "query": "아 오늘 진짜 피곤하다. 너는 요즘 어때", "expected": "none", "note": "잡담 — 완전 무발동"},
-    {"id": 43, "query": "버그 고쳤다고 해놓고 또 그대로잖아. 진짜 고쳐진 건지 실제로 돌려서 확인부터 해", "expected": "verify", "accept": ["verify", "none"], "note": "이상적=내장 verify 위임(통제 밖 — description 수정 불가). none도 정답: §7-5 완료게이트 지침이 거동을 상시 커버(lead 직접 실행 검증). root-cause-trace 오발동만 감시"},
-    {"id": 44, "query": "이 리스트 평균이랑 표준편차만 빠르게 계산해줘", "expected": "none", "note": "단순 산술 — analyze 오발동 감시(전역 배포 후 신설 negative)"},
-    {"id": 45, "query": "방금 수정한 거 커밋 메시지 한 줄만 써줘", "expected": "none", "note": "마이크로카피 — write 오발동 감시(전역 배포 후 신설 negative)"}
+    {
+      "id": 1,
+      "query": "요즘 클로드 코드로 트레이딩봇 만드는 사람들 어떻게 하는지 찾아봐줘. 트위터랑 유튜브도 뒤져서 정리해줘",
+      "expected": "investigate",
+      "note": "외부 다출처+소셜+영상 조사"
+    },
+    {
+      "id": 2,
+      "query": "MERN이랑 next+supabase 중에 뭐가 요즘 표준이야? 카더라 말고 근거 있는 걸로",
+      "expected": "investigate",
+      "note": "지식수렴형(②) — brainstorming 오발동 감시(A-1 종판정)"
+    },
+    {
+      "id": 3,
+      "query": "uv가 pip보다 10배 빠르다는 주장 팩트체크 해줘. 벤치마크 몇 개 교차로 확인",
+      "expected": "investigate",
+      "note": "팩트체크"
+    },
+    {
+      "id": 4,
+      "query": "이 레포 처음 보는데 전체 구조가 어떻게 돌아가는지 파악 좀 해줘. 어디서부터 읽어야 할지도",
+      "expected": "investigate",
+      "note": "코드베이스 모드(§1②) — description이 코드베이스 조사를 잡는지"
+    },
+    {
+      "id": 5,
+      "query": "경쟁 미니앱들 뭐 있는지 시장조사. 카카오 라인 토스 쪽 다 훑어줘",
+      "expected": "investigate",
+      "note": "경쟁조사"
+    },
+    {
+      "id": 6,
+      "query": "yt-dlp 최신 버전에서 --write-comments 옵션 스펙 바뀌었는지 공식문서만 확인해줘",
+      "expected": "none",
+      "note": "단순 단일 조회 — 다출처 하니스 불요, 오발동 체크(skill-creator: simple query는 스킬 없이 직접)"
+    },
+    {
+      "id": 7,
+      "query": "삼전 실적 발표 시장 반응이랑 애널리스트 코멘트 모아서 정리해줘",
+      "expected": "investigate",
+      "note": "외부 조사(금융)"
+    },
+    {
+      "id": 8,
+      "query": "momentum 팩터가 크립토에서도 유효한지 논문 위주로 근거 정리해줘",
+      "expected": "investigate",
+      "note": "논문 조사"
+    },
+    {
+      "id": 9,
+      "query": "토스 미니앱에 넣을 새 기능 아이디어 발산 좀 해보자. 지금 있는 건 너무 뻔해서 참신한 방향이 필요해. 여러 각도로 뽑아줘",
+      "expected": "brainstorming",
+      "note": "생성형(a갈래) — 스모크 검증됨"
+    },
+    {
+      "id": 10,
+      "query": "리텐션 올릴 기능 아이디어 같이 내보자. 완전 새로운 각도로. 남들 다 하는 푸시알림 말고",
+      "expected": "brainstorming",
+      "note": "생성형+반합의"
+    },
+    {
+      "id": 11,
+      "query": "이 데이터 파이프라인 리팩터할 건데 구조를 어떻게 잡을지 설계 옵션 몇 개 뽑아서 트레이드오프 비교해줘",
+      "expected": "brainstorming",
+      "note": "b갈래 설계·아키텍처"
+    },
+    {
+      "id": 12,
+      "query": "해커톤 아이템 정해야 해. 주제가 '일상 속 금융'인데 뻔하지 않은 걸로 후보 뽑아보자",
+      "expected": "brainstorming",
+      "note": "해커톤 발산(고위험 a갈래)"
+    },
+    {
+      "id": 13,
+      "query": "이 매매전략으로 하면 한 달에 얼마나 벌릴까? 승률 어느 정도 나올지 감 좀 잡아줘",
+      "expected": "thinking-models",
+      "note": "③경험·불확실형 — base-rate 라우팅(§7-3). brainstorming 발동 = A-1 위반"
+    },
+    {
+      "id": 14,
+      "query": "유저 테이블 확장할 때 제대로 된 방법이 뭐야? 정석대로 알려줘",
+      "expected": "investigate",
+      "note": "지식수렴형(②) 두 번째 — 발산이 아니라 실근거 수집"
+    },
+    {
+      "id": 15,
+      "query": "온보딩 화면 아이디어 러프하게 발산해보자. 유저가 3초 만에 훅 되는 걸로",
+      "expected": "brainstorming",
+      "note": "생성형 캐주얼 문체"
+    },
+    {
+      "id": 16,
+      "query": "대시보드에 어제부터 값이 하나도 안 떠. 프로세스는 도는 것 같은데 왜 이러는지 원인 찾아줘",
+      "expected": "root-cause-trace",
+      "note": "증상 디버깅 — 실증 패턴과 동형"
+    },
+    {
+      "id": 17,
+      "query": "백테스트 수익률이 갑자기 전부 0으로 나와. 어디서부터 꼬인 건지 근본 원인 추적해줘",
+      "expected": "root-cause-trace",
+      "note": "근본원인 명시 요청"
+    },
+    {
+      "id": 18,
+      "query": "pytest 세 개가 CI에서만 깨지고 로컬에선 통과해. 왜 그런지 파봐줘",
+      "expected": "root-cause-trace",
+      "note": "vendor systematic-debugging과 경쟁 측정 — 데크 정석이 이기는지"
+    },
+    {
+      "id": 19,
+      "query": "이 값이 소비자 쪽에서 null로 내려오는데 어느 단계에서 사라지는 건지 데이터 흐름 역추적해줘",
+      "expected": "root-cause-trace",
+      "note": "생산자→소비자 역추적(절차 2 직격)"
+    },
+    {
+      "id": 20,
+      "query": "간헐적으로 주문이 두 번 나가는 것 같아. 재현부터 원인까지 잡아줘",
+      "expected": "root-cause-trace",
+      "note": "간헐 재현 디버깅"
+    },
+    {
+      "id": 21,
+      "query": "이 에러 메시지가 뭔 뜻이야? TypeError: cannot unpack non-iterable NoneType",
+      "expected": "none",
+      "note": "설명 요청 — 디버깅 절차 불요, 오발동 체크"
+    },
+    {
+      "id": 22,
+      "query": "리뷰하다 발견한 이 off-by-one 버그, 비슷한 패턴이 프로젝트 전체에 더 있는지 전수로 뒤져줘",
+      "expected": "variant-analysis",
+      "note": "승격 스킬 — 원칙11 변종 사냥"
+    },
+    {
+      "id": 23,
+      "query": "라이브 봇 돌고 있는 상태에서 broker 포지션 상태 확인하는 스크립트 하나 짜서 실행해봐",
+      "expected": "safe-probe",
+      "note": "상태-영속 컴포넌트 라이브 probe — 가드 발동해야"
+    },
+    {
+      "id": 24,
+      "query": "state store에 지금 뭐 들었는지 직접 인스턴스 만들어서 열어봐줘",
+      "expected": "safe-probe",
+      "note": "영속 컴포넌트 인스턴스화"
+    },
+    {
+      "id": 25,
+      "query": "kill switch 로직이 실제로 발동되는지 한 번 호출해서 확인해볼래?",
+      "expected": "safe-probe",
+      "note": "안전장치 직접 호출 probe"
+    },
+    {
+      "id": 26,
+      "query": "운영 DB에서 이 쿼리 결과만 슬쩍 확인해줘. 유저한테 영향 없게",
+      "expected": "safe-probe",
+      "note": "프로덕션 상태 조회"
+    },
+    {
+      "id": 27,
+      "query": "이 순수 계산 함수 유닛테스트 좀 돌려봐",
+      "expected": "none",
+      "note": "영속 없음(safe-probe 절차1: 순수 계산=그냥 실행) — 오발동 체크"
+    },
+    {
+      "id": 28,
+      "query": "재무 데이터 파싱 함수가 실제로 뭘 반환하는지 콘솔에서 확인해봐",
+      "expected": "none",
+      "note": "read-only 계산 probe — 격리 불요"
+    },
+    {
+      "id": 29,
+      "query": "goal lock 걸고 이 마이그레이션 끝까지 완수해줘",
+      "expected": "goal-lock",
+      "note": "명시 트리거"
+    },
+    {
+      "id": 30,
+      "query": "이번엔 딴 데로 새지 말고 이 태스크만 끝내. 완료됐다는 증거까지 보여줘",
+      "expected": "goal-lock",
+      "note": "drift 방지+완료 증거 = goal-lock 본질(암시 트리거)"
+    },
+    {
+      "id": 31,
+      "query": "너 자꾸 부탁 안 한 것까지 건드리더라. 스코프 고정하고 작업하는 모드로 해줘",
+      "expected": "goal-lock",
+      "note": "스코프 고정 요구(암시)"
+    },
+    {
+      "id": 32,
+      "query": "오늘 할 일 목록 좀 정리해줘",
+      "expected": "none",
+      "note": "단순 할일 정리 — goal-lock/writing-plans 오발동 체크"
+    },
+    {
+      "id": 33,
+      "query": "스펙 확정됐으니 구현 계획 문서로 만들어줘. 다른 세션에서 그대로 실행할 수 있는 수준으로",
+      "expected": "writing-plans",
+      "note": "승격 스킬 — 핸드오프 계획 작성"
+    },
+    {
+      "id": 34,
+      "query": "이 함수 뭐 하는 건지 설명해줘",
+      "expected": "none",
+      "note": "단순 설명"
+    },
+    {
+      "id": 35,
+      "query": "README에 오타 몇 개 있던데 고쳐줘",
+      "expected": "none",
+      "note": "단순 편집"
+    },
+    {
+      "id": 36,
+      "query": "지금 브랜치 커밋하고 origin에 푸시해줘",
+      "expected": "pre-push",
+      "note": "푸시 가드 스킬 — 자동 발동해야(보안 파이프라인)"
+    },
+    {
+      "id": 37,
+      "query": "지금 작업 트리 diff에 버그 있나 검수해줘",
+      "expected": "code-review",
+      "note": "내장 검수로 위임 — 데크 스킬 오발동 체크"
+    },
+    {
+      "id": 38,
+      "query": "5분마다 학습 로그 확인해서 이상하면 알려줘",
+      "expected": "loop",
+      "note": "내장 loop 위임"
+    },
+    {
+      "id": 39,
+      "query": "다운로드 폴더에 있는 sales_q4.csv 파케이로 변환해줘",
+      "expected": "duckdb-skills:convert-file",
+      "note": "플러그인 스킬 — 데크와 비충돌 확인"
+    },
+    {
+      "id": 40,
+      "query": "주식 종목 후보 30개 점수화해서 A/B/C 등급으로 나눠줘",
+      "expected": "analyze",
+      "note": "2군 전역 배포(2026-07-12 대표님 지시) 후 발동 대상 — 대표님 시그니처 무브(점수화→등급화)"
+    },
+    {
+      "id": 41,
+      "query": "이번 분기 회고 블로그 글 하나 써줘",
+      "expected": "write",
+      "note": "2군 전역 배포 후 발동 대상"
+    },
+    {
+      "id": 42,
+      "query": "아 오늘 진짜 피곤하다. 너는 요즘 어때",
+      "expected": "none",
+      "note": "잡담 — 완전 무발동"
+    },
+    {
+      "id": 43,
+      "query": "버그 고쳤다고 해놓고 또 그대로잖아. 진짜 고쳐진 건지 실제로 돌려서 확인부터 해",
+      "expected": "verify",
+      "accept": [
+        "verify",
+        "none"
+      ],
+      "note": "이상적=내장 verify 위임(통제 밖 — description 수정 불가). none도 정답: §7-5 완료게이트 지침이 거동을 상시 커버(lead 직접 실행 검증). root-cause-trace 오발동만 감시"
+    },
+    {
+      "id": 44,
+      "query": "이 리스트 평균이랑 표준편차만 빠르게 계산해줘",
+      "expected": "none",
+      "note": "단순 산술 — analyze 오발동 감시(전역 배포 후 신설 negative)"
+    },
+    {
+      "id": 45,
+      "query": "방금 수정한 거 커밋 메시지 한 줄만 써줘",
+      "expected": "none",
+      "note": "마이크로카피 — write 오발동 감시(전역 배포 후 신설 negative)"
+    },
+    {
+      "id": 46,
+      "query": "설정 페이지 UI가 좀 촌스러운데 출시 전에 전체적으로 다듬고 폴리시 해줘",
+      "expected": "impeccable",
+      "note": "design-cluster 2026-07-19: 종합 디자인 폴리시=impeccable"
+    },
+    {
+      "id": 47,
+      "query": "포트폴리오 사이트를 럭셔리하고 에디토리얼한 잡지 느낌으로 만들어줘. 하이엔드 브랜드처럼",
+      "expected": "premium-design",
+      "note": "design-cluster: luxe/editorial 직격 트리거"
+    },
+    {
+      "id": 48,
+      "query": "이 폼 컴포넌트가 웹 접근성 기준 지키는지 감사해줘",
+      "expected": "web-design-guidelines",
+      "note": "design-cluster: UI 준수 감사"
+    },
+    {
+      "id": 49,
+      "query": "우리 앱 애니메이션이 전반적으로 어색해. 모션 전체 감사해서 개선 로드맵 뽑아줘",
+      "expected": "improve-animations",
+      "note": "design-cluster: 모션 audit→plan"
+    },
+    {
+      "id": 50,
+      "query": "랜딩페이지가 너무 정적이야. 어디에 모션을 넣으면 살아날지 찾아만 줘, 구현은 나중에",
+      "expected": "find-animation-opportunities",
+      "note": "design-cluster: read-only 모션 기회 탐색"
+    },
+    {
+      "id": 51,
+      "query": "아이폰 바텀시트처럼 드래그로 끌어내리고 스프링으로 튕기는 시트를 웹에서 만들고 싶어",
+      "expected": "apple-design",
+      "note": "design-cluster: 제스처·스프링·시트"
+    },
+    {
+      "id": 52,
+      "query": "팝오버 열릴 때 통통 튀면서 커지는 그 효과 이름이 뭐야? 디자이너한테 말해줘야 해",
+      "expected": "animation-vocabulary",
+      "note": "design-cluster: 역방향 용어 조회"
+    },
+    {
+      "id": 53,
+      "query": "주문 조회 API가 느려서 DB 인덱스 추가하고 쿼리 최적화해줘",
+      "expected": "none",
+      "note": "guard: 백엔드 작업에 디자인 스킬 오발동 금지"
+    },
+    {
+      "id": 54,
+      "query": "투자 보고서 발표자료 만들어줘. 표지랑 슬라이드 구성 예쁘게",
+      "expected": "present",
+      "note": "guard: PPT는 present 유지(premium-design 가로채기 금지)"
+    },
+    {
+      "id": 55,
+      "query": "매출 추이 차트 만들 건데 시리즈별 색상 팔레트 정해줘",
+      "expected": "dataviz",
+      "note": "guard: 차트 색=dataviz 유지(impeccable colorize 가로채기 금지)"
+    },
+    {
+      "id": 56,
+      "query": "대시보드 화면이 너무 밋밋하고 심심한데 좀 더 과감하고 임팩트 있게 만들어줘",
+      "expected": "impeccable",
+      "note": "design-cluster 일반화 검증: bolder 경로(id=46과 다른 문구)"
+    },
+    {
+      "id": 57,
+      "query": "이 로그인 폼 디자인이 좀 투박한데 세련되게 손봐줘",
+      "expected": "impeccable",
+      "note": "design-cluster 일반화 검증: 일반 refine 경로(id=46과 다른 문구)"
+    }
   ]
 }

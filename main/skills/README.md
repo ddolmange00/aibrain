@@ -47,7 +47,7 @@
 - 규칙: SSOT는 여기(main/skills). **전역=symlink(수정 자동 전파) · 프로젝트=cp 사본**(구 "전역 cp 재배포" 서술은 폐기 — 하단 원칙 절과 통일).
 
 ## 📏 트리거 실측 (2026-07-12 도입 — 정의가 아니라 수치로 깎는다)
-데크 트리거 정확도는 [trigger-evals.json](trigger-evals.json) 뱅크(43문항, **경쟁 모드** — 전역 로드된 실스킬 전체가 선택지)를 [skill-creator/scripts/run_deck_eval.py](skill-creator/scripts/run_deck_eval.py)로 실측한다(중립 아레나 + clean env — 부모 세션 CLAUDE* 변수 잔존 시 중첩 `claude -p` 교착, 2026-07-12 실측). **1차 사이클**: 74%(32/43) → 실패 증거 기반 description 6종 재작성 → **93%**(측정군 36/38 · 오발동 0 유지). 규칙: description 수정 = 뱅크 재측정 통과가 채택 조건(과적합 주의 — 쿼리 1개에 맞춘 수정 금지).
+데크 트리거 정확도는 [trigger-evals.json](trigger-evals.json) 뱅크(43문항, **경쟁 모드** — 전역 로드된 실스킬 전체가 선택지)를 [skill-creator/scripts/run_deck_eval.py](skill-creator/scripts/run_deck_eval.py)로 실측한다(중립 아레나 + clean env — 부모 세션 CLAUDE* 변수 잔존 시 중첩 `claude -p` 교착, 2026-07-12 실측). **1차 사이클**: 74%(32/43) → 실패 증거 기반 description 6종 재작성 → **93%**(측정군 36/38 · 오발동 0 유지). 규칙: description 수정 = 뱅크 재측정 통과가 채택 조건(과적합 주의 — 쿼리 1개에 맞춘 수정 금지). **2차 사이클(2026-07-19, 디자인 클러스터 9종 편입 후 — 뱅크 55문항 확장: 신규 발동 7 + 가드 3)**: **가로채기 오발동 0**(기존 스킬이 신규에 트리거를 뺏긴 사례 없음, 가드 3종[백엔드 무발동·PPT→present·차트→dataviz] 전부 유지). 신규 발동 7종 중 6종 즉시 정상, `impeccable`은 영어 나열형 description이 한국어 폴리시 요청에 약해 Bash-first → **한국어 트리거 프론트로딩 + 경계 명시(럭스→premium-design·차트→dataviz) 재작성 후 3/3 통과**(id=46 재통과 + 다른 문구 56·57 일반화, 가드 3종 유지 = 과적합 아님 확인). ⚠️ 측정 주의: weekly limit 도중 소진 시 이후 프로브가 전부 `none`으로 오염됨 → 한도 여유 확인 후 측정, 무효분은 리셋 후 `--only`로 재측정(2026-07-19 실측 교훈).
 
 ## 🚧 무브 신설 게이트 (2026-07-05 리서치 근거 — 함부로 늘리지 않는다)
 > 발전 = 무브를 늘리는 게 아니라 **기존 무브를 깊게**([no-over-engineering] 철학). 신설은 아래 3게이트를 **전부** 통과할 때만.
