@@ -187,7 +187,7 @@ registered:  # 검증됨, 환경상 로컬 풀설치 불가 → 설치/배포법
 local_llm:   # 오프라인·무료 로컬 추론 (2026-06-26 세팅 · 2026-07-19 owner 지시 정리)
   runtime: ollama 0.30.10
   host: MacBook Air M4 / 16GB
-  installed:   # 전부 실소비처 있는 것만 유지(미사용/저성능 4종 삭제: qwen2.5-coder·llama3:8b·deepseek-coder·deepseek-r1-24k — 코드 참조 0 전수 확인 후)
+  installed:   # 전부 실소비처 있는 것만 유지(미사용/저성능 3종 삭제: qwen2.5-coder·deepseek-coder·llama3:8b — 코드 참조 0 전수 확인 후)
     - qwen2.5:14b     # V3 해석 브리핑 승격(owner 승인 2026-07-19 — 한국어 품질)
     - qwen2.5:7b      # V3 해석 브리핑 폴백(구 기본)
     - deepseek-r1:7b  # /indie-review narrow 검증(V3 internal_review §4)
