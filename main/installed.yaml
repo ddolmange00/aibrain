@@ -184,13 +184,17 @@ registered:  # 검증됨, 환경상 로컬 풀설치 불가 → 설치/배포법
     repo: webadderallorg/Recordly
     how: "데스크탑 앱 릴리스 다운로드(Mac/Win/Linux)"
 
-local_llm:   # 오프라인·무료 로컬 추론 (2026-06-26 세팅)
+local_llm:   # 오프라인·무료 로컬 추론 (2026-06-26 세팅 · 2026-07-19 owner 지시 정리)
   runtime: ollama 0.30.10
   host: MacBook Air M4 / 16GB
-  recommended_coding: qwen2.5-coder:7b   # 이번 pull, 스모크 테스트 통과
-  also_available: [deepseek-coder:6.7b, deepseek-r1:7b, qwen2.5:7b, qwen2.5:3b, llama3.1:8b, llama3:8b]
-  guidance: "16GB에선 7~8B(Q4)가 쾌적, 14B까지 가능(빠듯), 32B+ 무리. 일상·오프라인용. 어려운 작업은 Claude(Max 20x)로."
-  call_example: "echo 'prompt' | ollama run qwen2.5-coder:7b"
+  installed:   # 전부 실소비처 있는 것만 유지(미사용/저성능 4종 삭제: qwen2.5-coder·llama3:8b·deepseek-coder·deepseek-r1-24k — 코드 참조 0 전수 확인 후)
+    - qwen2.5:14b     # V3 해석 브리핑 승격(owner 승인 2026-07-19 — 한국어 품질)
+    - qwen2.5:7b      # V3 해석 브리핑 폴백(구 기본)
+    - deepseek-r1:7b  # /indie-review narrow 검증(V3 internal_review §4)
+    - llama3.1:8b     # V3 discord ollama_advisor 기본값 + CRYPTO 소비
+    - qwen2.5:3b      # CRYPTO 라이브 fallback(llm_client.py POSITION_MANAGER) — 삭제 금지
+  guidance: "16GB에선 7~8B(Q4)가 쾌적, 14B까지 가능(빠듯·해석 브리핑 전용), 32B+ 무리. 일상·오프라인용. 어려운 작업은 Claude(Max 20x)로. 코딩용 로컬 모델은 실측 오탐(qwen2.5-coder dogfood)으로 폐기 — 검수는 Claude 스택."
+  call_example: "echo 'prompt' | ollama run qwen2.5:7b"
 
 # ── AI/ML 스택 (2026-07-12 조사·큐레이트, domains/ai/{ml,models,agents} — 전부 미설치·등록만, 설치는 승인 후) ──
 # 대상 = M4 16GB CUDA 없음 → Apple Silicon(MLX/Metal/MPS) 우선. 등급·M4적합성·vetting = 각 domains README ⭐핵심.
