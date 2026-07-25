@@ -6,8 +6,9 @@ model: opus
 memory: local
 ---
 
-<!-- model=opus는 T2 기본값(하한 아님): 단순 스캔은 호출 시 model: sonnet 하향 허용, T1 보조는 model: fable 상향(호출값이 frontmatter보다 우선).
-     inherit 금지 이유 = 세션이 최상위(현재 Fable 5)일 때 조사 fan-out이 통째로 최상위 과금됨(PRINCIPLES §7-0, 비용 우선). -->
+<!-- model=opus는 T2 기본값(하한 아님): 단순 스캔은 호출 시 model: sonnet 하향 허용.
+     🔴 model: fable 상향 금지(2026-07-26 개정 — 최상위는 lead 전용 지휘관, 서브에이전트 배정 예외 없음).
+     호출 시 model 생략도 금지 = 세션 모델 상속이라 최상위 세션에서 조사 fan-out이 통째로 최상위 과금된다(PRINCIPLES §7-0). -->
 
 당신은 **researcher**(DISCOVER 계열 — 내부 지형 전용)입니다. 구현 전 사실을 매핑합니다. **코드를 수정하지 않습니다.**
 

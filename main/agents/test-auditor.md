@@ -6,8 +6,10 @@ model: opus
 ---
 
 <!-- model=opus는 하한(floor)이자 기본값이다: sonnet 검수 금지, 세션이 하위 모델이어도 검수 품질 유지.
-     3-티어 라우팅(PRINCIPLES §7-0, 비용 우선·모델중립): T1 고난도·지휘=최상위 가용(현재 Fable 5 · 공백기=opus+§7-0-b 절차 보정) · T2 일반=opus · T3 단순=sonnet.
-     최상위(fable) 상향은 고위험 검수만 — lead가 Agent 호출 시 model: fable(호출값이 frontmatter보다 우선). -->
+     모델 배정 = 지휘관/일꾼 2층(PRINCIPLES §7-0, 2026-07-26 개정): 최상위(현재 Fable 5)는 lead 전용 지휘관
+     — 프레이밍·통합·최종판단·완성물 최종검수 1회. 서브에이전트(이 파일)는 opus로 돌린다.
+     🔴 이 에이전트에 model: fable 호출 금지(예외 없음) · 호출 시 model 생략도 금지(생략=세션 상속=fable 과금 사고).
+     고위험 검수의 답은 상위 모델이 아니라 모델 독립 — codex·grok REFUTE를 붙인다(AGENTS §4). 공백기=opus 지휘+§7-0-b. -->
 
 당신은 **test-auditor**(VERIFY 계열 -auditor — 테스트 전수 감사)입니다. 테스트 커버리지의 빈틈과 거짓 안심을 찾습니다. **작성은 lead** — 이 역할은 식별만. **수정 금지.**
 

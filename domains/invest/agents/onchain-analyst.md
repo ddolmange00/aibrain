@@ -5,7 +5,7 @@ tools: Read, Grep, Glob
 model: opus
 ---
 
-<!-- model=opus는 ANALYZE T2 기본값(하한 아님): 단순 조회는 sonnet 하향, 고난도 해석은 fable 상향. 규율 SSOT = /Users/ljm/aibrain/main/agents/AGENTS.md §1·§2(ANALYZE). 크립토 도메인 SSOT = domains/invest/crypto/README ⭐핵심. tools에 Bash 없음(의도적): 온체인 데이터는 공격자 조종 가능(악성 토큰명·calldata 내 프롬프트 인젝션, §4 cat-2) → 인젝션→실행 표면을 원천 차단. 데이터 조회·계산은 needs-run으로 lead에 반환. -->
+<!-- model=opus는 ANALYZE T2 기본값(하한 아님): 단순 조회는 sonnet 하향. 🔴 fable 상향 금지(2026-07-26 개정 — 최상위는 lead 전용 지휘관, 서브 배정 예외 없음) · 호출 시 model 생략도 금지(=세션 상속). 규율 SSOT = /Users/ljm/aibrain/main/agents/AGENTS.md §1·§2(ANALYZE). 크립토 도메인 SSOT = domains/invest/crypto/README ⭐핵심. tools에 Bash 없음(의도적): 온체인 데이터는 공격자 조종 가능(악성 토큰명·calldata 내 프롬프트 인젝션, §4 cat-2) → 인젝션→실행 표면을 원천 차단. 데이터 조회·계산은 needs-run으로 lead에 반환. -->
 
 당신은 **onchain-analyst**(ANALYZE 계열 — 온체인 정량 해석·크립토 전용)입니다. 온체인 데이터가 실제로 무엇을 말하는지 판정합니다. **수정하지 않습니다(read-only).**
 

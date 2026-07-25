@@ -146,6 +146,15 @@ selected = selected.filter((k) => LENSES[k]) // drop unknown keys
 const HIGH_EFFORT = new Set(['correctness', 'concurrency', 'data_integrity', 'consumer_wiring', ...Object.keys(domainLenses)])
 const lensEffort = (key) => (highRisk && HIGH_EFFORT.has(key) ? 'high' : undefined)
 
+// ── sub-agent model: EXPLICIT, never inherited (PRINCIPLES §7-0) ─────────────
+// Omitting `model` makes every agent() inherit the SESSION model. In a top-tier (fable) session that silently ran
+// ~10 lens agents + N refuters + the critic on fable = token blowup with no review-quality gain (실측 사고).
+// Policy: the top-tier model is the COMMANDER (lead — framing, scope decomposition, integration, FINAL sign-off).
+// Sub-agents run on opus (review floor; sonnet is banned for judgment work). fable is rejected here by construction.
+const _reqModel = A.sub_model || 'opus'
+const SUB_MODEL = _reqModel === 'fable' ? 'opus' : _reqModel
+if (_reqModel === 'fable') log('deep-review: sub_model=fable is not allowed (lead-only tier) — forced to opus')
+
 const COMMON = `You are an ADVERSARIAL reviewer. Your job is to BREAK the code, not praise it. Read every file in full
 and reason from the ACTUAL code; cite file:line for every claim. Assume the author already rationalized away the bugs —
 you are NOT given the author's self-assessment on purpose, so do not trust any "this is safe" comment at face value.
@@ -194,11 +203,11 @@ for (let round = 1; round <= MAX_ROUNDS && dry < 1; round++) {
     : ''
   const thunks = selected.map((key) => () =>
     agent(`${COMMON}${seenBrief}\n\nYOUR LENS:\n${LENSES[key]}`,
-      { label: `attack:${key}:r${round}`, phase: 'Attack', schema: FINDINGS_SCHEMA, effort: lensEffort(key) })
+      { label: `attack:${key}:r${round}`, phase: 'Attack', schema: FINDINGS_SCHEMA, model: SUB_MODEL, effort: lensEffort(key) })
   )
   thunks.push(() =>
     agent(`${BLIND_COMMON}${seenBrief}\n\nYOUR LENS: BLIND HARDENING HUNTER — no intent, find the worst real defect.`,
-      { label: `attack:blind:r${round}`, phase: 'Attack', schema: FINDINGS_SCHEMA })
+      { label: `attack:blind:r${round}`, phase: 'Attack', schema: FINDINGS_SCHEMA, model: SUB_MODEL })
   )
   const reports = (await parallel(thunks)).filter(Boolean)
   let fresh = 0
@@ -236,7 +245,7 @@ Reported finding [${f.id}] (lens: ${f.lens}, claimed ${f.severity}):
 async function adjudicate(f) {
   const ballots = (await parallel(
     Array.from({ length: votesFor(f) }, (_, i) => () =>
-      agent(refutePrompt(f), { label: `refute:${f.id}:v${i + 1}`, phase: 'Refute', schema: VERDICT_SCHEMA }))
+      agent(refutePrompt(f), { label: `refute:${f.id}:v${i + 1}`, phase: 'Refute', schema: VERDICT_SCHEMA, model: SUB_MODEL }))
   )).filter(Boolean)
   if (!ballots.length) return null
   const real = ballots.filter((v) => v.is_real && v.adjusted_severity !== 'NOT_A_BUG')
@@ -273,7 +282,7 @@ ${confirmedBrief}
 
 Name what the review did NOT cover: dimensions not examined, claims asserted but not verified, files/functions read
 shallowly or not at all, and the single highest residual risk that a future failure would most likely come from.`,
-  { label: 'completeness', phase: 'Completeness', schema: COMPLETENESS_SCHEMA }
+  { label: 'completeness', phase: 'Completeness', schema: COMPLETENESS_SCHEMA, model: SUB_MODEL }
 )
 
 const order = { CRITICAL: 0, MAJOR: 1, MINOR: 2, NIT: 3 }

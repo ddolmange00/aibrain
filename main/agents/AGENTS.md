@@ -74,7 +74,7 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 
 **에이전트 정의 표준(frontmatter·본문 — 2026-07-11)**: ①description = 위임 라우팅의 유일 신호 — 템플릿 `[무엇의 전문가]. [핵심 능력 2~3]. Use PROACTIVELY when [트리거] / Use immediately after [사건].` ②tools = 접미사 계약대로 최소권한(검수·조사류에 Edit/Write 금지 — 구조 강제) ③판단형 검수류는 `model: opus` frontmatter 명시 의무 ④본문 구조 = 역할 1문단 → 체크리스트 → 출력 계약(§5) 참조. **위임 프롬프트 4요소 의무**(Anthropic multi-agent): 목표 · 출력 형식 · 도구/출처 지침 · 경계 — 없으면 중복·갭 발생.
 
-**소환 방법(2층)**: 전역(`~/.claude/agents/<name>.md`, 모든 프로젝트 소환) vs 프로젝트(`<project>/.claude/agents/<name>.md`, 그 프로젝트만). 이름 충돌 시 프로젝트가 전역 오버라이드. 현재 전역 배포됨(2026-07-02): `researcher`·`code-reviewer`·`test-auditor`. **모델 배정 = 3-티어 라우팅**(PRINCIPLES §7-0, 비용 우선·모델중립): T1 고난도·지휘=최상위 가용(**현재 Fable 5** — 서브 상향은 호출 `model: fable`; 공백기=opus+§7-0-b 절차 보정) · T2 일반=opus · T3 단순 기계작업=sonnet. 검수류(-reviewer/-auditor 판단형)는 `model: opus` 하한 고정(sonnet 검수 금지) · `researcher`는 `model: opus` 기본값(inherit 금지 — 최상위 세션에서 조사 fan-out 통째 과금 방지, 단순 스캔만 호출 시 sonnet 하향), 최상위(fable) 상향은 T1 판정 작업만(예: 고위험 검수·비자명 설계 보조 — 호출 `model` 파라미터가 frontmatter보다 우선). 임시 spawn 대부분은 `Agent(subagent_type=general-purpose/Explore)` + 프롬프트에 §1/§2 참조 한 줄 임베드 + 위임 4요소(위 표준).
+**소환 방법(2층)**: 전역(`~/.claude/agents/<name>.md`, 모든 프로젝트 소환) vs 프로젝트(`<project>/.claude/agents/<name>.md`, 그 프로젝트만). 이름 충돌 시 프로젝트가 전역 오버라이드. 현재 전역 배포됨(2026-07-02): `researcher`·`code-reviewer`·`test-auditor`. **모델 배정 = 지휘관/일꾼 2층**(PRINCIPLES §7-0, 2026-07-26 개정): 최상위(**현재 Fable 5**)는 **lead 전용 지휘관** — 프레이밍·범위분해·통합·최종판단·완성물 최종검수 1회. **🔴 서브에이전트에 fable 배정 절대 금지 · 호출 시 `model` 생략도 금지**(생략=세션 상속=fable 사고, deep-review 렌즈 전량이 fable로 돌아간 실측). 일꾼 = **opus 기본**(구현·조사·분석·검수 — 구현 품질 충분) · **sonnet**(대량 반복·형식 변환·단순 스캔). 검수류(-reviewer/-auditor 판단형)는 `model: opus` 하한 고정(sonnet 검수 금지) · `researcher`는 `model: opus` 기본값(inherit 금지). **고위험 검수의 답은 상위 모델이 아니라 모델 독립**(§4 — codex·grok 자유 사용). 공백기=opus 지휘+§7-0-b 절차 보정. 임시 spawn 대부분은 `Agent(subagent_type=general-purpose/Explore)` + 프롬프트에 §1/§2 참조 한 줄 임베드 + 위임 4요소(위 표준).
 
 ## 4. 검수 표준 (REVIEW — 적대 검증 하니스)
 의미 있는 코드/설계 변경 = 적대 검증 필수. 이식형 하니스 = [deep-review.js](deep-review.js). `focus`: general/critical-path/data-flow/custom. 도메인 렌즈는 `args.domain_lenses`로 주입(프로젝트가 자기 red-team 렌즈 공급). generic 렌즈(correctness·contract_lie·concurrency·data_integrity·resource_state·error_handling·coverage_critic·boundary·inert_claim·differential·variant_analysis·fp_check·**premise_audit**·**consumer_wiring**)는 내장.
@@ -89,7 +89,8 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 
 **페르소나 = thinking-models 정식 렌즈**(ad-hoc 금지): 고위험/실행경로=pre-mortem·red-team·inversion·margin-of-safety·via-negativa / 분석=bayesian·first-principles·second-order·steel-manning / 디버깅=systematic·five-whys·scientific-method.
 
-**대체 채널 티어**(모델독립 상실 대비): ①규율/체크리스트(모델무관) ②Claude narrow-reviewer(맥락독립) ③deep-review(다렌즈 Claude) ④로컬 `<indep-model>`(모델독립·저역량, 라벨 말고 추론) ⑤인간 최종 백스톱(최고위험만).
+**대체 채널 티어**(모델독립 상실 대비): ①규율/체크리스트(모델무관) ②Claude narrow-reviewer(맥락독립) ③deep-review(다렌즈 Claude — 렌즈는 **opus**, `SUB_MODEL` 고정) ④**codex·grok(모델독립·고역량 — 자유 사용, 2026-07-26 대표님 명시)** ⑤로컬 `<indep-model>`(모델독립·저역량, 라벨 말고 추론) ⑥인간 최종 백스톱(최고위험만).
+> **고위험일 때 올릴 것은 모델 티어가 아니라 독립성이다**(2026-07-26 정책): 같은 계열을 상위 모델로 올리면 맹점은 그대로인 채 토큰만 커진다 — 최상위(fable)는 **서브에이전트로 쓰지 않고**(§3) 검수 결과를 통합·최종판단하는 lead 자리에만 둔다. 대신 ④를 먼저 붙인다: codex·grok에 같은 diff·같은 기준을 주고 REFUTE를 받아 findings를 교차한다(`invoke-grok` 스킬 등). 모델 독립을 못 받았으면 verdict에 `self-reviewed, no cross-model` 정직 표기(허위 커버리지 금지).
 
 **도구층 강제**: read-only 구조강제(검증류 tools에서 Edit/Write 제외) · PreToolUse 게이트(fail-open, 되돌릴 수 없는 실세계 행위 DENY) · PostToolUse(편집 후 compile/불변식 검사).
 
