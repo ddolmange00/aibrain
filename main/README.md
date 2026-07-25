@@ -6,7 +6,7 @@
 ## 구성
 | 폴더 | 무엇 |
 |---|---|
-| [instructions/PRINCIPLES.md](instructions/PRINCIPLES.md) | **lead 행동 원칙** — 핵심5·15원칙·엔지니어링 A~I·목표계약·자가발전·품질하네스 §7. 전 프로젝트 공용 CLAUDE.md의 본체(전역 `~/.claude/CLAUDE.md`가 @import) |
+| [instructions/PRINCIPLES.md](instructions/PRINCIPLES.md) | **lead 행동 원칙** — 핵심5·15원칙·엔지니어링 A~O·목표계약·자가발전·품질하네스 §7. 전 프로젝트 공용 CLAUDE.md의 본체(전역 `~/.claude/CLAUDE.md`가 @import) |
 | [instructions/PIPELINE.md](instructions/PIPELINE.md) | 5단계 작업 파이프라인(자료조사→설계→구현→검수→보완) — **coding의 정석** |
 | [instructions/repo-file-organization.md](instructions/repo-file-organization.md) | 환류 패턴(origin=project:crypto, maturity A) — 레포 파일조직·문서 거버넌스 |
 | [agents/](agents/AGENTS.md) | **서브에이전트 SSOT** — AGENTS.md(규율·역할·소환·검수 표준) + 배포 원본 3종([researcher](agents/researcher.md)·[code-reviewer](agents/code-reviewer.md)·[test-auditor](agents/test-auditor.md)) + [deep-review.js](agents/deep-review.js) 검수 하니스 |

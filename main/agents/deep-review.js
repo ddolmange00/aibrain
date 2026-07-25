@@ -100,7 +100,9 @@ use the wrong time anchor, mix incompatible sources, double-count, or let a "lab
 data path that corrupts the result.`,
   error_handling: `ERROR-HANDLING auditor. Swallowed exceptions (except: pass), silent None/empty fallback that hides a
 failure, an error that propagates to the wrong layer, a retry that duplicates a side effect, a partial failure left in an
-inconsistent state. Give the failing sequence.`,
+inconsistent state. Give the failing sequence. FALSE-NORMAL sub-lens: does a \`x || {}\`-style fallback turn a real failure
+into a "normal" empty result, so a broken pipeline renders as healthy-but-empty? Does any surface HIDE a defect (collapsed
+panel, "no data" label, hardcoded placeholder) instead of surfacing WHY it is empty? Hiding is not handling.`,
   contract_lie: `CONTRACT-LIE auditor. For every docstring, comment, type hint, and NAME: does the code actually DO what
 it CLAIMS? Find the lie — a function named/doc'd as X that does Y in an edge case, an "idempotent"/"atomic"/"fail-soft"
 claim that breaks, a test whose name promises more than it asserts (false comfort).`,
@@ -117,6 +119,12 @@ not the file in isolation.`,
   variant_analysis: `VARIANT-ANALYSIS hunter (Trail of Bits). When you find ONE defect, search the WHOLE changeset/codebase
 for the SAME bug CLASS — the same mistake repeated elsewhere (원칙11 숨은 버그 전수검사). Report each sibling occurrence
 with its own repro, not only the first instance.`,
+  consumer_wiring: `CONSUMER-WIRING auditor (PRINCIPLES §3-O). A producer is only done when every consumer reads it.
+When this change ADDS or REPLACES a source of truth (new API/endpoint/table/field/config/store), enumerate EVERY existing
+reader of the old source and prove each was rewired: grep the old key/path/symbol across the whole tree and report any
+surface still reading the dead/stale source (headers, dashboards, KPIs, queues, exports, tests, docs). Also flag the
+reverse: a consumer reading a key NO producer writes (dead read → permanently empty). Give file:line for each unrewired
+reader; "the new path works" is not evidence that the old readers are gone.`,
   fp_check: `FALSE-POSITIVE GATE (Trail of Bits). Before reporting ANY finding, prove its concrete_repro actually triggers
 the claimed defect. If the trigger cannot occur (guarded, unreachable, wrong assumption) DROP it — report only findings you
 independently confirmed. No speculative/unproven findings (hardens the UNPROVEN→drop discipline).`,
@@ -125,9 +133,9 @@ const LENSES = { ...BUILTIN_LENSES, ...domainLenses }
 
 const LENS_SETS = {
   general: ['correctness', 'contract_lie', 'concurrency', 'coverage_critic', 'boundary'],
-  'critical-path': ['correctness', 'concurrency', 'error_handling', 'contract_lie', 'coverage_critic', 'boundary', 'differential', 'variant_analysis', 'fp_check'],
-  audit: ['differential', 'variant_analysis', 'fp_check', 'correctness', 'contract_lie', 'boundary'],
-  'data-flow': ['correctness', 'data_integrity', 'resource_state', 'contract_lie', 'coverage_critic'],
+  'critical-path': ['correctness', 'concurrency', 'error_handling', 'contract_lie', 'coverage_critic', 'boundary', 'differential', 'variant_analysis', 'consumer_wiring', 'fp_check'],
+  audit: ['differential', 'variant_analysis', 'fp_check', 'correctness', 'contract_lie', 'boundary', 'consumer_wiring', 'inert_claim'],
+  'data-flow': ['correctness', 'data_integrity', 'resource_state', 'contract_lie', 'consumer_wiring', 'coverage_critic'],
 }
 // focus:"custom" → args.lens_set. Otherwise the focus set, then append any domain lens keys not already included.
 let selected = (focus === 'custom' && A.lens_set) ? A.lens_set : (LENS_SETS[focus] || LENS_SETS.general)
@@ -135,7 +143,7 @@ if (focus !== 'custom') selected = [...selected, ...Object.keys(domainLenses).fi
 selected = selected.filter((k) => LENSES[k]) // drop unknown keys
 
 // High-risk / subtle-defect lenses get raised reasoning effort.
-const HIGH_EFFORT = new Set(['correctness', 'concurrency', 'data_integrity', ...Object.keys(domainLenses)])
+const HIGH_EFFORT = new Set(['correctness', 'concurrency', 'data_integrity', 'consumer_wiring', ...Object.keys(domainLenses)])
 const lensEffort = (key) => (highRisk && HIGH_EFFORT.has(key) ? 'high' : undefined)
 
 const COMMON = `You are an ADVERSARIAL reviewer. Your job is to BREAK the code, not praise it. Read every file in full

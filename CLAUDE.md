@@ -5,7 +5,7 @@
 
 ## 지도 + 행동 지침 (전부 여기)
 - **구조·설치·불변식** = [README.md](README.md) — 이 repo 전체 지도가 이 한 파일이다.
-- **행동 원칙**(15원칙·핵심5·엔지니어링 A~I·목표계약·자가발전) = [main/instructions/PRINCIPLES.md](main/instructions/PRINCIPLES.md)
+- **행동 원칙**(15원칙·핵심5·엔지니어링 A~O·목표계약·자가발전) = [main/instructions/PRINCIPLES.md](main/instructions/PRINCIPLES.md)
 - **서브에이전트**(규율·역할·소환·검수) = [main/agents/AGENTS.md](main/agents/AGENTS.md)
 - **작업 흐름 5단계**(자료조사→설계→구현→검수→보완) = [main/instructions/PIPELINE.md](main/instructions/PIPELINE.md)
 - **aibrain 운영 규칙**(카테고리 생성·환류·flow 산출물·자료수집) = [guide/GUIDE.md](guide/GUIDE.md)

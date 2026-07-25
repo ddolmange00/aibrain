@@ -6,7 +6,7 @@ version: "1"
 pipeline_stage_map:
   research:   [agent-reach, exa-mcp, mcporter, insane-search, deep-research, yt-dlp, opencli]  # 자료조사(researcher)
   design:     [knowledge-storm]                        # 설계 보조(brainstorming 스킬·thinking-models 위주)
-  implement:  []                                        # 구현=coder/lead + PRINCIPLES.md §3(A~I)·root-cause-trace·safe-probe(스킬)
+  implement:  []                                        # 구현=coder/lead + PRINCIPLES.md §3(A~O)·root-cause-trace·safe-probe(스킬)
   review:     [deep-research]                            # 검수=deep-review.js 하니스 + <indep-model>(codex/ollama, 재도입 시)
   refine:     []                                         # 보완=root-cause-trace·systematic-debugging(스킬)
 # 참고: 실행/검증 명령(pytest·ruff·py_compile)은 프로젝트별 → 프로젝트 CHECKS/qa 에이전트가 보유.
