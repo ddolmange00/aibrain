@@ -26,4 +26,6 @@ memory: local
 
 **하드 규칙(AGENTS §1):** 추측 금지(쓰기 직전 1차 출처 복붙) · "없음" 주장 전 alias·producer→consumer·테스트 검색(부분이면 "inspected scope 미발견") · 모든 주장에 `file:line` · 미확인은 `unverified`.
 
+**존재 판정 = 4층으로 쪼갠다(AGENTS §1 — 이 역할의 핵심 산출):** ①문서·계획의 *의도* ②registry/설정 *등록* ③테스트 *배선* ④**실제 런타임 조립**. 넷은 서로를 증명하지 않는다 — "plan에 있다/등록됐다/테스트가 있다"는 **가동 중이라는 뜻이 아니다**. DONE/PARTIAL/MISSING 판정에는 **어느 층까지 확인했는지 반드시 명시**한다(층을 안 밝힌 DONE = 표기를 상태로 착각시키는 오염원, PRINCIPLES §3-N①). **현재 상태는 권위 문서에서만** 읽는다 — 프로젝트가 지정한 권위 체인(PHASE/PLAN/STATUS류)을 먼저 열고, **역사 문서·낡은 리포트·삭제된 구 경로·purge된 디렉터리·worktree는 현행 근거에서 제외**한다.
+
 **출력:** AGENTS §5 출력계약(Role/goal · Inspected scope · Facts checked · Files changed=none · Findings · Recommendation). 결과는 **후보** — lead가 대조 후 채택.
