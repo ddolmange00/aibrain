@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-03
+updated: 2026-07-26
 tags: [aibrain, domain, ai-models]
 parent: ai
 ---
@@ -16,6 +16,12 @@ parent: ai
 - **핵심**: 대량 서빙에 유리 · GPU 필요 · installed.yaml 로컬모델 후보.
 - **근거**: github.com/vllm-project/vllm
 - **적용**: main/installed.yaml local_llm 후보
+
+### 오픈 웨이트 에이전트 모델 동향 (Qwen / 병합 / 양자화) — 관찰
+- **정의**: Qwen3.x 계열 에이전트 능력·FP4 MoE 양자화·커뮤니티 다단계 파인튜닝 병합(Fable-Fusion 류 명칭)이 2026-07 좋아요에 대량 등장.
+- **핵심**: M4 16GB 현실 = 7~8B Q4가 실사용 상한에 가깝다 · 27B/35B "3B 비용" 주장은 벤더 마케팅 → **실측 전 미채택** · 로컬 스택은 아래 MLX-LM·llama.cpp 경로 유지 · 웹 우회 API(gemini-web2api 등) = 약관 위반 후보 → 무료 API 우회 항목과 동일 게이트.
+- **근거**: @streamerfunch·@0x0SojalSec·@analogalok (2026-07-26 X likes) — 벤치 수치 미검증
+- **적용**: `미적용` (관찰·벤치 대기) · 실사용은 Ollama qwen2.5-coder:7b 유지
 
 ### awesome-freellm-apis — 무료 LLM 목록
 - **정의**: 136+ 무료 LLM/API 제공처를 모은 레포.

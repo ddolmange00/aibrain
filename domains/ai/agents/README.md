@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-03
+updated: 2026-07-26
 tags: [aibrain, domain, ai-agents]
 parent: ai
 ---
@@ -11,11 +11,14 @@ parent: ai
 
 ## ⭐ 핵심 (백과사전 항목 — 양식 = [../../_TEMPLATE/ITEM.md](../../_TEMPLATE/ITEM.md))
 
-### Loop Engineering — 프롬프트가 아니라 루프를 짜라
-- **정의**: Anthropic 엔지니어가 공개한 agentic 루프 프레임워크(11p PDF).
-- **핵심**: Schedule→Discover→Build→Verify 루프 · 매번 프롬프트하지 말고 자동 프롬프트하는 시스템을 구축 · aibrain 자가발전 루프(PRINCIPLES §5)와 정합.
-- **근거**: @oragnes·@mikenevermiss·@AYi_AInotes·@svpino·@sairahul1·@AnatoliKopadze·@0xMovez
-- **적용**: `미적용` (PRINCIPLES §5 자가발전 루프 참조)
+### Loop / Graph Engineering — 프롬프트가 아니라 루프·그래프를 짜라
+- **정의**: agentic 시스템을 단일 프롬프트가 아니라 **상태 있는 루프/그래프**(스케줄·발견·빌드·검증·분기·병렬)로 설계하는 사고방식.
+- **핵심**:
+  - 루프 요소: 자동 스케줄 · discover → build → verify · 정지조건 · 독립 검증 — aibrain PIPELINE·goal-lock·§7과 정합.
+  - **2026-07-26 "Graph Engineering" 재유행**(@0xCodila·@cnemalek·@steipete): 에이전트를 그래프에 넣고 오류 자가발견·병렬 실행. 요지 = LangGraph식 상태머신과 동일 계열.
+  - ⚠️ **브랜드 PDF/star 수사**는 [../coding](../coding/README.md) "Loop Engineering 브랜드 기각"과 동일 게이트 — 1차출처 불명이면 이름 말고 패턴만.
+- **근거**: @oragnes·@mikenevermiss·@AYi_AInotes·@svpino·@sairahul1·@AnatoliKopadze·@0xMovez · @0xCodila·@cnemalek·@steipete(2026-07-26)
+- **적용**: PRINCIPLES §5 · LangGraph 항목(아래 프레임워크 로스터) · 신규 브랜드 재조사 금지
 
 ### 에이전트 메모리 (로컬·구조화)
 - **정의**: MemPalace·Memanto 등 Memory Palace 구조로 에이전트 기억을 로컬 정리하는 도구.
@@ -49,9 +52,21 @@ parent: ai
 
 ### 검증가능 목표 설계 (/goal 규율)
 - **정의**: `/goal`류에 "무엇을 어떻게 검증·몇 번 재시도·언제 정지"를 담아야 에이전트가 밤새 자주(自走)해도 안 망가진다.
-- **핵심**: "앱 만들어줘"식 모호 목표=야근(烂尾)의 원인 · 검증·재시도·정지조건이 목표계약의 핵심 · aibrain goal-lock / PRINCIPLES §4 목표계약과 동일.
+- **핵심**: "앱 만들어줘"식 모호 목표=야근(烂尾)의 원인 · 검증·재시도·정지조건이 목표계약의 핵심 · aibrain goal-lock / PRINCIPLES §4 목표계약과 동일 · 2026-07-26 @so_ainsight Codex `/goal` 2단 루프 재확인.
 - **근거**: @so_ainsight(/goal 2단계 루프)·@gkxspace(goal 문서→skill)
 - **적용**: `/goal-lock` 스킬 · PRINCIPLES §4 목표 실행 계약
+
+### Premortem — 실패를 먼저 쓰게 하는 적대 렌즈
+- **정의**: 프로젝트가 **이미 실패했다고 가정**하고 원인·리스크·약점을 강제 서술하게 하는 기법(스킬/프롬프트 형태 유통).
+- **핵심**: 낙관 바이어스 차단 · aibrain 적대검수(§7-2)·thinking-models Pre-Mortem과 동형 · "6개월 뒤 실패 이유" 프레임(@_guillecasaus, 2026-07-26) = 신규 도구 불요, 검수 렌즈로 명시 호출.
+- **근거**: @_guillecasaus · 기존 cc-thinking / thinking-models
+- **적용**: deep-review·strategy-reviewer 렌즈 · 설계 리뷰 시 1회
+
+### 자가성장 에이전트 / skill 자가개선 (참고·경계)
+- **정의**: 스킬이 스스로 개선된다는 주장의 OSS(skillopt 등) · "자는 동안 에이전트가 돈 번다" 실험 스토리.
+- **핵심**: 방향(교훈→스킬 승격)은 §5와 맞음 · ⚠️ 검증 없는 자기수정=부채 · 수익 실험($ 수치)은 생존편향·일화 → **백과에 수익 숫자 금지** · skillopt 등 설치 전 라이선스·권한 실사.
+- **근거**: @oliviscusAI(skillopt 언급) · @lucas_flatwhite(Codex bounty 일화 — 수치 미등재) · @leafmeta(함정)
+- **적용**: IDEA-ONLY · §5 수동 승격 유지가 기본
 
 ---
 ## ⭐ 에이전트 구축 프레임워크 (2026-07-12 조사 — 위 항목=패턴/원리, 여긴 구현 프레임워크로 상보)

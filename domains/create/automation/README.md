@@ -43,3 +43,8 @@ parent: create
 
 ## 기존 aibrain 매핑 (중복 회피)
 - **claude-in-chrome**(MCP)=대화형 브라우저(Playwright와 상보) · **loop/schedule 스킬**=반복·크론(경량 대안, 신설 불요) · **Zapier**(연결됨·미사용)=로컬-우선이면 n8n 대체 · **duckdb 스킬**=스크래핑 데이터 적재.
+
+## 2026-07-26 좋아요 관찰 (미등재·게이트)
+- **OpenShip**(셀프호스트 배포) — [ai/coding OpenShip 항목](../../ai/coding/README.md)에 B 후보로 기록. 여기 중복 항목 신설 안 함.
+- **데스크톱 로컬 조작 에이전트**(Microsoft Fara 등 주장) — 권한 표면 큼 · Playwright/Hammerspoon으로 충분할 때까지 보류.
+- **Codex 브라우저 확장으로 Colab/Drive 조작** 일화 — 흥미, 보안·약관 미검증 → 도입 금지.

@@ -14,11 +14,12 @@ maturity: B
 - **다음 단계**: 최근 24개월 보도자료 ↔ 관련 섹터 지수 상관 백테스트 → 유의하면 stocks PIPELINE Inputs 등재.
 - 출처: @MONDS_JH (from-likes 07-02)
 
-## ② TradingAgents — 멀티에이전트 분석 구조 벤치마크 (8만★, 좋아요 3회 중복)
+## ② TradingAgents — 멀티에이전트 분석 구조 벤치마크 (좋아요 반복 교차)
 - **무엇**: 분석가 병렬(기본면·정서·뉴스·기술) → bull/bear 상호 논쟁 → 트레이더 결정 → 리스크 게이트.
-- **왜 참고**: CRYPTO_PROJECT의 `결정 → 리스크/안전 게이트 → 실행` 단일 경로와 동형 — 분석층 구조(논쟁 단계) 벤치마크 가치.
-- **경계**: 구조 참고·페이퍼 전용. 실거래 연결은 red line(엔진 가드).
-- 출처: @SgLittlesmart·@robiartec·@XAMTO_AI (from-likes 07-02)
+- **왜 참고**: CRYPTO_PROJECT/STOCKBOT의 `결정 → 리스크/안전 게이트 → 실행` 단일 경로와 동형 — 분석층 구조(논쟁 단계) 벤치마크 가치.
+- **경계**: 구조 참고·페이퍼 전용. 실거래 연결은 red line(엔진 가드). AutoHedge·FinceptTerminal·Vibe-Trading 동형 리스트클은 **2026-07-26 likes**에서 재등장 — star 수·"월가 대체" 수사는 신뢰하지 말고 구조만.
+- **업그레이드(2026-07-26)**: 무료 마켓데이터 라이브러리 로스터·TensorTrade(RL 연구) 참고를 stocks ⭐에 접붙임. 수익 PDF/차트 스팸은 기각.
+- 출처: @SgLittlesmart·@robiartec·@XAMTO_AI (from-likes 07-02) · @quantscience_·@BTCqzy1·@0x404page (07-26)
 
 ## ③ CBOE 딜러 감마 레벨 (마켓메이커 강제 매매 구간)
 - **무엇**: 옵션 딜러 포지셔닝(GEX)에서 도출되는 기계적 매수/매도 레벨 — 공개 데이터.

@@ -63,3 +63,8 @@ parent: create
 
 ## 기존 aibrain 매핑 (중복 회피)
 - artifact-design(전역)=디자인 판단 기준 · dataviz(전역)=차트 · vercel:{shadcn,nextjs,react-best-practices}(플러그인)=배선 · Figma 커넥터=디자인 진입. 이 문서=그 위 *큐레이트 지도*(무엇을 언제).
+
+## 2026-07-26 좋아요 관찰 (흡수·비등재)
+- **UI 디테일/모션 아카이브 사이트**(@VibeEverything) — Kinetics·emilkowalski 스킬이 이미 커버 → 신규 항목 없음, 실행층 유지.
+- **Apple HIG** — 공개 문서 재공유일 뿐 · apple-design 스킬 경로로 충분.
+- **Awesome-design-md**("Figma for agents") 리스트클 — impeccable/premium-design과 중복 위험 · 설치 전 스킵.

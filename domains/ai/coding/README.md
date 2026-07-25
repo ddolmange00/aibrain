@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-07
+updated: 2026-07-26
 tags: [aibrain, domain, ai-coding]
 parent: ai
 ---
@@ -13,9 +13,13 @@ parent: ai
 
 ### CLAUDE.md 4-rule baseline (컨텍스트가 실수의 90%)
 - **정의**: Karpathy — "Claude 실수의 90%는 약한 모델이 아니라 빠진 컨텍스트에서 온다."
-- **핵심**: CLAUDE.md 없으면 실수율 41% · 4-rule baseline 11% · 잘 짜면 3%. 세팅이 결과의 8할.
-- **근거**: @sairahul1 · @mikenevermiss(90k★ CLAUDE.md)
-- **적용**: 전 프로젝트 CLAUDE.md 상속 구조(PRINCIPLES @import)
+- **핵심**:
+  - CLAUDE.md 없으면 실수율 ~41% · 4-rule baseline ~11% · 잘 짜면 ~3%(커뮤니티 인용 — 1차 측정치 재현은 미확인, 방향은 확정).
+  - **2026-07-26 업그레이드**: "65줄 behavioral rules" 재유행(@dunik_7·@Av1dlive·@KyleKim84) — 요지 = 가정 명시·최소 코드·인접 리팩터 금지·성공 정의 후 루프. aibrain PRINCIPLES/CLAUDE 상속이 이미 커버.
+  - **rules 분할**: `.claude/rules/*.md`로 CLAUDE.md를 상황별 자동 로드(@LearnerBR) — 전역 skill 잔뜩보다 프로젝트 rules가 컨텍스트 효율.
+  - 세팅이 결과의 8할. star 수 마케팅은 무시.
+- **근거**: @sairahul1 · @mikenevermiss · @dunik_7 · @Av1dlive · @LearnerBR · @Krongggggg(Claude Code 공식 37분 운용 영상 추천, 2026-07-26)
+- **적용**: 전 프로젝트 CLAUDE.md 상속 구조(PRINCIPLES @import) · 대형 프로젝트는 `.claude/rules/` 분할 검토
 
 ### superpowers / agent-skills — 시니어 작업순서 주입 스킬
 - **정의**: 요건정의→계획→TDD→서브에이전트 자가검토를 에이전트에 심는 오픈소스 스킬팩.
@@ -85,3 +89,27 @@ parent: ai
 - **핵심**: ①**instinct 학습**(ECC continuous-learning-v2) — 교훈을 원자 행동+confidence(0.3~0.9)로 쪼개 hook이 자동 관측·백그라운드 저비용 모델이 분석, instinct→cluster→skill로 진화(현 §5 수동 반성보다 자동·정량) ②**strategic-compact** — 임의 auto-compact 대신 논리 경계에서 /compact를 hook이 제안(§7-8 세션 분리의 자동 집행) ③**planner/reporter 노드 분리**(DeerFlow 76k★) — fan-out 조사에서 "재조사 loop-back vs 보고 진행" 결정을 명시적 planner 노드로 형식화(investigate 하네스의 종료 판정 명시화). 전부 IDEA-ONLY — 외부 SKILL.md/hook 코드는 인젝션 표면이라 미도입, 규율만 차용.
 - **근거**: arabicapp/everything-claude-code(153★·MIT — "278스킬" 트윗 수치는 마케팅, 실측 ≈16스킬) · bytedance/deer-flow · STOCKBOT `flow_V2/02_external_ideas.md` §2
 - **적용**: (후보) main §5 self-improve 사이클서 점진 편입 · investigate SKILL 개선 시
+
+### 하네스 엔지니어링 커리큘럼 (무료 입문 자료 지도)
+- **정의**: "모델이 아니라 껍데기(도구·메모리·정지·검증)"를 설계하는 입문 자료 묶음 — 강의 사이트·위키·실전 노트.
+- **핵심**: @lucas_flatwhite 하네스 백과(위키독스)·Learn Harness Engineering(한) · @sairahul1 harness engineering 사이트 추천 · @leafmeta 하네스 진화(검증 없는 자기수정=발산). **aibrain PRINCIPLES §7이 SSOT** — 외부 커리큘럼은 온보딩/교육용, 규율 중복 신설 금지.
+- **근거**: @lucas_flatwhite·@sairahul1·@leafmeta (2026-07-26 X likes)
+- **적용**: 신규 세션/팀 온보딩 참고 · 규율 변경은 PRINCIPLES만
+
+### Agent-Reach — 에이전트 웹/소셜 수집 라우터 (재확인)
+- **정의**: AI 에이전트가 X·GitHub·YouTube·웹·RSS 등을 CLI로 긁는 멀티 백엔드 라우터(이미 설치·investigate 배선).
+- **핵심**: 2026-07-26 좋아요에서 "에이전트 전용 전망 검색"으로 재유행(@BTCqzy1) — **신규 설치 불요**. doctor로 백엔드 상태 확인 후 사용. 약관·rate limit 준수.
+- **근거**: github.com/Panniantong/agent-reach · LEDGER A행 · @BTCqzy1
+- **적용**: main/skills/investigate + `agent-reach doctor`
+
+### 코드 의미 그래프 / 토큰 절감 도구 (참고 로스터)
+- **정의**: 코드·문서를 그래프로 올려 탐색 토큰을 줄이는 OSS 군(CodeGraph·Graphify·headroom 등 — 리스트클 반복).
+- **핵심**: "tool call -90%"류 수치는 미검증 · 방향 = 구조 인덱스+압축 후 LLM · aibrain researcher/Explore·PROJECT_FILE_INDEX와 동형 → **외부 설치 우선순위 낮음**, 필요 시 단일 도구만 vetting.
+- **근거**: @opensourcelab9·@so_ainsight (2026-07-26)
+- **적용**: `미적용` (필요 시 1개만 후보)
+
+### OpenShip — 셀프호스트 배포 자동화 (B 후보)
+- **정의**: 레포 연결 후 스택 인식·자체 서버 배포·브랜치 프리뷰를 노리는 오픈소스 배포기(트윗 주장).
+- **핵심**: Vercel/Railway 월과금 회피 목적 · ⚠️ star·기능 미실측 · 프로덕션 시크릿·SSH 권한 표면 큼 → **승인 전 설치 금지** · create/automation 배포 축 후보로만 기록.
+- **근거**: @hank_aibtc (2026-07-26)
+- **적용**: `미적용` (vetting 대기)
