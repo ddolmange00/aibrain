@@ -34,11 +34,24 @@ mcp:
     - {name: vercel, via: plugin, note: "웹 배포 프로젝트 없음 — 생기면 재활성"}
     - {name: huggingface-skills, via: plugin, note: "모델 훈련/배포 작업 시에만"}
 
+# ⚠️ aibrain 은 2026-08-08부터 2머신 공용 — 아래 installed:/how: 경로는 별도 표기 없으면 mac 기준.
 env:
-  os: macOS (darwin arm64)
-  python: 3.9 (system) + 3.11 (brew, venv ~/.aibrain-tools)
-  have: [git, gh, npm, node, swift, brew, uv, uvx]   # uv/uvx 실측 확인 2026-07-04 (~/.local/bin)
-  missing: [docker, pipx, go, cargo, gpu/cuda]
+  mac:      # MacBook Air M4 / 16GB — 원 개발기
+    os: macOS (darwin arm64)
+    python: 3.9 (system) + 3.11 (brew, venv ~/.aibrain-tools)
+    have: [git, gh, npm, node, swift, brew, uv, uvx]   # uv/uvx 실측 확인 2026-07-04 (~/.local/bin)
+    missing: [docker, pipx, go, cargo, gpu/cuda]
+  win:      # Windows 11 (ddolm) — 2026-08-08 이식·실측
+    os: Windows 11 Home 10.0.26200
+    python: 3.12.10 (~/AppData/Local/Programs/Python/Python312)
+    have: [git, gh, node 24.19.0, npm 11.17.0, npx, uv, uvx, python, pip, yt-dlp, ollama, mcporter 0.13.0, rg, winget, marp-cli, pnpm, tsx]
+    missing: [brew, swift, docker, claude(CLI — 데스크탑 앱 사용), agent-reach, insane-search, opencli, wigolo]
+    ollama: [qwen2.5:14b, qwen2.5:7b]   # mac 대비 deepseek-r1:7b·llama3.1:8b·qwen2.5:3b 미보유
+    mcp: [exa]   # ~/.claude.json user 스코프, 2026-08-08 배선·라이브 검증(mcporter list → 2 tools)
+    note: >-
+      brew 없음 → `how:` 의 brew 명령은 winget/npm/pip 등가물로 치환.
+      셸 = PowerShell 5.1 + Git Bash 병행(`/tmp` 는 Git Bash 에서만 유효 — 스킬 내 /tmp 예시 주의).
+      파일 symlink 는 관리자 권한 필요 → 스킬 배포는 **디렉터리 junction**, 에이전트는 파일 사본(main/README §설치).
 
 installed:
   - name: opencli
@@ -62,7 +75,7 @@ installed:
       xiaohongshu, v2ex, rss, exa_search, web(Jina Reader 전문추출). 로그인/쿠키 채널 자동 import 금지(task-specific + 승인).
   - name: exa-mcp
     repo: "exa.ai (hosted mcp.exa.ai)"
-    how: "**2026-07-17 전역 배선**: `claude mcp add --transport http --scope user exa https://mcp.exa.ai/mcp` → ~/.claude.json (Claude Code + mcporter 양쪽이 읽음). **API 키 불요**(공개 엔드포인트). 구 배선=CRYPTO_PROJECT/config/mcporter.json (프로젝트 전용이라 타 프로젝트서 `Unknown MCP server 'exa'` 실패 → 전역화로 해소)"
+    how: "**2026-07-17 전역 배선**: `claude mcp add --transport http --scope user exa https://mcp.exa.ai/mcp` → ~/.claude.json (Claude Code + mcporter 양쪽이 읽음). **API 키 불요**(공개 엔드포인트). 구 배선=CRYPTO_PROJECT/config/mcporter.json (프로젝트 전용이라 타 프로젝트서 `Unknown MCP server 'exa'` 실패 → 전역화로 해소). **win 머신(claude CLI 미설치)**: `~/.claude.json` 의 `mcpServers` 에 `{\"exa\":{\"type\":\"http\",\"url\":\"https://mcp.exa.ai/mcp\"}}` 직접 추가(2026-08-08 실시행, 편집 전 백업 필수 — 앱이 이 파일을 상시 재기록)"
     verify: "claude mcp list  # exa: https://mcp.exa.ai/mcp (HTTP) - ✔ Connected · mcporter call 'exa.web_search_exa(query: \"...\", numResults: 5)'"
     note: >-
       도구 2종: web_search_exa(query,numResults) · web_fetch_exa(urls,maxCharacters). **검색 1순위**(2026-07-17 head-to-head 실측:
