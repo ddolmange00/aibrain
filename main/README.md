@@ -28,11 +28,22 @@
 **규약**: read-only 기본 · 로그인/쿠키 채널은 task-gated+승인 · "referenced ≠ installed" 명확히.
 
 ## 🚚 새 컴퓨터 설치 (이 폴더가 이식 단위)
+
+> 원본 경로는 전부 `~/aibrain/...`(머신 중립) — **새 머신에서 경로 치환할 것 없음**(구 `/Users/ljm` 하드코딩은 2026-08-08 제거).
+
 1. `git clone github.com/ddolmange00/aibrain ~/aibrain`
-2. 전역 지침: `~/.claude/CLAUDE.md`에 `@~/aibrain/main/instructions/PRINCIPLES.md` @import 한 줄(현 파일 참조).
-3. 스킬 배포(표준 세트 11 — 2026-07-04 감사로 29→11 정리): aibrain 정석 5(`cp -r main/skills/{investigate,brainstorming,goal-lock,root-cause-trace,safe-probe} ~/.claude/skills/`) + `_vendor`에서 6(`superpowers`의 systematic-debugging·test-driven-development·writing-skills, `sovereign-skills`의 pre-push·project-init, `cc-thinking-skills` 라우터 thinking-models). 이 밖의 전역 스킬 추가는 트리거 과밀 — 정석에 절로 흡수가 기본.
-4. 에이전트 배포: `cp main/agents/{researcher,code-reviewer,test-auditor}.md ~/.claude/agents/` — 파일 내 `/Users/ljm/aibrain` 절대경로는 새 머신 경로로 치환.
-5. 도구: [installed.yaml](installed.yaml) 보고 필요분만 설치(전부 필수 아님 — investigate 정석 §4가 최소 스택).
+2. **전역 지침**: `~/.claude/CLAUDE.md`에 `@~/aibrain/main/instructions/PRINCIPLES.md` @import 한 줄.
+3. **스킬 배포(표준 세트 14 — 원본 링크, 사본 아님)**: `main/skills/`의 14종(`_vendor`·README·`*.json` 제외)을 `~/.claude/skills/`에 **링크**로 건다 → 원본 갱신이 즉시 반영(drift 0).
+   - macOS/Linux: `for d in ~/aibrain/main/skills/*/; do [ "$(basename $d)" = "_vendor" ] || ln -s "$d" ~/.claude/skills/; done`
+   - Windows: **디렉터리 junction**(관리자 권한 불요) — `New-Item -ItemType Junction -Path $env:USERPROFILE\.claude\skills\<name> -Target $env:USERPROFILE\aibrain\main\skills\<name>`
+   - 이 밖의 전역 스킬 추가는 트리거 과밀 — 정석에 절로 흡수가 기본. `_vendor`는 참고창고(배포 대상 아님).
+4. **에이전트 배포**: `cp main/agents/{researcher,code-reviewer,test-auditor}.md ~/.claude/agents/`
+   - ⚠️ 스킬과 달리 **파일 사본**이다(Windows는 파일 symlink에 관리자 권한 필요, junction은 디렉터리 전용). 원본 갱신 시 **재복사 필수** — 동기 확인 = `diff main/agents/<name>.md ~/.claude/agents/<name>.md`(0이어야 정상).
+5. **검수 하니스 배포**: `cp main/agents/deep-review.js ~/.claude/workflows/` (User 스코프 = 전 프로젝트·신규 워크트리 자동 상속 — [PRINCIPLES §7-0](instructions/PRINCIPLES.md)). 4와 동일하게 사본이므로 재복사 필요.
+6. **모델 안전망**: `~/.claude/settings.json`에 `{"teammateDefaultModel": "opus"}` — frontmatter 없는/`inherit` 에이전트가 세션 모델(fable)로 떨어지는 경로를 전역 차단(PRINCIPLES §7-0 전역 강제). ⚠️ `env.CLAUDE_CODE_SUBAGENT_MODEL`은 sonnet 티어까지 덮으니 상시 사용 금지.
+7. **도구**: [installed.yaml](installed.yaml) 보고 필요분만 설치(전부 필수 아님 — investigate 정석 §4가 최소 스택). `installed.yaml`의 경로·`how`는 macOS 기준 → 타 OS는 등가물로 치환.
+
+**설치 검증**(전부 통과해야 완료): 스킬 링크 14개 · `diff` 3종+deep-review.js 0 · `settings.json` 확인 · 새 세션에서 PRINCIPLES 주입 + 스킬 목록 노출 확인.
 
 ## 원칙
 - **skill-aware**: 커스텀 전에 설치된 스킬/커넥터 먼저(AGENTS §1 §8). 도입은 9범주 Vetting 후.

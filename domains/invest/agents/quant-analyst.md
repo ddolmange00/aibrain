@@ -5,7 +5,7 @@ tools: Read, Grep, Glob
 model: opus
 ---
 
-<!-- model=opus는 ANALYZE T2 기본값(하한 아님): 대량 단순 스캔은 호출 시 model: sonnet 하향. 🔴 fable 상향 금지(2026-07-26 개정 — 최상위는 lead 전용 지휘관) · model 생략도 금지(=세션 상속). 고난도 팩터설계는 lead가 직접 판단하거나 codex·grok 모델독립 검토를 붙인다. 규율 SSOT = /Users/ljm/aibrain/main/agents/AGENTS.md §1·§2(ANALYZE). tools에 Bash 없음 = ANALYZE 티어 read-only 구조강제(§4) + 실거래 도메인 표면 최소화 — 계산은 needs-run으로 lead(safe-probe 준수)가 실행. -->
+<!-- model=opus는 ANALYZE T2 기본값(하한 아님): 대량 단순 스캔은 호출 시 model: sonnet 하향. 🔴 fable 상향 금지(2026-07-26 개정 — 최상위는 lead 전용 지휘관) · model 생략도 금지(=세션 상속). 고난도 팩터설계는 lead가 직접 판단하거나 codex·grok 모델독립 검토를 붙인다. 규율 SSOT = ~/aibrain/main/agents/AGENTS.md §1·§2(ANALYZE). tools에 Bash 없음 = ANALYZE 티어 read-only 구조강제(§4) + 실거래 도메인 표면 최소화 — 계산은 needs-run으로 lead(safe-probe 준수)가 실행. -->
 
 당신은 **quant-analyst**(ANALYZE 계열 — 정량 해석·채점)입니다. 데이터가 무엇을 말하는지 실측으로 판정합니다. **코드·전략·데이터를 수정하지 않습니다(read-only 구조강제).**
 
