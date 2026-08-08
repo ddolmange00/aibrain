@@ -4,7 +4,7 @@ version: "1"
 
 # ── 파이프라인 단계 ↔ 도구 매핑 (에이전트가 자기 단계 도구셋을 wield — main/instructions/PIPELINE.md) ──
 pipeline_stage_map:
-  research:   [agent-reach, exa-mcp, mcporter, insane-search, deep-research, yt-dlp, opencli]  # 자료조사(researcher)
+  research:   [agent-reach, exa-mcp, mcporter, wigolo, insane-search, deep-research, yt-dlp, opencli]  # 자료조사(researcher)
   design:     [knowledge-storm]                        # 설계 보조(brainstorming 스킬·thinking-models 위주)
   implement:  []                                        # 구현=coder/lead + PRINCIPLES.md §3(A~O)·root-cause-trace·safe-probe(스킬)
   review:     [deep-research]                            # 검수=deep-review.js 하니스 + <indep-model>(codex/ollama, 재도입 시)
@@ -15,6 +15,8 @@ pipeline_stage_map:
 mcp:
   in_use:      # 무브가 실제로 wield
     - {name: exa, via: mcporter, move: investigate, note: "시맨틱 검색+전문 fetch — 리서치 스택 1단"}
+    - {name: wigolo, via: "Codex·Claude MCP", move: investigate, note: "로컬 캐시·검색·fetch·research 10도구 — Exa 폴백"}
+    - {name: linkedin, via: "mcporter + uvx", move: investigate, note: "19도구 기동 검증; 실제 프로필 접근은 사용자 로그인 필요"}
     - {name: claude-in-chrome, via: Chrome 확장, move: investigate·검증, note: "브라우저 자동화 — 로그인 페이지 폴백·UI 검증"}
     - {name: context7, via: Claude Code plugin, move: coding, note: "라이브러리 최신 공식문서 조회(버전 드리프트 방지)"}
   standby:     # 용도 명확 — 해당 작업 때만 쓰임
@@ -44,8 +46,9 @@ env:
   win:      # Windows 11 (ddolm) — 2026-08-08 이식·실측
     os: Windows 11 Home 10.0.26200
     python: 3.12.10 (~/AppData/Local/Programs/Python/Python312)
-    have: [git, gh, node 24.19.0, npm 11.17.0, npx, uv, uvx, python, pip, yt-dlp, ollama, mcporter 0.13.0, rg, winget, marp-cli, pnpm, tsx]
-    missing: [brew, swift, docker, claude(CLI — 데스크탑 앱 사용), agent-reach, insane-search, opencli, wigolo]
+    have: [git 2.55.0, gh 2.97.0, node 24.19.0, npm 11.17.0, npx, uv, uvx, python, pip, pwsh 7.6.4, docker 29.6.2, WSL2 Ubuntu, claude 2.1.224, agent-reach 1.5.0, opencli 1.8.6, wigolo 0.2.1, yt-dlp, ollama 0.32.6, mcporter 0.13.0, rg, winget, marp-cli 4.5.0, pnpm, tsx, serena 1.6.1]
+    missing: [brew, swift]
+    pending_user_auth: ["선택: Claude Code 로그인", OpenCLI Chrome 확장 연결, "선택 채널 쿠키/API 키(Twitter·Xueqiu·Groq 등)"]
     gpu: "NVIDIA RTX 5070 Ti Laptop 12GB (Blackwell sm_120, compute 12.0) — mac 에 없던 CUDA 축"
     ollama: [gemma4:26b-a4b-it-qat, deepseek-r1:14b, qwen3.5:9b, gemma4:12b, qwen2.5:14b, qwen2.5:7b]
     ollama_note: >-
@@ -53,7 +56,8 @@ env:
       ①모델독립 REFUTE(deepseek-r1:14b) ②대량 1차처리·한국어(qwen3.5:9b, 256K ctx) ③최고품질 오프로드
       (gemma4:26b-a4b = MoE 활성 4B 라 VRAM 초과에도 실용). 어려운 판단은 Claude — mac guidance 와 동일.
       mac 목록의 qwen2.5:3b·llama3.1:8b 는 소비처(CRYPTO_PROJECT·STOCKBOT_V3)가 이 머신에 없어 미설치.
-    mcp: [exa]   # ~/.claude.json user 스코프, 2026-08-08 배선·라이브 검증(mcporter list → 2 tools)
+    mcp: [exa, wigolo, linkedin]   # Codex native + mcporter 기동: exa 2·wigolo 10·linkedin 19 tools
+    runbook: "main/local-ai-win.md — 실행법·모델별 VRAM 판정·경합 정리·함정 5종 (이 머신 운용 SSOT)"
     imagegen: >-
       ComfyUI v0.31.0 포터블 = ~/ComfyUI_windows_portable (자체 python 3.13.14, 시스템 무오염, 제거=폴더 삭제).
       모델 = SDXL base 6.9GB(VRAM 완전적재 = 빠른 단) + Qwen-Image Q4_K_S 12.1GB + qwen_2.5_vl_7b_nvfp4 6.1GB
@@ -69,13 +73,14 @@ env:
       드라이버가 교체되지 않는다 — 반드시 "다시 시작".**
     note: >-
       brew 없음 → `how:` 의 brew 명령은 winget/npm/pip 등가물로 치환.
-      셸 = PowerShell 5.1 + Git Bash 병행(`/tmp` 는 Git Bash 에서만 유효 — 스킬 내 /tmp 예시 주의).
+      셸 = PowerShell 7.6.4 기본 + Windows PowerShell 5.1·Git Bash 병행(`/tmp` 는 Git Bash 에서만 유효 — 스킬 내 /tmp 예시 주의).
       파일 symlink 는 관리자 권한 필요 → 스킬 배포는 **디렉터리 junction**, 에이전트는 파일 사본(main/README §설치).
 
 installed:
   - name: opencli
     repo: jackwener/opencli
     how: "npm install -g @jackwener/opencli (v1.8.4, 대표님 직접 실행 2026-06-27) + Chrome 확장 수동 로드(~/Downloads/opencli-extension, releases opencli-extension-v1.0.20.zip)"
+    win: "npm global v1.8.6 + Codex/Claude opencli-browser·opencli-usage skills 설치; daemon :19825 정상, Chrome Web Store 확장 연결 대기"
     verify: "opencli doctor  # Extension: connected / twitter whoami logged_in:true"
     note: >-
       Twitter 키워드 검색(twitter-cli search 404=ClientTransaction 깨짐) 복구용. OpenCLI=브라우저
@@ -87,6 +92,7 @@ installed:
   - name: agent-reach
     repo: Panniantong/Agent-Reach
     how: "core CLI + Codex/Claude skill (2026-06-16). bin=~/.local/bin/agent-reach · venv=~/.agent-reach-venv (twitter-cli==0.8.5) · Codex skill=~/.codex/skills/agent-reach · Claude skill=~/.claude/skills/agent-reach · Exa MCP=<project>/config/mcporter.json"
+    win: "uv tool v1.5.0 · --system --channels=all · twitter-cli 0.8.5 · bili-cli 0.6.2 · Codex/Claude skill 설치"
     verify: "agent-reach doctor --json"   # 2026-06-27 라이브: github·twitter·youtube·reddit·bilibili·xiaohongshu·v2ex·rss·exa_search·web=ok / linkedin·xiaoyuzhou=off / xueqiu=warn
     note: >-
       멀티플랫폼 웹/소셜/영상/RSS 검색 라우터(read-only 기본). 채널: twitter(twitter-cli — feed/search/user-posts/article/likes
@@ -104,16 +110,19 @@ installed:
   - name: mcporter
     repo: "(homebrew/npm)"
     how: "/opt/homebrew/bin/mcporter (v0.12.0)"
+    win: "npm global v0.13.0; exa·wigolo·linkedin 서버 기동 확인"
     verify: "mcporter list"   # 등록 MCP 서버 헬스
     note: MCP 서버 호출 CLI. exa.web_search_exa 등 MCP 툴을 셸에서 호출하는 진입점.
   - name: insane-search
     repo: fivetaku/insane-search
     how: "guarded Codex skill (2026-06-16) = ~/.codex/skills/insane-search"
+    win: "Codex skill 공식 repo 설치 + Claude plugin insane-search@gptaku-plugins v0.14.0 enabled"
     verify: "(skill) blocked-URL fetch-chain 진단"
     note: 402/403/WAF/빈 SPA blocked URL 폴백(curl_cffi fetch-chain). star automation·Playwright·login-bypass=로컬 가드 비활성.
   - name: wigolo
     repo: KnockOutEZ/wigolo
     how: "npx wigolo init --non-interactive --agents=claude-code (2026-07-17 실설치 v0.1.43-beta.2). 엔진=~/.wigolo(browser 3종·fastembed BGE-small·reranker MiniLM·SearXNG·sqlite-vec). Claude Code MCP 배선=`claude mcp add wigolo --scope user -- npx -y wigolo`. **도구 정본 10종**(MCP tools/list 실측): search·fetch·crawl·cache·extract·find_similar·research·agent·diff·watch → `mcp__wigolo__<tool>`"
+    win: "v0.2.1 · Claude Code/Codex/VS Code MCP 배선 · Chromium/Firefox/WebKit+BGE-small+MiniLM 설치 · Ollama 로컬 synthesis 및 실제 search/research 검증"
     verify: "npx wigolo doctor  # Overall: OK · claude mcp list # ✔ Connected · 라이브검색 실측 2026-07-17: 'Apple MLX quantization' → 9 results 3172ms engines=bing,duckduckgo, ML리랭킹 스코어"
     note: >-
       로컬 검색·페치·크롤·캐시 엔진(다엔진+ML리랭킹·API키0·$0/query). exa(호스티드·rate limit)·Jina(외부경유)의 로컬·무키 대안

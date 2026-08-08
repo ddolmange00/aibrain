@@ -12,6 +12,7 @@
 | [agents/](agents/AGENTS.md) | **서브에이전트 SSOT** — AGENTS.md(규율·역할·소환·검수 표준) + 배포 원본 3종([researcher](agents/researcher.md)·[code-reviewer](agents/code-reviewer.md)·[test-auditor](agents/test-auditor.md)) + [deep-review.js](agents/deep-review.js) 검수 하니스 |
 | [skills/](skills/README.md) | **정석 데크** — 무브 하나=정석 파일 하나(6무브 + 2군 analyze·write·present) + 참고창고 `_vendor/`(인덱스 제외) |
 | [installed.yaml](installed.yaml) | 도구 설치·검증·승격 SSOT |
+| [local-ai-win.md](local-ai-win.md) | **로컬 AI 스택 운용 매뉴얼**(Windows/12GB) — ComfyUI·ollama 실행법, 모델별 VRAM 판정선(9,530MiB), VRAM 경합 정리, 함정 5종 |
 
 ## CLI/MCP 커넥터 (구 cli/ 폴더 — 여기로 통합 2026-07-04)
 설치·검증·경로 SSOT = [installed.yaml](installed.yaml). 도입 전 9범주 Vetting([agents/AGENTS.md](agents/AGENTS.md) §4). 사용 워크플로 = [skills/investigate/SKILL.md](skills/investigate/SKILL.md) §4.
@@ -33,7 +34,13 @@
 
 ### Windows 11 자동 설치 (Claude + Codex)
 
-저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. 현재 저장소를 `~/aibrain` canonical junction으로 연결하고, Claude 14개 스킬·에이전트·전역 지침과 Codex 호환 스킬 12개·에이전트·전역 지침을 설치한 뒤 해시와 링크를 검증한다.
+새 Windows 노트북에서는 저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. PowerShell 7·Claude Code·Agent Reach·OpenCLI·Wigolo·insane-search와 LinkedIn MCP를 설치하고, 현재 저장소를 `~/aibrain` canonical junction으로 연결한 뒤 Claude/Codex 전역 지침·스킬·에이전트를 배선하고 검증한다. Wigolo의 브라우저 엔진과 로컬 임베딩 모델을 받으므로 최초 실행은 다운로드 용량이 크다.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -InstallTools
+```
+
+도구는 이미 있고 aibrain 전역 배선만 다시 구성할 때:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1
@@ -45,7 +52,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyOnly
 ```
 
-기존 설정 파일은 변경 전에 `~/.aibrain/backups/<timestamp>/`로 복사한다. Codex에는 공식 내장 스킬과 이름·도구가 충돌하는 `skill-creator`, `present`를 중복 설치하지 않는다. 대신 Codex 내장 `skill-creator`, `Presentations`를 실행 표면으로 사용하고 aibrain 지침을 품질 기준으로 적용한다. 새 세션부터 전역 지침과 스킬 목록이 반영된다.
+기존 설정 파일은 변경 전에 `~/.aibrain/backups/<timestamp>/`로 복사한다. Codex만 사용할 때는 `-SkipClaude`를 함께 지정하면 Claude 설치·배선을 생략한다. Claude 계정 로그인은 Claude Code를 실제로 쓸 때만 필요하며 Codex에는 필요 없다. OpenCLI Chrome 확장은 Codex가 로그인된 브라우저 세션을 사용할 때도 필요한 공용 브리지라 사용자가 브라우저에서 직접 설치해야 한다. Codex에는 공식 내장 스킬과 이름·도구가 충돌하는 `skill-creator`, `present`를 중복 설치하지 않는다. 대신 Codex 내장 `skill-creator`, `Presentations`를 실행 표면으로 사용하고 aibrain 지침을 품질 기준으로 적용한다. 새 세션부터 전역 지침과 스킬 목록이 반영된다.
 
 ### 수동 설치 / macOS·Linux
 

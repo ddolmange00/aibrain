@@ -2,6 +2,7 @@
 param(
     [switch]$SkipClaude,
     [switch]$SkipCodex,
+    [switch]$InstallTools,
     [switch]$VerifyOnly,
     [string]$ProfileRoot = $env:USERPROFILE
 )
@@ -15,6 +16,7 @@ $ProfileRoot = [IO.Path]::GetFullPath($ProfileRoot).TrimEnd('\')
 $CanonicalRoot = Join-Path $ProfileRoot 'aibrain'
 $ClaudeRoot = Join-Path $ProfileRoot '.claude'
 $CodexRoot = Join-Path $ProfileRoot '.codex'
+$SharedAgentSkillRoot = Join-Path $ProfileRoot '.agents\skills'
 $Utf8NoBom = [Text.UTF8Encoding]::new($false)
 $Timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $BackupRoot = Join-Path $ProfileRoot ".aibrain\backups\$Timestamp"
@@ -34,6 +36,119 @@ $CodexSkillNames = @($ClaudeSkillNames | Where-Object { $_ -notin $CodexExcluded
 
 function Write-Step([string]$Message) {
     Write-Host "[aibrain] $Message"
+}
+
+function Refresh-ProcessPath {
+    $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+    $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+    $env:PATH = @($userPath, $machinePath) -join ';'
+}
+
+function Invoke-NativeChecked([string]$Command, [string[]]$Arguments) {
+    & $Command @Arguments
+    if ($LASTEXITCODE -ne 0) {
+        throw "명령 실패(exit=$LASTEXITCODE): $Command $($Arguments -join ' ')"
+    }
+}
+
+function Ensure-WingetPackage([string]$Id) {
+    & winget list --id $Id --exact --source winget --accept-source-agreements | Out-Host
+    if ($LASTEXITCODE -eq 0) {
+        Write-Step "winget package 확인: $Id"
+        return
+    }
+    Invoke-NativeChecked 'winget' @('install', '--id', $Id, '--exact', '--source', 'winget', '--accept-package-agreements', '--accept-source-agreements', '--silent')
+}
+
+function Install-GitHubSkill(
+    [string]$Repo,
+    [string]$SkillPath,
+    [string[]]$DestinationRoots
+) {
+    $tempParent = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
+    $tempRoot = Join-Path $tempParent "aibrain-skill-$PID-$([guid]::NewGuid().ToString('N'))"
+    try {
+        Invoke-NativeChecked 'git' @('clone', '--quiet', '--depth', '1', "https://github.com/$Repo.git", $tempRoot)
+        $source = Join-Path $tempRoot $SkillPath
+        if (-not (Test-Path (Join-Path $source 'SKILL.md'))) {
+            throw "GitHub skill 경로에 SKILL.md가 없습니다: $Repo/$SkillPath"
+        }
+        $name = Split-Path -Leaf $SkillPath
+        foreach ($root in $DestinationRoots) {
+            [IO.Directory]::CreateDirectory($root) | Out-Null
+            $destination = Join-Path $root $name
+            if (-not (Test-Path -LiteralPath $destination)) {
+                Copy-Item -LiteralPath $source -Destination $destination -Recurse
+            }
+        }
+    } finally {
+        $resolvedTemp = [IO.Path]::GetFullPath($tempRoot)
+        if ($resolvedTemp.StartsWith($tempParent + '\', [StringComparison]::OrdinalIgnoreCase) -and (Test-Path -LiteralPath $resolvedTemp)) {
+            Remove-Item -LiteralPath $resolvedTemp -Recurse -Force
+        }
+    }
+}
+
+function Install-WindowsTools {
+    if ($VerifyOnly) { throw '-InstallTools와 -VerifyOnly는 함께 사용할 수 없습니다.' }
+    Refresh-ProcessPath
+
+    Write-Step 'PowerShell 7·Claude Code 설치/갱신'
+    Ensure-WingetPackage 'Microsoft.PowerShell'
+    if (-not $SkipClaude) {
+        Ensure-WingetPackage 'Anthropic.ClaudeCode'
+    }
+    Refresh-ProcessPath
+
+    Write-Step 'Agent Reach·OpenCLI 채널 설치'
+    Invoke-NativeChecked 'uv' @('tool', 'install', '--force', 'https://github.com/Panniantong/agent-reach/archive/main.zip')
+    Refresh-ProcessPath
+    Invoke-NativeChecked 'agent-reach' @('install', '--env=auto', '--system', '--channels=all')
+
+    Write-Step 'Wigolo 로컬 검색 엔진 및 MCP 배선'
+    Invoke-NativeChecked 'npx' @('-y', 'wigolo@0.2.1', 'init', '--agents=claude-code,codex,vscode', '--no-warmup', '--provider=ollama', '--plain')
+    foreach ($pair in @(
+        @('WIGOLO_LLM_PROVIDER', 'ollama'),
+        @('WIGOLO_LOCAL_LLM', 'auto'),
+        @('WIGOLO_LLM_MODEL', 'qwen3.5:9b'),
+        @('CLAUDE_CODE_USE_POWERSHELL_TOOL', '1')
+    )) {
+        [Environment]::SetEnvironmentVariable($pair[0], $pair[1], 'User')
+        Set-Item -Path "Env:$($pair[0])" -Value $pair[1]
+    }
+
+    Write-Step 'Codex/Claude 보조 스킬 설치'
+    $skillRoots = @()
+    if (-not $SkipClaude) { $skillRoots += (Join-Path $ClaudeRoot 'skills') }
+    if (-not $SkipCodex) { $skillRoots += (Join-Path $CodexRoot 'skills') }
+    Install-GitHubSkill 'jackwener/opencli' 'skills/opencli-browser' $skillRoots
+    Install-GitHubSkill 'jackwener/opencli' 'skills/opencli-usage' $skillRoots
+    if (-not $SkipCodex) {
+        Install-GitHubSkill 'fivetaku/insane-search' 'skills/insane-search' @((Join-Path $CodexRoot 'skills'))
+    }
+
+    if (-not $SkipClaude) {
+        Write-Step 'Claude insane-search 플러그인 설치'
+        Invoke-NativeChecked 'claude' @('plugin', 'marketplace', 'add', 'https://github.com/fivetaku/gptaku_plugins.git')
+        Invoke-NativeChecked 'claude' @('plugin', 'install', 'insane-search@gptaku-plugins')
+    }
+
+    if (Get-Command mcporter -ErrorAction SilentlyContinue) {
+        Write-Step 'LinkedIn MCP 등록'
+        Invoke-NativeChecked 'mcporter' @('config', 'add', 'linkedin', '--command', 'uvx', '--arg', 'mcp-server-linkedin@latest', '--env', 'UV_HTTP_TIMEOUT=300', '--scope', 'home')
+    }
+
+    if (-not $SkipCodex -and (Get-Command codex -ErrorAction SilentlyContinue)) {
+        Write-Step 'Codex 네이티브 Exa·LinkedIn MCP 등록'
+        & codex mcp get exa *> $null
+        if ($LASTEXITCODE -ne 0) {
+            Invoke-NativeChecked 'codex' @('mcp', 'add', 'exa', '--url', 'https://mcp.exa.ai/mcp')
+        }
+        & codex mcp get linkedin *> $null
+        if ($LASTEXITCODE -ne 0) {
+            Invoke-NativeChecked 'codex' @('mcp', 'add', 'linkedin', '--env', 'UV_HTTP_TIMEOUT=300', '--', 'uvx', 'mcp-server-linkedin@latest')
+        }
+    }
 }
 
 function Normalize-Path([string]$Path) {
@@ -207,6 +322,21 @@ function Set-CodexConfig {
         Ensure-Junction (Join-Path $CodexRoot "skills\$name") (Join-Path $CanonicalRoot "main\skills\$name")
     }
 
+    # Wigolo는 여러 에이전트가 공유하는 ~/.agents/skills에 설치한다.
+    # Codex가 즉시 발견하도록 원본을 복제하지 않고 junction으로 노출한다.
+    if (Test-Path -LiteralPath $SharedAgentSkillRoot) {
+        foreach ($skill in Get-ChildItem -LiteralPath $SharedAgentSkillRoot -Directory -Filter 'wigolo*') {
+            Ensure-Junction (Join-Path $CodexRoot "skills\$($skill.Name)") $skill.FullName
+        }
+    }
+
+    # Agent Reach 설치기는 Claude 스킬을 우선 배치한다. Codex 쪽이 비어 있을 때만 공유한다.
+    $agentReachSource = Join-Path $ClaudeRoot 'skills\agent-reach'
+    $agentReachCodex = Join-Path $CodexRoot 'skills\agent-reach'
+    if ((Test-Path (Join-Path $agentReachSource 'SKILL.md')) -and -not (Test-Path -LiteralPath $agentReachCodex)) {
+        Ensure-Junction $agentReachCodex $agentReachSource
+    }
+
     $agentSpecs = @(
         @{ Name='aibrain_researcher'; Description='Read-only internal codebase mapper that returns file-and-line evidence before implementation.'; Source='researcher.md' },
         @{ Name='aibrain_code_reviewer'; Description='Read-only adversarial reviewer focused on correctness, contract violations, wiring gaps, and concrete repros.'; Source='code-reviewer.md' },
@@ -286,6 +416,26 @@ function Verify-Setup {
             $path = Join-Path $CodexRoot "agents\$name.toml"
             if (-not (Test-Path $path)) { Add-Failure "Codex agent 없음: $name" }
         }
+        if (Test-Path -LiteralPath $SharedAgentSkillRoot) {
+            foreach ($skill in Get-ChildItem -LiteralPath $SharedAgentSkillRoot -Directory -Filter 'wigolo*') {
+                $path = Join-Path $CodexRoot "skills\$($skill.Name)"
+                Assert-Junction $path $skill.FullName
+                if (-not (Test-Path (Join-Path $path 'SKILL.md'))) { Add-Failure "Codex Wigolo skill 읽기 실패: $($skill.Name)" }
+            }
+        }
+    }
+
+    if ($InstallTools) {
+        Refresh-ProcessPath
+        foreach ($command in @('pwsh', 'agent-reach', 'opencli', 'mcporter', 'npx', 'uv', 'docker', 'gh')) {
+            if (-not (Get-Command $command -ErrorAction SilentlyContinue)) { Add-Failure "필수 명령 없음: $command" }
+        }
+        if (-not $SkipClaude -and -not (Get-Command claude -ErrorAction SilentlyContinue)) {
+            Add-Failure '필수 명령 없음: claude'
+        }
+        if (-not $SkipCodex -and -not (Test-Path (Join-Path $CodexRoot 'skills\insane-search\SKILL.md'))) {
+            Add-Failure 'Codex insane-search skill 없음'
+        }
     }
 
     if ($Failures.Count -gt 0) {
@@ -298,6 +448,7 @@ Write-Step "repo=$RepoRoot"
 Write-Step "profile=$ProfileRoot"
 
 if (-not $VerifyOnly) {
+    if ($InstallTools) { Install-WindowsTools }
     Write-Step 'canonical ~/aibrain junction 구성'
     Ensure-Junction $CanonicalRoot $RepoRoot
     if (-not $SkipClaude) { Write-Step 'Claude 전역 지침·스킬·에이전트 구성'; Set-ClaudeConfig }
