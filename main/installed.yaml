@@ -46,8 +46,22 @@ env:
     python: 3.12.10 (~/AppData/Local/Programs/Python/Python312)
     have: [git, gh, node 24.19.0, npm 11.17.0, npx, uv, uvx, python, pip, yt-dlp, ollama, mcporter 0.13.0, rg, winget, marp-cli, pnpm, tsx]
     missing: [brew, swift, docker, claude(CLI — 데스크탑 앱 사용), agent-reach, insane-search, opencli, wigolo]
-    ollama: [qwen2.5:14b, qwen2.5:7b]   # mac 대비 deepseek-r1:7b·llama3.1:8b·qwen2.5:3b 미보유
+    gpu: "NVIDIA RTX 5070 Ti Laptop 12GB (Blackwell sm_120, compute 12.0) — mac 에 없던 CUDA 축"
+    ollama: [gemma4:26b-a4b-it-qat, deepseek-r1:14b, qwen3.5:9b, gemma4:12b, qwen2.5:14b, qwen2.5:7b]
+    ollama_note: >-
+      2026-08-08 실측: gemma4:12b 100% GPU 적재(8.1GB), 한국어 응답 9초. 역할 = 판단이 아니라
+      ①모델독립 REFUTE(deepseek-r1:14b) ②대량 1차처리·한국어(qwen3.5:9b, 256K ctx) ③최고품질 오프로드
+      (gemma4:26b-a4b = MoE 활성 4B 라 VRAM 초과에도 실용). 어려운 판단은 Claude — mac guidance 와 동일.
+      mac 목록의 qwen2.5:3b·llama3.1:8b 는 소비처(CRYPTO_PROJECT·STOCKBOT_V3)가 이 머신에 없어 미설치.
     mcp: [exa]   # ~/.claude.json user 스코프, 2026-08-08 배선·라이브 검증(mcporter list → 2 tools)
+    imagegen: >-
+      ComfyUI v0.31.0 포터블 = ~/ComfyUI_windows_portable (자체 python 3.13.14, 시스템 무오염, 제거=폴더 삭제).
+      모델 = SDXL base 6.9GB(VRAM 완전적재 = 빠른 단) + Qwen-Image Q4_K_S 12.1GB + qwen_2.5_vl_7b_nvfp4 6.1GB
+      + VAE(한국어 텍스트 렌더링 = 느린 단, ComfyUI-GGUF 노드 필요). 인코더/확산모델을 번갈아 적재하므로
+      VRAM 최대점유는 합계가 아니라 큰 쪽(≈12.4GB).
+      🔴 **미가동 — 드라이버 블로커**: 번들 torch 2.13.0+cu130(CUDA 13.0) vs 드라이버 577.03(상한 CUDA 12.9)
+      → `cudaGetDeviceCount() returned cudaErrorNotSupported`. 해결 = 드라이버를 580번대 이상으로 갱신(NVIDIA App).
+      ⚠️ `_cu126` 포터블로 내리는 것은 오답 — CUDA 12.6 은 sm_120 자체를 미지원.
     note: >-
       brew 없음 → `how:` 의 brew 명령은 winget/npm/pip 등가물로 치환.
       셸 = PowerShell 5.1 + Git Bash 병행(`/tmp` 는 Git Bash 에서만 유효 — 스킬 내 /tmp 예시 주의).
