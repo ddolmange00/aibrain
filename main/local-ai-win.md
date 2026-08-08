@@ -110,7 +110,19 @@ OLLAMA_FLASH_ATTENTION   = 1      # ※ 실측상 무의미 — 이미 --flash-a
 사진에 박힌 표지판은 미검증**이다. 난이도가 올라가면 `qwen3-vl:8b`(최신 세대 VLM)가 역전할 수 있으므로
 보유는 유지한다. 새 유형을 만나면 같은 방식(정답 아는 카드 → 토큰 채점)으로 다시 재고 이 표를 갱신할 것.
 
-호출 = `POST /api/generate` 에 `images: [base64]`. 벤치 스크립트 패턴은 `keep_alive` 짧게 두고
+**호출법 (실측 확인)**
+
+CLI — ⚠️ **`--image` 플래그는 존재하지 않는다.** 이미지 경로를 **프롬프트 문자열 안에 그대로** 넣으면
+ollama 가 `Added image '...'` 로 잡는다:
+
+```powershell
+ollama run qwen3.5:9b --think false "이 이미지의 표를 그대로 옮겨줘 C:\경로\문서.png"
+```
+
+`--think false` 를 빼면 **추론 과정이 중국어로 출력된다**(질문·이미지가 한국어여도 — 2026-08-09 실측:
+`用户想要从图像中提取…`). 토큰 낭비이므로 OCR·추출 용도에는 항상 끈다.
+
+API — `POST /api/generate` 에 `images: [base64]` + `"think": false`. 벤치 스크립트는 `keep_alive` 를 짧게 두고
 모델 전환 사이에 §3 정리를 넣는다(안 하면 VRAM 경합으로 측정이 오염된다 — 실제로 당함).
 
 ## 2.6 WSL2 Ubuntu — 쓸 수 있으나 지금은 보류
