@@ -45,17 +45,7 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 
 ## 도메인 (재료 — 주제별 지식·아이디어)
 
-| 도메인 | 설명 | 좋아요(2026-06-26) | 상태 |
-|---|---|---:|---|
-| [invest](../domains/invest/README.md) | 투자 부모 (공통: 리스크·포지션·심리) | — | 활성 |
-| ├ [stocks](../domains/invest/stocks/README.md) | 주식·트레이딩 (재무·실적·공시) | 28 | 활성 |
-| └ [crypto](../domains/invest/crypto/README.md) | 코인·크립토 (온체인·펀딩·토크노믹스) | — | 활성 |
-| [ai](../domains/ai/README.md) | AI 부모 (만들고·쓰고) | — | 활성 |
-| ├ [coding](../domains/ai/coding/README.md) | AI 코딩·에이전트 도구 | 46 | 활성 |
-| └ [models](../domains/ai/models/README.md) | AI 모델·API | 13 | 활성 |
-| (misc) | 기타·미분류 | 2 | — |
-
-> 개편(2026-07-02): `research`·`webtools` → `main/skills/investigate`(조사=방법), `reference` → `sources/reference`(읽을거리=원천). 분류기 키는 유지.
+도메인 목록·상태·자산 수의 수동 정본은 [루트 README §1.5](../README.md#15-도메인-백과사전-색인)다. 이 Obsidian 허브는 정적 사본을 유지하지 않고 정본으로 연결한다.
 
 ## 크래프트 (기계 — 재사용 실행법)
 
@@ -93,11 +83,11 @@ PATH 메모: `no-mistakes`·`yt-dlp`는 `~/.local/bin`, `autohedge`는 venv `~/.
 
 공통스킬을 도메인별로 라우팅. raw clone = `main/skills/_vendor/`(인덱스 제외), 큐레이트 = [main/skills/README.md](../main/skills/README.md).
 - **작업형 스킬 = main/skills/<무브>/SKILL.md 정석 단일파일**(벤더 라우팅도 각 정석 파일 안 절로 통합, 2026-07-04). 도메인 스킬은 주제 고유 앱만.
-- 예: invest/stocks 라우팅(주제 앱 UZI 등)·ai/coding(공통스킬 본진) — 도메인 ROUTING.md 는 **미작성**(주제 고유 앱 생기면 생성)
+- 예: invest/stocks 라우팅(주제 앱 UZI 등)·ai/coding(공통스킬 본진) — 실행 스킬 정본은 `main/skills/<name>/SKILL.md`, 도메인 `skills/`는 주제 고유 앱만 둔다.
 
 ## 로컬 LLM
 
-Ollama 세팅 완료(오프라인·무료). 코딩용 `qwen2.5-coder:7b`. 상세: [installed.yaml](../main/installed.yaml)의 `local_llm`.
+Ollama 세팅과 모델 목록은 머신별로 다르다. 현행 실측은 [installed.yaml](../main/installed.yaml)의 `env`와 `local_llm`을 본다.
 
 ## 재실행
 

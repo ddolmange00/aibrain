@@ -6,7 +6,7 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 ---
 # GUIDE — aibrain 운영 규칙 (카테고리 생성·환류·산출물·자료수집)
 
-> 📖 이 파일 = **운영규칙(how to)**. aibrain **표지·정본 색인 = [../README.md](../README.md)**(§1.5 자동 색인). 이건 표지가 아니다.
+> 📖 이 파일 = **운영규칙(how to)**. aibrain **표지·수동 정본 색인 = [../README.md](../README.md)**(§1.5). 이건 표지가 아니다.
 > aibrain을 **쓰고 관리하는 방법** 전부를 담은 한 파일. Obsidian 동적 허브 = [INDEX.md](INDEX.md), 자산 원장 = [LEDGER.md](LEDGER.md), 작업 지시 치트시트(대표님용) = [COMMANDING.md](COMMANDING.md).
 
 ## 1. 새 카테고리 만들기 (CATEGORY_STANDARD)
@@ -23,7 +23,7 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 
 **2. 표준 슬롯**(양식 = `domains/_TEMPLATE/`): `README.md ⭐핵심`(필수·백과사전) + 내용 생길 때만 `ideas/`(미적용 아이디어)·`projects/`(적용사례)·`material/`(참고 카드). 신규 원천 유입은 [sources/](../sources/README.md)(§4). **빈 폴더 금지**.
 
-**3. 스킬 단일 집**: 작업형 스킬은 `main/skills/<c>/ROUTING.md`로 수렴. 도메인 `skills/`는 주제 고유 앱만.
+**3. 스킬 단일 집**: 작업형 스킬은 `main/skills/<c>/SKILL.md`로 수렴. 도메인 `skills/`는 주제 고유 앱만.
 
 **4. 등록**: ①도메인 폴더+README 생성 ②원천 자료면 [sources/](../sources/README.md) 파이프(§4)로 유입 → 지식형 최종은 이 도메인 `⭐핵심`으로 졸업.
 

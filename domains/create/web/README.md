@@ -49,7 +49,7 @@ parent: create
   - **taste 규칙 요체**(emilkowalski, 실측): enter 애니 = ease-**out**(ease-in 금지 — sluggish) · solid border 대신 **semi-transparent shadow** · **100+/day 고빈도 요소**(hover·command·list)일수록 더 미세·빠름 · keyboard action은 애니 금지 · `prefers-reduced-motion` + interruptible 필수 · 기존 easing/duration/spring 토큰을 **확장**(병렬 신설 금지).
   - (참고·운영엔 과함) GSAP+Lenis 스크롤 시네마틱(@zeuuss_01) · Three.js hover-card(@Oluwaphilemon1) = 랜딩/마케팅용. 운영 대시보드엔 **glass card·부드러운 전환만** 선별 채용. Claude `/design-sync`(@ClaudeDevs) = 디자인시스템↔repo 양방향 동기화.
 - **근거**: kinetics.colorion.co(정독) · github.com/emilkowalski/skills(improve-animations SKILL.md 정독) — 현행. 원천 = @ddolmange00 X 좋아요 수확 2026-07-13.
-- **적용**: **STOCKBOT 주식·크립토 대시보드 = "crisp dashboard" 성격**(improve-animations 분류) → **절제된 운영형**: 값 변화 flash · 상태 pill glow · 행 enter spring · skeleton 로더만. 고빈도(자동갱신 10초)는 미세·조용·빠르게, 나머지 무동작. Kinetics에서 spring CSS 복붙 → emilkowalski 8축으로 audit. [dataviz](차트)·[artifact-design](판단 기준)과 정합.
+- **적용**: **STOCKBOT 주식·크립토 대시보드 = "crisp dashboard" 성격**(improve-animations 분류) → **절제된 운영형**: 값 변화 flash · 상태 pill glow · 행 enter spring · skeleton 로더만. 고빈도(자동갱신 10초)는 미세·조용·빠르게, 나머지 무동작. Kinetics에서 spring CSS 복붙 → emilkowalski 8축으로 audit. 전역 `dataviz`(차트)·`artifact-design`(판단 기준)과 정합.
 
 ### 설치된 디자인 스킬 클러스터 — `skills/` 9종 (A~B · 2026-07-19 vetting 통과·전역 symlink)
 - **정의**: 이 폴더 `skills/`가 SSOT, `~/.claude/skills/`에 symlink — 전 프로젝트 자동 발동. "고급스러운 UI" 요청의 실행층.

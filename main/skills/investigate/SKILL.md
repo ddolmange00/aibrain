@@ -14,18 +14,18 @@ description: "다출처 조사·자료수집·검증의 정석 — ①외부 모
 - **② 코드베이스 모드** — "이 프로젝트가 어떻게 돌아가나 / 이 동작이 이미 있나 / 이 심볼 어디서 쓰나". 낯선/대형 repo 진입·리팩터 전 구조 파악(PRINCIPLES 원칙4 "수정 전 전체 구조 분석"의 실행 무브). 도구 = 로컬 코드검색(Read/Grep/Glob·Explore 에이전트) + **serena**(설치·검증완료, 심볼·크로스파일 참조 — installed.yaml). 외부 웹이 아니라 **자기 코드**가 대상. 결과는 sources 파이프 아님(그 프로젝트 이해로 소비).
 
 ## 2. 절차 (fan-out → 정독 → 검증 → 종합)
-0. **도구 가용성 먼저 확인**(자가발전 2026-07-05 — 리서치가 미등록 도구에 막힌 사고 방지): 외부 모드면 `agent-reach doctor --json`(채널 ok/off)·`mcporter list`(exa 등 MCP 등록됐나). **없는 도구는 없다고 인정하고 대체 채널로 진행**(WebSearch/WebFetch 폴백) — 미등록 도구를 있다고 가정해 시간 낭비 금지. 코드베이스 모드면 serena 배선 여부(`serena --version`) 확인.
+0. **도구 가용성 먼저 확인**(자가발전 2026-07-05 — 리서치가 미등록 도구에 막힌 사고 방지): 외부 모드면 `agent-reach doctor --json`(채널 ok/off)·`mcporter list`(exa 등 MCP 등록됐나). **없는 도구는 없다고 인정하고 대체 채널로 진행**(WebSearch/WebFetch 폴백) — 미등록 도구를 있다고 가정해 시간 낭비 금지. 코드베이스 모드면 serena 배선 여부(`serena --version`) 확인. Windows에서는 `/tmp`·`python3`·bash 줄연결을 그대로 쓰지 말고 `$env:TEMP`·`python`·PowerShell 파이프로 치환한다.
 1. **질문 구체화** — 모호하면 범위·판정기준 먼저. 넓으면 하위 질문으로 분해.
 1.5. **aibrain 자체 지식 먼저 검색 (지식 캐시 — 외부로 나가기 전 항상, 2026-07-20)**: 웹에 돈·시간 쓰기 전에 **이미 큐레이트된 내 뇌**부터 판다(A~B급·신뢰됨·무료·즉시 — "⓪ 캐시 먼저"의 지식판). ①`rg -i "<핵심어>" ~/aibrain/domains ~/aibrain/guide/LEDGER.md -l`로 관련 노트 위치 스캔 → ②해당 `domains/<도메인>/<크래프트>/README.md`의 **⭐핵심** 정독 + `guide/LEDGER.md`(§4 "필요 정보 싹 가져오기" RAG 쿼리) 확인 → ③**aibrain이 이미 답을 가지면 그걸 1차 근거로 쓰고, 외부 조사(스텝 2)는 "빈 곳·최신성 갱신"만** 좁혀 나간다. 관련 도메인 README가 없으면 인접 도메인도(한 각도 0건 ≠ 부재, 원칙 E). **이건 §7(조사→aibrain 축적=쓰기)의 역방향(읽기)** — 축적한 지식을 다음 조사가 재활용해야 뇌가 복리로 자란다(안 읽으면 매번 외부부터 = 축적이 死자산).
-2. **다모달 스윕**(병렬, 채널별 조사원): [외부] 웹 시맨틱(exa `web_search_exa`) · 코드/repo(`gh search`) · 논문 · 소셜(agent-reach: twitter·reddit·rss) · **영상/YouTube(§4-A 서브플로우 — 곁가지 아닌 1급 채널)** · blocked URL 폴백(insane-search). [코드베이스] Grep/Glob 심볼검색 + serena `find_symbol`·`find_referencing_symbols`(크로스파일). 한 각도 0건 ≠ 부재(원칙 E). **채널 선택 = 도메인이 정한다**: 실무 노하우·툴 사용법·트레이더/개발자 구술지식·최신(논문·블로그 지연) 도메인은 **텍스트 1차자료가 얇으니 영상을 웹·논문과 병렬로 반드시 스윕**(§4-A) — "웹+논문만 보고 영상 스킵"이 유튜브 저활용의 근본원인.
+2. **다모달 스윕**(병렬, 채널별 조사원): [외부] 웹 시맨틱(exa `web_search_exa`) · 코드/repo(`gh search`) · 논문 · 소셜(agent-reach: twitter·reddit·rss) · **영상/YouTube(§4-A 서브플로우 — 곁가지 아닌 1급 채널)** · blocked URL은 wigolo fetch/cache→승인된 브라우저 폴백. [코드베이스] Grep/Glob 심볼검색 + serena `find_symbol`·`find_referencing_symbols`(크로스파일). 한 각도 0건 ≠ 부재(원칙 E). **채널 선택 = 도메인이 정한다**: 실무 노하우·툴 사용법·트레이더/개발자 구술지식·최신(논문·블로그 지연) 도메인은 **텍스트 1차자료가 얇으니 영상을 웹·논문과 병렬로 반드시 스윕**(§4-A) — "웹+논문만 보고 영상 스킵"이 유튜브 저활용의 근본원인.
    - **창의적 소싱(뻔한 조사 탈출 — 무료 창의 레버 2026-07-11)**: 기본(모두가 보는 상위 소스)은 당연히 하되 그 너머 3채널을 병렬로 판다 — ①**인접 분야 전이**(다른 산업·학문이 같은 문제를 어떻게 푸나 — 예상 밖 해법의 원천) ②**반대편/1차 목소리**(합의·2차 요약 말고 실무자·비판자·원저자 직접) ③**"아무도 안 찾아볼 곳"**(폐기 특허·오래된 포럼·비영어권·각주·raw 데이터셋). "일반 AI가 무조건 볼 소스"만 보면 결론도 뻔해진다 — **소스 다양성이 통찰 참신성을 만든다**(brainstorming 무작위자극·반합의 렌즈와 동일 원리).
 3. **정독** — 후보를 실제로 fetch·정독(exa `web_fetch_exa`/Jina) 또는 실제 코드 Read. 요약이 아니라 1차 출처.
 4. **적대적 교차검증** — 주장마다 반증 시도(다출처 합의 확인, 단일출처 단정 금지). 산출은 주장별 verdict 형식: **CONFIRMED(≥2 독립출처)/단일출처/반증됨/미확인** + 증거 1줄(fp-check 스킬의 evidence-based verdict 패턴 차용, 2026-07-11). `/deep-research` 빌트인 하니스 활용. ⚠️ **수치는 1차 페이지에서 재확인**(aggregator·환경 API의 star/다운로드 등 절대값은 이상치 가능 — 상대 순위만 load-bearing; 2026-07-05 gh star 이상치 사고).
 5. **인용 종합** — 결론 + 각 주장에 **출처 링크·근거**. 미확인은 `unverified` 표기(AGENTS §1).
 
 ## 3. 서브에이전트 — 누구를 부르고, 그 에이전트는 어떻게 움직이나
-- **소환**: `researcher` 에이전트(전역 배포, DISCOVER 계열·read-only — model: opus 기본값, 단순 스캔만 sonnet 하향). 채널별 병렬 조사원(web/source/social-analyst) + fact-critic → lead 통합. 팀 산출은 내부용, 최종물만 노출.
-- **에이전트 지침**(SSOT = [../../agents/researcher.md](../../agents/researcher.md), 규율 = [../../agents/AGENTS.md](../../agents/AGENTS.md) §1·§2): 코드 조사=Read/Grep/Glob, 외부 조사=WebSearch/WebFetch + **Bash는 read-only 리서치 CLI 전용**(코드 편집 금지). 추측 금지·"없음" 주장 전 전수 검색·모든 주장에 `file:line`/출처·미확인은 `unverified`. 결과는 **후보** — lead가 실코드/공식문서 대조 후 채택.
+- **소환**: 코드베이스 모드는 `researcher` 에이전트(전역 배포, 내부 DISCOVER 전용·read-only). 외부 모드는 `researcher`를 쓰지 않고 lead가 범용 read-only 조사원을 web/source/social처럼 채널별로 구성하고 fact-critic 결과를 통합한다. 팀 산출은 내부용, 최종물만 노출.
+- **에이전트 지침**(코드베이스 SSOT = [../../agents/researcher.md](../../agents/researcher.md), 공통 규율 = [../../agents/AGENTS.md](../../agents/AGENTS.md) §1·§2): 코드 조사=Read/Grep/Glob, 외부 조사원=WebSearch/WebFetch와 read-only 리서치 CLI. 추측 금지·"없음" 주장 전 전수 검색·모든 주장에 `file:line`/출처·미확인은 `unverified`. 결과는 **후보** — lead가 실코드/공식문서 대조 후 채택.
 - **병렬 규칙**: 3~5 제한, 렌즈 orthogonal(중복 조사 금지), 범위 구체 지정("이거 조사해봐" 금지) — AGENTS §3.
 
 ## 4. 장비 — 이 무브가 쓰는 것 전부 (4분류 · 설치·경로 SSOT = [../../installed.yaml](../../installed.yaml))
@@ -33,13 +33,13 @@ description: "다출처 조사·자료수집·검증의 정석 — ①외부 모
 | 분류 | 무엇 | 비고 |
 |---|---|---|
 | **명령어** | `/investigate`(이 정석) · `/deep-research`(내장, 종합 하니스) | 자연어 "조사해줘/찾아줘"로도 발동 |
-| **스킬** | `agent-reach`(채널 라우터) · `insane-search`(Codex, blocked 폴백) | 내부 사용 — 대표님이 직접 부를 필요 없음 |
+| **스킬** | `agent-reach`(채널 라우터) | 내부 사용 — 대표님이 직접 부를 필요 없음 |
 | **MCP** | `exa`(mcporter 경유, 시맨틱 검색+fetch) · `claude-in-chrome`(브라우저 자동화 — 로그인 필요 페이지 폴백) · Google Drive(대표님 문서 접근) | installed.yaml `mcp:` 절 |
 | **CLI** | [외부] `agent-reach` · `mcporter` · `yt-dlp` · `gh search` · `opencli`(트위터 폴백, 승인) · [코드베이스] `serena`(심볼·크로스파일 참조, 설치·검증완료) + Read/Grep/Glob | read-only 전용 |
 
 > 원칙: **호출 계약은 인라인, 도구 본문은 참조** — 아래 표의 "언제+호출 1줄+폴백 순서"가 실행에 필요한 전부고, 도구 전문은 복사하지 않는다(드리프트·컨텍스트 rot 방지).
 ```
-① Exa 시맨틱 검색 → ② 전문 fetch → ③ blocked 폴백 → ④ 다출처 종합 + 소셜/영상/코드 = agent-reach 채널
+① Exa 시맨틱 검색 → ② wigolo 전문 fetch/cache → ③ blocked면 로그인 세션 브라우저 → ④ 다출처 종합 + 소셜/영상/코드 = agent-reach 채널
 ```
 | 단계 | 도구 | 호출 | 언제 |
 |---|---|---|---|
@@ -48,7 +48,7 @@ description: "다출처 조사·자료수집·검증의 정석 — ①외부 모
 | ① 후보 발굴(**기본**) | **Exa** (전역 배선 2026-07-17·무키·무료) | `mcporter call 'exa.web_search_exa(query: "이상적 페이지를 묘사", numResults: 8)'` | **검색 1순위 — head-to-head 실측 승자**. **키워드 아닌 "이런 페이지를 원한다" 서술로 던질 것**(벤더 공식 팁). 본문 발췌(Highlights)까지 반환 → 후보발굴+정독 1스텝 단축 |
 | ① 후보 발굴(폴백) | **wigolo** `search` | `mcp__wigolo__search(query:["키워드 3~5변형"], include_domains:["공식사이트"])` | **exa가 rate limit/장애일 때만**. ⚠️ **자연어 질문 금지 — 키워드만**(실측: "why…" 질문에 영어사전·가요 반환 = 0/8). 캐시 히트 노릴 때도 유효 |
 | ② 전문 추출 | **wigolo** `fetch` → Exa fetch / Jina | `mcp__wigolo__fetch(url:…, render_js:true)` · 폴백 `exa.web_fetch_exa(urls:[…])` / `curl -s https://r.jina.ai/<URL>` | 본문 읽기. wigolo=로컬·JS렌더·인증세션·캐시적재 |
-| ③ blocked 폴백 | **insane-search** | (Codex skill) | ②가 402/403/WAF/빈 SPA로 막힐 때 |
+| ③ blocked 폴백 | **브라우저** | in-app Browser 또는 승인된 Chrome 세션 | ②가 402/403/WAF/빈 SPA로 막히고 공개 API·캐시도 실패했을 때. 로그인/쿠키 사용은 task-gated |
 | ④ 종합 | **deep-research** | `/deep-research` (Claude 내장 skill) | 다출처 fan-out + 적대 교차검증 + 인용 리포트 |
 | 소셜/영상/코드/RSS | **agent-reach** | `agent-reach <channel> …` | 아래 채널표 — **wigolo 불가 영역**(트위터·유튜브·레딧) |
 | 사이트통째·구조화·유사·변경 | **wigolo** `crawl`·`extract`·`find_similar`·`diff`/`watch` | `mcp__wigolo__crawl(url:…, strategy:"sitemap")` · `extract(mode:"tables")` · `find_similar(url:…)` · `watch(url:…)` | 문서 전체 인덱싱 / 표·JSON-LD 추출 / 관련문서 / 페이지 변경감지 (기존 스택 미보유 = 신규 능력) |

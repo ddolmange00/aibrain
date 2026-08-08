@@ -22,4 +22,4 @@ tags: [aibrain, domain, create]
 - `automation/` — 자동화 (n8n·Playwright·Hammerspoon) — [README](automation/README.md)
 
 ## 심화 정책
-깊은 스킬 파일은 **실제 프로젝트가 그 도메인을 건드릴 때** 심화(dogfooding, [[skill-dev-via-dogfooding]]) — 지금은 큐레이트 레지스트리(창고)로 두고, 안 쓸 스킬을 미리 만들지 않는다(스프롤 방지, [[no-over-engineering]]).
+깊은 스킬 파일은 **실제 프로젝트가 그 도메인을 건드릴 때** dogfooding으로 심화한다. 지금은 큐레이트 레지스트리(창고)로 두고, 안 쓸 스킬을 미리 만들지 않는다(스프롤·과설계 방지).

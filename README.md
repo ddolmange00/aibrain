@@ -27,21 +27,21 @@
 
 | 도메인 | 상태 | 갱신 | material | ideas | projects |
 |---|---|---|---:|---:|---:|
-| [ai](domains/ai/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
-| ├ [agents](domains/ai/agents/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
-| ├ [coding](domains/ai/coding/README.md) | active | 2026-07-07 | 0 | 0 | 0 |
+| [ai](domains/ai/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
+| ├ [agents](domains/ai/agents/README.md) | active | 2026-07-26 | 0 | 0 | 0 |
+| ├ [coding](domains/ai/coding/README.md) | active | 2026-07-26 | 0 | 0 | 0 |
 | ├ [ml](domains/ai/ml/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
-| └ [models](domains/ai/models/README.md) | active | 2026-07-12 | 1 | 0 | 0 |
+| └ [models](domains/ai/models/README.md) | active | 2026-07-26 | 1 | 0 | 0 |
 | [create](domains/create/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
 | ├ [video](domains/create/video/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
-| ├ [web](domains/create/web/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
+| ├ [web](domains/create/web/README.md) | active | 2026-07-19 | 0 | 0 | 0 |
 | ├ [app](domains/create/app/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
 | ├ [game](domains/create/game/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
 | ├ [slides](domains/create/slides/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
 | └ [automation](domains/create/automation/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
 | [invest](domains/invest/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
 | ├ [crypto](domains/invest/crypto/README.md) | active | 2026-07-04 | 0 | 0 | 0 |
-| └ [stocks](domains/invest/stocks/README.md) | active | 2026-07-07 | 0 | 2 | 0 |
+| └ [stocks](domains/invest/stocks/README.md) | active | 2026-07-26 | 0 | 2 | 0 |
 
 > ideas=미적용 아이디어 · projects=적용사례(case) · material=참고 카드. ⭐핵심 항목은 각 README 본문에 산다(파일 수에 안 잡힘).
 

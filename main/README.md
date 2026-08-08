@@ -21,7 +21,7 @@
 | **agent-reach** | 멀티플랫폼 웹/소셜/영상/RSS 검색 라우터(read-only 기본) | `agent-reach doctor --json` |
 | **exa** (MCP, mcporter 경유) | 시맨틱 웹검색+전문 fetch(`web_search_exa`/`web_fetch_exa`) | `mcporter call 'exa.web_search_exa(...)'` |
 | **mcporter** | MCP 서버 셸 호출 진입점 | `mcporter list` |
-| **insane-search** | 402/403/WAF/빈 SPA blocked URL 폴백 | (스킬) |
+| **wigolo fetch/cache + Browser** | 402/403/WAF/빈 SPA blocked URL 폴백 | `mcporter list` + 브라우저 연결 확인 |
 | **opencli** | 브라우저 세션 재사용 트위터 검색(⚠️ 광범위 권한 — informed 승인) | `opencli doctor` |
 | **yt-dlp** | 유튜브 자막·메타 | `yt-dlp --version` |
 
@@ -34,7 +34,7 @@
 
 ### Windows 11 자동 설치 (Claude + Codex)
 
-새 Windows 노트북에서는 저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. PowerShell 7·Claude Code·Agent Reach·OpenCLI·Wigolo·insane-search와 LinkedIn MCP를 설치하고, 현재 저장소를 `~/aibrain` canonical junction으로 연결한 뒤 Claude/Codex 전역 지침·스킬·에이전트를 배선하고 검증한다. Wigolo의 브라우저 엔진과 로컬 임베딩 모델을 받으므로 최초 실행은 다운로드 용량이 크다.
+새 Windows 노트북에서는 저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. Git·Node.js LTS·uv·PowerShell 7·Claude Code·Agent Reach·OpenCLI·mcporter·Serena·Wigolo와 MCP를 설치하고, 현재 저장소를 `~/aibrain` canonical junction으로 연결한 뒤 Claude/Codex 전역 지침·스킬·에이전트를 배선하고 검증한다. Wigolo는 엔진과 MCP만 설치하며 벤더 전역 지침·중복 스킬은 제거한다.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -InstallTools
@@ -52,7 +52,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyOnly
 ```
 
-기존 설정 파일은 변경 전에 `~/.aibrain/backups/<timestamp>/`로 복사한다. Codex만 사용할 때는 `-SkipClaude`를 함께 지정하면 Claude 설치·배선을 생략한다. Claude 계정 로그인은 Claude Code를 실제로 쓸 때만 필요하며 Codex에는 필요 없다. OpenCLI Chrome 확장은 Codex가 로그인된 브라우저 세션을 사용할 때도 필요한 공용 브리지라 사용자가 브라우저에서 직접 설치해야 한다. Codex에는 공식 내장 스킬과 이름·도구가 충돌하는 `skill-creator`, `present`를 중복 설치하지 않는다. 대신 Codex 내장 `skill-creator`, `Presentations`를 실행 표면으로 사용하고 aibrain 지침을 품질 기준으로 적용한다. 새 세션부터 전역 지침과 스킬 목록이 반영된다.
+도구 명령 존재까지 포함한 전체 검증:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyOnly -InstallTools
+```
+
+기존 설정 파일과 제거되는 벤더 스킬은 변경 전에 `~/.aibrain/backups/<timestamp>/`로 보존한다. Codex만 사용할 때는 `-SkipClaude`를 함께 지정하면 Claude 설치·배선을 생략한다. Claude 계정 로그인은 Claude Code를 실제로 쓸 때만 필요하며 Codex에는 필요 없다. OpenCLI Chrome 확장은 광범위한 브라우저 권한이 필요한 수동 단계이므로 자동 설치하지 않는다. Codex에는 공식 내장 스킬과 이름·도구가 충돌하는 `skill-creator`, `present`를 중복 설치하지 않는다. 대신 Codex 내장 `skill-creator`, `Presentations`를 실행 표면으로 사용하고 aibrain 지침을 품질 기준으로 적용한다. 새 세션부터 전역 지침과 스킬 목록이 반영된다.
 
 ### 수동 설치 / macOS·Linux
 

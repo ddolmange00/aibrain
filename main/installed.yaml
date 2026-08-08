@@ -4,7 +4,7 @@ version: "1"
 
 # ── 파이프라인 단계 ↔ 도구 매핑 (에이전트가 자기 단계 도구셋을 wield — main/instructions/PIPELINE.md) ──
 pipeline_stage_map:
-  research:   [agent-reach, exa-mcp, mcporter, wigolo, insane-search, deep-research, yt-dlp, opencli]  # 자료조사(researcher)
+  research:   [agent-reach, exa-mcp, mcporter, wigolo, deep-research, yt-dlp, opencli]  # 외부 조사는 investigate 스킬, 내부 코드는 researcher
   design:     [knowledge-storm]                        # 설계 보조(brainstorming 스킬·thinking-models 위주)
   implement:  []                                        # 구현=coder/lead + PRINCIPLES.md §3(A~O)·root-cause-trace·safe-probe(스킬)
   review:     [deep-research]                            # 검수=deep-review.js 하니스 + <indep-model>(codex/ollama, 재도입 시)
@@ -15,7 +15,7 @@ pipeline_stage_map:
 mcp:
   in_use:      # 무브가 실제로 wield
     - {name: exa, via: mcporter, move: investigate, note: "시맨틱 검색+전문 fetch — 리서치 스택 1단"}
-    - {name: wigolo, via: "Codex·Claude MCP", move: investigate, note: "로컬 캐시·검색·fetch·research 10도구 — Exa 폴백"}
+    - {name: wigolo, via: "Codex·Claude MCP", move: investigate, note: "로컬 캐시·fetch·crawl·extract 등 10도구 — 엔진만 사용, 벤더 스킬은 비채택"}
     - {name: linkedin, via: "mcporter + uvx", move: investigate, note: "19도구 기동 검증; 실제 프로필 접근은 사용자 로그인 필요"}
     - {name: claude-in-chrome, via: Chrome 확장, move: investigate·검증, note: "브라우저 자동화 — 로그인 페이지 폴백·UI 검증"}
     - {name: context7, via: Claude Code plugin, move: coding, note: "라이브러리 최신 공식문서 조회(버전 드리프트 방지)"}
@@ -48,9 +48,15 @@ env:
     python: 3.12.10 (~/AppData/Local/Programs/Python/Python312)
     have: [git 2.55.0, gh 2.97.0, node 24.19.0, npm 11.17.0, npx, uv, uvx, python, pip, pwsh 7.6.4, docker 29.6.2, WSL2 Ubuntu, claude 2.1.224, agent-reach 1.5.0, opencli 1.8.6, wigolo 0.2.1, yt-dlp, ollama 0.32.6, mcporter 0.13.0, rg, winget, marp-cli 4.5.0, pnpm, tsx, serena 1.6.1]
     missing: [brew, swift]
-    pending_user_auth: ["선택: Claude Code 로그인", OpenCLI Chrome 확장 연결, "선택 채널 쿠키/API 키(Twitter·Xueqiu·Groq 등)"]
+    pending_user_auth: ["선택: Claude Code 로그인", "OpenCLI Chrome 확장 연결(광범위 브라우저 권한 — 수동 승인)", "선택 채널 쿠키/API 키(Twitter·Xueqiu·Groq 등)"]
     gpu: "NVIDIA RTX 5070 Ti Laptop 12GB (Blackwell sm_120, compute 12.0) — mac 에 없던 CUDA 축"
-    ollama: [gemma4:26b-a4b-it-qat, deepseek-r1:14b, qwen3.5:9b, gemma4:12b, qwen2.5:14b, qwen2.5:7b]
+    ollama: [gemma4:26b-a4b-it-qat, deepseek-r1:14b, qwen3.5:9b, gemma4:12b, qwen3-vl:8b, glm-ocr, qwen2.5:14b, qwen2.5:7b]
+    vision_note: >-
+      2026-08-09 한국어 OCR 실측(정답 13토큰 카드): qwen3.5:9b 13/13·10.3초 → **주력** ·
+      gemma4:12b 13/13·14.8초 · qwen3-vl:8b 13/13·29.2초 · glm-ocr 12/13·38.7초(한글 오독 체계적:
+      녹조→농조·층→충·탁도→택도). **"OCR 전용이 낫다"는 통념이 한국어에서 틀렸다** — 기보유 범용 모델이
+      정확도·속도 양쪽 우위. qwen3-vl·glm-ocr 은 이 결론 때문에 사실상 불필요했으나, 벤치가 깨끗한 렌더
+      텍스트 1장뿐이라(스캔·손글씨·차트 미검증) 보유만 유지. 상세 = main/local-ai-win.md §2.5
     ollama_note: >-
       2026-08-08 실측: gemma4:12b 100% GPU 적재(8.1GB), 한국어 응답 9초. 역할 = 판단이 아니라
       ①모델독립 REFUTE(deepseek-r1:14b) ②대량 1차처리·한국어(qwen3.5:9b, 256K ctx) ③최고품질 오프로드
@@ -80,7 +86,7 @@ installed:
   - name: opencli
     repo: jackwener/opencli
     how: "npm install -g @jackwener/opencli (v1.8.4, 대표님 직접 실행 2026-06-27) + Chrome 확장 수동 로드(~/Downloads/opencli-extension, releases opencli-extension-v1.0.20.zip)"
-    win: "npm global v1.8.6 + Codex/Claude opencli-browser·opencli-usage skills 설치; daemon :19825 정상, Chrome Web Store 확장 연결 대기"
+    win: "npm global v1.8.6 + Codex/Claude opencli-browser·opencli-usage skills 설치; daemon은 호출 시 기동, Chrome Web Store 확장 연결 대기"
     verify: "opencli doctor  # Extension: connected / twitter whoami logged_in:true"
     note: >-
       Twitter 키워드 검색(twitter-cli search 404=ClientTransaction 깨짐) 복구용. OpenCLI=브라우저
@@ -115,14 +121,15 @@ installed:
     note: MCP 서버 호출 CLI. exa.web_search_exa 등 MCP 툴을 셸에서 호출하는 진입점.
   - name: insane-search
     repo: fivetaku/insane-search
-    how: "guarded Codex skill (2026-06-16) = ~/.codex/skills/insane-search"
-    win: "Codex skill 공식 repo 설치 + Claude plugin insane-search@gptaku-plugins v0.14.0 enabled"
-    verify: "(skill) blocked-URL fetch-chain 진단"
-    note: 402/403/WAF/빈 SPA blocked URL 폴백(curl_cffi fetch-chain). star automation·Playwright·login-bypass=로컬 가드 비활성.
+    status: "disabled on Windows/Codex"
+    how: "미채택 — upstream은 Claude plugin root·bash·AskUserQuestion·자동 의존성 설치를 전제"
+    win: "Codex 복사본 제거·Claude plugin 비활성. blocked URL은 wigolo fetch → 브라우저 순서로 폴백"
+    verify: "~/.codex/skills/insane-search 부재 + Claude plugin disabled"
+    note: upstream 원본을 가드 없이 설치하면 Windows/Codex에서 실행 계약이 깨지고 외부 쓰기/자동 설치를 유발하므로 실행 표면에서 제외.
   - name: wigolo
     repo: KnockOutEZ/wigolo
     how: "npx wigolo init --non-interactive --agents=claude-code (2026-07-17 실설치 v0.1.43-beta.2). 엔진=~/.wigolo(browser 3종·fastembed BGE-small·reranker MiniLM·SearXNG·sqlite-vec). Claude Code MCP 배선=`claude mcp add wigolo --scope user -- npx -y wigolo`. **도구 정본 10종**(MCP tools/list 실측): search·fetch·crawl·cache·extract·find_similar·research·agent·diff·watch → `mcp__wigolo__<tool>`"
-    win: "v0.2.1 · Claude Code/Codex/VS Code MCP 배선 · Chromium/Firefox/WebKit+BGE-small+MiniLM 설치 · Ollama 로컬 synthesis 및 실제 search/research 검증"
+    win: "v0.2.1 · Claude Code/Codex MCP 배선 · Chromium/Firefox/WebKit+BGE-small+MiniLM 설치 · 벤더 전역지침/스킬 11종 제거 · Ollama 로컬 synthesis 검증"
     verify: "npx wigolo doctor  # Overall: OK · claude mcp list # ✔ Connected · 라이브검색 실측 2026-07-17: 'Apple MLX quantization' → 9 results 3172ms engines=bing,duckduckgo, ML리랭킹 스코어"
     note: >-
       로컬 검색·페치·크롤·캐시 엔진(다엔진+ML리랭킹·API키0·$0/query). exa(호스티드·rate limit)·Jina(외부경유)의 로컬·무키 대안
@@ -172,6 +179,7 @@ installed:
     repo: oraios/serena
     how: "uv tool install -p 3.13 serena-agent  (2026-07-04 실설치 v1.5.3, 실행파일=serena/serena-agent/serena-hooks @ ~/.local/bin). ⚠️ 마켓플레이스 설치 말 것(README 경고=outdated)"
     verify: "serena --version  # Serena 1.5.3 · 스모크: `serena project index <path>` + `serena project health-check <path>` → ✅ FindReferencingSymbols 크로스파일 참조 검색 성공(2026-07-04 샘플 검증 로그)"
+    win: "serena-agent 1.6.1. 프로젝트별 Codex 배선=`serena setup codex`, Claude 배선=`serena setup claude-code`"
     note: >-
       대형 코드 프로젝트용 심볼 코드검색 MCP(LSP 심볼 그래프, 40+ 언어). **로컬 LSP·외부전송0·API키 불요**(대표님 코드유출 금지 지침 부합).
       배선(프로젝트 디렉토리서): `serena setup claude-code` (자동) 또는 `claude mcp add serena -- serena start-mcp-server --context claude-code --project $(pwd)` (수동, context=claude-code 지원 확인).

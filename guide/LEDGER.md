@@ -41,7 +41,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 | jackwener/opencli | external | ai-coding | main/installed.yaml: opencli + Chrome ext | B | crypto 자료수집 long-tail twitter search | 2026-06-27 |
 | Panniantong/Agent-Reach | external | webtools | main/installed.yaml: agent-reach + main/skills/investigate/SKILL.md §4·§4-A(웹 리서치 스택) | A | crypto 웹/소셜/영상/RSS 검색(twitter·github·youtube·exa·web). **2026-07-09 업그레이드**: §4-A 유튜브 1급 승격(검색→랭크→자막→인용 레시피) + 무자막 Whisper 폴백 개통(groq-key + venv yt-dlp 2026.07.04 — `--js-runtimes` 미지원 구버전 교체). 실증=불장단타왕 4영상 자막 정독→traders_crypto §1-12 | 2026-06-16 |
 | exa.ai (mcp.exa.ai) | external | webtools | main/installed.yaml: exa-mcp (mcporter) | A | crypto 시맨틱 웹검색(web_search_exa/web_fetch_exa) | 2026-06-16 |
-| fivetaku/insane-search | external | webtools | main/installed.yaml: insane-search | B | crypto blocked/WAF URL 폴백 | 2026-06-16 |
+| fivetaku/insane-search | external | webtools | main/installed.yaml: insane-search(disabled) | C | Windows/Codex 실행 계약 불일치로 비활성. blocked/WAF는 wigolo fetch/cache→Browser 폴백 | 2026-06-16 |
 | KnockOutEZ/wigolo | external | webtools | main/installed.yaml: wigolo(installed·검증, MCP ✔ Connected) + **main/skills/investigate §4(호출계약·규칙 SSOT)** | B | investigate 엔진(검색·페치·크롤·캐시·추출·유사·변경감지) — AGPL-3.0·beta. **벤더가 심은 전역주입 58줄+스킬 710줄은 노하우만 §4로 증류 후 제거**(엔진=장비, 절차=우리 SSOT). SearXNG py3.13 fix. 실설치·라이브검증 2026-07-17 | 2026-07-17 |
 | iOfficeAI/OfficeCLI | external | create | main/installed.yaml: OfficeCLI(installed·검증 v1.0.136) · domains/create/slides/README | B | Word/Excel 에이전트 조작 갭(PPT 기보유). ~/.local/bin/officecli·파괴적동작 백업게이트. 실설치 2026-07-17 | 2026-07-17 |
 | bradautomates/claude-video | external | create | domains/create/video/README(키프레임 추출 카드) | B | 프레임추출 델타만 흡수(다운로드·전사 기보유). /watch 통합=미채택(과설계) | 2026-07-17 |
@@ -137,7 +137,7 @@ note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로
 
 - *"crypto 진입신호 방법론 필요"* → §1-b의 ②CVD(버킷·transitory/permanent)·③청산클러스터·논문#2.
 - *"독립 코드검수 도구 필요"* → §1 awesome-freellm-apis(provider) + `/indie-review`(로컬 deepseek-r1).
-- *"새 프로젝트 워크플로 비계 필요"* → §1 superpowers·agent-skills·sovereign-skills + `domains/<d>/skills/ROUTING.md`.
+- *"새 프로젝트 워크플로 비계 필요"* → §1 superpowers·agent-skills·sovereign-skills 카탈로그 + 실제 승격본 `main/skills/<name>/SKILL.md`.
 - *"퀀트 지표/포트폴리오 코드 필요"* → §1 qlib 등.
 - *"레포 파일조직·문서 거버넌스 필요"* → §1-c repo-file-organization (project:crypto 환류).
 

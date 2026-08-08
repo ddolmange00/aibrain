@@ -1,3 +1,12 @@
+---
+type: domain
+status: active
+updated: 2026-07-12
+tags: [invest, agents, templates]
+origin: project:aibrain
+maturity: B
+---
+
 # invest 도메인 에이전트 템플릿 (aibrain 보관 → 프로젝트 pull)
 
 > **정책(대표님 2026-07-12)**: 특징적·도메인 특화 자산은 전역 배포하지 않고 aibrain에 보관 → 크립토·스톡봇 등 매매 프로젝트가 필요할 때 끌어다 쓴다(전역 오염 방지). 규율 SSOT = [main/agents/AGENTS.md](../../../main/agents/AGENTS.md) §1·§2. 도메인 구체값(지표·컷오프·데이터 소스)은 **각 프로젝트 SSOT가 주입** — 템플릿은 방법론·적대 규율만 담고 특정 지표를 날조하지 않는다(§3-A).

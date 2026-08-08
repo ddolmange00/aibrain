@@ -1,4 +1,13 @@
-# 실행형 — Fable/Opus 정밀도 하네스 업그레이드 (완료)
+---
+type: source
+status: archived
+updated: 2026-08-09
+tags: [aibrain, harness, historical]
+---
+
+# 실행형 — Fable/Opus 정밀도 하네스 업그레이드 (역사 기록)
+
+> ⚠️ 현행 정책이 아니다. 당시 적용 내역의 감사 기록이며, 현재 행동·모델·에이전트 계약은 `main/instructions/PRINCIPLES.md`, `main/instructions/PIPELINE.md`, `main/agents/AGENTS.md`만 따른다.
 
 > Fable/Opus에서 이 Claude가 더 정교·정확하게 일하게 하는 업그레이드. 근거 검증(§7-2) 후 적용 완료. (원자료 inbox는 수집 후 은퇴, 지식형 짝은 domains/ai/coding ⭐핵심으로 졸업 — git이 원본 보존.)
 

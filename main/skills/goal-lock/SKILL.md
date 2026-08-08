@@ -1,7 +1,6 @@
 ---
 name: goal-lock
 description: "Agent Discipline Engine — lock the goal, run PLAN→DO→VERIFY→FINALIZE→OUTPUT loop, detect success masquerading. Triggers — '/goal-lock', '/goal-lock quick', 'goal lock', 'task harness', and implicit asks like '딴 데 새지 말고 이것만 끝내', '스코프 고정하고 작업해', '요청한 것만 완수하고 완료 증거까지 보여줘' (scope-lock + verified-done-evidence requests)."
-user_invocable: true
 ---
 
 # /goal-lock — Agent Discipline Engine v1.0
