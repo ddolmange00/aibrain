@@ -31,6 +31,24 @@
 
 > 원본 경로는 전부 `~/aibrain/...`(머신 중립) — **새 머신에서 경로 치환할 것 없음**(구 `/Users/ljm` 하드코딩은 2026-08-08 제거).
 
+### Windows 11 자동 설치 (Claude + Codex)
+
+저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. 현재 저장소를 `~/aibrain` canonical junction으로 연결하고, Claude 14개 스킬·에이전트·전역 지침과 Codex 호환 스킬 12개·에이전트·전역 지침을 설치한 뒤 해시와 링크를 검증한다.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1
+```
+
+검증만 다시 실행:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyOnly
+```
+
+기존 설정 파일은 변경 전에 `~/.aibrain/backups/<timestamp>/`로 복사한다. Codex에는 공식 내장 스킬과 이름·도구가 충돌하는 `skill-creator`, `present`를 중복 설치하지 않는다. 대신 Codex 내장 `skill-creator`, `Presentations`를 실행 표면으로 사용하고 aibrain 지침을 품질 기준으로 적용한다. 새 세션부터 전역 지침과 스킬 목록이 반영된다.
+
+### 수동 설치 / macOS·Linux
+
 1. `git clone github.com/ddolmange00/aibrain ~/aibrain`
 2. **전역 지침**: `~/.claude/CLAUDE.md`에 `@~/aibrain/main/instructions/PRINCIPLES.md` @import 한 줄.
 3. **스킬 배포(표준 세트 14 — 원본 링크, 사본 아님)**: `main/skills/`의 14종(`_vendor`·README·`*.json` 제외)을 `~/.claude/skills/`에 **링크**로 건다 → 원본 갱신이 즉시 반영(drift 0).

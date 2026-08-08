@@ -133,4 +133,4 @@ flowchart TB
 
 ---
 
-*근거 = STOCKBOT V3 코드(`/Users/ljm/STOCKBOT_V3`). 설계 SSOT = `flow/system_flow_map.md`. 이 문서는 사람이 읽는 구현 설명서다.*
+*근거 = STOCKBOT V3 코드(`<stockbot-root>`). 설계 SSOT = `flow/system_flow_map.md`. 이 문서는 사람이 읽는 구현 설명서다.*

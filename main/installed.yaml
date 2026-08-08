@@ -59,9 +59,14 @@ env:
       모델 = SDXL base 6.9GB(VRAM 완전적재 = 빠른 단) + Qwen-Image Q4_K_S 12.1GB + qwen_2.5_vl_7b_nvfp4 6.1GB
       + VAE(한국어 텍스트 렌더링 = 느린 단, ComfyUI-GGUF 노드 필요). 인코더/확산모델을 번갈아 적재하므로
       VRAM 최대점유는 합계가 아니라 큰 쪽(≈12.4GB).
-      🔴 **미가동 — 드라이버 블로커**: 번들 torch 2.13.0+cu130(CUDA 13.0) vs 드라이버 577.03(상한 CUDA 12.9)
-      → `cudaGetDeviceCount() returned cudaErrorNotSupported`. 해결 = 드라이버를 580번대 이상으로 갱신(NVIDIA App).
-      ⚠️ `_cu126` 포터블로 내리는 것은 오답 — CUDA 12.6 은 sm_120 자체를 미지원.
+      ✅ **가동 검증 완료 2026-08-08**: torch 2.13.0+cu130 `is_available=True` · sm_120 인식 · VRAM 11.94GB ·
+      SDXL 1024x1024 25steps 실생성 성공(초회 50.2초[모델 로드 포함] / warm 23.1초). 서버 = `python_embeded\python.exe
+      -s ComfyUI\main.py --port 8188`.
+      ⚠️ **드라이버 하한 = 580번대**(CUDA 13.0 요구). 실사고: 577.03 에서 `cudaGetDeviceCount() returned
+      cudaErrorNotSupported` → 610.88 로 갱신해 해소. 진단 순서 = ①nvidia-smi 드라이버 버전 ②torch.version.cuda 대조.
+      함정 2개: **`_cu126` 포터블로 내리는 것은 오답**(CUDA 12.6 은 sm_120 미지원 — 대안은 cu128/cu129 채널의
+      torch 2.11.0/2.9.0) · **Windows 빠른 시작(Fast Startup)이 켜져 있으면 "종료 후 전원 켜기"로는 커널모드
+      드라이버가 교체되지 않는다 — 반드시 "다시 시작".**
     note: >-
       brew 없음 → `how:` 의 brew 명령은 winget/npm/pip 등가물로 치환.
       셸 = PowerShell 5.1 + Git Bash 병행(`/tmp` 는 Git Bash 에서만 유효 — 스킬 내 /tmp 예시 주의).
