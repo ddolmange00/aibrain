@@ -11,7 +11,6 @@
 | [instructions/repo-file-organization.md](instructions/repo-file-organization.md) | 환류 패턴(origin=project:crypto, maturity A) — 레포 파일조직·문서 거버넌스 |
 | [instructions/KNOWLEDGE_FORMAT.md](instructions/KNOWLEDGE_FORMAT.md) | 지식 문서 저장 형식 — 수집물 원문 보존·status 계약·승격 항목 구조·한국어 번역 원칙(데스크앱 RAG 대상) |
 | [instructions/CODEX.md](instructions/CODEX.md) | Codex 채널용 지침(모델독립 검수·구현 위임 시) |
-| [engine/](engine/) | 자율루프 엔진 master(EVOLUTION·APPROVAL·SYNC·STATE_SCHEMA 등 — crypto·stockbot 사본의 원본, 2026-08-16 복원) |
 | [agents/](agents/AGENTS.md) | **서브에이전트 SSOT** — AGENTS.md(규율·역할·소환·검수 표준) + 배포 원본 3종([researcher](agents/researcher.md)·[code-reviewer](agents/code-reviewer.md)·[test-auditor](agents/test-auditor.md)) + [deep-review.js](agents/deep-review.js) 검수 하니스 |
 | [skills/](skills/README.md) | **정석 데크** — 무브 하나=정석 파일 하나(6무브 + 2군 analyze·write·present + 3군 승격 5종 fp-check·variant-analysis·writing-plans·executing-plans·skill-creator = 14 디렉터리) + 참고창고 `_vendor/`(인덱스 제외) |
 | [installed.yaml](installed.yaml) | 도구 설치·검증·승격 SSOT |
