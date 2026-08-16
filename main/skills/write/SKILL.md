@@ -114,6 +114,6 @@ AI 기본값(설명문+불릿+중립 톤)은 이 계약을 무시하는 것 자�
 | 분류 | 무엇 | 비고 |
 |---|---|---|
 | **명령어** | (전용 없음 — 자연어 "써줘/정리해줘/보고서로") | 팩트체크 `/investigate` · 차트 실물 `/dataviz` 연계 |
-| **스킬** | `mattpocock-skills`(edit-article·writing-beats·writing-fragments·writing-shape·to-prd·teach) · `agent-skills`(documentation-and-adrs) · 논지 강화 `cc-thinking`(steel-manning·socratic·map-territory) · **한국어 AI-티 교정 참조** `NomaDamas/k-skill`(korean-humanizer: 번역투·잉여 소유·피동·가능표현·종결어미 단조 매핑, MIT) | 필요분만 `_vendor`에서 복사 |
+| **스킬** | 논지 강화 `cc-thinking`(steel-manning·socratic·map-territory) · **한국어 AI-티 교정 참조** `NomaDamas/k-skill`(korean-humanizer: 번역투·잉여 소유·피동·가능표현·종결어미 단조 매핑, MIT) | 필요분만 `_vendor`에서 복사(구 mattpocock·agent-skills 집필 팩은 로컬 소실 — 2026-08-16, 재필요 시 installed.yaml promoted 절 repo 재클론) |
 | **MCP** | Notion(발행·노트 — **업로드는 승인 후**) · Google Drive(원고·자료 접근) | installed.yaml `mcp:` 절 |
 | **CLI** | (전용 없음) | |

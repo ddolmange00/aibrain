@@ -40,6 +40,14 @@ $ClaudeSkillNames = @(
         Select-Object -ExpandProperty Name
 )
 
+# 도메인 스킬 클러스터(SSOT=domains/create/web/skills — LEDGER 108행 "전역 배포" 계약의 집행부)
+$DesignSkillNames = @(
+    Get-ChildItem -Directory (Join-Path $RepoRoot 'domains\create\web\skills') -ErrorAction SilentlyContinue |
+        Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') } |
+        Sort-Object Name |
+        Select-Object -ExpandProperty Name
+)
+
 # Codex already ships first-party equivalents for these two. Installing the
 # Claude-oriented copies would create duplicate triggers or invalid tool refs.
 $CodexExcludedSkills = @('present', 'skill-creator')
@@ -389,6 +397,10 @@ function Set-ClaudeConfig {
         Ensure-Junction (Join-Path $ClaudeRoot "skills\$name") (Join-Path $CanonicalRoot "main\skills\$name")
     }
 
+    foreach ($name in $DesignSkillNames) {
+        Ensure-Junction (Join-Path $ClaudeRoot "skills\$name") (Join-Path $CanonicalRoot "domains\create\web\skills\$name")
+    }
+
     foreach ($name in @('researcher.md', 'code-reviewer.md', 'test-auditor.md')) {
         $source = Join-Path $RepoRoot "main\agents\$name"
         $destination = Join-Path $ClaudeRoot "agents\$name"
@@ -527,6 +539,11 @@ function Verify-Setup {
             Assert-Junction $path (Join-Path $CanonicalRoot "main\skills\$name")
             if (-not (Test-Path (Join-Path $path 'SKILL.md'))) { Add-Failure "Claude skill 읽기 실패: $name" }
         }
+        foreach ($name in $DesignSkillNames) {
+            $path = Join-Path $ClaudeRoot "skills\$name"
+            Assert-Junction $path (Join-Path $CanonicalRoot "domains\create\web\skills\$name")
+            if (-not (Test-Path (Join-Path $path 'SKILL.md'))) { Add-Failure "Design skill 읽기 실패: $name" }
+        }
         foreach ($name in @('researcher.md', 'code-reviewer.md', 'test-auditor.md')) {
             $source = Join-Path $RepoRoot "main\agents\$name"
             $destination = Join-Path $ClaudeRoot "agents\$name"
@@ -598,7 +615,7 @@ function Verify-Setup {
     if ($Failures.Count -gt 0) {
         throw "aibrain 검증 실패 $($Failures.Count)건"
     }
-    Write-Step "검증 통과: canonical root 1, Claude skills $($ClaudeSkillNames.Count), Codex skills $($CodexSkillNames.Count), agents 3+3"
+    Write-Step "검증 통과: canonical root 1, Claude skills $($ClaudeSkillNames.Count)+design $($DesignSkillNames.Count), Codex skills $($CodexSkillNames.Count), agents 3+3"
 }
 
 Write-Step "repo=$RepoRoot"

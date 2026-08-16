@@ -15,10 +15,13 @@ agent_workspace/
 .obsidian/plugins/
 
 # ── Vendored raw skill clones (isolation tier — "있다 ≠ 보인다") ──
-# 5천여 파일/63M. 재생성 = library/_registry/installed.yaml 의 repo + tar 백업.
+# 재생성 = main/installed.yaml promoted: 절의 repo 재클론(구 library/_registry 경로·tar 백업은 폐지).
 # 탐색은 INDEX + skills.index.json(큐레이트)로만. README 는 추적(아래 negation).
 main/skills/_vendor/*
 !main/skills/_vendor/README.md
+
+# ── Desktop app: 소스만 추적(하위 .gitignore 가 node_modules/dist/target 제외) ──
+# 루트 aibrain-setup.exe 는 배포 산출물로 추적(4MB 급 — 대형화되면 릴리스 자산으로 이전)
 
 # (2026-07-02 정리) vendored 앱 원본은 sources/archive/*.tar.gz 로 압축 보관 — 아래 항목으로 통합.
 

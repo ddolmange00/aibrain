@@ -1,13 +1,13 @@
 ---
 type: domain
 status: active
-updated: 2026-07-26
+updated: 2026-08-16
 tags: [aibrain, domain, ai-models]
 parent: ai
 ---
 # ai/models — AI 모델·API (백과사전 표지)
 
-> 무료 LLM·로컬 모델(vLLM/Ollama)·API 제공처 + **로컬-우선 LLM 구축 스택**(대표님 "로컬 AI 회사" 비전). ⚠️ "무료 Claude/API 우회"류 다수 — 약관·보안 리스크, 실사용 전 검증 필수. 대상 = **M4 16GB, CUDA 없음** → Apple Silicon 우선. ML 학습·CV = [../ml](../ml/README.md), 에이전트 = [../agents](../agents/README.md).
+> 무료 LLM·로컬 모델(vLLM/Ollama)·API 제공처 + **로컬-우선 LLM 구축 스택**(대표님 "로컬 AI 회사" 비전). ⚠️ "무료 Claude/API 우회"류 다수 — 약관·보안 리스크, 실사용 전 검증 필수. 대상 머신 = **2대(2026-08-08~)**: ①win 주력 = Windows 11 + RTX 5070 Ti 12GB(CUDA sm_120) — **현행 로컬 스택 SSOT = [main/local-ai-win.md](../../../main/local-ai-win.md) + installed.yaml `env.win.ollama`(12모델)** ②mac 구개발기 = M4 16GB CUDA 없음(아래 MLX 절은 이쪽 전용). ML 학습·CV = [../ml](../ml/README.md), 에이전트 = [../agents](../agents/README.md).
 
 ## ⭐ 핵심 (백과사전 항목 — 양식 = [../../_TEMPLATE/ITEM.md](../../_TEMPLATE/ITEM.md))
 
@@ -24,7 +24,7 @@ parent: ai
 - **적용**: `미적용` (관찰·벤치 대기) · 실사용은 Ollama qwen2.5-coder:7b 유지
 
 ### awesome-freellm-apis — 무료 LLM 목록
-- **정의**: 136+ 무료 LLM/API 제공처를 모은 레포.
+- **정의**: 무료 LLM/API 제공처 모음 레포(로컬 카드 스냅샷 = 28개 제공업체·242+ 모델, 2026-06 수집 — 원 repo 자동 갱신형이라 수치는 수집 시점 값).
 - **핵심**: 무료 티어 탐색 시작점 · 제공처 약관·보안 개별 검증 필요.
 - **근거**: github.com/open-free-llm-api/awesome-freellm-apis
 - **적용**: material/awesome-freellm-apis.md 카드(본문 인라인)
@@ -35,14 +35,14 @@ parent: ai
 - **근거**: @enoch4306 등 (보관)
 - **적용**: `미적용` (가드 대상)
 
-### 로컬 LLM 실전 (하드웨어 현실)
-- **정의**: 로컬 모델 실사용 후기 — 어떤 하드웨어에서 쓸 만한가.
-- **핵심**: M2 Mac 64GB에서 최근 모델 체감 급상승 · Ollama qwen2.5-coder 세팅됨. 16GB 현실 = 7~8B(Q4) 쾌적, 14B 빠듯, 32B+ 무리.
-- **근거**: @iwashi86
-- **적용**: main/installed.yaml local_llm(Ollama qwen2.5-coder:7b)
+### 로컬 LLM 실전 (하드웨어 현실 — 머신별)
+- **정의**: 로컬 모델 실사용 기준 — 어떤 하드웨어에서 뭐가 쓸 만한가.
+- **핵심**: **win 12GB VRAM(현행 주력)**: 판정선 = VRAM 예산 9,530 MiB(local-ai-win.md §3) · gemma4:12b 100% GPU 적재·한국어 9초 · deepseek-r1:14b(REFUTE)·qwen3.5:9b(한국어 대량·256K ctx)·gemma4:26b-a4b(MoE 활성 4B라 초과에도 실용) 실측 가동 · **mac 16GB(구)**: 7~8B(Q4) 쾌적·14B 빠듯·32B+ 무리.
+- **근거**: main/local-ai-win.md 2026-08-08~09 실측 · @iwashi86(구 mac 관찰)
+- **적용**: installed.yaml `env.win.ollama`(win 현행) · `local_llm:` 절(mac 전용)
 
 ---
-## ⭐ 로컬-우선 LLM 구축 스택 (2026-07-12 조사 — M4 16GB, 전부 2026 현행 확인)
+## ⭐ 로컬-우선 LLM 구축 스택 (2026-07-12 조사 — ⚠️ **mac(M4 16GB) 전제 절** · win 현행은 위 "로컬 LLM 실전"과 local-ai-win.md)
 
 ### MLX-LM — M4의 1급 LLM 추론·파인튜닝 (A+)
 - **정의**: Apple 공식 MLX 기반 LLM 런타임(ml-explore/mlx-lm). unified memory·Metal 가속.

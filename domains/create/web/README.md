@@ -51,8 +51,8 @@ parent: create
 - **근거**: kinetics.colorion.co(정독) · github.com/emilkowalski/skills(improve-animations SKILL.md 정독) — 현행. 원천 = @ddolmange00 X 좋아요 수확 2026-07-13.
 - **적용**: **STOCKBOT 주식·크립토 대시보드 = "crisp dashboard" 성격**(improve-animations 분류) → **절제된 운영형**: 값 변화 flash · 상태 pill glow · 행 enter spring · skeleton 로더만. 고빈도(자동갱신 10초)는 미세·조용·빠르게, 나머지 무동작. Kinetics에서 spring CSS 복붙 → emilkowalski 8축으로 audit. 전역 `dataviz`(차트)·`artifact-design`(판단 기준)과 정합.
 
-### 설치된 디자인 스킬 클러스터 — `skills/` 9종 (A~B · 2026-07-19 vetting 통과·전역 symlink)
-- **정의**: 이 폴더 `skills/`가 SSOT, `~/.claude/skills/`에 symlink — 전 프로젝트 자동 발동. "고급스러운 UI" 요청의 실행층.
+### 설치된 디자인 스킬 클러스터 — `skills/` 9종 (A~B · 2026-07-19 vetting 통과)
+- **정의**: 이 폴더 `skills/`가 SSOT, `~/.claude/skills/`에 **junction**으로 전역 배포 — 전 프로젝트 자동 발동. "고급스러운 UI" 요청의 실행층. (⚠️ 2026-08-16 감사: 구 "symlink 9종" 주장이 실물 0이었음 — 당일 junction 9종 실배선 + setup-windows.ps1 에 배선 편입으로 봉합. 실사용 후보 = brainstorm-web·coupangwings-ai(둘 다 Next.js+Tailwind v4)·aibrain-desktop.)
 - **핵심**:
   - **impeccable** (pbakaus v3.9.1) — 종합 디자인 스킬의 최상급. `/impeccable [craft|shape|critique|audit|polish|bolder|quieter|typeset|layout|colorize|animate|delight|overdrive|…]` 22커맨드 + 절대금지 패턴(side-stripe·gradient text·hero-metric·eyebrow 스캐폴드) + AI-slop 2차 테스트 + 로컬 detect 엔진. **각색**: phone-home(버전체크) 차단·`npx impeccable` 사전허용 제거 — 스크립트는 전부 로컬·무네트워크.
   - **premium-design** (Kinetic Luxe) — "럭스·에디토리얼·하이엔드" 전용. 13 컴포넌트(TSX) + design-tokens + motion-principles. 트리거: 'premium/luxe/editorial/high end/atelier'.
@@ -68,6 +68,23 @@ parent: create
   - **shadcndashboard** — shadcn/ui + Base UI + Next.js + Tailwind v4 admin dashboard kit. 위 "컴포넌트·디자인시스템" 표준 스택과 동일 계열 — 관리자 패널 보일러플레이트 후보(리포 URL 본문 부재 — 사용 전 실물 확인).
 - **근거**: @FareaNFts·@TheTechDiggest (2026-08-16 X likes)
 - **적용**: `미적용` — 신규 웹 프로젝트 시 1차 참조.
+
+### 소비자 웹앱 런치 보안 체크리스트 (실서비스 소프트런치 실적용 — origin=project:dongnefriends)
+- **정의**: 실사용자(특히 특정 커뮤니티·학교 등 닫힌 집단)를 받는 웹앱을 열기 전 최소한으로 깔아두는 가드 묶음. 전제는 정직하다 — **"해킹 완전 차단"은 불가능**, 비용 대비 실효 있는 층만 쌓는다.
+- **핵심**:
+  - **세션** — HttpOnly 쿠키 + 토큰은 **원문 저장 금지, 해시(SHA-256)로 저장**. DB가 새도 세션 탈취로 직결되지 않게.
+  - **비밀번호** — bcrypt(또는 argon2). 자체 해시·평문·역가역 암호화 금지.
+  - **가입 게이트** — 도메인/소속 **allowlist + 메일 인증 코드**. 닫힌 커뮤니티 앱은 이것 하나가 스팸·어뷰징 대부분을 막는다.
+  - **관리자면 분리** — 별도 시크릿·별도 쿠키·**브루트포스 레이트리밋**. 관리자 URL은 공유 최소화(무명성은 방어가 아니라 보조).
+  - **레이트리밋은 표면별로** — 가입·로그인·인증코드·검증·관리자·업로드·검색·신고 각각. 한 곳만 걸면 나머지로 샌다.
+  - **남용 상한(비용 방어)** — 사용자당 리소스 개수 제한(활성 항목 1개 등)·업로드 용량 상한. 보안이 아니라 **요금 폭탄·DB 팽창** 방어다.
+  - **차단 계층 3종** — 사용자 상호 차단(UX) · 계정 ban(운영) · IP 차단(수동 + env 영구 목록).
+  - **보안 헤더** — `X-Frame-Options`·`nosniff`·HSTS + 프레임워크 지문(`X-Powered-By` 류) 제거.
+  - **감사 = 이벤트 링버퍼** — 로그인 실패·레이트리밋 히트를 고정크기 버퍼에 남기고 운영 현황판에 노출(카운트·Top 키·최근 이벤트·외부 연동 상태). **"보이지 않으면 대응도 없다."**
+  - **정직한 한계 명시**(이게 이 체크리스트의 핵심 미덕) — ①**서버리스 인메모리 레이트리밋·이벤트는 인스턴스 단위**다: 합산되지 않고 재시작 시 초기화 → 규모가 커지면 공유 스토어(Redis 류)로 승격해야 하며, 그 전까지는 "리밋이 걸린다"고 과신 금지. ②`NEXT_PUBLIC_*` 등 **클라이언트 노출 env는 공개 키로만** — 지도·분석 키가 여기 들어가면 브라우저에서 그대로 읽힌다. 서버 전용 키(REST·메일 앱비번)는 서버 env에서만.
+  - **운영 수칙** — 관리자 시크릿 충분히 길게·주기 교체 · 외부 서비스 키 유출 시 즉시 재발급 · 호스팅 대시보드 2FA · 이상 트래픽 시 플랫폼 방화벽/attack mode.
+- **근거**: origin=project:dongnefriends 소프트런치 보안 문서(실서비스 적용분 — `dongnefriendsapp/chat/docs/SECURITY.md`). 한계 2건은 문서 자체가 명시한 미해결 항목.
+- **적용**: 소비자 웹앱 런치 전 체크. AI 생성 UI는 pre-push 보안 리뷰(위 "AI 웹 빌더" 항목)와 함께. 심화 하드닝(입력 검증·인증·외부 연동 일반론)은 별도 참고팩이 `_vendor`에 회수돼 있으나 **미승격 = 실행 스킬 아님**(승격 절차 = [main/skills README](../../../main/skills/README.md)).
 
 ## 기존 aibrain 매핑 (중복 회피)
 - artifact-design(전역)=디자인 판단 기준 · dataviz(전역)=차트 · vercel:{shadcn,nextjs,react-best-practices}(플러그인)=배선 · Figma 커넥터=디자인 진입. 이 문서=그 위 *큐레이트 지도*(무엇을 언제).

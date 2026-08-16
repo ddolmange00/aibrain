@@ -90,7 +90,7 @@ tags: [aibrain, agents, doctrine, roles, dispatch, review]
 **페르소나 = thinking-models 정식 렌즈**(ad-hoc 금지): 고위험/실행경로=pre-mortem·red-team·inversion·margin-of-safety·via-negativa / 분석=bayesian·first-principles·second-order·steel-manning / 디버깅=systematic·five-whys·scientific-method.
 
 **대체 채널 티어**(모델독립 상실 대비): ①규율/체크리스트(모델무관) ②Claude narrow-reviewer(맥락독립) ③deep-review(다렌즈 Claude — 렌즈는 **opus**, `SUB_MODEL` 고정) ④**codex·grok(모델독립·고역량 — 자유 사용, 2026-07-26 대표님 명시)** ⑤로컬 `<indep-model>`(모델독립·저역량, 라벨 말고 추론) ⑥인간 최종 백스톱(최고위험만).
-> **고위험일 때 올릴 것은 모델 티어가 아니라 독립성이다**(2026-07-26 정책): 같은 계열을 상위 모델로 올리면 맹점은 그대로인 채 토큰만 커진다 — 최상위(fable)는 **서브에이전트로 쓰지 않고**(§3) 검수 결과를 통합·최종판단하는 lead 자리에만 둔다. 대신 ④를 먼저 붙인다: codex·grok에 같은 diff·같은 기준을 주고 REFUTE를 받아 findings를 교차한다(`invoke-grok` 스킬 등). 모델 독립을 못 받았으면 verdict에 `self-reviewed, no cross-model` 정직 표기(허위 커버리지 금지).
+> **고위험일 때 올릴 것은 모델 티어가 아니라 독립성이다**(2026-07-26 정책): 같은 계열을 상위 모델로 올리면 맹점은 그대로인 채 토큰만 커진다 — 최상위(fable)는 **서브에이전트로 쓰지 않고**(§3) 검수 결과를 통합·최종판단하는 lead 자리에만 둔다. 대신 ④를 먼저 붙인다: codex·grok에 같은 diff·같은 기준을 주고 REFUTE를 받아 findings를 교차한다(`codex`·`grok` CLI 직접 호출 — 구 `invoke-grok` 스킬은 부재, 2026-08-16 정정). 모델 독립을 못 받았으면 verdict에 `self-reviewed, no cross-model` 정직 표기(허위 커버리지 금지).
 
 **도구층 강제**: read-only 구조강제(검증류 tools에서 Edit/Write 제외) · PreToolUse 게이트(fail-open, 되돌릴 수 없는 실세계 행위 DENY) · PostToolUse(편집 후 compile/불변식 검사).
 

@@ -7,7 +7,7 @@ parent: create
 ---
 # create/game — 게임 제작 (백과사전 표지)
 
-> 2D 우선·웹/모바일 게임 제작 검증 스택. 대상 = M4 Mac, 초보~중급 진입. 조사방법 = [investigate](../../../main/skills/investigate/SKILL.md). 설치 = 승인 후.
+> 2D 우선·웹/모바일 게임 제작 검증 스택. 초보~중급 진입(2026-07-12 조사분은 mac 전제 — Godot·Phaser·PICO-8 전부 win 동작, 라벨만 유의). 조사방법 = [investigate](../../../main/skills/investigate/SKILL.md). 설치 = 승인 후.
 
 ## ⭐ 핵심 (양식 = [../../_TEMPLATE/ITEM.md](../../_TEMPLATE/ITEM.md))
 

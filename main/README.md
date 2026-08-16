@@ -9,8 +9,11 @@
 | [instructions/PRINCIPLES.md](instructions/PRINCIPLES.md) | **lead 행동 원칙** — 핵심5·15원칙·엔지니어링 A~O·목표계약·자가발전·품질하네스 §7. 전 프로젝트 공용 CLAUDE.md의 본체(전역 `~/.claude/CLAUDE.md`가 @import) |
 | [instructions/PIPELINE.md](instructions/PIPELINE.md) | 5단계 작업 파이프라인(자료조사→설계→구현→검수→보완) — **coding의 정석** |
 | [instructions/repo-file-organization.md](instructions/repo-file-organization.md) | 환류 패턴(origin=project:crypto, maturity A) — 레포 파일조직·문서 거버넌스 |
+| [instructions/KNOWLEDGE_FORMAT.md](instructions/KNOWLEDGE_FORMAT.md) | 지식 문서 저장 형식 — 수집물 원문 보존·status 계약·승격 항목 구조·한국어 번역 원칙(데스크앱 RAG 대상) |
+| [instructions/CODEX.md](instructions/CODEX.md) | Codex 채널용 지침(모델독립 검수·구현 위임 시) |
+| [engine/](engine/) | 자율루프 엔진 master(EVOLUTION·APPROVAL·SYNC·STATE_SCHEMA 등 — crypto·stockbot 사본의 원본, 2026-08-16 복원) |
 | [agents/](agents/AGENTS.md) | **서브에이전트 SSOT** — AGENTS.md(규율·역할·소환·검수 표준) + 배포 원본 3종([researcher](agents/researcher.md)·[code-reviewer](agents/code-reviewer.md)·[test-auditor](agents/test-auditor.md)) + [deep-review.js](agents/deep-review.js) 검수 하니스 |
-| [skills/](skills/README.md) | **정석 데크** — 무브 하나=정석 파일 하나(6무브 + 2군 analyze·write·present) + 참고창고 `_vendor/`(인덱스 제외) |
+| [skills/](skills/README.md) | **정석 데크** — 무브 하나=정석 파일 하나(6무브 + 2군 analyze·write·present + 3군 승격 5종 fp-check·variant-analysis·writing-plans·executing-plans·skill-creator = 14 디렉터리) + 참고창고 `_vendor/`(인덱스 제외) |
 | [installed.yaml](installed.yaml) | 도구 설치·검증·승격 SSOT |
 | [local-ai-win.md](local-ai-win.md) | **로컬 AI 스택 운용 매뉴얼**(Windows/12GB) — ComfyUI·ollama 실행법, 모델별 VRAM 판정선(9,530MiB), VRAM 경합 정리, 함정 5종 |
 
@@ -25,7 +28,7 @@
 | **opencli** | 브라우저 세션 재사용 트위터 검색(⚠️ 광범위 권한 — informed 승인) | `opencli doctor` |
 | **yt-dlp** | 유튜브 자막·메타 | `yt-dlp --version` |
 
-**독립검증 채널**: codex MCP(sunset, 재도입 시 `<indep-model>` 슬롯) · 로컬 ollama `deepseek-r1:7b`(모델독립·zero-exfil — 라벨 말고 추론 읽기).
+**독립검증 채널**: `codex`·`grok` CLI(현행 — 2026-07-26 정책 "자유 사용", 구 "codex MCP sunset" 서술 폐기) · 로컬 ollama `deepseek-r1:14b`(win 실측 — 모델독립·zero-exfil, 라벨 말고 추론 읽기 · mac 구세팅은 7b).
 **규약**: read-only 기본 · 로그인/쿠키 채널은 task-gated+승인 · "referenced ≠ installed" 명확히.
 
 ## 🚚 새 컴퓨터 설치 (이 폴더가 이식 단위)
@@ -73,6 +76,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyO
 5. **검수 하니스 배포**: `cp main/agents/deep-review.js ~/.claude/workflows/` (User 스코프 = 전 프로젝트·신규 워크트리 자동 상속 — [PRINCIPLES §7-0](instructions/PRINCIPLES.md)). 4와 동일하게 사본이므로 재복사 필요.
 6. **모델 안전망**: `~/.claude/settings.json`에 `{"teammateDefaultModel": "opus"}` — frontmatter 없는/`inherit` 에이전트가 세션 모델(fable)로 떨어지는 경로를 전역 차단(PRINCIPLES §7-0 전역 강제). ⚠️ `env.CLAUDE_CODE_SUBAGENT_MODEL`은 sonnet 티어까지 덮으니 상시 사용 금지.
 7. **도구**: [installed.yaml](installed.yaml) 보고 필요분만 설치(전부 필수 아님 — investigate 정석 §4가 최소 스택). `installed.yaml`의 경로·`how`는 macOS 기준 → 타 OS는 등가물로 치환.
+8. **데스크톱 앱(선택)**: [../apps/aibrain-desktop](../apps/aibrain-desktop/README.md) — `npm install` 후 `npm run tauri dev`, 배포는 루트 `aibrain-setup.exe`. `aibrain` CLI = `~/.local/bin/aibrain.cmd`(루트 `aibrain.ps1` 호출 — PATH에 `~/.local/bin` 필요).
 
 **설치 검증**(전부 통과해야 완료): 스킬 링크 14개 · `diff` 3종+deep-review.js 0 · `settings.json` 확인 · 새 세션에서 PRINCIPLES 주입 + 스킬 목록 노출 확인.
 

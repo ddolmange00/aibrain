@@ -106,14 +106,14 @@ cat /tmp/<ID>.*.vtt      # 타임스탬프 포함 → 근거 인용 시 mm:ss �
 - 외부 LLM에 repo 코드 전송 금지(검수는 로컬 `<indep-model>`). 리서치 결과는 가설 → 실코드/공식문서 대조.
 
 ## 6. 벤더 스킬 라우팅 (필요할 때만 `_vendor/`에서 복사)
-- 지식관리·집필 연계: `mattpocock-skills`(obsidian-vault·ubiquitous-language) · 로컬 knowledge-storm(설치됨)
+- 지식관리·집필 연계: 로컬 knowledge-storm(설치됨) — (구 mattpocock 팩 참조는 로컬 소실로 제거 2026-08-16)
 - 과학적 사고: `cc-thinking-skills`(scientific-method·map-territory·steel-manning·socratic·thought-experiment)
 
 ## 7. 조사 결과의 축적 (sources 파이프)
 조사 결과 → [sources/inbox](../../../sources/README.md) 덤프 → 선별은 그 파일 안에서 지우며 → **지식형은 `domains/<주제>/README ⭐핵심`에 머지 졸업**(중복이면 기존 항목 업그레이드), **실행형은 `sources/final/<주제>.md`** 구현 계획으로 종결. 규약 = [guide/GUIDE.md §4](../../../guide/GUIDE.md).
 
 ## 8. 새 컴퓨터/프로젝트 채택
-설치 경로(`~/.local/bin/agent-reach`·`~/.codex/skills/*`·`/opt/homebrew/bin/mcporter`)는 머신 전역. 프로젝트별 필요한 것 = `<project>/config/mcporter.json`(Exa MCP) 배선뿐. 채택 시 [LEDGER](../../../guide/LEDGER.md) §1 `adopted_by`에 프로젝트명 추가.
+설치 경로(`~/.local/bin/agent-reach`·`~/.codex/skills/*`·mcporter[mac=`/opt/homebrew/bin`·win=npm global])는 머신 전역. 프로젝트별 필요한 것 = `<project>/config/mcporter.json`(Exa MCP) 배선뿐. 채택 시 [LEDGER](../../../guide/LEDGER.md) §1 `adopted_by`에 프로젝트명 추가.
 
 ## 부록 — 큐레이트 참고자료 (구 from-likes A~B급, 2026-06-26·07-02 배치)
 - **A(즉시 사용)**: STORM(주제→인용 장문, installed) · Horizon(HN/Twitter/Reddit/GitHub 정보레이더) · Firecrawl(URL→클린 데이터, 등록) · agent-reach·yt-dlp(기설치) · Obsidian 노트라이브러리→AI agent(@laobaishare)

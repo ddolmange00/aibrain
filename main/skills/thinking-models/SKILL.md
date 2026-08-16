@@ -14,9 +14,9 @@ Single entry point for 38 mental models. Don't memorize them — identify your *
 2. `Read` the file `references/thinking-<kebab-name>.md` (full method + template).
 3. Apply it; for high-stakes calls combine 2–3 (see "When to Combine").
 
-## STOCKBOT V3 fit (why this is here)
-This project's culture is **adversarial design review** — "박사토론 5렌즈", `deep-review` harness, Codex cross-checks, order-path safety audits. Those were ad-hoc; these frameworks make them repeatable. Strongest fits:
-- **Order-path / risk changes** (`engine/risk`, `runtime`, `execution`, kill_switch): `thinking-pre-mortem` (assume the bot lost money — why?), `thinking-red-team` (attack your own stop/naked-order logic), `thinking-inversion` (enumerate paths to failure, avoid them), `thinking-margin-of-safety`, `thinking-via-negativa`.
+## Domain fit — 예시: 자동매매 프로젝트 (일반화판 — 원 출처 STOCKBOT V3, 경로·심볼은 프로젝트별 치환)
+Adversarial design review 문화(다렌즈 토론, `deep-review` harness, 모델독립 cross-check, 주문경로 안전 감사)를 반복 가능하게 만드는 매핑 예시:
+- **Order-path / risk changes** (`<risk-module>`, `<runtime>`, `<execution>`, kill_switch): `thinking-pre-mortem` (assume the bot lost money — why?), `thinking-red-team` (attack your own stop/naked-order logic), `thinking-inversion` (enumerate paths to failure, avoid them), `thinking-margin-of-safety`, `thinking-via-negativa`.
 - **Scanner / quant signal design** (원칙 G measure-then-weight): `thinking-bayesian` (update on forward IC, not priors), `thinking-first-principles` (strip a factor to its edge), `thinking-second-order` (what does adding this weight do downstream), `thinking-steel-manning` (argue the strongest case the signal is noise).
 - **Root-cause debugging** (원칙 I 4요소): `thinking-five-whys-plus`, `thinking-scientific-method`, `thinking-systems`.
 - **Architecture / migration decisions**: `thinking-reversibility` (Type-1 vs Type-2), `thinking-theory-of-constraints`, `thinking-opportunity-cost`.

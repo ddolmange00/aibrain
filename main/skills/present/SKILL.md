@@ -99,7 +99,7 @@ description: "발표자료/PPT/덱/슬라이드·기획서/제안서 산출의 �
 | 분류 | 무엇 | 비고 |
 |---|---|---|
 | **명령어** | (전용 없음 — 자연어 "PPT/덱/발표자료 만들어줘") · `/dataviz`(내장, 차트 설계 선참조) | |
-| **스킬** | **`anthropic-skills:pptx`**(.pptx 생성·검증·시각QA — §4 기본 경로) · `mattpocock-skills`(writing-beats·teach) · [writing-plans](../writing-plans/SKILL.md)(덱 아웃라인 — 승격판) · `cc-thinking`(first-principles·map-territory) | mattpocock·cc-thinking은 필요분만 `_vendor`에서 복사 |
+| **스킬** | **`anthropic-skills:pptx`**(.pptx 생성·검증·시각QA — §4 기본 경로) · [writing-plans](../writing-plans/SKILL.md)(덱 아웃라인 — 승격판) · `cc-thinking`(first-principles·map-territory) | cc-thinking은 필요분만 `_vendor`에서 복사(구 mattpocock 팩은 로컬 소실 — 2026-08-16) |
 | **MCP** | Figma(디자인·슬라이드 목업) · Canva(디자인) · Goodnotes(다이어그램·mermaid) | installed.yaml `mcp:` 절 |
 | **CLI** | **Marp**(마크다운→PPTX/PDF·재현·버전관리) · **python-pptx**(데이터→PPTX 프로그램 생성, dataviz 페어링) · **Slidev**(개발자 기술 덱) · AI 초안=**Presenton**(셀프호스트·소유) / Gamma(⚠️export lock) | 도구 갭 SSOT = [domains/create/slides](../../../domains/create/slides/README.md) |
 | **후보(미검증 · 2026-07-22 큐레이션)** | **OfficeDex/VibeOfficing**(자연어→.docx·.pptx·.xlsx를 OOXML로 직접 생성, HTML 중간단계·복붙 없음 — §4 pptx 루프의 대안 후보) · **Eraser AI**(자연어→아키텍처/구조 다이어그램, 텍스트 수정→구현순서까지 · eraser.io) | ⚠️ 좋아요 큐레이션 = 미검증. load-bearing 사용 전 §5.4 Vetting Gate·실물 확인(설치 silent 금지) |

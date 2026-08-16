@@ -1,14 +1,14 @@
-# A등급 설치·검증·승격 기록 (2026-06-26 · 2026-06-27 웹리서치 검색스택 + opencli 추가)
+# A등급 설치·검증·승격 기록 (최초 2026-06-26 · 최종 정합 감사 2026-08-16 — promoted 죽은 행 정리·win 실측 갱신)
 # status: installed(실행검증) / promoted(아카이브에 자산 배치) / registered(검증·설치법만, 환경상 미설치) / excluded
 version: "1"
 
 # ── 파이프라인 단계 ↔ 도구 매핑 (에이전트가 자기 단계 도구셋을 wield — main/instructions/PIPELINE.md) ──
 pipeline_stage_map:
-  research:   [agent-reach, exa-mcp, mcporter, wigolo, deep-research, yt-dlp, opencli]  # 외부 조사는 investigate 스킬, 내부 코드는 researcher
+  research:   [agent-reach, exa-mcp, mcporter, wigolo, yt-dlp, opencli]  # 외부 조사는 investigate 스킬, 내부 코드는 researcher
   design:     [knowledge-storm]                        # 설계 보조(brainstorming 스킬·thinking-models 위주)
   implement:  []                                        # 구현=coder/lead + PRINCIPLES.md §3(A~O)·root-cause-trace·safe-probe(스킬)
-  review:     [deep-research]                            # 검수=deep-review.js 하니스 + <indep-model>(codex/ollama, 재도입 시)
-  refine:     []                                         # 보완=root-cause-trace·systematic-debugging(스킬)
+  review:     []                                         # 검수=deep-review.js 하니스 + 모델독립 codex·grok CLI(§7-0)
+  refine:     []                                         # 보완=root-cause-trace 스킬
 # 참고: 실행/검증 명령(pytest·ruff·py_compile)은 프로젝트별 → 프로젝트 CHECKS/qa 에이전트가 보유.
 
 # ── MCP 서버 현황 (2026-07-04 세션 감사 — 무브 매핑 · 미사용 표기. MCP 도구정의 = 컨텍스트 비용 → 적을수록 좋다) ──
@@ -46,11 +46,12 @@ env:
   win:      # Windows 11 (ddolm) — 2026-08-08 이식·실측
     os: Windows 11 Home 10.0.26200
     python: 3.12.10 (~/AppData/Local/Programs/Python/Python312)
-    have: [git 2.55.0, gh 2.97.0, node 24.19.0, npm 11.17.0, npx, uv, uvx, python, pip, pwsh 7.6.4, docker 29.6.2, WSL2 Ubuntu, claude 2.1.224, agent-reach 1.5.0, opencli 1.8.6, wigolo 0.2.1, yt-dlp, ollama 0.32.6, mcporter 0.13.0, rg, winget, marp-cli 4.5.0, pnpm, tsx, serena 1.6.1]
+    have: [git 2.55.0, gh 2.97.0, node 24.19.0, npm 11.17.0, npx, uv, uvx, python, pip, pwsh 7.6.4, docker 29.6.2, WSL2 Ubuntu, claude 2.1.224, agent-reach 1.5.0, opencli 1.8.6, yt-dlp, ollama 0.32.6, mcporter 0.13.0, rg, winget, marp-cli 4.5.0, pnpm, tsx, serena 1.6.1]
+    # wigolo 0.2.1 은 PATH CLI 아님(npx/MCP 경유 전용 — 2026-08-16 실측) → have 에서 분리
     missing: [brew, swift]
     pending_user_auth: ["선택: Claude Code 로그인", "OpenCLI Chrome 확장 연결(광범위 브라우저 권한 — 수동 승인)", "선택 채널 쿠키/API 키(Twitter·Xueqiu·Groq 등)"]
     gpu: "NVIDIA RTX 5070 Ti Laptop 12GB (Blackwell sm_120, compute 12.0) — mac 에 없던 CUDA 축"
-    ollama: [gemma4:26b-a4b-it-qat, deepseek-r1:14b, qwen3.5:9b, gemma4:12b, qwen3-vl:8b, glm-ocr, qwen2.5:14b, qwen2.5:7b]
+    ollama: [gemma4:26b-a4b-it-qat, deepseek-r1:14b, qwen3.5:9b, gemma4:12b, qwen3-vl:8b, glm-ocr, qwen2.5:14b, qwen2.5:7b, "aibrain:latest(6.6GB — apps/aibrain-desktop/ollama/Modelfile 산물, qwen3.5:9b 기반 데스크앱 답변 모델)", "qwen3-embedding:0.6b(데스크앱 의미 색인)", "m3/minimax-m3:cloud(클라우드 위임 참조 — 로컬 가중치 아님)"]  # 12종 실측 2026-08-16
     vision_note: >-
       2026-08-09 한국어 OCR 실측(정답 13토큰 카드): qwen3.5:9b 13/13·10.3초 → **주력** ·
       gemma4:12b 13/13·14.8초 · qwen3-vl:8b 13/13·29.2초 · glm-ocr 12/13·38.7초(한글 오독 체계적:
@@ -66,9 +67,11 @@ env:
     runbook: "main/local-ai-win.md — 실행법·모델별 VRAM 판정·경합 정리·함정 5종 (이 머신 운용 SSOT)"
     imagegen: >-
       ComfyUI v0.31.0 포터블 = ~/ComfyUI_windows_portable (자체 python 3.13.14, 시스템 무오염, 제거=폴더 삭제).
-      모델 = SDXL base 6.9GB(VRAM 완전적재 = 빠른 단) + Qwen-Image Q4_K_S 12.1GB + qwen_2.5_vl_7b_nvfp4 6.1GB
-      + VAE(한국어 텍스트 렌더링 = 느린 단, ComfyUI-GGUF 노드 필요). 인코더/확산모델을 번갈아 적재하므로
-      VRAM 최대점유는 합계가 아니라 큰 쪽(≈12.4GB).
+      모델 = SDXL base 6.9GB(VRAM 완전적재 = 빠른 단) + **Qwen-Image Q3_K_M(실가동 라인 — VRAM 예산 상한
+      9,530 MiB 이내)** + qwen_2.5_vl_7b_nvfp4 6.1GB + VAE(한국어 텍스트 렌더링 = 느린 단, ComfyUI-GGUF 노드 필요).
+      ⚠️ **Q4_K_S 12.1GB 는 디스크에 있어도 로드 금지** — 12GB VRAM 초과로 시스템 프리즈 실사고
+      (판정·예산 산식 = main/local-ai-win.md §3 이 SSOT). 인코더/확산모델을 번갈아 적재하므로
+      VRAM 최대점유는 합계가 아니라 큰 쪽.
       ✅ **가동 검증 완료 2026-08-08**: torch 2.13.0+cu130 `is_available=True` · sm_120 인식 · VRAM 11.94GB ·
       SDXL 1024x1024 25steps 실생성 성공(초회 50.2초[모델 로드 포함] / warm 23.1초). 서버 = `python_embeded\python.exe
       -s ComfyUI\main.py --port 8188`.
@@ -140,10 +143,10 @@ installed:
       ⚠️ SearXNG는 Python≥3.10 필요 — 시스템 py3.9로는 bootstrap 실패, PATH에 python3=3.13 shim 주고 `warmup --force`로 해결(venv=3.13 고정).
       ⚠️ 벤더 광고 "zero cloud round-trips"=거짓(실측: 쿼리는 bing·duckduckgo로 나감). `research` 도구=미채택(적대검증·인용 규율 없음). (2026-07-17 좋아요 흡수·실설치·검증)
   - name: deep-research
-    repo: "(Claude 빌트인 스킬)"
-    how: "/deep-research — 설치 불요"
+    repo: "(Claude 빌트인 스킬 — ⚠️ 2026-08-16 세션 스킬 목록에 미노출, 존재 미확인. 현행 대체 = investigate 스킬)"
+    how: "/deep-research — 노출되는 환경에서만"
     verify: "(skill) fan-out 검색 → 적대 교차검증 → 인용 리포트"
-    note: 다출처 종합 리서치 하니스. 체인 끝단(Exa 후보발굴→fetch→insane 폴백 뒤 종합).
+    note: 다출처 종합 리서치 하니스. 미노출 환경에선 main/skills/investigate 가 동일 역할.
   - name: no-mistakes
     repo: kunchenguid/no-mistakes
     how: release darwin-arm64 binary → ~/.local/bin/no-mistakes
@@ -185,22 +188,14 @@ installed:
       배선(프로젝트 디렉토리서): `serena setup claude-code` (자동) 또는 `claude mcp add serena -- serena start-mcp-server --context claude-code --project $(pwd)` (수동, context=claude-code 지원 확인).
       aibrain 자체엔 상시 배선 안 함(md창고=코드베이스 아님) — crypto·stockbot 등 실코드 프로젝트가 필요 시 위 1줄로 붙인다. RAG 대안(cocoindex·claude-context)은 아래 codebase_mcp_candidates 참조.
 
-promoted:   # 아카이브에 자산으로 배치(스킬/레퍼런스)
+promoted:   # 아카이브에 자산으로 배치(스킬/레퍼런스) — 2026-08-16 실물 대조: 실존 팩만 유지
   - {name: superpowers, path: main/skills/_vendor/superpowers, skills: 14}
-  - {name: mattpocock-skills, path: main/skills/_vendor/mattpocock-skills, skills: 35}
-  - {name: agent-skills, path: main/skills/_vendor/agent-skills, skills: 24}
   - {name: cc-thinking-skills, path: main/skills/_vendor/cc-thinking-skills, skills: 39}
-  - {name: nvidia-skills, path: main/skills/_vendor/nvidia-skills, skills: 237}
-  - {name: yao-meta-skill, path: main/skills/_vendor/yao-meta-skill, skills: 11}
-  - {name: sovereign-skills, path: main/skills/_vendor/sovereign-skills, skills: 12}
-  - {name: most-capable-agent-system-prompt, path: main/skills/_vendor/most-capable-agent-system-prompt, skills: 0}
   - {name: trailofbits-skills, path: main/skills/_vendor/trailofbits-skills, skills: 7, note: "2026-07-11 등재 누락 봉합. fp-check·variant-analysis는 main/skills로 승격(스킬 본체만)"}
   - {name: anthropics-skills, path: main/skills/_vendor/anthropics-skills, skills: 2, note: "공식. skill-creator는 main/skills로 승격(2026-07-11)"}
-  - {name: UZI-Skill, path: "카드 domains/invest/stocks/material/UZI-Skill.md · 원본 sources/archive/UZI-Skill.tar.gz"}
-  - {name: daily_stock_analysis, path: domains/invest/stocks/skills/daily_stock_analysis, note: "SKILL.md 스킬. 풀 앱 실행은 docker 필요"}
-  - {name: 5min-btc-polymarket, path: domains/invest/stocks/skills/5min-btc-polymarket, risk: "실거래 봇 — 검증만, 실행/키연결 금지"}
-  - {name: Finance, path: "카드 domains/invest/stocks/material/Finance.md · 원본 sources/archive/Finance.tar.gz", note: "150+ 퀀트 스크립트"}
-  - {name: awesome-freellm-apis, path: "domains/ai/models/material/awesome-freellm-apis.md · 원본 sources/archive/awesome-freellm-apis.tar.gz", note: "무료 LLM API 목록"}
+  - {name: agent-skills, path: main/skills/_vendor/agent-skills, skills: 3, note: "2026-08-16 crypto 사본에서 3종(doubt-driven·observability·security) 회수 — 원 24종 팩은 2026-07 정리로 소실됐고 LEDGER 27행이 stale 이었음"}
+  - {name: awesome-freellm-apis, path: "domains/ai/models/material/awesome-freellm-apis.md", note: "무료 LLM API 목록 (원본 tar 는 2026-07-03 정리로 제거 — 카드가 정본)"}
+  # removed 2026-08-16 (경로 부재 — 재필요 시 LEDGER §1 행에서 재수집): mattpocock-skills·nvidia-skills·yao-meta-skill·sovereign-skills·most-capable-agent-system-prompt·UZI-Skill·daily_stock_analysis·5min-btc-polymarket·Finance
 
 registered:  # 검증됨, 환경상 로컬 풀설치 불가 → 설치/배포법만
   - name: vllm
@@ -233,7 +228,7 @@ registered:  # 검증됨, 환경상 로컬 풀설치 불가 → 설치/배포법
     repo: webadderallorg/Recordly
     how: "데스크탑 앱 릴리스 다운로드(Mac/Win/Linux)"
 
-local_llm:   # 오프라인·무료 로컬 추론 (2026-06-26 세팅 · 2026-07-19 owner 지시 정리)
+local_llm:   # ⚠️ mac 머신 전용 절 (win 현행은 env.win.ollama + main/local-ai-win.md 가 SSOT — 2026-08-16 명시)
   runtime: ollama 0.30.10
   host: MacBook Air M4 / 16GB
   installed:   # 전부 실소비처 있는 것만 유지(미사용/저성능 3종 삭제: qwen2.5-coder·deepseek-coder·llama3:8b — 코드 참조 0 전수 확인 후)

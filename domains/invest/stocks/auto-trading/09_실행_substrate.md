@@ -8,9 +8,9 @@ tags: [stockbot, auto-trading, execution, shadow, reconcile]
 # 09 · 실행 substrate — shadow 매매 엔진 · 주문 실행 · reconcile · 크래시 복구
 
 > 이 문서는 **설명서**다(SSOT 아님). SSOT = 실코드
-> (`engine/orchestration/runtime/{shadow_lifecycle,order_loop,observe_loop}.py`·
-> `engine/entry/execution/{order_reconciler,broker_order_view}.py`·`engine/position/{position_store,keys}.py`·
-> `engine/risk/portfolio_gates.py`)와 `flow/system_flow_map.md`(§4-A1 결정핵·§4-A2 브로커·§8 데이터·§10 점화).
+> (`trade/infra/runtime/{shadow_lifecycle,order_loop,observe_loop}.py`·
+> `trade/execute/{order_reconciler,broker_order_view}.py`·`trade/manage/{position_store,keys}.py`·
+> `trade/risk/portfolio_gates.py`)와 `flow_V2/FLOW_MAP.md`(§4-A1 결정핵·§4-A2 브로커·§8 데이터·§10 점화).
 > 모든 순서·불변식·메커니즘은 코드에서 직접 확인해 `file:line` 인용했다(원칙 A). 미확인은 명기한다.
 >
 > **상호참조**: 후보→매매논리 3계층 = [06 전략카탈로그](06_안전_전략카탈로그.md)·[03 시나리오](03_시나리오.md) ·
@@ -45,7 +45,7 @@ tags: [stockbot, auto-trading, execution, shadow, reconcile]
 ## 1. 결정핵 SSOT — live와 shadow가 같은 판정함수를 쓴다
 
 shadow와 live가 **각자 손으로 들고 있던 판정식·계산식**을 하나의 순수함수 모음으로 합친 것이
-`engine/risk/portfolio_gates.py`다(§4-A1 결정핵 · byte-identical 이동 · 로직 0 변경). 이원화는 "함수가 두 개"가 아니라
+`trade/risk/portfolio_gates.py`다(§4-A1 결정핵 · byte-identical 이동 · 로직 0 변경). 이원화는 "함수가 두 개"가 아니라
 "**데이터 소스가 분기**"에서 오므로, 판정식을 공통화하고 입력 조립·부수효과만 호출측 어댑터에 남겼다(`portfolio_gates.py:1-10`).
 
 | 함수 (`portfolio_gates.py`) | 판정 | 비교 방향 |
@@ -63,7 +63,7 @@ shadow와 live가 **각자 손으로 들고 있던 판정식·계산식**을 하
 - 이 모듈은 **stdlib/math만 의존**(상위 타입 import 0 · 스칼라 in / bool·float out)이라 프로세스 경계(shadow ⊥ live)를
   넘지 않고 양쪽이 재사용한다. shadow의 `_entry_risk_gate_blocked`(`shadow_lifecycle.py:672`)와 live RiskEngine이 같은 함수를 호출한다.
 - **R3 완주 근거(§4-A1·F3 해소)**: 판정식 8쌍 공통화 + 동결 클로저 **1,071 케이스 기계증명**(구 shadow == 구 live == 신 공통,
-  경계 inf/nan 포함)으로 이중엔진 발산(F3)을 폐쇄했다(`flow/system_flow_map.md:401`). 입력 발산 3건(L1 세션앵커 분모·L2 D2-net
+  경계 inf/nan 포함)으로 이중엔진 발산(F3)을 폐쇄했다(`flow_V2/FLOW_MAP.md:401`). 입력 발산 3건(L1 세션앵커 분모·L2 D2-net
   공유함수·L3 open_buys heat)도 폐합됐다.
 - **복합키 정체성도 중립 primitive로 승격**: 포지션 정체성 = `(symbol, strategy_id)` 복합키(`keys.py:19` `make_position_key`,
   구분자 `|`). shadow book과 live order loop이 같은 키 규약을 쓰되 live가 shadow를 import하지 않도록 경량 모듈로 분리했다

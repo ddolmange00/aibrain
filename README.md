@@ -5,19 +5,21 @@
 > 이 파일 하나가 구조·사용법·현재상태 전부다 — 여기서 시작한다.
 
 ## 0. 현재 상태 (이 블록만 갱신 — 설계파일 남발 금지)
-- **마지막 대정리**: 2026-07-26 — **모델 정책 개정(지휘관/일꾼 2층)**: fable=lead 전용 지휘관(최종판단·최종검수 1회)·서브에이전트 fable 금지·`model` 생략 금지(=세션 상속 차단)·독립검수=codex·grok[PRINCIPLES §7-0·§7-2, deep-review.js `SUB_MODEL`] + §3-O 배선완결 원칙 신설.
+- **마지막 대정리**: 2026-08-16 — **전 컨텐츠 신선도 감사 + 자동수집 뇌 가동**: X 좋아요 자동 intake(`aibrain sync`, 154건 적재·전수 검수 체계 = inbox `status` 필드 promoted/hold/rejected) · **aibrain-desktop**(Tauri 앱, `apps/` — 대시보드·RAG 질문·지식지도·수집함 검토) + `aibrain-setup.exe` · Windows 2머신 공용화(`setup-windows.ps1`·`main/local-ai-win.md`, 2026-08-08) · main/guide 전 문서 모순·죽은참조 정리 · 형제 프로젝트 환류 배치(엔진 master 복원·hook 계약·RAG 지식 등 — LEDGER 2026-08-16 행).
+- 이전 대정리: 2026-07-26 — **모델 정책 개정(지휘관/일꾼 2층)**: fable=lead 전용 지휘관(최종판단·최종검수 1회)·서브에이전트 fable 금지·`model` 생략 금지(=세션 상속 차단)·독립검수=codex·grok[PRINCIPLES §7-0·§7-2, deep-review.js `SUB_MODEL`] + §3-O 배선완결 원칙 신설.
 - 이전 대정리: 2026-07-12 — **Fable 5 복귀 반영 + 하네스 정밀화**(구 3-티어 재배선[PRINCIPLES §7-0]·§7-0-b는 공백기 전용 보존·researcher inherit→opus 기본값·에이전트 3종 정밀화[전제감사 렌즈·수신게이트·needs-run]·승격 스킬 각색[superpowers 의존 제거]·goal-lock symlink 통일·S0~S3↔CRITICAL 매핑 명문화·**트리거 실측 도입(74%→93%, main/skills/trigger-evals.json)**·**전역 표준세트 확장(2군 3종+thinking-models SSOT 흡수 = symlink 14종, 공통=전역/특수=aibrain 보관 — 대표님 지시)**). 직전: 2026-07-07 모델중립화([sources/final](sources/final/aibrain-harness-upgrades.md)) · 2026-07-04 정석화 개편 · 2026-07-03 clean slate.
 - **열린 작업**: stocks 블록⑤ 승격 백테스트(수출입 상관·GEX — [market-data-edges](domains/invest/stocks/ideas/market-data-edges.md), 데이터 확보 시). (stocks 등급별 체크리스트 = 2026-07-07 기준 확정 완료 · LEDGER §2 pending = 소진 종결.)
 - **다음 세션 진입점**: 이 파일 → 의도별 진입점(§2).
 
-## 1. 전체 구조 (4버킷)
+## 1. 전체 구조 (4버킷 + 앱)
 
 | 폴더 | 무엇 | 언제 참조 |
 |---|---|---|
 | **[guide/](guide/GUIDE.md)** | 📖 활용 가이드 — [GUIDE.md](guide/GUIDE.md)(운영규칙 전부)·[LEDGER.md](guide/LEDGER.md)(자산 원장)·[INDEX.md](guide/INDEX.md)(Obsidian 허브) | 항상 먼저 / 새 카테고리 전 필독 |
 | **[main/](main/README.md)** | 🧰 메인 클로드 키트 — [PRINCIPLES.md](main/instructions/PRINCIPLES.md)(행동원칙)·[agents/](main/agents/AGENTS.md)(서브에이전트 SSOT)·[PIPELINE.md](main/instructions/PIPELINE.md)(5단계)·[정석 데크](main/skills/README.md)·installed.yaml. **새 컴퓨터 이식 단위**(main/README §설치) | 작업방식·에이전트·스킬·도구 |
 | **[sources/](sources/README.md)** | 🚚 자료 유입 파이프(2단계) — inbox(날것)→최종(지식형=domains 직행 졸업·실행형=final/ 구현계획) | 자료조사 수집·선별 |
-| **[domains/](domains/)** | 🧠 영구 백과사전 — invest{stocks,crypto}·ai{coding,models,agents}, 각 README `⭐핵심`. **지식형의 유일한 집**(중간 사본 없음) | 그 주제 지식 참조 |
+| **[domains/](domains/)** | 🧠 영구 백과사전 — invest{stocks,crypto,agents}·ai{coding,models,agents,ml}·create, 각 README `⭐핵심`. **지식형의 유일한 집**(중간 사본 없음) | 그 주제 지식 참조 |
+| **[apps/](apps/aibrain-desktop/README.md)** | 🖥️ 데스크톱 앱 — aibrain-desktop(Tauri): 대시보드·로컬 RAG 질문·지식 지도·수집함 검토. 산출물 = 루트 `aibrain-setup.exe`(NSIS 설치본) | 앱으로 뇌를 열람할 때 / 앱 개발 시 |
 
 > ⚠️ **탐색 규칙(sprawl 억제)**: 도메인 자산은 아래 **§1.5 색인**으로 찾는다(폴더 직접 뒤지지 말 것). `main/skills/_vendor/`(raw clone)는 인덱스·그래프 제외. maturity A(검증)·B(사용가능)부터 꺼내 쓴다.
 
@@ -83,6 +85,10 @@
 정본에 승격합니다.
 
 ```powershell
+# 전제: `aibrain` 명령 = ~/.local/bin/aibrain.cmd (루트 aibrain.ps1 호출).
+# 새 머신에서 명령이 없으면: ~/.local/bin 을 PATH에 추가했는지 확인
+#   [Environment]::SetEnvironmentVariable('Path', $env:Path + ';' + "$HOME\.local\bin", 'User')
+
 # 최초 1회: Cookie-Editor에서 본인 x.com의 auth_token·ct0 값을 확인한 뒤
 # 두 값을 숨김 프롬프트에 입력(DPAPI 암호화 저장)
 aibrain auth-x-cli --screen-name ddolmange00

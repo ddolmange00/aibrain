@@ -8,7 +8,7 @@
 |---|---|---|---|
 | **research** 조사 | `/investigate` | 스킬·전역 배포 | [investigate/SKILL.md](investigate/SKILL.md) — 자료조사의 정석 |
 | **brainstorm** 발상 | `/brainstorming` | 스킬·전역 배포 | [brainstorming/SKILL.md](brainstorming/SKILL.md) |
-| **coding** 구현 | PIPELINE 흐름 + `/test-driven-development`·`/systematic-debugging`·`/root-cause-trace` | 지침+스킬 조합 | [../instructions/PIPELINE.md](../instructions/PIPELINE.md)(5단계) + [root-cause-trace](root-cause-trace/SKILL.md)·[safe-probe](safe-probe/SKILL.md) |
+| **coding** 구현 | PIPELINE 흐름 + `/root-cause-trace`·`/safe-probe` | 지침+스킬 조합 | [../instructions/PIPELINE.md](../instructions/PIPELINE.md)(5단계) + [root-cause-trace](root-cause-trace/SKILL.md)·[safe-probe](safe-probe/SKILL.md) |
 | **검수** review | `/code-review`(내장) · 깊은 적대검수 = `code-reviewer` 에이전트 / [deep-review.js](../agents/deep-review.js) | 내장+에이전트 | [../agents/AGENTS.md](../agents/AGENTS.md) §4 — 검수의 정석 |
 | **goal** 목표고정 | `/goal-lock` | 스킬·전역 배포 | [goal-lock/SKILL.md](goal-lock/SKILL.md) (2026-07-04 SSOT 편입) |
 | **loop** 반복 | `/loop` | Anthropic 내장 | (Anthropic 소유 — 편입만, 재구현 금지) |
@@ -41,13 +41,13 @@
 ## 프로젝트 배포 매핑 (전역 vs 프로젝트 — 2026-07-12 확장 · 대표님 지시)
 - **판정 기준(대표님 2026-07-12)**: 모든 프로젝트에서 공통으로 쓰일 것 = **전역 배포(symlink)** · 특징적·개성적(도메인/프로젝트 특수) = **aibrain에 보관**(main/skills·domains)하고 필요할 때 끌어다 쓴다.
 - **전역 `~/.claude/skills/` = aibrain SSOT symlink 14종**: 6무브 배포분(investigate·brainstorming·goal-lock·root-cause-trace·safe-probe) + **2군 산출물(analyze·write·present — 2026-07-12 편입**: 점수화→등급화 등 공통 기계인데 미배포라 자동 발동 불가함이 트리거 실측으로 확인) + **thinking-models(§7-3 라우터 — 2026-07-12 SSOT 흡수·성과/확률 트리거 보강)** + 승격 5종(fp-check·variant-analysis·writing-plans·executing-plans·skill-creator).
-- **전역 자체 관리 7종**(aibrain SSOT 아님 — 관리 주체 명시): agent-reach(자체 인스톨러) · invoke-grok · pre-push · project-init · systematic-debugging · test-driven-development · writing-skills(벤더 생존자, 원본 `_vendor` 보존). 재작성이 필요해지면 SSOT 흡수 후 symlink 전환이 표준 경로(thinking-models 선례).
+- **전역 자체 관리 3종**(aibrain SSOT 아님 — 관리 주체 명시, 2026-08-16 실측 정정): agent-reach(자체 인스톨러) · opencli-browser · opencli-usage(setup-windows.ps1 이 GitHub 서 설치). 구 서술의 invoke-grok·pre-push·project-init·systematic-debugging·test-driven-development·writing-skills 는 **전역에 실존하지 않음** — 모델독립 검수 호출은 `grok`·`codex` CLI 직접 사용(§7-0). 재작성이 필요해지면 SSOT 흡수 후 symlink 전환이 표준 경로(thinking-models 선례).
 - **프로젝트 `.claude/skills/`** = 도메인 고유만: CRYPTO(thinking-* 원자 11 + doubt-driven + observability + security-hardening) · STOCKBOT_V3(v3-quant-design·brainstorming 사본) · 그 외 프로젝트 = 필요분만.
 - **끌어다 쓰기(pull) 레시피**: 공통이면 이미 전역에 있다. 특수 자산이 필요하면 `cp -R ~/aibrain/main/skills/<s> <project>/.claude/skills/<s>`(도메인 자산은 `domains/<d>/`에서) — 프로젝트 사본은 cp라 SSOT 수정 후 재복사 필요. 채택 시 [LEDGER](../../guide/LEDGER.md) `adopted_by` 갱신.
 - 규칙: SSOT는 여기(main/skills). **전역=symlink(수정 자동 전파) · 프로젝트=cp 사본**(구 "전역 cp 재배포" 서술은 폐기 — 하단 원칙 절과 통일).
 
 ## 📏 트리거 실측 (2026-07-12 도입 — 정의가 아니라 수치로 깎는다)
-데크 트리거 정확도는 [trigger-evals.json](trigger-evals.json) 뱅크(43문항, **경쟁 모드** — 전역 로드된 실스킬 전체가 선택지)를 [skill-creator/scripts/run_deck_eval.py](skill-creator/scripts/run_deck_eval.py)로 실측한다(중립 아레나 + clean env — 부모 세션 CLAUDE* 변수 잔존 시 중첩 `claude -p` 교착, 2026-07-12 실측). **1차 사이클**: 74%(32/43) → 실패 증거 기반 description 6종 재작성 → **93%**(측정군 36/38 · 오발동 0 유지). 규칙: description 수정 = 뱅크 재측정 통과가 채택 조건(과적합 주의 — 쿼리 1개에 맞춘 수정 금지). **2차 사이클(2026-07-19, 디자인 클러스터 9종 편입 후 — 뱅크 55문항 확장: 신규 발동 7 + 가드 3)**: **가로채기 오발동 0**(기존 스킬이 신규에 트리거를 뺏긴 사례 없음, 가드 3종[백엔드 무발동·PPT→present·차트→dataviz] 전부 유지). 신규 발동 7종 중 6종 즉시 정상, `impeccable`은 영어 나열형 description이 한국어 폴리시 요청에 약해 Bash-first → **한국어 트리거 프론트로딩 + 경계 명시(럭스→premium-design·차트→dataviz) 재작성 후 3/3 통과**(id=46 재통과 + 다른 문구 56·57 일반화, 가드 3종 유지 = 과적합 아님 확인). **잔여 미발동 3종 진단(2026-07-19)**: `variant-analysis`=순수 영어 description의 진짜 갭 → 한국어 전수-사냥 트리거 추가로 **4/4 완치**. `thinking-models`=description에 트리거 이미 있고 프론트로딩해도 "매매전략 수익·성공확률 예측" 질의는 **Fable·Opus 양쪽 모두 Bash-first**(모델이 라우터 대신 직접 조사하러 감 — description 결함 아닌 모델 행동, 추가 튜닝으로 안 잡힘). `loop`=Anthropic 내장 커맨드로 **우리 SSOT에 파일 없음 = 편집 불가**. → description 레버는 여기까지가 한계, 이 둘은 모델 행동/소유권 이슈로 남김. ⚠️ 측정 주의: weekly limit 도중 소진 시 이후 프로브가 전부 `none`으로 오염됨 → 한도 여유 확인 후 측정, 무효분은 리셋 후 `--only`로 재측정(2026-07-19 실측 교훈).
+데크 트리거 정확도는 [trigger-evals.json](trigger-evals.json) 뱅크(**현행 59문항** — 도입 43 → 07-19 55 → 이후 확장, **경쟁 모드** — 전역 로드된 실스킬 전체가 선택지)를 [skill-creator/scripts/run_deck_eval.py](skill-creator/scripts/run_deck_eval.py)로 실측한다(중립 아레나 + clean env — 부모 세션 CLAUDE* 변수 잔존 시 중첩 `claude -p` 교착, 2026-07-12 실측). **1차 사이클**: 74%(32/43) → 실패 증거 기반 description 6종 재작성 → **93%**(측정군 36/38 · 오발동 0 유지). 규칙: description 수정 = 뱅크 재측정 통과가 채택 조건(과적합 주의 — 쿼리 1개에 맞춘 수정 금지). **2차 사이클(2026-07-19, 디자인 클러스터 9종 편입 후 — 뱅크 55문항 확장: 신규 발동 7 + 가드 3)**: **가로채기 오발동 0**(기존 스킬이 신규에 트리거를 뺏긴 사례 없음, 가드 3종[백엔드 무발동·PPT→present·차트→dataviz] 전부 유지). 신규 발동 7종 중 6종 즉시 정상, `impeccable`은 영어 나열형 description이 한국어 폴리시 요청에 약해 Bash-first → **한국어 트리거 프론트로딩 + 경계 명시(럭스→premium-design·차트→dataviz) 재작성 후 3/3 통과**(id=46 재통과 + 다른 문구 56·57 일반화, 가드 3종 유지 = 과적합 아님 확인). **잔여 미발동 3종 진단(2026-07-19)**: `variant-analysis`=순수 영어 description의 진짜 갭 → 한국어 전수-사냥 트리거 추가로 **4/4 완치**. `thinking-models`=description에 트리거 이미 있고 프론트로딩해도 "매매전략 수익·성공확률 예측" 질의는 **Fable·Opus 양쪽 모두 Bash-first**(모델이 라우터 대신 직접 조사하러 감 — description 결함 아닌 모델 행동, 추가 튜닝으로 안 잡힘). `loop`=Anthropic 내장 커맨드로 **우리 SSOT에 파일 없음 = 편집 불가**. → description 레버는 여기까지가 한계, 이 둘은 모델 행동/소유권 이슈로 남김. ⚠️ 측정 주의: weekly limit 도중 소진 시 이후 프로브가 전부 `none`으로 오염됨 → 한도 여유 확인 후 측정, 무효분은 리셋 후 `--only`로 재측정(2026-07-19 실측 교훈).
 
 ## 🚧 무브 신설 게이트 (2026-07-05 리서치 근거 — 함부로 늘리지 않는다)
 > 발전 = 무브를 늘리는 게 아니라 **기존 무브를 깊게**([no-over-engineering] 철학). 신설은 아래 3게이트를 **전부** 통과할 때만.
@@ -70,14 +70,12 @@
 | 팩 | 수 | 쓸모 |
 |---|---:|---|
 | `superpowers` | 14 | 요건→계획→TDD→서브에이전트 자가검토(v6.1.1) |
-| `mattpocock-skills` | 35 | 현역 엔지니어 .claude 디렉터리 |
-| `agent-skills` | 24 | 시니어 작업순서·품질게이트 |
 | `cc-thinking-skills` | 39 | 사고 프레임워크 원자(전역 `/thinking-models`가 대개 커버) |
 | `trailofbits-skills` | 7 | 검수 렌즈(fp-check·variant-analysis·differential-review 등) — deep-review.js 후보 |
 | `anthropics-skills` | 2 | 공식 skill-creator·mcp-builder |
-| `yao-meta-skill` | 11 | 스킬 작성 메타 |
-| `sovereign-skills` | 12 | goal-lock 원본 팩 등 라이프사이클 |
-| `most-capable-agent-system-prompt` | 0 | 시스템 프롬프트 1개 |
+| `agent-skills` | 3 | doubt-driven·observability·security-hardening (2026-08-16 crypto 사본서 회수 — 원 24종 팩은 07 정리로 소실) |
+
+> 구 등재 5팩(mattpocock-skills 35·yao-meta-skill 11·sovereign-skills 12·most-capable-agent-system-prompt·구 agent-skills 24)은 **2026-07 정리로 실물 부재** — 2026-08-16 표에서 제거(재필요 시 LEDGER §1 행의 repo 에서 재클론).
 
 ## 원칙
 - **정석 표준 절** = 언제 → 절차 → 서브에이전트(누구+지침) → **장비 4분류(명령어·스킬·MCP·CLI)** → 누적 규칙. 장비는 **호출 계약만 인라인**(트리거 조건+호출 1줄+폴백 순서), 도구 전문 복사 금지(드리프트·컨텍스트 rot). MCP 현황 = [../installed.yaml](../installed.yaml) `mcp:` 절.

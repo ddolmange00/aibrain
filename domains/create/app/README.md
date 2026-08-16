@@ -7,7 +7,7 @@ parent: create
 ---
 # create/app — 앱 개발 (네이티브·크로스플랫폼·데스크탑)
 
-> 웹UI는 [../web](../web/README.md), 웹앱 배포는 vercel 스킬. 이 문서 = **네이티브/크로스플랫폼/데스크탑**만. 대상 = M4 Mac(iOS 빌드 가능). 개발 절차는 coding PIPELINE 상속. 설치 = 승인 후.
+> 웹UI는 [../web](../web/README.md), 웹앱 배포는 vercel 스킬. 이 문서 = **네이티브/크로스플랫폼/데스크탑**만. ⚠️ 2026-07-12 조사분은 mac 전제 — iOS/SwiftUI/Xcode 절은 **mac 전용**, win 주력 머신에선 Expo(EAS 클라우드 빌드)·Flutter·Tauri 경로만 유효. Tauri 권고의 실증 = [apps/aibrain-desktop](../../../apps/aibrain-desktop/README.md)(2026-08 실구현·win). 개발 절차는 coding PIPELINE 상속. 설치 = 승인 후.
 
 ## ⭐ 핵심 (양식 = [../../_TEMPLATE/ITEM.md](../../_TEMPLATE/ITEM.md))
 

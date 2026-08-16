@@ -1,7 +1,7 @@
 ---
 type: instruction
 status: active
-updated: 2026-07-03
+updated: 2026-08-16
 tags: [aibrain, guide, category, contribution, flow, intake]
 ---
 # GUIDE — aibrain 운영 규칙 (카테고리 생성·환류·산출물·자료수집)
@@ -21,9 +21,9 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 
 **1. 부모로 묶는 기준**: 같은 상위주제를 공유하는 잎이 2개 이상이면 부모 폴더로 묶는다(예: stocks+crypto→`invest/`). 공통 지식은 부모 `COMMON.md`, 고유 지식은 잎.
 
-**2. 표준 슬롯**(양식 = `domains/_TEMPLATE/`): `README.md ⭐핵심`(필수·백과사전) + 내용 생길 때만 `ideas/`(미적용 아이디어)·`projects/`(적용사례)·`material/`(참고 카드). 신규 원천 유입은 [sources/](../sources/README.md)(§4). **빈 폴더 금지**.
+**2. 표준 슬롯**(양식 = `domains/_TEMPLATE/`): `README.md ⭐핵심`(필수·백과사전) + 내용 생길 때만 `ideas/`(미적용 아이디어)·`projects/`(적용사례)·`material/`(참고 카드). **확장 슬롯(2026-08-16 실물 인정 — 남발 금지, 신설 전 이 목록에 등재)**: `references/`·`research/`(대형 환류 지식 묶음 — 예: invest/crypto) · `auto-trading/`(프로젝트 코드-근거 문서 — 예: invest/stocks) · `skills/`(도메인 스킬 클러스터 SSOT — 예: create/web, 아래 3 참조) · 부모 `COMMON.md`. 신규 원천 유입은 [sources/](../sources/README.md)(§4). **빈 폴더 금지**.
 
-**3. 스킬 단일 집**: 작업형 스킬은 `main/skills/<c>/SKILL.md`로 수렴. 도메인 `skills/`는 주제 고유 앱만.
+**3. 스킬 단일 집**: 작업형 스킬은 `main/skills/<c>/SKILL.md`로 수렴. 도메인 `skills/`는 **주제 고유 앱 + 도메인 특화 스킬 클러스터**(해당 도메인이 SSOT이고 전역엔 링크만 두는 세트 — 예: create/web 디자인 9종, 2026-07-19 vetting)만. 범용 작업형을 도메인에 두지 않는다.
 
 **4. 등록**: ①도메인 폴더+README 생성 ②원천 자료면 [sources/](../sources/README.md) 파이프(§4)로 유입 → 지식형 최종은 이 도메인 `⭐핵심`으로 졸업.
 
@@ -78,7 +78,7 @@ private GraphQL 실패를 정상 빈 결과로 숨기거나 공식 유료 API로
 
 **큰 갈래**: **실행형**(뭘 어떻게 만들지 → 구현 계획, final에서 종결) · **지식형**(꺼내 쓰는 지식 → domains 머지).
 
-**머지 게이트(지식형 → domains 졸업)**: 항목 추가 **전** ①해당 README ⭐핵심 + README §1.5 색인 grep ②**중복이면 기존 항목을 in-place 업그레이드**(본문 개선 + 근거 @핸들 접붙이기 — 새 항목·새 파일 금지) ③구식을 대체하면 구본 삭제 + `superseded` 1줄 ④새 주제만 [ITEM 양식](../domains/_TEMPLATE/ITEM.md) 신규(대표님 "중복되지 않게 하나로 합치").
+**머지 게이트(지식형 → domains 졸업)**: 항목 추가 **전** ①해당 README ⭐핵심 + README §1.5 색인 grep ②**중복이면 기존 항목을 in-place 업그레이드**(본문 개선 + 근거 @핸들 접붙이기 — 새 항목·새 파일 금지) ③구식을 대체하면 구본 삭제 + `superseded` 1줄 ④새 주제만 [ITEM 양식](../domains/_TEMPLATE/ITEM.md) 신규(대표님 "중복되지 않게 하나로 합치"). 원문 보존·status 검수 계약·한국어 번역 원칙 = [main/instructions/KNOWLEDGE_FORMAT.md](../main/instructions/KNOWLEDGE_FORMAT.md)(ITEM 양식 = 승격 항목의 골격, KNOWLEDGE_FORMAT = 수집물·번역·상태 계약 — 역할 분리).
 
 **전단계 은퇴(사본 병존 금지)**: 자료가 하류로 넘어가는(졸업·종결) 커밋에서 상류 사본을 **같은 커밋에** 삭제하거나 `> 졸업완료 <date> → <위치>` stub 1줄로 대체(원본은 git이 보존). **한 자료는 파이프에서 항상 정확히 한 곳** — 사본 병존 = 미완료 작업. 실행형도 적용 완료되면 final 파일을 stub으로 은퇴.
 

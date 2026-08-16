@@ -7,7 +7,7 @@ parent: create
 ---
 # create/automation — 자동화 (워크플로·브라우저·OS·RPA)
 
-> 반복작업·데이터파이프·알림 자동화 검증 스택. 대상 = M4 Mac, **로컬-우선**(외부 전송 최소). 조사방법 = [investigate](../../../main/skills/investigate/SKILL.md). ⚠️ 자동화=권한 광범위 → vetting 주의. 설치 = 승인 후.
+> 반복작업·데이터파이프·알림 자동화 검증 스택. **로컬-우선**(외부 전송 최소) — 2026-07-12 조사분은 mac 전제. 조사방법 = [investigate](../../../main/skills/investigate/SKILL.md). ⚠️ 자동화=권한 광범위 → vetting 주의. 설치 = 승인 후.
 
 ## ⭐ 핵심 (양식 = [../../_TEMPLATE/ITEM.md](../../_TEMPLATE/ITEM.md))
 
@@ -23,11 +23,11 @@ parent: create
 - **근거**: github.com/microsoft/playwright — 현행.
 - **적용**: 반복 스크래핑·수집 파이프.
 
-### OS 자동화 — Hammerspoon · shell/cron · Shortcuts (A·로컬)
-- **정의**: Hammerspoon(macOS 창/키/이벤트, Lua) · cron/launchd(스케줄·파이프) · macOS Shortcuts(GUI 자동화, `shortcuts run`).
-- **핵심**: Mac OS 조작 = Hammerspoon(`hs.shortcuts`로 Shortcuts 양방향) · 단순 스케줄 = cron/launchd · 전부 로컬·무료.
-- **근거**: github.com/Hammerspoon/hammerspoon — 현행(v0.10.2).
-- **적용**: 핫키 매크로·스케줄 작업.
+### OS 자동화 — 머신별 (A·로컬)
+- **정의**: **win(주력)**: 작업 스케줄러(Task Scheduler)·PowerShell 7·AutoHotkey(핫키/매크로) · **mac 전용**: Hammerspoon(창/키/이벤트, Lua)·cron/launchd·macOS Shortcuts(`shortcuts run`).
+- **핵심**: win 스케줄 = Task Scheduler + pwsh 스크립트 · win 핫키/매크로 = AutoHotkey(v2) · mac 조작 = Hammerspoon(`hs.shortcuts` 양방향). 전부 로컬·무료. ⚠️ 구 조사(2026-07-12)의 launchd/Hammerspoon 레시피는 win에서 실행 불가 — 이식 시 Task Scheduler/AutoHotkey 등가물로 치환.
+- **근거**: github.com/Hammerspoon/hammerspoon(mac) · AutoHotkey v2 공식 — 현행.
+- **적용**: 핫키 매크로·스케줄 작업(머신 라벨 확인 후).
 
 ### 클라우드 SaaS — Make · Zapier (B·전송 주의)
 - **정의**: 노코드 SaaS 커넥터(Make 1500+앱, Zapier 이미 연결됨).

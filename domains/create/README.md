@@ -6,7 +6,7 @@ tags: [aibrain, domain, create]
 ---
 # create — 창작·제작 (부모 도메인)
 
-> **만드는** 크래프트 지식: 영상·웹·앱·게임·슬라이드·자동화. 주제(재료) 도메인 — 각 하위 README `⭐핵심`에 A/B급 검증 도구·워크플로·학습경로. 대상 = **M4 16GB**, 로컬-우선. 조사방법 = [investigate](../../main/skills/investigate/SKILL.md). 도구 설치 = 승인 후([installed.yaml](../../main/installed.yaml) `create_stack`).
+> **만드는** 크래프트 지식: 영상·웹·앱·게임·슬라이드·자동화. 주제(재료) 도메인 — 각 하위 README `⭐핵심`에 A/B급 검증 도구·워크플로·학습경로. 대상 머신 = **2대**(win 주력 = Windows 11+RTX 12GB CUDA · mac 구 = M4 16GB — 2026-07-12 조사분은 mac 전제라 **mac 전용 도구는 라벨 확인**), 로컬-우선. 조사방법 = [investigate](../../main/skills/investigate/SKILL.md). 도구 설치 = 승인 후([installed.yaml](../../main/installed.yaml) `create_stack`).
 
 ## 범위 / 원칙
 - **큐레이트만**: A/B급·2026 현행·repo 실존 확인만. 하이프·죽은 repo 배제(star≠품질). M4 비적합은 "클라우드 필요"로 명시.

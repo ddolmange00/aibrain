@@ -7,7 +7,7 @@ tags: [stockbot, auto-trading, index, architecture]
 # 주식 자동매매 시스템 (STOCKBOT V3) — 구현 지도
 
 > **이 폴더 = STOCKBOT V3가 "실제로 어떻게 매매하는가"의 가독성 문서.** 코드에 근거(file:line 인용·값은 코드에서 복붙, 원칙 A). 미화·추측 금지.
-> ⚠️ **SSOT 아님** — 설계·상태의 단일 출처는 프로젝트 `flow/system_flow_map.md`. 여기는 그걸 사람이 읽기 좋게 풀어쓴 설명서다.
+> ⚠️ **SSOT 아님** — 설계·상태의 단일 출처는 프로젝트 `flow_V2/FLOW_MAP.md`. 여기는 그걸 사람이 읽기 좋게 풀어쓴 설명서다.
 > **상태 마킹**: ✅ 실装·가동 / 🔶 부분 / ◻ 목표형. **거래 모드 = shadow·live 딱 2개**(paper=폐기). 지금 전 시스템은 **shadow 가동 중**(실거래와 동일 환경·주문만 없음)이며, 완성되면 live로 일괄 전환한다.
 
 ---
@@ -133,4 +133,4 @@ flowchart TB
 
 ---
 
-*근거 = STOCKBOT V3 코드(`<stockbot-root>`). 설계 SSOT = `flow/system_flow_map.md`. 이 문서는 사람이 읽는 구현 설명서다.*
+*근거 = STOCKBOT V3 코드(`<stockbot-root>`). 설계 SSOT = `flow_V2/FLOW_MAP.md`. 이 문서는 사람이 읽는 구현 설명서다.*

@@ -7,7 +7,7 @@ parent: create
 ---
 # create/video — 영상편집·제작 (백과사전 표지)
 
-> 코드/CLI·AI 영상 도구. 대상 = **M4 16GB**. 로컬-우선(무료·미전송) A급 우선, 클라우드·유료는 명시. 조사방법 = [investigate](../../../main/skills/investigate/SKILL.md). 도구 설치 = 승인 후([installed.yaml](../../../main/installed.yaml)).
+> 코드/CLI·AI 영상 도구. 로컬-우선(무료·미전송) A급 우선, 클라우드·유료는 명시. ⚠️ 2026-07-12 조사분은 mac(M4) 전제 — mlx-whisper 는 **mac 전용**, win 주력 머신은 whisper.cpp(CUDA)·faster-whisper 경로. 조사방법 = [investigate](../../../main/skills/investigate/SKILL.md). 도구 설치 = 승인 후([installed.yaml](../../../main/installed.yaml)).
 
 ## ⭐ 핵심 (양식 = [../../_TEMPLATE/ITEM.md](../../_TEMPLATE/ITEM.md))
 
