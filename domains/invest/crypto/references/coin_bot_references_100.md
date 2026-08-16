@@ -1,14 +1,15 @@
 ---
 type: reference
 status: active
-updated: 2026-07-03
+updated: 2026-08-16
 tags: [crypto, references, futures, bibliography]
 parent: crypto
 ---
 # 코인선물 봇 참고자료 100선 (백과사전 서지)
 
 > 코인선물 자동매매 시스템 구축용 참고문헌 큐레이션 (12카테고리 A~M). 부모 도메인 = [../README.md](../README.md).
-> 순수 서지 목록 — 특정 구현체의 진행상태 매핑은 제거하고 참고문헌 자체(제목·주제·URL)만 보존.
+> 순수 서지 목록 — 특정 구현체의 진행상태 매핑은 제거하고 참고문헌 자체(**제목·주제**)만 보존.
+> ⚠️ **2026-08-16 정정 — URL 미수록.** 구 헤더는 "제목·주제·**URL**만 보존"이라 약속했으나 **100항목 전체에 URL이 0건**이다(실측 `grep -c http` = 0). 각 항목은 제목·주제만 있으므로 **원본은 제목으로 검색해 직접 찾아야 한다.**
 
 ## A. Binance / 실행 API / Testnet
 

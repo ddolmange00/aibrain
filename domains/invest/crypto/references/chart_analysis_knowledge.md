@@ -1,13 +1,13 @@
 ---
 type: reference
 status: active
-updated: 2026-07-03
+updated: 2026-08-16
 tags: [crypto, references, chart-analysis, technical-analysis]
 parent: crypto
 ---
 # 차트 분석 지식 베이스 (PDF 원본 기반)
 
-> 출처: 차트분석.pdf 140p (2021-4-9 작성)
+> 출처: 차트분석.pdf 140p (2021-4-9 작성) **(원본 PDF는 repo 미보존 — 아래 발췌를 원문과 대조할 수 없다)**
 > 용도: 코인선물 시그널 엔진 재설계 참고 지식 베이스
 > 추출일: 2026-05-16
 > 원칙: PDF 원문 그대로 추출. 임의 보충 금지. 부모 도메인 = [../README.md](../README.md).
@@ -349,6 +349,8 @@ parent: crypto
 - %D = Fast %D의 m일 이동평균선
 - 보통 Slow Stochastic을 사용. 파라미터 표기: (T, n, m).
 
+> ⚠️ **원문 PDF 부재로 대조 불가 — 여기 적힌 Slow %D 정의가 통상 정의와 상이. 사용 전 표준 정의 확인.** 통상은 **Slow %K = Fast %D**(= Fast %K의 이동평균), **Slow %D = Slow %K의 이동평균**이다. 위 서술은 Slow %K와 Slow %D를 *각각* Fast %K·Fast %D에서 따로 평활해, Slow %D가 Fast %K를 **두 번** 평활한 값이 된다(통상 정의와 지연·값이 달라짐).
+
 **임계값:**
 - **과매수: 80 이상**
 - **과매도: 20 이하**
@@ -604,6 +606,8 @@ parent: crypto
 - 1차: 138.6%, 150%, 161.8%
 - 2차: 261.8%, 423.6%
 
+> ⚠️ **원문 PDF 부재로 대조 불가 — 산문·코드 불일치(1.272 vs 138.6%), 사용 전 표준 정의 확인.** 산문 확장 1차는 `138.6% / 150% / 161.8%`인데 아래 §부록 의사코드는 `ext_levels = [1.272, 1.382, 1.5, 1.618, 2.618, 4.236]`이다 — `1.272`(=√1.618, 통상 1차 확장 레벨)가 산문에 없고, 산문의 `138.6%`는 코드의 `1.382`(=0.382+1)와 소수 셋째 자리가 어긋난다. 둘 중 무엇이 원문인지 `차트분석.pdf` 원본이 repo에 없어 판정 불가.
+
 #### 3.3.2 사용법
 
 **상승 추세:**
@@ -656,7 +660,7 @@ parent: crypto
 - scolkg.com (바이낸스/바이비트)
 - wisebody.co.kr (해외 vs 국내 3거래소)
 - luka7.net (시장 볼륨 + 환율 + 공포·탐욕지수)
-- kimpga.com (국내 3 vs 바이낸스·후오비)
+- kimpga.com (국내 3 vs 바이낸스·HTX(구 후오비))
 
 **코드 인코딩 우선순위: ⚠️ MEDIUM**
 
@@ -776,6 +780,8 @@ LB = MB - 2 * STD(close, 20)
 # Stochastic (T=14, n=3, m=3 예시, PDF 예시는 (5,3,3)/(10,6,6)/(20,12,12))
 %K_fast = 100 * (close - LowestLow(T)) / (HighestHigh(T) - LowestLow(T))
 %D_fast = SMA(%K_fast, n)
+# ⚠️ 원문 PDF 부재로 대조 불가 — 아래 Slow %D 정의가 통상 정의와 상이. 사용 전 표준 정의 확인.
+#    통상: %K_slow = %D_fast ; %D_slow = SMA(%K_slow, m)
 %K_slow = SMA(%K_fast, m)
 %D_slow = SMA(%D_fast, m)
 
@@ -804,6 +810,8 @@ levels = [0.236, 0.382, 0.5, 0.618, 0.786]
 price_level(r) = high - (high - low) * r
 
 # 피보나치 확장
+# ⚠️ 원문 PDF 부재로 대조 불가 — 산문(§3.3.1 "1차: 138.6%, 150%, 161.8%")과 불일치(1.272 vs 138.6%).
+#    사용 전 표준 정의 확인.
 ext_levels = [1.272, 1.382, 1.5, 1.618, 2.618, 4.236]
 
 # 엘리어트 절대 규칙 검증 (상승 충격파 P1 → P5)

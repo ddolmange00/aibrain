@@ -1,7 +1,7 @@
 ---
 type: research
 status: reference
-updated: 2026-07-09
+updated: 2026-08-16
 tags: [aibrain, crypto, research, signals, crypto-traders]
 parent: crypto
 ---
@@ -43,7 +43,7 @@ CTO 출신, BitMEX 시절부터 활동. 펀딩비와 청산 데이터를 활용�
 
 ### 1-4. CryptoKaleo (@CryptoKaleo) — 차트 분석
 
-- **룰 1: 클래식 차트 패턴** (Inverse H&S 84%, H&S 82%, Double Bottom 82% success rate 기준) — 네크라인 break + retest 후 진입
+- **룰 1: 클래식 차트 패턴** (Inverse H&S 84%, H&S 82%, Double Bottom 82% success rate 기준 ⚠️ 미검증(출처 방법론 부재) — 원 통계의 표본·시장·시간대 미기재. Bulkowski 류 주식 패턴 통계를 코인에 그대로 옮긴 것인지도 미확인) — 네크라인 break + retest 후 진입
 - **룰 2: 알트코인은 BTC가 안정될 때만 매매** — BTC 변동성 ↑ 구간은 알트 관망
 - 출처: TradingView CryptoKaleo 프로필 + altfins 패턴 가이드
 
@@ -84,7 +84,7 @@ CTO 출신, BitMEX 시절부터 활동. 펀딩비와 청산 데이터를 활용�
 
 ### 1-10. Inversebrah (@inversebrah) — 컨트래리언
 
-- **룰 1: Fear & Greed Index 컨트래리언** — F&G ≤ 20 (Extreme Fear) aggressive buy / ≥ 80 (Extreme Greed) aggressive sell. 1145% return vs buy-and-hold 백테스트 사례
+- **룰 1: Fear & Greed Index 컨트래리언** — F&G ≤ 20 (Extreme Fear) aggressive buy / ≥ 80 (Extreme Greed) aggressive sell. 1145% return vs buy-and-hold 백테스트 사례 ⚠️ 미검증(출처 방법론 부재) — sentiment_macro.md의 +1,145%와 같은 출처로 보이며 방법론 기재 없음
 - **룰 2: 크립토 트위터(CT) 유포리아 정량화** — 유명 인플루언서 동시 불리시 → 단기 숏
 - 출처: AInvest 컨트래리언 플레이북, Zignaly F&G 가이드
 
@@ -134,11 +134,11 @@ CTO 출신, BitMEX 시절부터 활동. 펀딩비와 청산 데이터를 활용�
 ## 3. 즉시 구현 권장 Top 3
 
 ### Top 1: HTFSwingFailure (P0)
-- DonAlt가 공개적으로 65% 승률을 주장하는 룰. 일봉/주봉 신호만 사용 → 시그널 수 적고 노이즈 낮음. LTF(15m~1h) 중심 셋업에 HTF 보강 효과 큼. 외부 데이터 없이 캔들만으로 구현 가능.
+- DonAlt가 공개적으로 65% 승률을 **주장**하는 룰. ⚠️ 미검증(출처 방법론 부재) — 자기보고 수치이고 검증 가능한 거래기록·표본이 없다. 일봉/주봉 신호만 사용 → 시그널 수 적고 노이즈 낮음. LTF(15m~1h) 중심 셋업에 HTF 보강 효과 큼. 외부 데이터 없이 캔들만으로 구현 가능.
 - 구현 난이도: 낮음. 추가 데이터: 없음(1d/4h 캔들 활용).
 
 ### Top 2: FearGreedContrarian (P0)
-- alternative.me 무료 공개 API, 일봉 기반 → 호출 비용 미미. 추세 추종 일색을 컨트래리언 진입으로 보완. 백테스트 1145% return 근거.
+- alternative.me 무료 공개 API, 일봉 기반 → 호출 비용 미미. 추세 추종 일색을 컨트래리언 진입으로 보완. 백테스트 1145% return 근거. ⚠️ 미검증(출처 방법론 부재) — 상동(방법론 부재).
 - 구현 난이도: 매우 낮음. 추가 데이터: `https://api.alternative.me/fng/?limit=30` (무료, 키 불필요).
 
 ### Top 3: BTCDominanceAltRotation (P0)

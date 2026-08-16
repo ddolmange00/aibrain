@@ -1,7 +1,7 @@
 ---
 type: research
 status: reference
-updated: 2026-07-03
+updated: 2026-08-16
 tags: [aibrain, crypto, research, signals, onchain]
 parent: crypto
 ---
@@ -17,7 +17,7 @@ parent: crypto
 
 ### 1-1. MVRV Z-Score
 - **정의:** (시가총액 − 실현시가총액) / σ(시가총액). 현 시장 가치와 평균 취득 원가의 괴리도를 표준편차로 정규화.
-- **매매 신호:** Z ≥ 7 시장 과열·사이클 고점(2011·2013·2017·2021 모두 적중) / Z ≤ 0 시장 저점·강한 매수 구간. 2024 사이클 정점은 Z ≈ 2.78로 감쇠(ETF 유입으로 변동성 축소).
+- **매매 신호:** Z ≥ 7 시장 과열·사이클 고점(2011·2013·2017·2021 모두 적중 ⚠️ 미검증(출처 방법론 부재) — 사이클 4회 사후 관찰이며 임계 Z≥7이 사후에 맞춰졌는지(in-sample fitting) 확인 불가. 2024 사이클은 Z≈2.78로 임계 미달 = 반례) / Z ≤ 0 시장 저점·강한 매수 구간. 2024 사이클 정점은 Z ≈ 2.78로 감쇠(ETF 유입으로 변동성 축소).
 - **무료 API:** LookIntoBitcoin(HTML 파싱), Bitbo charts, BitcoinMagazinePro, CoinGlass.
 - **적용:** 일봉 사이클 필터 — 개별 트리거보다 regime filter(진입 차단/허용 게이트)에 적합.
 
@@ -77,18 +77,18 @@ parent: crypto
 
 ### 1-11. Fear & Greed Index
 - **정의:** Alternative.me 종합 sentiment(0~100). 변동성·모멘텀·SNS·서베이·BTC.D·Google Trends 가중.
-- **매매 신호:** ≤ 20(Extreme Fear) 30일 내 반등 65~70% 빈도 / ≥ 80(Extreme Greed) 30일 내 조정 60~65% 빈도.
+- **매매 신호:** ≤ 20(Extreme Fear) 30일 내 반등 65~70% 빈도 / ≥ 80(Extreme Greed) 30일 내 조정 60~65% 빈도. ⚠️ 미검증(출처 방법론 부재) — '반등'·'조정'의 임계 정의와 표본 기간이 없다.
 - **무료 API:** `https://api.alternative.me/fng/?limit=N`(인증 불필요).
 - **적용:** 일봉 regime filter + 진입 가중치.
 
 ### 1-12. Pi Cycle Top / Bottom
-- **정의:** 111d MA × 2 vs 350d MA cross. 사이클 정점 ±3일 정확도(2013·2017·2021).
+- **정의:** 111d MA × 2 vs 350d MA cross. 사이클 정점 ±3일 정확도(2013·2017·2021). ⚠️ 미검증(출처 방법론 부재) — 표본 3회의 사후 관찰.
 - **무료 API:** 자체 계산(Binance daily 캔들로 충분).
 - **적용:** 일봉 사이클 filter. 신호 빈도 사이클당 1~2회.
 
 ### 1-13. Coinbase Premium Gap
 - **정의:** Coinbase USD price − Binance USDT price.
-- **매매 신호:** 양의 premium 지속 → 미국 기관 매수(강세) / 음의 premium 심화 → 미국 매도(약세). Coinbase premium + Kimchi premium 동시 spike → 3~6개월 내 조정(2024-03·2025-02 적중).
+- **매매 신호:** 양의 premium 지속 → 미국 기관 매수(강세) / 음의 premium 심화 → 미국 매도(약세). Coinbase premium + Kimchi premium 동시 spike → 3~6개월 내 조정(2024-03·2025-02 적중). ⚠️ 미검증(출처 방법론 부재) — 표본 2회이고 오발생(false positive) 횟수가 기재되지 않았다.
 - **무료 API:** Coinbase Exchange API + Binance API.
 - **적용:** 김프와 결합한 dual-premium 게이트 가능.
 

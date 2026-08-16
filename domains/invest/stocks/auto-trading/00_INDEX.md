@@ -1,14 +1,16 @@
 ---
 type: doc
 project: STOCKBOT_V3
-updated: 2026-07-08
+updated: 2026-08-16
 tags: [stockbot, auto-trading, index, architecture]
 ---
 # 주식 자동매매 시스템 (STOCKBOT V3) — 구현 지도
 
+> 🔄 **2026-08-16 경로 최신화** — stockbot-v3 트리 개명(`engine/` → `trade/`) 반영. **인용 행번호(`:123`)는 재검증하지 않았다(파일이 최대 3000줄까지 성장 — 행 인용 전량 드리프트). 참조할 때는 행번호가 아니라 심볼명(함수·클래스·상수)으로 검색할 것.** 설계 SSOT 경로도 `flow/system_flow_map.md` → `flow_V2/FLOW_MAP.md`로 교체했으나 **구 § 앵커는 승계 불가 — FLOW_MAP §0~§6에서 재확인 필요.**
+
 > **이 폴더 = STOCKBOT V3가 "실제로 어떻게 매매하는가"의 가독성 문서.** 코드에 근거(file:line 인용·값은 코드에서 복붙, 원칙 A). 미화·추측 금지.
 > ⚠️ **SSOT 아님** — 설계·상태의 단일 출처는 프로젝트 `flow_V2/FLOW_MAP.md`. 여기는 그걸 사람이 읽기 좋게 풀어쓴 설명서다.
-> **상태 마킹**: ✅ 실装·가동 / 🔶 부분 / ◻ 목표형. **거래 모드 = shadow·live 딱 2개**(paper=폐기). 지금 전 시스템은 **shadow 가동 중**(실거래와 동일 환경·주문만 없음)이며, 완성되면 live로 일괄 전환한다.
+> **상태 마킹**: ✅ 실装·가동 / 🔶 부분 / ◻ 목표형. **거래 모드 = `RunMode` 3종**(`trade/infra/runtime/run_mode.py` — `LIVE`(KIS prod 실주문) / `PAPER`(KIS 모의계좌·구 shadow 부팅 경로. 주문 게이트가 prod 전용이라 주문 파티션은 사실상 inert) / `COUNTERFACTUAL`(오프라인 리플레이·거래 모드와 동시 실행 금지)). ~~shadow·live 2개(paper 폐기)~~ 는 구 서술 — 2026-08-16 정정.
 
 ---
 
@@ -78,7 +80,7 @@ flowchart LR
 | 영역 | 하는 일 | 문서 |
 |---|---|---|
 | 측정·학습 폐회로 | shadow 데이터 → cohort net-R·캘리브레이션 → **이론값 조정·전략 승격/격리** (prior-first 후반부) | [07_측정_학습폐회로](07_측정_학습폐회로.md) |
-| 전략 상세 | S01~S09 **각 전략의 발화/관리 게이트 펼치기**(CRR 5게이트 포함) | [08_전략_상세](08_전략_상세.md) |
+| 전략 상세 | S01~**S10** **각 전략의 발화/관리 게이트 펼치기**(CRR 5게이트 포함) | [08_전략_상세](08_전략_상세.md) |
 | 실행 substrate | shadow 엔진·**order_tick 4-phase**·reconcile·크래시 복구·결정핵 SSOT | [09_실행_substrate](09_실행_substrate.md) |
 
 > **9개 문서 = 결정(01~06) + 학습(07) + 전략 세부(08) + 실행(09) = 자동매매 전체.** (미장 us_flow는 별개 시스템·설계 골격·미가동 → 이 폴더 범위 밖)
@@ -114,7 +116,7 @@ flowchart TB
 | 사다리 분할         | 50/50 (QS 실증 prior·env 조정)                           | prior      | 03  |
 | 사다리 leg        | 1차=max(최근접지지, anchor−0.5ATR)·2차=−1.0ATR              | 이론값        | 03  |
 | 되돌림 밴드         | 중앙 59% · 무효화 67% (Bulkowski n=1,956)                 | 실증         | 03  |
-| arm breakeven  | 0.75R                                                | prior      | 05  |
+| arm breakeven  | **0.35R** (M-U9 prior-first, 0.75→0.35)              | prior      | 05  |
 | Chandelier 트레일 | high_water − 3.0×ATR                                 | —          | 05  |
 | 피라미딩(불타기)      | 신고가∧MFE≥1R∧count<3·크기 직전×0.5                         | —          | 05  |
 | giveback 청산    | MFE≥1R ∧ 반납≥40%                                      | —          | 05  |
@@ -129,7 +131,7 @@ flowchart TB
 
 - **모든 후보에 구조 시나리오** — playbook 없어도 레벨맵 기반 지지-눌림 계획(1/2차·손절·타깃) 표시. 대시보드 빈칸의 근본(playbook 종속) 해소. (03 문서)
 - **CRR 하락장 저점매수 셋업(S09)** — dip-buy가 하락장에 원천 발화 불가였던 coverage 공백 해소. `close>MA200` 대신 반전확인(volume reclaim 종가) + 질 필터로 falling-knife 방어. shadow-first. (06 문서)
-- **shadow-live 거동 파리티 완주** — 사다리·동적배치·피라미딩·time-stop·뉴스청산·복수 setup 공존까지 live 배선 완료(전부 shadow와 동형).
+- **shadow-live 거동 파리티 완주** — 사다리·동적배치·피라미딩·time-stop·뉴스청산·복수 setup 공존까지 live 배선 완료(전부 shadow와 동형). ⚠️ **미검증(2026-08-16 실측)** — "완주"는 *배선* 완료 주장이고 **파리티를 확인한 표본은 0건**이다(실측: `data/ledger/`에 국내 live 파티션·`trade_events` 저널 없음 · `data/ledger/counterfactual/shadow_book.json` `positions` 0 · `calibration_report` 산출물 0건). 거동 동형성은 표본 축적 후에만 판정 가능.
 
 ---
 

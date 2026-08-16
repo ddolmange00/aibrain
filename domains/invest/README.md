@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-03
+updated: 2026-08-16
 tags: [aibrain, domain, invest]
 ---
 # invest — 투자 (부모 도메인)
@@ -27,4 +27,4 @@ tags: [aibrain, domain, invest]
 | 밸류에이션 | PER/DCF | NVT/토크노믹스 |
 
 ## 서브에이전트 팀
-invest × ANALYZE 계열 = main/agents 표준 §2(임시 spawn 역할명: quant-analyst·risk-analyst·sentiment-analyst + onchain-analyst 확장 — 코드화 에이전트 아님).
+invest × ANALYZE 계열 = main/agents 표준 §2. **도메인 전용 에이전트 3종은 [`agents/`](agents/README.md)에 코드화 완료(2026-07-12)** — [quant-analyst](agents/quant-analyst.md) · [onchain-analyst](agents/onchain-analyst.md) · [strategy-reviewer](agents/strategy-reviewer.md). (2026-08-16 교정: 구 서술 "코드화 에이전트 아님"은 낡았다. risk-analyst·sentiment-analyst는 여전히 임시 spawn 역할명.)

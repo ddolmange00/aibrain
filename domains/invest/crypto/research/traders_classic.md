@@ -1,7 +1,7 @@
 ---
 type: research
 status: reference
-updated: 2026-07-03
+updated: 2026-08-16
 tags: [aibrain, crypto, research, signals, classic-traders]
 parent: crypto
 ---
@@ -138,12 +138,12 @@ parent: crypto
 - Long/Short 페어로 방향 균형 보강. 예상 효과: false breakout 구간 진입 → R 효율 우수(SL ATR×0.3, TP 1.5~3R).
 
 ### 2순위: AlBrooksSecondEntry (메타 엔진)
-- 신규 진입 패턴이 아닌 기존 엔진 위에 얹는 wrapper. 첫 시그널 실패 직후 동일 방향 2차 시그널 시 진입 → 2차 진입 승률이 1차보다 높음(Al Brooks).
+- 신규 진입 패턴이 아닌 기존 엔진 위에 얹는 wrapper. 첫 시그널 실패 직후 동일 방향 2차 시그널 시 진입 → 2차 진입 승률이 1차보다 높음(Al Brooks). ⚠️ 미검증(출처 방법론 부재) — Brooks 저작의 서술적 주장이고 수치·표본이 제시되지 않았다.
 - 구현 부담 적음(last_signal_failed 플래그 + 10봉 윈도우 추적).
 - Mark Douglas의 "메커닉 시스템 + 표본의 확률" 철학 부합.
 
 ### 3순위: TDSequential13
-- 카운팅 기반(시간 누적) 진입 다양성 확보. 1h/4h에서 신뢰성 높음(코인 8h·1d도 검증).
+- 카운팅 기반(시간 누적) 진입 다양성 확보. 1h/4h에서 신뢰성 높음(코인 8h·1d도 검증). ⚠️ 미검증(출처 방법론 부재) — '검증'의 주체·표본·기간이 기재돼 있지 않다.
 - 진입 룰 결정론적(if/then) → mechanical 정의 부합. Risk Level 명확 → 백테스트·운영 표준화 쉬움.
 - 카운트다운 미완성이면 신호 X → false positive 적음.
 

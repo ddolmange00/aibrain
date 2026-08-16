@@ -102,11 +102,24 @@ parent: ai
 - **근거**: github.com/Panniantong/agent-reach · LEDGER A행 · @BTCqzy1
 - **적용**: main/skills/investigate + `agent-reach doctor`
 
-### dsh — DeepSeek 에이전트 하니스 (도구, 미설치)
-- **정의**: DeepSeek 오픈소스 에이전트 하니스(MIT) — 로컬 웹UI + cordis 기반 플러그인 아키텍처.
-- **핵심**: file read·code edit·command run·task delegation · OpenAI 호환 엔드포인트로 커스텀 프로바이더 연결 · 설치 = node 설치 후 `npx @deepseek-ai/dsh web` → http://127.0.0.1:3080. star 수치·"133 plugins" 류 확장 주장은 미검증(2088736181919862867 hold 건과 동일 계열 — 공식 채널 교차검증 전 설치 금지).
-- **근거**: @Alan_Earn (2026-08-16 X likes)
-- **적용**: `미적용` — Claude Code 하네스가 SSOT, 타 모델 하니스 비교 연구용 후보만.
+### DeepSeek Harness (dsh) — "Everything is a Plugin" (도구, 미설치 · 공식 확인됨)
+- **정의**: DeepSeek 공식 오픈소스 에이전트 하니스 — `deepseek-ai/deepseek-harness`(MIT·TypeScript·2026-08-13 공개, gh api로 공식 조직 확인). 로컬 웹UI + **Cordis** 플러그인 아키텍처.
+- **핵심**:
+  - 설치 = `npx @deepseek-ai/dsh web` → http://127.0.0.1:3080 · file read·code edit·command run·task delegation · OpenAI 호환 엔드포인트로 커스텀 프로바이더.
+  - 설계 논문 = cordiverse/paper "A Programming Paradigm for Spatiotemporal Composability"(1저자 Yifan Shi, 북경대+DeepSeek) — 플러그인 합성을 **temporal composability**(제거 시 부작용 완전 복원 = revertible effects)와 **spatial composability**(선언적·반응적 의존성 = reactive coeffects) 2축으로 형식화, Cordis가 effect tracking·hot module replacement 제공. 플러그인 발견 규약 = GitHub 토픽 `dsh-plugin`.
+  - 미검증 잔여: "133 플러그인"(실측 packages/ 54개)·"88페이지 문서"·"Claude Code hooks 무수정 인식"(`.claude`·CLAUDE.md 존재까지만 확인).
+- **근거**: @Alan_Earn·@phosphenq (2026-08-16 X likes) → gh api 1차 검증(2차 패스)
+- **적용**: `미적용` — Claude Code 하네스가 SSOT. 플러그인 가역성(temporal composability) 개념은 하네스 설계 참고 가치.
+
+### 코드 그래프 컨텍스트 도구 — Graft · graphify (도구, 미설치)
+- **정의**: 에이전트가 매 태스크마다 리포를 재탐독하는 "매번 첫 출근" 문제를 코드 그래프 사전 구축으로 줄이는 도구 2종.
+- **핵심**:
+  - **Graft**(`NanoNets/Graft` — MIT·npm `@nanonets/graft`·Node≥20·텔레메트리 없음): 리포 분석 → 구성요소별 요약·의존성·관계 Markdown 카드 생성. `npx @nanonets/graft init`로 Claude Code에 skill+MCP+hooks+상태바 연결(Cursor·Codex·Gemini 지원). 자체 벤치(툴 호출 −46%·토큰 −42% 등)는 독립검증 없음.
+  - **graphify**(`Graphify-Labs/graphify` — Apache-2.0·Python): 코드+문서+SQL 스키마+PDF를 질의 가능한 지식 그래프로(`/graphify` 스킬). **로컬 결정적 AST 파싱·벡터스토어 없음·전 엣지 설명** — 코드유출 금지 지침 부합 방향.
+  - 병용 발상(@NicoGarcia_IA): 아키텍처를 **사람용 인터랙티브 HTML + 에이전트용 JSON({nodes,edges,flows})** 로 이원 산출하는 프롬프트 — 문서화 산출물 설계 참고.
+- **핵심 판정**: 기존 serena(LSP 심볼 그래프·설치됨)와 목적 중복 — 도입은 serena 부족 확인 후 1개만 vetting(기존 "코드 의미 그래프 로스터" 항목 게이트 동일).
+- **근거**: @_guillecasaus(Graft)·@NicoGarcia_IA (2026-08-16 X likes) → gh api 검증(2차 패스)
+- **적용**: `미적용` — serena 우선, 갭 확인 시 후보.
 
 ### 코드 의미 그래프 / 토큰 절감 도구 (참고 로스터)
 - **정의**: 코드·문서를 그래프로 올려 탐색 토큰을 줄이는 OSS 군(CodeGraph·Graphify·headroom 등 — 리스트클 반복).

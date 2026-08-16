@@ -26,26 +26,28 @@
 ## 1.5 도메인 백과사전 색인 (수동 갱신 — domains 파일 추가/삭제 커밋에서 이 표 동시 갱신)
 
 > 항목 양식 = [domains/_TEMPLATE/ITEM.md](domains/_TEMPLATE/ITEM.md). Obsidian 동적 뷰 = [guide/INDEX.md](guide/INDEX.md).
+> 2026-08-16 스키마 교체: 구 3열(material/ideas/projects)이 실물 슬롯(references·research·auto-trading·skills·COMMON)을 못 담아 실물의 3%만 반영하던 결함 봉합 — **파일수(총) + 슬롯 나열**로 전환.
 
-| 도메인 | 상태 | 갱신 | material | ideas | projects |
-|---|---|---|---:|---:|---:|
-| [ai](domains/ai/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
-| ├ [agents](domains/ai/agents/README.md) | active | 2026-07-26 | 0 | 0 | 0 |
-| ├ [coding](domains/ai/coding/README.md) | active | 2026-07-26 | 0 | 0 | 0 |
-| ├ [ml](domains/ai/ml/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
-| └ [models](domains/ai/models/README.md) | active | 2026-07-26 | 1 | 0 | 0 |
-| [create](domains/create/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
-| ├ [video](domains/create/video/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
-| ├ [web](domains/create/web/README.md) | active | 2026-07-19 | 0 | 0 | 0 |
-| ├ [app](domains/create/app/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
-| ├ [game](domains/create/game/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
-| ├ [slides](domains/create/slides/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
-| └ [automation](domains/create/automation/README.md) | active | 2026-07-12 | 0 | 0 | 0 |
-| [invest](domains/invest/README.md) | active | 2026-07-03 | 0 | 0 | 0 |
-| ├ [crypto](domains/invest/crypto/README.md) | active | 2026-07-04 | 0 | 0 | 0 |
-| └ [stocks](domains/invest/stocks/README.md) | active | 2026-07-26 | 0 | 2 | 0 |
+| 도메인 | 상태 | 갱신 | 파일수 | 슬롯(README 외 실물) |
+|---|---|---|---:|---|
+| [ai](domains/ai/README.md) | active | 2026-07-03 | 1 | — |
+| ├ [agents](domains/ai/agents/README.md) | active | 2026-08-16 | 1 | ⭐본문 |
+| ├ [coding](domains/ai/coding/README.md) | active | 2026-08-16 | 1 | ⭐본문 |
+| ├ [ml](domains/ai/ml/README.md) | active | 2026-08-16 | 1 | ⭐본문(RAG·평가계약) |
+| └ [models](domains/ai/models/README.md) | active | 2026-08-16 | 2 | material 1 |
+| [create](domains/create/README.md) | active | 2026-08-16 | 1 | — |
+| ├ [video](domains/create/video/README.md) | active | 2026-08-16 | 1 | ⭐본문 |
+| ├ [web](domains/create/web/README.md) | active | 2026-08-16 | 142 | **skills/ 9종**(디자인 클러스터 SSOT — 전역 junction 배포) |
+| ├ [app](domains/create/app/README.md) | active | 2026-08-16 | 1 | ⭐본문 |
+| ├ [game](domains/create/game/README.md) | active | 2026-08-16 | 1 | ⭐본문 |
+| ├ [slides](domains/create/slides/README.md) | active | 2026-07-12 | 1 | ⭐본문 |
+| └ [automation](domains/create/automation/README.md) | active | 2026-08-16 | 1 | ⭐본문 |
+| [invest](domains/invest/README.md) | active | 2026-08-16 | 2 | COMMON.md |
+| ├ [agents](domains/invest/agents/README.md) | active | 2026-07-12 | 4 | 매매 에이전트 템플릿 3종(quant·onchain·strategy-reviewer) |
+| ├ [crypto](domains/invest/crypto/README.md) | active | 2026-08-16 | 9 | references 2 · research 6 |
+| └ [stocks](domains/invest/stocks/README.md) | active | 2026-08-16 | 13 | ideas 2 · **auto-trading 10**(STOCKBOT 코드-근거 문서) |
 
-> ideas=미적용 아이디어 · projects=적용사례(case) · material=참고 카드. ⭐핵심 항목은 각 README 본문에 산다(파일 수에 안 잡힘).
+> 파일수 = 해당 폴더 재귀 총 파일(스킬 클러스터는 스크립트 포함). ⭐핵심 항목은 각 README 본문에 산다(파일 수에 안 잡힘). 슬롯 규칙 = [guide/GUIDE.md §1-2](guide/GUIDE.md).
 
 ## 2. 의도별 진입점
 
@@ -58,6 +60,7 @@
 | 🗣️ 어떤 작업에 뭘 얹고 어떻게 시킬까 | [guide/COMMANDING.md](guide/COMMANDING.md) 작업 지시 치트시트(대표님용 입력 가이드) |
 | 📚 새 완성도 팁 저장(기획서·PPT 등) | 해당 정석 파일에 절로 머지([write](main/skills/write/SKILL.md)·[present](main/skills/present/SKILL.md)) — 새 파일 금지 |
 | 🔍 무료 도구/스킬/MCP 찾기 | `main/installed.yaml` |
+| 🖥️ 앱으로 열람·질문·수집함 검토 | `aibrain-setup.exe` 설치(또는 [apps/aibrain-desktop](apps/aibrain-desktop/README.md) dev) — 대시보드·로컬 RAG 질문·지식 지도·수집함 검토 |
 
 ## 3. 양방향 흐름 (한 그림)
 ```

@@ -1,11 +1,13 @@
 ---
 type: doc
 project: STOCKBOT_V3
-updated: 2026-07-08
+updated: 2026-08-16
 tags: [stockbot, auto-trading, execution, shadow, reconcile]
 ---
 
 # 09 · 실행 substrate — shadow 매매 엔진 · 주문 실행 · reconcile · 크래시 복구
+
+> 🔄 **2026-08-16 경로 최신화** — stockbot-v3 트리 개명(`engine/` → `trade/`) 반영. **인용 행번호(`:123`)는 재검증하지 않았다(파일이 최대 3000줄까지 성장 — 행 인용 전량 드리프트). 참조할 때는 행번호가 아니라 심볼명(함수·클래스·상수)으로 검색할 것.** 설계 SSOT 경로도 `flow/system_flow_map.md` → `flow_V2/FLOW_MAP.md`로 교체했으나 **구 § 앵커는 승계 불가 — FLOW_MAP §0~§6에서 재확인 필요.**
 
 > 이 문서는 **설명서**다(SSOT 아님). SSOT = 실코드
 > (`trade/infra/runtime/{shadow_lifecycle,order_loop,observe_loop}.py`·
@@ -21,11 +23,21 @@ tags: [stockbot, auto-trading, execution, shadow, reconcile]
 
 ---
 
-## 0. 거래 모드는 딱 2개 — shadow | live (paper 폐기)
+## 0. 거래 모드 — 운영 어휘 2개(shadow | live) vs 코드 `RunMode` 3종
 
-거래 모드 = **①shadow ②live, 둘뿐**(memory `feedback-two-trading-modes-20260708`). paper(KIS 모의계좌 제출)는
-별도 모드가 아니라 **폐기된 중간 단계**다(얇은 호가창·가짜 체결 = live 예측력 없음 →
-`feedback-shadow-faithful-to-live-20260629`).
+> ⚠️ **2026-08-16 정정** — 이 절의 구 제목 "거래 모드는 딱 2개(paper 폐기)"는 **코드 실물과 어긋난다.** 코드의 단일 출처는 `trade/infra/runtime/run_mode.py` `class RunMode(StrEnum)`이고 멤버는 **`LIVE` / `PAPER` / `COUNTERFACTUAL` 3종**이다. 아래 2개짜리 표는 **운영 어휘**(사람이 부르는 이름)이지 코드 모드가 아니다.
+
+**코드 `RunMode` 3종** (파티션 소유자 — 같은 아티팩트를 두 모드가 함께 쓰는 V2 사망 원인을 파티션으로 차단):
+
+| `RunMode` | 정의 | 주문 |
+|---|---|---|
+| `LIVE` | KIS prod 실계좌 주문(order-capable). `<root>/live/` 파티션 | 실주문 |
+| `PAPER` | KIS 모의계좌 주문(구 shadow-era 부팅 경로). 주문 게이트가 prod 전용이 된 뒤 **주문 파티션은 inert** | 사실상 0 |
+| `COUNTERFACTUAL` | 오프라인 전용 리플레이. 실기록 read-only + 자기 파티션에만 기록. **거래 모드와 동시 실행 금지** | 0 |
+
+`parse_mode`는 fail-closed — 미지/공백은 `RunModeError`(침묵 기본값 없음).
+
+**운영 어휘 2개** (사람이 부르는 이름 · memory `feedback-two-trading-modes-20260708`). paper(KIS 모의계좌 제출)는 운영 용어로는 **폐기된 중간 단계**다(얇은 호가창·가짜 체결 = live 예측력 없음 → `feedback-shadow-faithful-to-live-20260629`) — 다만 위처럼 **코드 enum에서 폐기된 것은 아니다**:
 
 | 모드 | 정의 | 주문 | 진입점 | 엔진 |
 |---|---|---|---|---|
@@ -34,9 +46,8 @@ tags: [stockbot, auto-trading, execution, shadow, reconcile]
 
 - **shadow=live 거동 파리티가 점화 전제**다. shadow가 측정한 net-R이 live 집행 거동과 다르면 측정이 무효화되므로,
   shadow에만 있던 매매 거동(2-leg 사다리·동적 배치·복수 setup 공존·time-stop·뉴스청산·피라미딩)을 live에 배선해야
-  점화 가능하다. 프로젝트 커서 기준 **오늘(2026-07-08) 그 파리티를 완주**했다(사다리·피라미딩·time-stop·뉴스·공존 live 배선).
-- ⚠️ 어휘 주의: 코드 내부 enum(`RunMode`, `run_mode.py:77-78`)은 여전히 `PAPER = "paper"` / `COUNTERFACTUAL = "counterfactual"`
-  두 값이다. shadow book이 쓰는 파티션은 **COUNTERFACTUAL**(반사실)이고, "paper 원장 무접촉"은 V2 dual-ledger 사망
+  점화 가능하다. 프로젝트 커서 기준 2026-07-08 그 **배선**을 완주했다. ⚠️ **다만 파리티 자체는 미검증** — 2026-08-16 실측으로 국내 live 파티션·`trade_events` 저널이 없고 `data/ledger/counterfactual/shadow_book.json`의 `positions`가 0, `calibration_report` 산출물도 0건이다. 즉 **비교할 표본이 아직 0건**이라 "동형"은 주장이지 측정 결과가 아니다.
+- ⚠️ 어휘 주의: 코드 내부 enum은 `PAPER = "paper"` / `COUNTERFACTUAL = "counterfactual"`을 여전히 갖는다. shadow book이 쓰는 파티션은 **COUNTERFACTUAL**(반사실)이고, "paper 원장 무접촉"은 V2 dual-ledger 사망
   방화벽으로 남아 있다. 즉 **운영 용어 "shadow" = 코드 파티션 "counterfactual"**, 런처 `MODE=shadow`가 이 경로로 부팅한다
   (`shadow_lifecycle.py:1-3`). 런처의 `MODE=paper` 명칭 정리는 실거래 점화 트랙의 소슬라이스로 미확인.
 
@@ -159,8 +170,15 @@ atomic 저장한다(`write_json`). **fail-soft**: 저장 실패가 관찰/반사
 ## 3. ⭐ live 주문 실행 — order_tick 4-phase
 
 `order_tick`(`order_loop.py:5133`)은 order-capable 1틱을 **SYNC → PROTECT → ASSESS → ENTRY** 순서로 돈다.
-ENABLE_TRADING은 **구조(타입)로 강제**된다 — `OrderRuntime`은 `KisOrderClient`를 들고, 그 생성자는 `env=="paper" AND
-enable_trading`이 아니면 존재를 거부한다(`OrderGateError`, `order_loop.py:7-10`). 즉 게이트는 런타임 체크가 아니라 타입이다.
+ENABLE_TRADING은 **구조(타입)로 강제**된다 — `OrderRuntime`은 `KisOrderClient`를 들고, 그 생성자는 **세 게이트가 모두 참이 아니면** 존재를 거부한다(각각 자기 `OrderGateError`를 던진다):
+
+1. `env == "prod"`
+2. `enable_trading`
+3. `confirm_live` — `CONFIRM_LIVE_TRADING=YES_I_UNDERSTAND`
+
+즉 게이트는 런타임 체크가 아니라 **타입**이며, 비-거래 프로세스에서는 `OrderRuntime` 자체를 만들 수 없다.
+
+> 🚨 **2026-08-16 정정(최고 심각도)** — 구 서술은 `env=="paper" AND enable_trading` **두 게이트**라고 적어 실물과 **역전**돼 있었다(`paper`가 아니라 `prod`, 게이트도 2개가 아니라 3개). 실물 근거 = `trade/infra/runtime/order_loop.py` 모듈 docstring 상단 "refuses to exist unless env=='prod' AND enable_trading AND confirm_live (CONFIRM_LIVE_TRADING=YES_I_UNDERSTAND) — three gates". 이 서술을 믿고 `paper`를 안전 모드로 오해하면 안전 판단이 통째로 뒤집힌다.
 
 ### 3.1 4-phase 순서와 불변식
 

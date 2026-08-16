@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-12
+updated: 2026-08-16
 tags: [aibrain, domain, create, game]
 parent: create
 ---

@@ -1,7 +1,7 @@
 ---
 type: research
 status: reference
-updated: 2026-07-03
+updated: 2026-08-16
 tags: [aibrain, crypto, research, signals, index]
 parent: crypto
 ---
@@ -23,6 +23,8 @@ parent: crypto
 
 총 후보 약 65개(중복 정리 후 ~58개). 5개 분야 Top 3 합산 → FearGreed 계열 중복 1개 제거 → **14개 핵심 후보**.
 
+> 2026-08-16 보정 — 아래 표가 **13행**이라 이 "14개"와 어긋나 있었다. 누락 = **DVOLContraction**(분야 05 Top 3의 세 번째, `sentiment_macro.md` §Top 3) → 14행으로 추가해 정합.
+
 ## 1. 통합 우선순위 후보 (P0급 12개 + 안전망)
 
 | # | 후보 이름 | 분야 | 진입 컨셉 (요약) | 외부 데이터 | 근거 |
@@ -40,6 +42,7 @@ parent: crypto
 | 11 | **LiquidationCascadeFade** | Order Flow | 1분 청산 ≥5M USDT + 반전 캔들 | forceOrder WS | 04 |
 | 12 | **OISqueezeBreakout** | Order Flow | OI 4h +8% + 가격 횡보 + 박스 돌파 | Binance OI REST | 04 |
 | 13 | **FOMC/CPI Blackout** | Sentiment(안전망) | 발표 ±N분 진입 차단 | FRED(무료) | 05 |
+| 14 | **DVOLContraction** | Sentiment(옵션) | DVOL < 40(z < −1) + 15m BB 스퀴즈 + 1h EMA20 break → 방향 추종 | Deribit public(무료·인증 불필요) | 05 |
 
 ## 2. 즉시 우선 권장 Top 7
 
