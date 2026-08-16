@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-26
+updated: 2026-08-16
 tags: [aibrain, domain, ai-coding]
 parent: ai
 ---
@@ -101,6 +101,12 @@ parent: ai
 - **핵심**: 2026-07-26 좋아요에서 "에이전트 전용 전망 검색"으로 재유행(@BTCqzy1) — **신규 설치 불요**. doctor로 백엔드 상태 확인 후 사용. 약관·rate limit 준수.
 - **근거**: github.com/Panniantong/agent-reach · LEDGER A행 · @BTCqzy1
 - **적용**: main/skills/investigate + `agent-reach doctor`
+
+### dsh — DeepSeek 에이전트 하니스 (도구, 미설치)
+- **정의**: DeepSeek 오픈소스 에이전트 하니스(MIT) — 로컬 웹UI + cordis 기반 플러그인 아키텍처.
+- **핵심**: file read·code edit·command run·task delegation · OpenAI 호환 엔드포인트로 커스텀 프로바이더 연결 · 설치 = node 설치 후 `npx @deepseek-ai/dsh web` → http://127.0.0.1:3080. star 수치·"133 plugins" 류 확장 주장은 미검증(2088736181919862867 hold 건과 동일 계열 — 공식 채널 교차검증 전 설치 금지).
+- **근거**: @Alan_Earn (2026-08-16 X likes)
+- **적용**: `미적용` — Claude Code 하네스가 SSOT, 타 모델 하니스 비교 연구용 후보만.
 
 ### 코드 의미 그래프 / 토큰 절감 도구 (참고 로스터)
 - **정의**: 코드·문서를 그래프로 올려 탐색 토큰을 줄이는 OSS 군(CodeGraph·Graphify·headroom 등 — 리스트클 반복).

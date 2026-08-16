@@ -33,6 +33,13 @@ TABLE origin, maturity, status FROM "main/instructions" OR "domains" WHERE origi
 TABLE file.folder AS 위치, file.mtime AS 추가 FROM ("main" OR "domains" OR "guide") AND !"main/skills/_vendor" WHERE file.name != "INDEX" SORT file.mtime DESC LIMIT 15
 ```
 
+## 📥 자동 수집 검토함
+
+![[INBOX.base]]
+
+> X 좋아요·조사 파일은 stable ID별 Markdown으로 멱등 적재됩니다. 미분류·신규
+> 후보 뷰를 먼저 검토하고, 검증된 지식만 GUIDE §4에 따라 domains로 승격합니다.
+
 ## 🧩 도메인별 자산 수 (Dataview 자동)
 ```dataview
 TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.folder
@@ -91,4 +98,5 @@ Ollama 세팅과 모델 목록은 머신별로 다르다. 현행 실측은 [inst
 
 ## 재실행
 
-> 원천 유입 = [sources/](../sources/README.md) 2단계(GUIDE §4). 세션에서 손으로(스크립트 없음).
+> 원천 유입 = [sources/](../sources/README.md) 2단계(GUIDE §4). 수동 조사 자료는
+> 세션에서, X 좋아요·파일형 조사 자료는 `aibrain` 명령으로 멱등 적재합니다.

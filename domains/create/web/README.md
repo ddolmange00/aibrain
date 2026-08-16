@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-19
+updated: 2026-08-16
 tags: [aibrain, domain, create, web]
 parent: create
 ---
@@ -60,6 +60,14 @@ parent: create
   - **emilkowalski 6종** — 모션 taste층(위 큐레이트 절의 실설치분): improve-animations(8축 audit)·review-animations(diff 리뷰, 명시 호출 전용)·find-animation-opportunities·apple-design·emil-design-eng·animation-vocabulary.
 - **근거**: exa fan-out 조사 + 클론 실사(훅·네트워크·전역오염 스캔) 2026-07-19. 비채택(C급·중복) = nodfe·ckw-design·cc-polymath·gregorymm·AIDesigner — [LEDGER](../../../guide/LEDGER.md) 기록.
 - **적용**: 판단=artifact-design·frontend-design → 실행=impeccable(일반)/premium-design(럭스) → 모션=emilkowalski+Kinetics → 감사=web-design-guidelines·`/impeccable audit`.
+
+### 무료 API·보일러플레이트 카탈로그 (2026-08-16 좋아요 배치)
+- **정의**: 앱/프로토타입 제작 시 바로 쓰는 무료 리소스 레포 2종.
+- **핵심**:
+  - **public-apis**(github.com/public-apis/public-apis) — 무료 공개 API 최대 큐레이션(30+ 카테고리: finance·news·weather·games 등, 다수 무인증). 프로토타입 데이터 소스 1차 참조처. star 수치는 미검증.
+  - **shadcndashboard** — shadcn/ui + Base UI + Next.js + Tailwind v4 admin dashboard kit. 위 "컴포넌트·디자인시스템" 표준 스택과 동일 계열 — 관리자 패널 보일러플레이트 후보(리포 URL 본문 부재 — 사용 전 실물 확인).
+- **근거**: @FareaNFts·@TheTechDiggest (2026-08-16 X likes)
+- **적용**: `미적용` — 신규 웹 프로젝트 시 1차 참조.
 
 ## 기존 aibrain 매핑 (중복 회피)
 - artifact-design(전역)=디자인 판단 기준 · dataviz(전역)=차트 · vercel:{shadcn,nextjs,react-best-practices}(플러그인)=배선 · Figma 커넥터=디자인 진입. 이 문서=그 위 *큐레이트 지도*(무엇을 언제).

@@ -74,3 +74,37 @@
 5. **대량 변경 전 백업.** git(원격 = `github.com/ddolmange00/aibrain`).
 
 현재 버전: `VERSION` 파일 참조.
+
+## 5. 자동 수집 뇌
+
+이 저장소 자체가 Obsidian 볼트입니다. `aibrain` 명령을 실행하면 설치된
+`twitter-cli`로 내 X 좋아요를 멱등 동기화한 뒤 이 볼트를 엽니다. 자동 원천은
+개인 로컬 자료라 Git에 올리지 않고, 검증·일반화된 지식만 기존 `domains`
+정본에 승격합니다.
+
+```powershell
+# 최초 1회: Cookie-Editor에서 본인 x.com의 auth_token·ct0 값을 확인한 뒤
+# 두 값을 숨김 프롬프트에 입력(DPAPI 암호화 저장)
+aibrain auth-x-cli --screen-name ddolmange00
+
+# 이후: 무료 CLI 좋아요 동기화 + Obsidian 열기(기본 12시간 쿨다운)
+aibrain
+aibrain sync --force             # 쿨다운 무시
+aibrain sync --full --force      # CLI 안전 상한 200건
+
+# 공식 유료 API는 자동 fallback하지 않으며 명시할 때만 사용
+aibrain auth-x --client-id <X_CLIENT_ID>
+aibrain sync --backend api --max-pages 1
+
+# 과거 좋아요 초기 이관 / 조사 결과 유입
+aibrain import-x-archive <archive.zip>
+aibrain ingest <research.md>
+
+# 어느 프로젝트에서든 읽기
+aibrain search "찾을 내용" --format json
+aibrain get x:post:<id> --format json
+```
+
+정본 경로는 `%AIBRAIN_HOME%`(=`~/aibrain`)입니다. 상세 계약과 인증 절차는
+[sources/twitter/README.md](sources/twitter/README.md), 검토 화면은
+[guide/INBOX.base](guide/INBOX.base)를 봅니다.

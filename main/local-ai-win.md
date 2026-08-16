@@ -61,6 +61,7 @@ Qwen-Image 는 `.gguf` 라서 **ComfyUI-GGUF 커스텀 노드**가 필요하다.
 | `qwen3.5:9b` | **한국어 대량 1차처리** — 256K 컨텍스트. 뉴스·로그 요약/분류 |
 | `gemma4:12b` | REFUTE 다양성(Google 계열) + 멀티모달 |
 | `gemma4:26b-a4b-it-qat` | 최고품질. MoE(활성 4B)라 VRAM 초과 오프로드에도 실용 — **오래 걸려도 되는 심층 분석용** |
+| `minimax-m3:cloud` | 일상 질문·간단 코드. 로컬 가중치 없음 — `m3` 한 단어로 실행(`~\.local\bin\m3.cmd`) |
 
 **최적화 (User 환경변수 — 영구 설정, 칠 명령 없음)**
 

@@ -1,6 +1,7 @@
 # sources — 자료 유입 파이프 (2단계: inbox → 최종)
 
-날것 수집 → 선별·머지. **스크립트 없음** — 세션에서 손으로 굴린다. 단순 유지.
+날것 수집 → 선별·머지. 수동 조사 결과는 기존 방식으로 넣고, X 좋아요와 파일형
+조사 자료는 [`twitter/intake.py`](twitter/intake.py)가 멱등 적재한다.
 
 | 단계 | 위치 | 무엇 |
 |---|---|---|
@@ -10,6 +11,22 @@
 ## 두 갈래
 - **지식형** — 꺼내 쓰는 지식·판단 근거. 중간 사본 없이 [`domains/`](../domains/) README ⭐핵심에 **머지**(중복이면 기존 항목 업그레이드, 새 주제만 신규 — [ITEM 양식](../domains/_TEMPLATE/ITEM.md)).
 - **실행형** — 뭘 어떻게 만들지. `final/<주제>.md` = 구현 계획. **적용 완료되면 stub 1줄로 은퇴**(`> 적용완료 <date> → <반영 위치>` — git이 원본 보존).
+
+## 자동 원천
+
+- 위치: `inbox/items/<source>/<stable-id>.md`(내용이 있을 때만 생성)
+- 동일성: native source ID → 보수적으로 정규화한 URL → 내용 SHA-256
+- 분류: 기존 taxonomy 우선, 미분류는 로컬 모델 제안. 새 카테고리는 신뢰도 0.8
+  이상으로 3회 반복돼야 활성화
+- 검토: [guide/INBOX.base](../guide/INBOX.base)
+- 색인: `%LOCALAPPDATA%/aibrain/intake.sqlite3`(Markdown에서 재생성 가능)
+- 개인정보: 자동 원문은 `.gitignore` 대상. 외부 프로젝트는 같은 컴퓨터에서
+  `aibrain search/get` 또는 `%AIBRAIN_HOME%`의 Markdown을 read-only로 참조
+- X 수집: 기본은 DPAPI로 보호한 명시 제공 쿠키를 쓰는 `twitter-cli`이며
+  12시간 쿨다운·최대 200건. 유료 공식 API는 명시 실행만 하고 자동 fallback 금지
+
+자동 분류기는 `domains`를 직접 수정하지 않는다. 승격 시 아래 기존 머지·은퇴
+규칙을 그대로 적용한다.
 
 ## 규칙 (이게 전부)
 - **한 자료는 파이프에서 항상 정확히 한 곳** — 하류로 넘어가는 커밋에서 상류 사본을 같은 커밋에 삭제. 사본 병존 = 미완료.

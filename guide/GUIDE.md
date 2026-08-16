@@ -61,7 +61,15 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 
 ## 4. 자료 유입 파이프 (INTAKE — sources/ 2단계, 2026-07-04 단순화)
 
-자료조사·트위터 수집 → 선별·머지. 실체 = [../sources/](../sources/README.md) (스크립트 없음, 세션에서 손으로). 단순 유지 — 구 3단계(1-raw/2-selected/3-final)의 중간 선별단은 실사용에서 사본 병존만 만들어 폐지.
+자료조사·트위터 수집 → 선별·머지. 실체 = [../sources/](../sources/README.md).
+수동 조사 자료는 세션에서 넣고, X 좋아요·파일형 조사 자료는 자동 intake가
+`sources/inbox/items/<source>/<stable-id>.md`에 멱등 적재한다. 구 3단계
+(1-raw/2-selected/3-final)의 중간 선별단은 사본 병존만 만들어 폐지 상태를 유지한다.
+
+X 자동 수집 backend는 `twitter-cli`가 기본이다. 명시 제공한 본인 계정 쿠키 두
+값만 DPAPI로 보관하고 12시간 쿨다운·최대 200건·읽기 전용으로 실행한다.
+private GraphQL 실패를 정상 빈 결과로 숨기거나 공식 유료 API로 자동 fallback하지
+않는다. 공식 API는 `aibrain sync --backend api` 명시 실행만 허용한다.
 
 | 단계 | 위치 | 무엇 |
 |---|---|---|
@@ -79,6 +87,11 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 **placeholder 금지**: 기준·내용 미확정이면 파일을 만들지 않는다(TBD 골격 금지). 빈 폴더 안 만듦(주제=파일 하나).
 
 **카테고리 거버넌스**: 기존 강제끼워맞추기 금지. 한 테마 반복 누적 → 새 카테고리 후보(근거와 함께 제안→승인, §1 양식).
+
+**자동 intake 카테고리 예외**: 자동 원천의 frontmatter `category`/`tags`는 탐색용
+분류이며 domain 카테고리 생성 승인이 아니다. 기존 taxonomy 불일치 항목은 로컬
+모델이 후보를 제안하고, 신뢰도 0.8 이상으로 3회 반복될 때 탐색 태그만 자동
+활성화한다. `domains/` 폴더·README 신설은 위 카테고리 거버넌스를 그대로 따른다.
 
 **수집 브리핑 양식** (⚠️ **자료수집(sources 파이프)을 했을 때만** 이 표 — 일반 작업 보고엔 안 씀): **| 카테고리 | 세부카테고리 | 자료 설명 | 차용 |**. **세부카테고리 = 실제 적용 루트**(지식형→`domains/<주제>`, 실행형→적용 파일·§). 차용 = ✅ 차용/졸업/설치 · **보류**(조건부 — 대상 생기면 적용, 등급 아님) · ✗ 안 함(이유).
 

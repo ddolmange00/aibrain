@@ -1,6 +1,6 @@
 {
   "userIgnoreFilters": [
-    "library/shared/skills/_vendor/"
+    "main/skills/_vendor/"
   ],
   "showUnsupportedFiles": true
 }

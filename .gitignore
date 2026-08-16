@@ -27,3 +27,6 @@ sources/archive/*.tar.gz
 
 # intake 루프 런타임 로그
 sources/twitter/loop.log
+
+# 자동 수집 원문은 개인 로컬 자료. 검증·승격된 지식만 Git으로 공유한다.
+sources/inbox/items/

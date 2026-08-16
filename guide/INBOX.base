@@ -1,0 +1,44 @@
+filters:
+  and:
+    - 'file.inFolder("sources/inbox/items")'
+    - 'schema == "aibrain-source/v1"'
+properties:
+  category:
+    displayName: 카테고리
+  source:
+    displayName: 원천
+  author:
+    displayName: 작성자
+  captured_at:
+    displayName: 최초 수집
+  last_seen_at:
+    displayName: 최근 확인
+  target_domain:
+    displayName: 승격 대상
+  classification_confidence:
+    displayName: 분류 신뢰도
+views:
+  - type: table
+    name: 전체 수집함
+    groupBy:
+      property: category
+      direction: ASC
+    order:
+      - file.name
+      - category
+      - source
+      - author
+      - captured_at
+      - last_seen_at
+      - target_domain
+      - classification_confidence
+  - type: table
+    name: 미분류·신규 후보
+    filters:
+      or:
+        - 'category == "misc"'
+        - 'suggested_category != ""'
+    order:
+      - file.name
+      - suggested_category
+      - classification_confidence

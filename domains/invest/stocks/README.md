@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-26
+updated: 2026-08-16
 tags: [aibrain, domain, stocks]
 parent: invest
 ---
@@ -65,7 +65,62 @@ parent: invest
 - **근거**: @antpalkin · @quantscience_(efficient frontier·bias-free PDF·ML forecasting PDF, 2026-07-26) · @L1vsun
 - **적용**: analyze PIPELINE 등급 판정 원칙 · strategy-reviewer 입력
 
+### 퀀트 인프라 오픈소스 4종 — vnpy · Qlib · OpenBB · ArcticDB (도구 지도, 미설치)
+- **정의**: 리서치→백테스트→실행까지 커버하는 검증 가능한 오픈소스 퀀트 인프라 로스터.
+- **핵심**:
+  - **vnpy** — 중국 퀀트 표준 프레임워크: 백테스트→모의→실거래(CTP·XTP·IB), CTA/스프레드/옵션/집행 모듈 분리, 4.0에 AI 모듈. star 수치는 트윗 주장 미검증.
+  - **Qlib** (Microsoft Research Asia) — 데이터 정제→팩터 마이닝→모델(LightGBM·LSTM·Transformer)→백테스트 전 체인 + **Point-in-Time 아키텍처**(룩어헤드 방지) + RD-Agent 자동 팩터 발굴. 학습 비용 = 커스텀 데이터셋·온라인 배포.
+  - **OpenBB** — 주식·옵션·거시·크립토 데이터를 단일 Python/CLI로 통합(`pip install openbb`), 소스별 크롤러 불요. 로컬 API 서비스로 워크플로 결합.
+  - **ArcticDB** (Man Group) — 서버리스 고성능 DataFrame DB, 시계열 수십억 행·Pandas 직결·S3/LMDB·버전 Time Travel. 퀀트 데이터 저장층 후보.
+- **근거**: @XAMTO_AI(vnpy·Qlib·OpenBB)·@_zheergen(ArcticDB) — 2026-08-16 X likes. star 수치 전부 미검증.
+- **적용**: `미적용` — STOCKBOT 데이터/백테스트 인프라 후보. 설치 전 Vetting Gate.
+
+### 포트폴리오 리스크 배분 — 이질 전략·family 예산 (미검증 방법론)
+- **정의**: 멀티전략 계좌에서 균등가중 대신 리스크 기여도를 배분하는 실무 방법론 2건.
+- **핵심**:
+  - 배분 전 각 시스템을 **비교 가능한 드로다운 수준으로 정규화** 후 배분. 축 6개 = Edge family·Correlation·Shared loss drivers·Sample quality·Robustness·Market overlap.
+  - 같은 edge가 여러 시장(NAS100·SP500·GER40)에서 작동하면 **하나의 family 리스크 예산**으로 묶고, 같은 자산이라도 무상관 효과면 별도 예산 — 목표는 "진짜 다른 알파 원천 간 리스크 균형".
+  - 이질 로직 20개 결합론(@SystematicPeter): Intraday breakout·장기추세·상대모멘텀·평균회귀·계절성 등 **로직이 다른** 전략을 연변동성 사이징+상관 고려로 천천히 추가 — 개별 Sharpe 낮아도 결합이 유용("Sharpe 2.8" 수치는 자기보고 미검증).
+- **근거**: @TheWolf534·@SystematicPeter (2026-08-16 X likes)
+- **적용**: `미적용` — STOCKBOT 멀티전략 확장 시 배분 설계 입력.
+
+### 모멘텀·돌파 셋업 클러스터 (VCP 계열 — 전부 작성자 경험칙·백테스트 근거 없음)
+- **정의**: Minervini/Qullamaggie 계열 스윙 돌파 셋업의 판정 조건 모음(2026-08-16 배치 병합).
+- **핵심**:
+  - **VCP 골격**(@deepakdgy): 조정폭 순차 축소(예 20%→12%→7%→4%, 3~5회 수축) + 조건 6 = 선행 강세추세·다중 수축·거래량 고갈·피벗 타이트·돌파 시 거래량 확대·시장/섹터 정렬. 사이징은 손절 확정 후 리스크로 산출 · 전제 = 50% 실패(-1R)를 2~4R 성공이 상쇄.
+  - **돌파 셋업 7특징**(@pheonix_trader): tight structure·선행 +50~100%·MA10/20 지지·거래량 수축+매집 스파이크·상대강도·촉매·clean pivot.
+  - **급등주 5징후**(@AnkurPatel59): young trend·10/20 EMA 무훼손 지지·상승 대량/눌림 고갈 거래량·돌파 후 1~2차 눌림 진입·3~5일 follow-through.
+  - **Qullamaggie 1개월 스캔**(@gbstocks): 1개월 상승률 상위 2% + ADR≥5% + 달러 거래량 정렬 — 스크리너 재현 가능.
+  - **진입 행태**(@ChartMantra_): 돌파 추격 대신 Base→Pullback→Confirmation→Entry→Expansion · 물타기 금지, 구조 확인 후 불타기(Base→Breakout→추세 지속→MA 풀백→Add-on).
+  - **돌파+리테스트**(@AndasonF85945): 진입은 돌파 순간이 아니라 지지 전환 리테스트에서(FVG·order block·추세선 컨플루언스 확인, 1:2~1:3 RR).
+- **근거**: 2026-08-16 X likes 6계정 병합. **전부 미검증 경험칙** — 등급화·백테스트 전 PIPELINE 입력 후보일 뿐.
+- **적용**: `미적용` — [ideas/PIPELINE.md](ideas/PIPELINE.md) 점수화 대상 · 기존 "스윙 셋업 차트 아카이브" 항목과 상보.
+
+### SMC/ICT 계열 진입 절차 (미검증 경험칙)
+- **정의**: 유동성·구조 기반(Smart Money Concepts) 진입 절차의 완결 서술 모음.
+- **핵심**:
+  - **4H 절차**(@iAbods2): 4H로 컨텍스트·유동성 저점 식별 → Liquidity Sweep(저점 하향 청소) → 구조 상향 돌파 → FVG 형성 → FVG 리테스트에서 진입, 손절은 구역/저점 아래. 원칙 = "4H는 컨텍스트, FVG는 진입 구역".
+  - **확인(teyit) 3요소**(@shillcoin58): 구조(Yapı)·구역(Bölge)·확인(Teyit) 전부 있어야 진입 — Order Block=재테스트+구조 확인, Trend Shift=MSS+FVG+후속 구조, Double Bottom=넥라인 돌파+리테스트, 추세선=3번째 접촉.
+  - **MTF 역할 분리**(@ChartMantra_): HTF=방향(예: 75분 21 EMA 대량 이탈), LTF=진입·리스크(예: 5분 저항 재테스트+RSI 60 거절). LTF로 추세 판단 금지.
+  - **공급/수요 4베이스**(@MarketPulze): Drop-Base-Drop/Rally-Base-Rally(지속) · Rally-Base-Drop/Drop-Base-Rally(반전) — 존 성격은 베이스 **직전** 방향이 결정.
+  - **피보나치 작도**(@JasonL_Capital): 상승추세 = 스윙 저점→고점, 앵커는 wick 아닌 명백한 극단값. 레벨 23.6/38.2/50/61.8/78.6%.
+- **근거**: 2026-08-16 X likes 5계정 병합 · **전부 미검증** — crypto chart_analysis와 교차 참조.
+- **적용**: `미적용` — STOCKBOT/CRYPTO 진입 로직 벤치용 어휘·절차 사전.
+
+### 파라미터 치트시트 (출발점 수치 — 근거 미제시)
+- **정의**: 작성자 선호 파라미터 모음 — 백테스트 출발점으로만.
+- **핵심**: MA 세트(@Agah_Hoca): 주봉 20-50-144 · 일봉 9-21-50(골든크로스 50×200) · 4H 13-21-34 · 1H 5-9-13(신호 과다 주의) · ATR Supertrend(@Zabaroptik): 보수 20/2.5, 공격 20/1 또는 14/1.5 · VIX 구간(@GEXEdgeIO): >40 매수 시작·30-40 축적·20-30 보유·<20 축소.
+- **근거**: 2026-08-16 X likes — 전부 개인 선호값, 검증 0.
+- **적용**: `미적용` — 파라미터 탐색 그리드 시드로만.
+
+### 엔트로피 압축 확률표 (검증 가능한 퀀트 아이디어)
+- **정의**: 가격 압축을 엔트로피로 정량화해 확장 확률표로 매매한다는 기법(@L1vsun).
+- **핵심**: 최근 40캔들 엔트로피 측정 → 저엔트로피 압축 플래그 → 3년 실데이터 전이표 구축 → (주장) 저엔트로피의 68%가 5캔들 내 2 ATR 초과 확장 → Kelly 사이징. "$2.4m·68%" 수치는 자기보고 미검증이나 **절차 자체는 자체 백테스트로 재현 가능**.
+- **근거**: @L1vsun (2026-08-16 X likes)
+- **적용**: `미적용` — [ideas/market-data-edges.md](ideas/market-data-edges.md) 승격 백테스트 후보.
+
 ## ideas (미적용)
 - [PIPELINE.md](ideas/PIPELINE.md)(점수화→등급화 + 등급별 접근 §4) · [market-data-edges.md](ideas/market-data-edges.md)
 
 > **2026-07-26 X likes 졸업**: 차트 인디케이터 튜토리얼·미검증 수익 쓰레드는 백과 미등재(inbox 폐기 섹션). 도구·방법·구조만 ⬆️.
+> **2026-08-16 X likes 졸업**: 81건 전수 검수 — 승격분은 위 병합 항목으로, 광고·리드마그넷·일회성 시황·잘린 스레드는 rejected/hold(inbox status 필드 기록). 기법 수치는 전부 "미검증 주장"으로만 등재.

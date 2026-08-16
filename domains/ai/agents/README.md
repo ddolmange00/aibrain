@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-07-26
+updated: 2026-08-16
 tags: [aibrain, domain, ai-agents]
 parent: ai
 ---
@@ -22,8 +22,10 @@ parent: ai
 
 ### 에이전트 메모리 (로컬·구조화)
 - **정의**: MemPalace·Memanto 등 Memory Palace 구조로 에이전트 기억을 로컬 정리하는 도구.
-- **핵심**: 로컬 실행·데이터 미송출·비용 0 · 무작정 검색보다 구조화 저장이 우위(56k★) · aibrain 파일기반 memory 설계와 동형.
-- **근거**: @Krongggggg·@thisguyknowsai·@0xJokker(Memanto)·@aialecs·@AI_Caffeine
+- **핵심**:
+  - 로컬 실행·데이터 미송출·비용 0 · 무작정 검색보다 구조화 저장이 우위(56k★) · aibrain 파일기반 memory 설계와 동형.
+  - **Obsidian Mind**(@Huahuazo, 2026-08-16): 자기조직화 Obsidian 볼트를 코딩 에이전트(Claude Code·Codex CLI·Gemini CLI) 장기 기억으로 — 세션 시작 시 목표/프로젝트/결정 컨텍스트 자동 로드, 종료 시 노트·인덱스 자가 갱신(standup·dump·wrap-up 명령), 크로스 리포 참조. **aibrain(Obsidian 볼트+memory) 운영과 동형 — 설계 대조 참고 1순위.**
+- **근거**: @Krongggggg·@thisguyknowsai·@0xJokker(Memanto)·@aialecs·@AI_Caffeine · @Huahuazo(2026-08-16)
 - **적용**: `미적용` (aibrain memory 설계 참고 후보)
 
 ### Mixture of Agents (MoA) — 서로의 맹점 보완
@@ -46,8 +48,8 @@ parent: ai
 
 ### 하네스 진화 (모델 아닌 '껍데기'를 스스로 고침)
 - **정의**: 모델 가중치는 안 건드리고 LLM을 감싸는 비모델 코드층(프롬프트·도구호출·재시도)을 에이전트가 스스로 개선.
-- **핵심**: "품질은 모델이 아니라 하네스"와 동일 명제 · 코드가 스스로 빌드·테스트·수정 루프 · 함정=검증 없는 자기수정은 발산(부채증가). aibrain 품질 하네스(PRINCIPLES §7)의 근거.
-- **근거**: @leafmeta(하네스 진화)·@ScottyBeamIO·@svpino
+- **핵심**: "품질은 모델이 아니라 하네스"와 동일 명제 · 코드가 스스로 빌드·테스트·수정 루프 · 함정=검증 없는 자기수정은 발산(부채증가). aibrain 품질 하네스(PRINCIPLES §7)의 근거. · 2026-08-16 재확인(@gippp69): 신뢰성 구성요소 = stopping rules·tools·memory·recovery·permissions·verification, 파이프라인 = task→loop→tools→memory→recovery→verifier→done — "좋은 모델=똑똑, 좋은 하네스=감시 없이 켜둘 만큼 안전"(인용 사례 수치는 미검증).
+- **근거**: @leafmeta(하네스 진화)·@ScottyBeamIO·@svpino · @gippp69(2026-08-16)
 - **적용**: PRINCIPLES §7 품질 하네스
 
 ### 검증가능 목표 설계 (/goal 규율)
@@ -61,6 +63,20 @@ parent: ai
 - **핵심**: 낙관 바이어스 차단 · aibrain 적대검수(§7-2)·thinking-models Pre-Mortem과 동형 · "6개월 뒤 실패 이유" 프레임(@_guillecasaus, 2026-07-26) = 신규 도구 불요, 검수 렌즈로 명시 호출.
 - **근거**: @_guillecasaus · 기존 cc-thinking / thinking-models
 - **적용**: deep-review·strategy-reviewer 렌즈 · 설계 리뷰 시 1회
+
+### 트레이딩 에이전트 규율 — 자가치유 5원칙 + intelligence tax (2026-08-16)
+- **정의**: LLM 트레이딩 에이전트를 안전·경제적으로 굴리는 설계 규율 2건.
+- **핵심**:
+  - **자가치유 루프 5원칙**(@antpalkin): ①시도당 비용 0(테스트가 유료면 첫 아이디어를 방어하게 됨) ②**kill switch는 코드에**(프롬프트는 요청일 뿐 강제 불가 — PRINCIPLES §7-3 안전 불변식과 정합) ③작성자 아닌 다른 주체가 채점(동일 모델=동일 맹점 — §7-2 모델독립 검수와 동형) ④실패를 시장 맥락과 함께 저장("crash에서 실패, bull에서 유지"가 연구자산) ⑤재시작 말고 재작성.
+  - **intelligence tax**(@RitOnchain, TradeLens 소개): 에이전트의 사고·뉴스 열람·툴 호출 토큰 비용 + 거래당 슬리피지·수수료를 총수익이 아닌 **순효과**로 감사 — timing effect가 dynamic costs를 엄격히 상회할 때만 생존. gross equity curve 신뢰 금지. (University of Tokyo 발표 주장 — 서지 미확인.)
+- **근거**: @antpalkin·@RitOnchain (2026-08-16 X likes)
+- **적용**: CRYPTO/STOCKBOT 에이전트 설계 리뷰 렌즈 · 봇 성과 보고에 토큰·수수료 순효과 열 추가 후보.
+
+### 격리 실행환경 — Alibaba OpenSandbox (도구, 미설치)
+- **정의**: AI 에이전트용 격리 실행환경(코드 실행·웹 브라우징·데스크톱 제어) 오픈소스.
+- **핵심**: Claude Code/Cursor/Codex/Gemini CLI 구동 · SDK 5개 언어 · Docker+K8s, gVisor/Kata/Firecracker 격리 · Credential Vault · MCP server 내장 · Apache 2.0 무료. star·트렌딩 수치는 미검증.
+- **근거**: @UnTalNixon_exe (2026-08-16 X likes)
+- **적용**: `미적용` — 에이전트 sandbox 필요 시 Vetting Gate 후보(smolagents sandbox 요건과 연결).
 
 ### 자가성장 에이전트 / skill 자가개선 (참고·경계)
 - **정의**: 스킬이 스스로 개선된다는 주장의 OSS(skillopt 등) · "자는 동안 에이전트가 돈 번다" 실험 스토리.

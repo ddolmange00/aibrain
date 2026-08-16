@@ -17,6 +17,7 @@ $CanonicalRoot = Join-Path $ProfileRoot 'aibrain'
 $ClaudeRoot = Join-Path $ProfileRoot '.claude'
 $CodexRoot = Join-Path $ProfileRoot '.codex'
 $SharedAgentSkillRoot = Join-Path $ProfileRoot '.agents\skills'
+$LocalBin = Join-Path $ProfileRoot '.local\bin'
 $Utf8NoBom = [Text.UTF8Encoding]::new($false)
 $Timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $BackupRoot = Join-Path $ProfileRoot ".aibrain\backups\$Timestamp"
@@ -57,6 +58,16 @@ function Refresh-ProcessPath {
 function Set-UserEnvironment([string]$Name, [string]$Value) {
     [Environment]::SetEnvironmentVariable($Name, $Value, 'User')
     Set-Item -Path "Env:$Name" -Value $Value
+}
+
+function Ensure-UserPathEntry([string]$Path) {
+    $resolved = [IO.Path]::GetFullPath($Path).TrimEnd('\')
+    $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+    $parts = @($userPath -split ';' | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+    if (-not ($parts | Where-Object { ([IO.Path]::GetFullPath([Environment]::ExpandEnvironmentVariables($_)).TrimEnd('\')) -eq $resolved })) {
+        [Environment]::SetEnvironmentVariable('Path', (@($parts + $resolved) -join ';'), 'User')
+    }
+    Refresh-ProcessPath
 }
 
 function Invoke-NativeChecked([string]$Command, [string[]]$Arguments) {
@@ -251,6 +262,16 @@ function Ensure-Junction([string]$Path, [string]$Target) {
     $parent = Split-Path -Parent $Path
     [IO.Directory]::CreateDirectory($parent) | Out-Null
     New-Item -ItemType Junction -Path $Path -Target $Target | Out-Null
+}
+
+function Install-AibrainCommand {
+    [IO.Directory]::CreateDirectory($LocalBin) | Out-Null
+    $shim = Join-Path $LocalBin 'aibrain.cmd'
+    $launcher = Join-Path $CanonicalRoot 'aibrain.ps1'
+    $content = "@echo off`r`npwsh -NoProfile -ExecutionPolicy Bypass -File `"$launcher`" %*`r`n"
+    [IO.File]::WriteAllText($shim, $content, $Utf8NoBom)
+    Ensure-UserPathEntry $LocalBin
+    Set-UserEnvironment 'AIBRAIN_HOME' $CanonicalRoot
 }
 
 function Backup-File([string]$Path, [string]$Name) {
@@ -483,6 +504,19 @@ function Assert-Junction([string]$Path, [string]$Target) {
 function Verify-Setup {
     Assert-Junction $CanonicalRoot $RepoRoot
 
+    $aibrainShim = Join-Path $LocalBin 'aibrain.cmd'
+    if (-not (Test-Path -LiteralPath $aibrainShim)) {
+        Add-Failure "aibrain 명령 shim 없음: $aibrainShim"
+    } else {
+        $reportedRoot = (& $aibrainShim path 2>$null | Select-Object -Last 1)
+        if ($LASTEXITCODE -ne 0 -or (Normalize-Path $reportedRoot) -ne (Normalize-Path $RepoRoot)) {
+            Add-Failure "aibrain path 불일치: $reportedRoot"
+        }
+    }
+    if ((Normalize-Path ([Environment]::GetEnvironmentVariable('AIBRAIN_HOME', 'User'))) -ne (Normalize-Path $CanonicalRoot)) {
+        Add-Failure 'AIBRAIN_HOME 사용자 환경변수가 canonical root를 가리키지 않습니다.'
+    }
+
     if (-not $SkipClaude) {
         $claudeMd = Join-Path $ClaudeRoot 'CLAUDE.md'
         if (-not (Test-Path $claudeMd) -or -not ([IO.File]::ReadAllText($claudeMd).Contains('@~/aibrain/main/instructions/PRINCIPLES.md'))) {
@@ -577,6 +611,8 @@ if (-not $VerifyOnly) {
     Remove-BrokenInsaneSearchSurface
     Write-Step 'canonical ~/aibrain junction 구성'
     Ensure-Junction $CanonicalRoot $RepoRoot
+    Write-Step 'aibrain 명령·AIBRAIN_HOME 구성'
+    Install-AibrainCommand
     if (-not $SkipClaude) { Write-Step 'Claude 전역 지침·스킬·에이전트 구성'; Set-ClaudeConfig }
     if (-not $SkipCodex) { Write-Step 'Codex 전역 지침·스킬·에이전트 구성'; Set-CodexConfig }
     if (Test-Path $BackupRoot) { Write-Step "기존 파일 백업=$BackupRoot" }

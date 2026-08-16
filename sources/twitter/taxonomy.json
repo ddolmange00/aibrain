@@ -1,0 +1,84 @@
+{
+  "version": 2,
+  "new_category_threshold": 3,
+  "ollama_model": "qwen3.5:9b",
+  "categories": [
+    {
+      "key": "invest/stocks",
+      "label": "주식·퀀트·트레이딩",
+      "target_domain": "domains/invest/stocks",
+      "priority": 1,
+      "keywords": ["stock", "stocks", "trading", "trader", "quant", "backtest", "portfolio", "hedge fund", "ticker", "forex", "주식", "종목", "투자", "매매", "트레이딩", "퀀트", "선물"]
+    },
+    {
+      "key": "invest/crypto",
+      "label": "코인·크립토",
+      "target_domain": "domains/invest/crypto",
+      "priority": 2,
+      "keywords": ["bitcoin", "btc", "ethereum", "crypto", "defi", "on-chain", "onchain", "altcoin", "solana", "코인", "비트코인", "크립토", "디파이"]
+    },
+    {
+      "key": "ai/models",
+      "label": "AI 모델·API",
+      "target_domain": "domains/ai/models",
+      "priority": 3,
+      "keywords": ["llm", "gpt", "claude", "gemini", "deepseek", "glm", "kimi", "minimax", "qwen", "gemma", "mistral", "vllm", "ollama", "local model", "inference", "fine-tun", "모델", "로컬 llm", "파인튜닝", "추론"]
+    },
+    {
+      "key": "ai/agents",
+      "label": "AI 에이전트·오케스트레이션",
+      "target_domain": "domains/ai/agents",
+      "priority": 4,
+      "keywords": ["agentic", "multi-agent", "subagent", "sub-agent", "orchestrat", "agent loop", "agent memory", "self-improving", "langgraph", "crewai", "에이전트", "오케스트레이션", "자가개선", "서브에이전트"]
+    },
+    {
+      "key": "ai/coding",
+      "label": "AI 코딩·개발도구",
+      "target_domain": "domains/ai/coding",
+      "priority": 5,
+      "keywords": ["claude code", "codex", "cursor", "coding agent", "developer tool", "mcp", "plugin", "claude.md", "prompt engineering", "코딩", "개발도구", "스킬", "플러그인"]
+    },
+    {
+      "key": "ai/ml",
+      "label": "머신러닝·딥러닝",
+      "target_domain": "domains/ai/ml",
+      "priority": 6,
+      "keywords": ["machine learning", "deep learning", "neural network", "computer vision", "dataset", "training", "머신러닝", "딥러닝", "신경망", "컴퓨터 비전"]
+    },
+    {
+      "key": "create/automation",
+      "label": "자동화·워크플로",
+      "target_domain": "domains/create/automation",
+      "priority": 7,
+      "keywords": ["automation", "workflow", "n8n", "activepieces", "windmill", "playwright", "scrape", "scraping", "crawl", "rpa", "자동화", "워크플로", "크롤"]
+    },
+    {
+      "key": "create/web",
+      "label": "웹·UI·디자인",
+      "target_domain": "domains/create/web",
+      "priority": 8,
+      "keywords": ["website", "frontend", "react", "next.js", "css", "ui", "ux", "web design", "landing page", "웹", "프론트엔드", "디자인"]
+    },
+    {
+      "key": "create/video",
+      "label": "영상·콘텐츠 제작",
+      "target_domain": "domains/create/video",
+      "priority": 9,
+      "keywords": ["video", "youtube", "editing", "premiere", "after effects", "subtitle", "영상", "유튜브", "편집", "자막"]
+    },
+    {
+      "key": "research",
+      "label": "리서치·지식관리",
+      "target_domain": "",
+      "priority": 10,
+      "keywords": ["research", "obsidian", "knowledge base", "knowledge graph", "literature", "paper", "academic", "second brain", "research workflow", "리서치", "지식", "논문", "세컨드 브레인"]
+    },
+    {
+      "key": "misc",
+      "label": "기타·미분류",
+      "target_domain": "",
+      "priority": 99,
+      "keywords": []
+    }
+  ]
+}
