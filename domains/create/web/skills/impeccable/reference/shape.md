@@ -46,7 +46,7 @@ Force a visual decision on three fronts. Skip anything PRODUCT.md or DESIGN.md a
 
 - **Color strategy for this surface.** Pick one: Restrained / Committed / Full palette / Drenched. Can override the project default if the surface earns it (e.g. a drenched hero inside an otherwise Restrained product).
 - **Theme via scene sentence.** Write one sentence of physical context for this surface: who uses it, where, under what ambient light, in what mood. The sentence forces dark vs light. If it doesn't, add detail until it does.
-- **Two or three named anchor references.** Specific products, brands, objects. Not adjectives like "modern" or "clean."
+- **Two to four named anchor references.** Specific products, patterns, artifacts, or verified internal IDs—not adjectives like "modern" or "clean." For new, redesign, generic, or AI-looking work, load [encyclopedia/catalog.md](encyclopedia/catalog.md) and [encyclopedia/specimens.md](encyclopedia/specimens.md). Before finalizing the direction, run the catalog `latest` probe, open two task-relevant registered sources plus one implementation/standards source, and search the full catalog. Include 2–4 combined catalog, `LIVE-*`, or verified specimen IDs. For each ID, name one role to borrow (topology, density, state choreography, motion, or material), the concrete target element/state, and the surface styling that must not be copied. If no result is relevant, write `no applicable reference`; never force an unrelated specimen or a low-scoring catalog hit.
 
 ### Scope
 
@@ -131,7 +131,7 @@ What this is, who it's for, what it needs to accomplish.
 The single most important thing a user should do or understand here.
 
 **3. Design Direction**
-Color strategy (Restrained / Committed / Full palette / Drenched) + the theme scene sentence + 2–3 named anchor references. Reference PRODUCT.md and DESIGN.md where they already answer, and note any per-surface overrides.
+Color strategy (Restrained / Committed / Full palette / Drenched) + the theme scene sentence + 2–4 named anchor references. Reference PRODUCT.md and DESIGN.md where they already answer, and note any per-surface overrides. State the latest-check URLs/date or ordering basis. For every catalog, `LIVE-*`, or specimen reference, include its exact ID, the single role being borrowed, the concrete target element/state, and the visual surface that will not be copied.
 
 If you ran the Visual Direction Probe step, name which probe direction won and what changed in the brief because of it.
 
@@ -151,7 +151,7 @@ How users interact with this feature. What happens on click, hover, scroll? What
 What copy, labels, empty state messages, error messages, and microcopy are needed. Note any dynamic content and its realistic ranges. For image-led surfaces, also list the required image/media roles and their likely source (project asset, generated raster, semantic SVG/CSS, canvas/WebGL, icon library, or accepted omission).
 
 **9. Recommended References**
-Based on the brief, list which impeccable reference files would be most valuable during implementation (e.g., layout.md for complex layouts, animate.md for animated features, interaction-design.md for form-heavy features, typeset.md for typography-driven pages, colorize.md for color-led brands).
+Based on the brief, list which impeccable reference files would be most valuable during implementation (e.g., layout.md for complex layouts, animate.md for animated features, interaction-design.md for form-heavy features, typeset.md for typography-driven pages, colorize.md for color-led brands). Repeat the selected [encyclopedia/catalog.md](encyclopedia/catalog.md) item IDs, `LIVE-*` IDs, [encyclopedia/specimens.md](encyclopedia/specimens.md) IDs, and their referenced `CT-*` contracts here so craft receives an implementation contract rather than rediscovering references.
 
 **10. Open Questions**
 Anything genuinely unresolved. Don't list "open questions" you've already recommended a default for; assert the default and move on. If you'd write `Recommend: X` next to a question, just decide X.

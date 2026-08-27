@@ -59,6 +59,16 @@ Based on the design brief's "Recommended References" section, consult the releva
 - [layout.md](layout.md) for layout, spacing, grid, container queries, optical adjustments
 - [typeset.md](typeset.md) for type hierarchy, font selection, web font loading, OpenType features (Reference Material section)
 
+For new, redesign, generic, or AI-looking work, also consult
+[encyclopedia/catalog.md](encyclopedia/catalog.md) and
+[encyclopedia/specimens.md](encyclopedia/specimens.md). Run the catalog `latest` probe and live checks before
+the brief is confirmed; immediately before code, rerun `latest` only if the confirmation delay or source change
+makes the evidence stale. Use the catalog, `LIVE-*`, and specimen IDs already selected in the confirmed brief;
+do not silently swap them. Search the catalog only to resolve the selected item/contract details. Before code,
+write a compact implementation contract with one row per ID:
+`borrowed role → concrete element/state → CT-* requirements → surface not copied`. If the brief says
+`no applicable reference`, preserve that decision and rely on project evidence instead of forcing a style.
+
 Then add references based on the brief's needs:
 - Complex interactions or forms? Consult [interaction-design.md](interaction-design.md)
 - Animation or transitions? Consult [animate.md](animate.md) (Reference Material covers motion materials, durations, easing, perceived performance)
@@ -106,7 +116,7 @@ If your tool returns a file path, read the PNG back into the conversation. A scr
 
 For long-form brand surfaces, inspect major sections individually. Thumbnails hide spacing, clipping, and cascade defects.
 
-After the first pass, write an honest critique against the brief, the approved mock's major ingredients (hero silhouette, motifs, imagery, nav/CTA, density), and impeccable's DON'Ts. Patch material defects and re-inspect. **Don't invent defects to demonstrate iteration.** A confident "first pass clean, shipping" beats a fake fix.
+After the first pass, write an honest critique against the brief, the approved mock's major ingredients (hero silhouette, motifs, imagery, nav/CTA, density), the selected catalog/`LIVE-*`/[encyclopedia/specimens.md](encyclopedia/specimens.md) contracts, and impeccable's DON'Ts. For every selected ID, point to the visible element/state that uses its borrowed role and verify its linked `CT-*` states, responsive behavior, accessibility, and reduced-motion path; an ID with no visible correspondence is unused and must be removed from the brief or implemented. Patch material defects and re-inspect. **Don't invent defects to demonstrate iteration.** A confident "first pass clean, shipping" beats a fake fix.
 
 Actively check: responsive behavior (composes, not shrinks), every state (empty / error / loading / edge), craft details (spacing, alignment, hierarchy, contrast, motion timing, focus), performance basics. The exit bar: defensible in a high-end studio review.
 
@@ -118,6 +128,6 @@ Present the result to the user:
 - Show the feature in its primary state
 - Summarize the browser/viewports checked and the most important fixes made after inspection
 - Walk through the key states (empty, error, responsive)
-- Explain design decisions that connect back to the design brief and, when used, the chosen north-star mock. Include any accepted deviations from the mock; do not hide unimplemented mock ingredients.
+- Explain design decisions that connect back to the design brief, selected catalog/`LIVE-*`/specimen IDs, and, when used, the chosen north-star mock. Include any accepted deviations; do not hide unused references or unimplemented mock ingredients.
 - Note any remaining limitations or follow-up risks honestly
 - Ask: "What's working? What isn't?"

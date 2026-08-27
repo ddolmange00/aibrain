@@ -12,7 +12,7 @@ Aligning the feature to the design system is **not optional**. Polish without al
 2. **Note the conventions**: How are shared components imported? What spacing scale is used? Which colors come from tokens vs hard-coded values? What motion and interaction patterns are established? What flow shapes are used for comparable actions (modal vs full-page, inline vs route, save-on-blur vs explicit submit)?
 3. **Identify drift, then name the root cause**: For every deviation, classify it as a **missing token** (the value should exist in the system but doesn't), a **one-off implementation** (a shared component already exists but wasn't used), or a **conceptual misalignment** (the feature's flow, IA, or hierarchy doesn't match neighboring features). The fix differs by category: patch the value, swap to the shared component, or rework the flow. Fixing the symptom without naming the cause is how drift compounds.
 
-If a design system exists, polish **must** align the feature with it. If none exists, polish against the conventions visible in the codebase. **If anything about the system is ambiguous, ask. Never guess at design system principles.**
+If a design system exists, polish **must** align the feature with it. If none exists, polish against the conventions visible in the codebase. When no coherent visual convention exists, or the result is explicitly generic/AI-looking, load [encyclopedia/catalog.md](encyclopedia/catalog.md) and [encyclopedia/specimens.md](encyclopedia/specimens.md), run both `node scripts/catalog.mjs latest --query "<task>"` and `node scripts/catalog.mjs search --query "<task>"`, complete the required live checks, then choose 1–3 topology-matched catalog/`LIVE-*`/specimen IDs before editing. Record the one role borrowed from each, its concrete target element/state and `CT-*` requirements, and the surface styling not copied; project evidence and established components still outrank the catalog. **If anything about the system is ambiguous, ask. Never guess at design system principles.**
 
 ## Pre-Polish Assessment
 
@@ -182,6 +182,7 @@ Every interactive element needs all states:
 Go through systematically:
 
 - [ ] Aligned to the design system (drift named and resolved by root cause)
+- [ ] If specimens were needed, selected IDs map to visible elements/states and no source surface was copied wholesale
 - [ ] Information architecture and flow shape match neighboring features
 - [ ] Visual alignment perfect at all breakpoints
 - [ ] Spacing uses design tokens consistently

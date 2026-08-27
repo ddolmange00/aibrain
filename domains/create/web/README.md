@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-08-16
+updated: 2026-08-25
 tags: [aibrain, domain, create, web]
 parent: create
 ---
@@ -10,6 +10,12 @@ parent: create
 > 예쁘고 빠른 웹/UI를 만드는 검증된 도구·디자인시스템·AI 빌더. 조사방법 = [investigate](../../../main/skills/investigate/SKILL.md). ⚠️ 이미 있는 것 위에 얹는다 — 프레임워크/컴포넌트 배선은 **vercel 플러그인 스킬**(`vercel:shadcn`·`vercel:nextjs`·`vercel:react-best-practices`)로 라우팅, 디자인 판단은 **artifact-design**(전역), 차트는 **dataviz**(전역). 설치 = 승인 후.
 
 ## ⭐ 핵심 (양식 = [../../_TEMPLATE/ITEM.md](../../_TEMPLATE/ITEM.md))
+
+### UI/UX 패턴·방법·구현 백과사전 — impeccable 연동 (A · 2026-08-25)
+- **정의**: 상황→사용자 과업→정확한 패턴명→상태·접근성·구현→검증을 잇는 [선택형 백과사전](skills/impeccable/reference/encyclopedia.md). 좋아요 사례를 스타일 모음으로 복제하지 않고, 공식 표준과 교차검증해 재사용 가능한 설계 계약으로 정리했다.
+- **범위**: UI 패턴 **108종·15분류**([patterns](skills/impeccable/reference/encyclopedia/patterns.md)) · 등록 10개 사이트+로컬 X의 **10,726행 구현 참조 카탈로그·28계약·최신 live probe**([catalog](skills/impeccable/reference/encyclopedia/catalog.md)) · 시각 기초([foundations](skills/impeccable/reference/encyclopedia/foundations.md)) · anti-AI/anti-slop([anti-ai](skills/impeccable/reference/encyclopedia/anti-ai.md)) · HTML/CSS/React 상태·포커스·반응형 구현([implementation](skills/impeccable/reference/encyclopedia/implementation.md)) · UX 조사/IA/테스트/AI UX([process](skills/impeccable/reference/encyclopedia/process.md)) · 다국어·RTL·글로벌 form·포용적 설계([internationalization](skills/impeccable/reference/encyclopedia/internationalization.md)) · [근거 원장](skills/impeccable/reference/encyclopedia/sources.md).
+- **근거**: @ddolmange00 좋아요 현행 113건 + 로컬 누적 195건 전수 분류, 디자인 관련 31건과 오분류 후보 재검토; W3C WCAG·WAI-ARIA APG·Apple HIG·Material 3·GOV.UK·Carbon·Polaris·Fluent·Spectrum·Nielsen Norman·Microsoft HAI·Google PAIR 공식/원문 교차검증. KAWAI UI Design Dictionary 108종은 렌더링 원문과 시각 자료를 직접 판독했다.
+- **적용**: `impeccable` setup이 새 설계·리디자인·패턴 선택·복합 상호작용·UX 플로우·“AI티/촌스러움” 요청에서 라우터를 읽고 필요한 장만 선택한다. 새롭거나 막연한 디자인에는 anti-AI+catalog+시각 검증 표본이 필수이며, 작업마다 등록 소스 2개와 구현 근거 1개의 최신 항목을 live 확인한 뒤 전체 원장을 검색한다. 패턴 구현에는 patterns+implementation이 필수다. 외부 스킬은 통째 설치하지 않고 검증된 판단 규칙만 흡수했다.
 
 ### 컴포넌트·디자인시스템 — shadcn/ui + Radix + Tailwind v4 (A·무료)
 - **정의**: shadcn/ui(복붙·코드소유권 100%) + Radix(headless 접근성 primitive) + Tailwind CSS v4(엔진 Rust 재작성).
@@ -54,7 +60,7 @@ parent: create
 ### 설치된 디자인 스킬 클러스터 — `skills/` 9종 (A~B · 2026-07-19 vetting 통과)
 - **정의**: 이 폴더 `skills/`가 SSOT, `~/.claude/skills/`에 **junction**으로 전역 배포 — 전 프로젝트 자동 발동. "고급스러운 UI" 요청의 실행층. (⚠️ 2026-08-16 감사: 구 "symlink 9종" 주장이 실물 0이었음 — 당일 junction 9종 실배선 + setup-windows.ps1 에 배선 편입으로 봉합. 실사용 후보 = brainstorm-web·coupangwings-ai(둘 다 Next.js+Tailwind v4)·aibrain-desktop.)
 - **핵심**:
-  - **impeccable** (pbakaus v3.9.1) — 종합 디자인 스킬의 최상급. `/impeccable [craft|shape|critique|audit|polish|bolder|quieter|typeset|layout|colorize|animate|delight|overdrive|…]` 22커맨드 + 절대금지 패턴(side-stripe·gradient text·hero-metric·eyebrow 스캐폴드) + AI-slop 2차 테스트 + 로컬 detect 엔진. **각색**: phone-home(버전체크) 차단·`npx impeccable` 사전허용 제거 — 스크립트는 전부 로컬·무네트워크.
+  - **impeccable** (local v3.11.0) — 종합 디자인 스킬의 최상급. `/impeccable [craft|shape|critique|audit|polish|bolder|quieter|typeset|layout|colorize|animate|delight|overdrive|…]` 22커맨드 + 절대금지 패턴(side-stripe·gradient text·hero-metric·eyebrow 스캐폴드) + AI-slop 2차 테스트 + 10,726행 catalog 검색/최신 probe + 로컬 detect 엔진. **각색**: phone-home(버전체크) 차단·`npx impeccable` 사전허용 제거; catalog live check만 사용자 디자인 조사 범위에서 명시적으로 수행.
   - **premium-design** (Kinetic Luxe) — "럭스·에디토리얼·하이엔드" 전용. 13 컴포넌트(TSX) + design-tokens + motion-principles. 트리거: 'premium/luxe/editorial/high end/atelier'.
   - **web-design-guidelines** (vercel-labs) — UI 코드 준수 감사(접근성·UX·베스트프랙티스). ⚠️ 런타임에 vercel-labs raw.githubusercontent 최신 규칙 fetch.
   - **emilkowalski 6종** — 모션 taste층(위 큐레이트 절의 실설치분): improve-animations(8축 audit)·review-animations(diff 리뷰, 명시 호출 전용)·find-animation-opportunities·apple-design·emil-design-eng·animation-vocabulary.

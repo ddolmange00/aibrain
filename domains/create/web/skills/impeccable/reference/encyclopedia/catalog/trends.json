@@ -1,0 +1,113 @@
+{
+  "schema": "impeccable-design-trends/v1",
+  "checked_at": "2026-08-25",
+  "method": "Directional synthesis from 10,726 normalized rows across 11 registered/local sources. Durable requires independent support from at least three source roles. Emerging may be narrower or recent. Saturated means the primitive is common enough that using it without product-specific structure increases genericness; it does not mean forbidden.",
+  "caveats": [
+    "Gallery frequency measures curation, not global product prevalence or causal quality.",
+    "60fps entry dates are unavailable, so its counts are corpus-level rather than time-series evidence.",
+    "UXSnaps is current only through its 2026-08-18 recoverable homepage snapshot; Inspora live enumeration is blocked and partial.",
+    "abtest.design result numbers are reported outcomes until the linked primary methodology is independently verified.",
+    "ui-ux-pro-max contributes vocabulary and retrieval breadth but dominates row count; it is not allowed to dominate trend status by volume alone."
+  ],
+  "trends": [
+    {
+      "id": "TR-DURABLE-STATE-CONTINUITY",
+      "title": "State continuity beats decorative transition",
+      "status": "durable",
+      "source_ids": ["60fps", "designspells", "inspora", "oa-design", "uxsnaps"],
+      "evidence": "60fps includes Morph 544, Shared Element 66, and Spring Physics 793 entries; Design Spells has 16 Transition-tagged items; Inspora has five spatial-continuity candidates; OA provides implemented header/tab/reveal transitions; UXSnaps lessons repeatedly explain state and hierarchy rather than isolated effects.",
+      "use_when": "The same entity, selection, panel, or result changes representation and users benefit from preserved orientation.",
+      "risk": "Morphing unrelated objects or adding spring to every state change makes the interface slower and less legible.",
+      "better_move": "Key stable objects, keep hit targets and chrome fixed, animate transform/opacity, handle interruption, and provide a reduced-motion settled state.",
+      "contract_refs": ["CT-MOTION-SHARED-GEOMETRY", "CT-NAV-SELECTION", "CT-CONTENT-COLLECTION"]
+    },
+    {
+      "id": "TR-DURABLE-HONEST-STATUS",
+      "title": "Progress and AI work need explicit phase semantics",
+      "status": "durable",
+      "source_ids": ["60fps", "inspora", "uxsnaps", "oa-design", "projects-by-if"],
+      "evidence": "60fps has 203 Loading and 299 Progress-tagged entries; Inspora exposes agent-state visualizations; UXSnaps includes 20 AI breakdowns and uncertainty-honest product examples; OA implements skeleton/toast/status patterns; Projects by IF covers capability, confidence, automation, and takeover patterns.",
+      "use_when": "Async or AI work has meaningful phases, uncertainty, tools, retries, or side effects.",
+      "risk": "A branded spinner, orb, or fake percentage can imply progress or intelligence the system cannot substantiate.",
+      "better_move": "Drive a stable status shell from real backend states and expose phase, evidence, stop/retry, correction, and handoff paths.",
+      "contract_refs": ["CT-STATUS-PROGRESS", "CT-AI-WORK-STATUS", "CT-AI-TRUST-CONTROL"]
+    },
+    {
+      "id": "TR-DURABLE-CONTROL-TRUST",
+      "title": "Visible control, scope, and recovery are part of visual quality",
+      "status": "durable",
+      "source_ids": ["projects-by-if", "uxsnaps", "ui-playbook", "jakub-skills", "abtest"],
+      "evidence": "Projects by IF contributes 67 trust/security/AI patterns with advantages and limitations; UXSnaps has 84 Clarity and 83 Information Architecture tagged breakdowns; UI Playbook documents state/keyboard/ARIA behavior; Jakub separates accessibility and review contracts; abtest examples show that clearer trial and commitment explanations are testable hypotheses.",
+      "use_when": "The interface asks for consent, permission, payment, authentication, AI approval, or another consequential commitment.",
+      "risk": "A polished surface can still be manipulative or brittle when scope, deny, revoke, recovery, and error paths are hidden.",
+      "better_move": "Put purpose, scope, duration, consequence, and reversible controls next to the affected action and test every denial/failure path.",
+      "contract_refs": ["CT-TRUST-CONSENT-PERMISSION", "CT-AUTH-VERIFY-RECOVER", "CT-AI-TRUST-CONTROL", "CT-COMMERCE-TRIAL-PAYWALL"]
+    },
+    {
+      "id": "TR-DURABLE-TASK-TOPOLOGY",
+      "title": "Task topology is replacing generic card composition",
+      "status": "durable",
+      "source_ids": ["uxsnaps", "inspora", "x-design", "ui-ux-pro-max", "60fps"],
+      "evidence": "UXSnaps includes 53 dashboard breakdowns and 93 Visual Hierarchy-tagged breakdowns; Inspora verified examples include stage-first tools, coupled data explorers, and folder-based narratives; local X contains 16 dashboard task types; ui-ux-pro-max provides chart/product/stack vocabularies; 60fps descriptions reveal action-state sequences instead of static card recipes.",
+      "use_when": "Choosing between dashboard, list, stage, explorer, narrative, or flow structures.",
+      "risk": "A bento grid, three metric cards, or rounded containers can mask that the page has no dominant question or action path.",
+      "better_move": "Name the user's primary question, choose a topology that exposes its objects and actions, then assign area and density by decision importance.",
+      "contract_refs": ["CT-DATA-DASHBOARD", "CT-DATA-EXPLORER", "CT-TOOL-WORKSPACE", "CT-VISUAL-BRAND-NARRATIVE"]
+    },
+    {
+      "id": "TR-EMERGING-TACTILE-RETURN",
+      "title": "Tactile and skeuomorphic materials are returning as bounded moments",
+      "status": "emerging",
+      "source_ids": ["designspells", "60fps", "inspora", "x-design", "oa-design"],
+      "evidence": "Design Spells has 57 Skeuomorphic-tagged entries and its newest dated entry is a skeuomorphic timer; 60fps has 140 Skeuomorphic and 302 3D-tagged entries; Inspora has six tactile-control candidates; local X captured optical/liquid/metal component experiments; OA documents a specific physical surface language.",
+      "use_when": "A rare showcase control or a domain object has a credible physical metaphor and the brand can own it.",
+      "risk": "Applying chrome, glass, depth, and simulated materials to routine controls harms hierarchy, contrast, and performance.",
+      "better_move": "Localize material to one object, keep semantics and focus independent, profile paint cost, and rebuild the material from project tokens.",
+      "contract_refs": ["CT-MATERIAL-TACTILE", "CT-MOTION-GESTURE"]
+    },
+    {
+      "id": "TR-EMERGING-HOLD-COMMIT",
+      "title": "Hold-to-commit is appearing for deliberate actions",
+      "status": "emerging",
+      "source_ids": ["60fps", "designspells"],
+      "evidence": "60fps contains 48 Hold-tagged entries and its current top set includes Opal hold-to-commit and hold-to-leave interactions; Design Spells' recent control examples reinforce effort/commitment animation, but the cross-source base is still narrower than ordinary tap controls.",
+      "use_when": "An infrequent action benefits from a short, reversible commitment threshold and accidental activation is a meaningful risk.",
+      "risk": "Hold gestures are slower, less discoverable, and inaccessible if they replace a conventional confirmation path.",
+      "better_move": "Show progress and cancellation during hold, keep a labelled keyboard/button alternative, and use it only when the domain consequence earns the friction.",
+      "contract_refs": ["CT-MOTION-GESTURE", "CT-FEEDBACK-RESULT"]
+    },
+    {
+      "id": "TR-SATURATED-MOTION-PRIMITIVES",
+      "title": "Fade, slide, spring, card, and stagger are saturated primitives",
+      "status": "saturated",
+      "source_ids": ["60fps", "designspells", "ui-ux-pro-max"],
+      "evidence": "60fps counts Fade 1,076, Button 976, Slide 834, Spring Physics 793, Card 714, and Stagger 410; Design Spells labels 167 Animation and 58 Motion entries; ui-ux-pro-max includes a reusable motion vocabulary. These are common building blocks, not a direction by themselves.",
+      "use_when": "A specific state change needs one of these primitives for causality or continuity.",
+      "risk": "Combining them reflexively produces the recognizable AI-demo sequence: everything fades, slides, scales, and springs on load.",
+      "better_move": "Start from trigger→state→feedback→settle, animate the minimum properties needed, and leave stable content still.",
+      "contract_refs": ["CT-MOTION-SHARED-GEOMETRY", "CT-STATUS-PROGRESS"]
+    },
+    {
+      "id": "TR-SATURATED-ORNAMENTAL-MATERIAL",
+      "title": "Liquid glass, gradients, beams, metal, and orbs are saturated surface shortcuts",
+      "status": "saturated",
+      "source_ids": ["inspora", "60fps", "x-design", "ui-ux-pro-max"],
+      "evidence": "Inspora has eight liquid-glass/refraction candidates; 60fps has 18 Liquid Glass-tagged entries; local X captured gooey, beam, metal, orb, gradient, grain, and background collections; ui-ux-pro-max contains large style/color catalogs. Their availability makes them easy to reproduce and therefore poor substitutes for product-specific structure.",
+      "use_when": "A controlled brand or material role already exists and does not reduce contrast or task clarity.",
+      "risk": "Using these effects as the main evidence of taste creates interchangeable AI styling and expensive paint work.",
+      "better_move": "Choose one owned material role, bound it to a focal object, and derive hierarchy from content, type, proportion, and state before effects.",
+      "contract_refs": ["CT-MATERIAL-TACTILE", "CT-VISUAL-BRAND-NARRATIVE"]
+    },
+    {
+      "id": "TR-SATURATED-CELEBRATION",
+      "title": "Confetti, mascots, particles, rewards, and easter eggs need scarcity",
+      "status": "saturated",
+      "source_ids": ["60fps", "designspells", "inspora"],
+      "evidence": "60fps counts Gamification 321, Reward 276, Mascot 252, and Particles 219; Design Spells has Fun 87, Easter Egg 62, Occasion 43, and Confetti 10; Inspora also includes microinteraction-as-primary-artifact examples. Gallery curation amplifies memorable moments, so frequency must not become product frequency.",
+      "use_when": "A rare success, milestone, or optional discovery benefits from brand personality.",
+      "risk": "Repeated celebration interrupts expert workflows, trivializes errors, and makes every product feel like the same demo reel.",
+      "better_move": "Tie delight to a real domain event, cap frequency, keep the result and next action immediately available, and honor reduced motion.",
+      "contract_refs": ["CT-MOTION-DELIGHT", "CT-FEEDBACK-RESULT"]
+    }
+  ]
+}

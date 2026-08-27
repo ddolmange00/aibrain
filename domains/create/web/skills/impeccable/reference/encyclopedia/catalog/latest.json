@@ -1,0 +1,195 @@
+{
+  "schema": "impeccable-latest-design-probes/v1",
+  "checked_at": "2026-08-25",
+  "max_age_days": 14,
+  "live_check_required": true,
+  "live_check_contract": {
+    "when": "Every new surface, redesign, explicitly trend-sensitive request, or generic/AI-looking recovery when network access is available.",
+    "minimum": "Check two task-relevant registered sources and one implementation/standards source. Add one external radar source only when it contributes a new pattern rather than a new skin.",
+    "record": "Write source URL, observed date or ordering basis, borrowed role, non-copy boundary, and evidence tier in the design brief. Use LIVE-YYYYMMDD-SOURCE-N identifiers for uncataloged references.",
+    "failure": "If a live route is blocked, say latest check unavailable for that source and use the newest dated catalog evidence; never describe it as current.",
+    "mutation": "Ordinary product work does not silently rewrite this catalog. Update the catalog only in an explicit research/maintenance task with count proofs."
+  },
+  "sources": [
+    {
+      "id": "60fps",
+      "group": "registered-reference",
+      "registered": true,
+      "priority": 1,
+      "role": "current product motion and interaction",
+      "keywords": ["motion", "animation", "mobile", "gesture", "onboarding", "loading", "navigation", "AI", "canvas", "editor", "booking", "checkout", "travel"],
+      "check_url": "https://60fps.design/",
+      "method": "Compare the homepage order and highest sequence IDs with sitemap/search-index leaf routes; inspect the primary detail before borrowing.",
+      "latest": {
+        "title": "X Money Intro Sequence Animation",
+        "url": "https://60fps.design/shots/x-money-intro-sequence-animation",
+        "date": null,
+        "ordering_basis": "homepage first item and highest accessible sequence 2038"
+      }
+    },
+    {
+      "id": "designspells",
+      "group": "registered-reference",
+      "registered": true,
+      "priority": 1,
+      "role": "current delightful details and interaction craft",
+      "keywords": ["delight", "skeuomorphic", "mobile", "desktop", "easter egg", "transition", "animation", "editorial", "landing", "canvas", "date"],
+      "check_url": "https://designspells.com/",
+      "method": "Read the newest feed/detail entries and verify their direct media; sitemap and skip feed must terminate at the same set.",
+      "latest": {
+        "title": "Skeuomorphic timer in Opal",
+        "url": "https://designspells.com/spells/skeuomorphic-timer-in-opal",
+        "date": "2026-08-13T15:06:45.535742+00:00",
+        "ordering_basis": "dated newest-first feed"
+      }
+    },
+    {
+      "id": "inspora",
+      "group": "registered-reference",
+      "registered": true,
+      "priority": 1,
+      "role": "current social visual and motion discovery",
+      "keywords": ["visual", "motion", "product", "web", "branding", "3D", "widget", "tool", "editorial", "landing", "canvas", "editor", "booking", "date", "dashboard"],
+      "check_url": "https://www.inspora.design/api/posts?view=latest",
+      "method": "Page the public API to cursor exhaustion; when blocked, compare public indexed routes and original X timestamps without claiming completeness.",
+      "latest": {
+        "title": "Watch face",
+        "url": "https://www.inspora.design/posts/1-39",
+        "date": "2026-08-23",
+        "ordering_basis": "latest recoverable public route and original X timestamp"
+      },
+      "blocker": "Vercel Security Checkpoint HTTP 429 on live site/API as of 2026-08-25"
+    },
+    {
+      "id": "uxsnaps",
+      "group": "registered-reference",
+      "registered": true,
+      "priority": 2,
+      "role": "current annotated product-screen breakdowns",
+      "keywords": ["dashboard", "AI", "search", "writing", "hierarchy", "information architecture", "product", "booking", "travel", "checkout", "canvas", "editor", "selection", "error"],
+      "check_url": "https://www.uxsnaps.com/",
+      "method": "Compare homepage RSC/Sanity stable IDs and publishedAt values; use a newer public snapshot only when the live route remains blocked.",
+      "latest": {
+        "title": "Daily Wellness Dashboard",
+        "url": "https://www.uxsnaps.com/daily-wellness-dashboard",
+        "date": "2026-08-16T20:28:50.919Z",
+        "ordering_basis": "2026-08-18 source homepage snapshot"
+      },
+      "blocker": "Live page/sitemap/feed/Jina/Wigolo returned HTTP 429 as of 2026-08-25"
+    },
+    {
+      "id": "projects-by-if",
+      "group": "registered-reference",
+      "registered": true,
+      "priority": 2,
+      "role": "current trust, consent, security, and AI-control patterns",
+      "keywords": ["trust", "consent", "privacy", "permission", "security", "AI", "automation", "authentication"],
+      "check_url": "https://github.com/projectsbyif/design-patterns-catalogue/commits/main/content/patterns",
+      "method": "Diff official repository pattern files against production sitemap and inspect changed pattern rationale/limitations.",
+      "latest": {
+        "title": "Location based event",
+        "url": "https://catalogue.projectsbyif.com/patterns/location-based-event/",
+        "date": "2026-06-17T11:49:36+01:00",
+        "ordering_basis": "official repository content history"
+      }
+    },
+    {
+      "id": "abtest",
+      "group": "registered-reference",
+      "registered": true,
+      "priority": 3,
+      "role": "current conversion hypotheses and reported outcomes",
+      "keywords": ["conversion", "checkout", "paywall", "trial", "pricing", "signup", "commerce", "experiment", "landing", "booking", "error"],
+      "check_url": "https://abtest.design/sitemap.xml",
+      "method": "Compare sitemap test routes with the Framer search-index hash and homepage first card; treat outcome numbers as reported until primary methodology is verified.",
+      "latest": {
+        "title": "How your free trial works",
+        "url": "https://abtest.design/tests/how-your-free-trial-works",
+        "date": null,
+        "ordering_basis": "first sitemap test route and first homepage card; publication date unavailable"
+      }
+    },
+    {
+      "id": "oa-design",
+      "group": "registered-implementation",
+      "registered": true,
+      "priority": 2,
+      "role": "implemented component, token, and motion contracts",
+      "keywords": ["component", "token", "motion", "React", "button", "modal", "toast", "tab", "skeleton", "responsive", "accessibility", "form", "error", "selection"],
+      "check_url": "https://github.com/OpenLabs-so/oa-design/commits/main/",
+      "method": "Pin the latest public HEAD, enumerate tracked component/docs/token rows, and diff source contracts.",
+      "latest": {
+        "title": "enhance layout documentation with clarification on surface usage",
+        "url": "https://github.com/OpenLabs-so/oa-design/commit/bd200daeac8eca2501139cb0fa29cc12e4709303",
+        "date": "2026-08-20T22:25:26+03:00",
+        "ordering_basis": "official repository HEAD at audit"
+      }
+    },
+    {
+      "id": "jakub-skills",
+      "group": "registered-implementation",
+      "registered": true,
+      "priority": 2,
+      "role": "current interface engineering and review rules",
+      "keywords": ["accessibility", "layout", "typography", "color", "animation", "performance", "review", "responsive", "landing", "editorial", "canvas", "selection", "error"],
+      "check_url": "https://github.com/jakubkrehel/skills/commits/main/",
+      "method": "Pin public HEAD and diff SKILL/reference documents by path.",
+      "latest": {
+        "title": "fix the harness to show real data",
+        "url": "https://github.com/jakubkrehel/skills/commit/ca483852de23d48ab4f4ea71da37dad12bd70a95",
+        "date": "2026-08-25T00:30:11+02:00",
+        "ordering_basis": "official repository HEAD at audit"
+      }
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "group": "registered-implementation",
+      "registered": true,
+      "priority": 3,
+      "role": "large searchable style, type, color, motion, UX, and stack dataset",
+      "keywords": ["style", "font", "color", "chart", "landing", "motion", "stack", "framework", "editorial", "travel", "booking", "checkout", "responsive"],
+      "check_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commits/main/",
+      "method": "Pin public HEAD, enumerate canonical CSV/JSON records, and run upstream validation before trusting freshness summaries.",
+      "latest": {
+        "title": "Merge pull request #452 from tuananh31j/main",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/c87cdc226f85b28040c6f15c1d29b5684fd32121",
+        "date": "2026-08-24T23:56:41+07:00",
+        "ordering_basis": "official repository HEAD at audit"
+      },
+      "blocker": "Upstream validate_data.py reports four stale catalog-summary hashes at audited HEAD"
+    },
+    {
+      "id": "ui-playbook",
+      "group": "registered-implementation",
+      "registered": true,
+      "priority": 3,
+      "role": "component behavior, accessibility, state, and implementation guidance",
+      "keywords": ["component", "accessibility", "button", "tooltip", "popover", "motion", "input", "form", "error", "responsive", "selection"],
+      "check_url": "https://github.com/raunofreib/ui-playbook/commits/master/src/pages/play",
+      "method": "Diff the official homepage component list against published MDX routes, inspect changed behavior guidance, and re-check linked platform standards.",
+      "latest": {
+        "title": "Avatar",
+        "url": "https://uiplaybook.dev/play/avatar",
+        "date": "2021-06-30T16:26:34+03:00",
+        "ordering_basis": "latest official documentation-page change in repository history"
+      },
+      "blocker": "Radio remains teaser-only with no published MDX route; documentation and external references require freshness review because the newest page change is from 2021"
+    },
+    {
+      "id": "motion-ui-radar",
+      "group": "external-radar",
+      "registered": false,
+      "priority": 4,
+      "role": "external implementation radar for performance-rated animated React sections",
+      "keywords": ["motion", "React", "shadcn", "marketing", "hero", "performance"],
+      "check_url": "https://motion.dev/ui",
+      "method": "Inspect only when a task needs animated marketing sections; treat as an external radar source, not part of the exhaustive registered-source count.",
+      "latest": {
+        "title": "Motion UI launch",
+        "url": "https://motion.dev/magazine/introducing-motion-ui",
+        "date": "2026-07-23",
+        "ordering_basis": "official Motion publication"
+      }
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "schema": "impeccable-design-catalog/v1",
+  "checked_at": "2026-08-25",
+  "generation": {
+    "raw_snapshot_date": "2026-08-25",
+    "raw_snapshot_bundled": false,
+    "item_files": [
+      "items/60fps.jsonl",
+      "items/designspells.jsonl",
+      "items/projects-by-if.jsonl",
+      "items/abtest.jsonl",
+      "items/uxsnaps.jsonl",
+      "items/ui-playbook.jsonl",
+      "items/inspora.jsonl",
+      "items/oa-design.jsonl",
+      "items/jakub-skills.jsonl",
+      "items/ui-ux-pro-max.jsonl",
+      "items/x-design.jsonl"
+    ],
+    "generated_by": "scripts/build-catalog.mjs",
+    "protected_media_copied": false
+  },
+  "source_count": 11,
+  "item_count": 10726,
+  "contract_count": 28,
+  "sources": [
+    {
+      "id": "60fps",
+      "name": "60fps.design",
+      "home": "https://60fps.design/",
+      "role": "motion and interaction gallery",
+      "checked_at": "2026-08-25T15:51:04.0208931+09:00",
+      "enumeration": [
+        "https://60fps.design/sitemap.xml",
+        "https://framerusercontent.com/sites/5fXGSW6iJLCHPaRWMCeS0L/searchIndex-huDhpWmm8an0.json",
+        "https://60fps.design/shots/filter"
+      ],
+      "discovered_count": 2022,
+      "cataloged_count": 2022,
+      "visual_reviewed_count": 4,
+      "completeness": "complete",
+      "count_proof": {
+        "accessible_leaf_pages": "complete: sitemap and search index sets identical",
+        "sitemap_total": 3191,
+        "search_index_total": 3191,
+        "set_difference": 0,
+        "leaf_shots": 2022,
+        "sequence_range": "1-2038",
+        "missing_sequence_ids": [
+          218,
+          645,
+          646,
+          1095,
+          1097,
+          1101,
+          1103,
+          1104,
+          1125,
+          1274,
+          1275,
+          1551,
+          1612,
+          1628,
+          1636,
+          1641
+        ],
+        "filter_taxonomy": 108,
+        "field_coverage": {
+          "title": 2022,
+          "date": 0,
+          "category": 1985,
+          "tags": 2021,
+          "media_url": 4,
+          "original_url": 0,
+          "anatomy": 2021
+        }
+      },
+      "blockers": [
+        "Entry publication dates are not exposed in sitemap/search index; global Framer publish timestamp is not an entry date.",
+        "The public consolidated index does not expose per-entry video URLs or original-source links; four detail pages were media-verified as samples.",
+        "The documented full-media/motion MCP at https://mcp.60fps.design/mcp requires a PRO license, so no public exhaustive enriched-media endpoint was available.",
+        "37 indexed pages omit Category metadata; one (family-lock-to-eye-animation) also omits tags/anatomy.",
+        "The visible Shots counter is 2038 while 2022 leaf URLs are accessible; sequence IDs have 16 gaps, consistent with deleted/unpublished records rather than pagination truncation."
+      ],
+      "resume_condition": null,
+      "newest": {
+        "title": "X Money Intro Sequence Animation",
+        "url": "https://60fps.design/shots/x-money-intro-sequence-animation",
+        "date": null
+      },
+      "latest_strategy": "Diff official sitemap and Framer search index; inspect the highest sequence/newest homepage items."
+    },
+    {
+      "id": "designspells",
+      "name": "designspells.com",
+      "home": "https://designspells.com/",
+      "role": "delight and interaction detail gallery",
+      "checked_at": "2026-08-25T15:51:04.0208931+09:00",
+      "enumeration": [
+        "https://designspells.com/sitemap.xml",
+        "https://designspells.com/",
+        "https://designspells.com/?skip=320",
+        "https://designspells.com/?skip=340"
+      ],
+      "discovered_count": 326,
+      "cataloged_count": 326,
+      "visual_reviewed_count": 12,
+      "completeness": "complete",
+      "count_proof": {
+        "spell_sitemap": 326,
+        "feed_total": 326,
+        "feed_unique": 326,
+        "sitemap_feed_set_difference": 0,
+        "page_size": 20,
+        "last_nonempty_offset": 320,
+        "last_nonempty_count": 6,
+        "terminal_empty_offset": 340,
+        "terminal_empty_count": 0,
+        "detail_pages_parsed": 326,
+        "field_coverage": {
+          "title": 326,
+          "date": 326,
+          "tags": 326,
+          "media_url": 326,
+          "original_url": 326,
+          "internal_id": 326,
+          "number": 326
+        }
+      },
+      "blockers": [
+        "Three sitemap loc values contain literal quotation marks and return 404 when fetched verbatim; percent-encoding each quote as %22 returns 200 and all three details parsed. Consumers must URL-encode path quotes.",
+        "Design Spells exposes tags but no separate category taxonomy, so categories[] is intentionally empty for all entries."
+      ],
+      "resume_condition": null,
+      "newest": {
+        "title": "Skeuomorphic timer in Opal",
+        "url": "https://designspells.com/spells/skeuomorphic-timer-in-opal",
+        "date": "2026-08-13T15:06:45.535742+00:00"
+      }
+    },
+    {
+      "id": "projects-by-if",
+      "name": "Projects by IF Pattern Catalogue",
+      "home": "https://catalogue.projectsbyif.com/",
+      "role": "trust, consent, security, and AI pattern catalogue",
+      "checked_at": "2026-08-25T06:48:01.881745+00:00",
+      "enumeration": "https://catalogue.projectsbyif.com/sitemap.xml",
+      "discovered_count": 67,
+      "cataloged_count": 67,
+      "visual_reviewed_count": 0,
+      "completeness": "complete",
+      "count_proof": {
+        "sitemap_total_urls": 71,
+        "sitemap_pattern_detail_urls": 67,
+        "repo_pattern_detail_files": 67,
+        "sets_equal": true
+      },
+      "blockers": [],
+      "resume_condition": null,
+      "newest": {
+        "title": null,
+        "url": "https://catalogue.projectsbyif.com/patterns/location-based-event/",
+        "date": "2026-06-17T11:49:36+01:00"
+      },
+      "latest_strategy": "Official repository git history for content/patterns/*.md; production Hugo sitemap cross-check."
+    },
+    {
+      "id": "abtest",
+      "name": "abtest.design",
+      "home": "https://abtest.design/",
+      "role": "conversion hypothesis and reported experiment catalogue",
+      "checked_at": "2026-08-25T06:48:32.062640+00:00",
+      "enumeration": "https://abtest.design/sitemap.xml",
+      "discovered_count": 47,
+      "cataloged_count": 47,
+      "visual_reviewed_count": 0,
+      "completeness": "complete",
+      "count_proof": {
+        "sitemap_total_urls": 59,
+        "sitemap_test_urls": 47,
+        "sitemap_pattern_urls": 7,
+        "sitemap_app_urls": 4,
+        "framer_search_routes": 58,
+        "framer_test_routes": 47,
+        "route_sets_equal": true
+      },
+      "blockers": [
+        "The site exposes no publication dates or sitemap lastmod values.",
+        "Most summaries omit sample size and full statistical methodology.",
+        "No explicit accessibility, responsive, or interaction-state contracts."
+      ],
+      "resume_condition": null,
+      "newest": {
+        "title": "How your free trial works",
+        "url": "https://abtest.design/tests/how-your-free-trial-works",
+        "date": null
+      },
+      "latest_strategy": "The first /tests/ URL in the official sitemap matches the first homepage test card; the Framer search-index hash is the change-detectable collection surface."
+    },
+    {
+      "id": "uxsnaps",
+      "name": "UXSnaps",
+      "home": "https://www.uxsnaps.com/",
+      "role": "annotated product-screen breakdowns",
+      "checked_at": "2026-08-25T06:49:40.143610+00:00",
+      "enumeration": "https://www.uxsnaps.com/",
+      "discovered_count": 189,
+      "cataloged_count": 189,
+      "visual_reviewed_count": 0,
+      "completeness": "partial",
+      "count_proof": {
+        "embedded_breakdowns_array": 189,
+        "unique_source_ids": 189,
+        "unique_slugs": 189,
+        "commoncrawl_index_rows": 69
+      },
+      "blockers": [
+        "Direct root, robots.txt, sitemap.xml, sitemap_index.xml, feed.xml, and rss.xml all returned Vercel Security Checkpoint HTTP 429 on 2026-08-25.",
+        "Jina Reader returned the same checkpoint and Wigolo reported HTTP 429.",
+        "No authoritative public sitemap, API endpoint, or public repository could be directly verified.",
+        "The snapshot may miss changes made after 2026-08-18T04:36:14Z."
+      ],
+      "resume_condition": "Resume when https://www.uxsnaps.com/ and its sitemap stop returning Vercel HTTP 429, or when a newer public source-page snapshot than 2026-08-18 is available; then re-extract the embedded breakdowns array and diff stable IDs.",
+      "newest": {
+        "title": "Daily Wellness Dashboard",
+        "url": "https://www.uxsnaps.com/daily-wellness-dashboard",
+        "date": "2026-08-16T20:28:50.919Z"
+      },
+      "latest_strategy": "The homepage RSC embeds all breakdown documents ordered newest-first, each with publishedAt; compare the newest publishedAt and Common Crawl WARC digest on refresh."
+    },
+    {
+      "id": "ui-playbook",
+      "name": "UI Playbook",
+      "home": "https://uiplaybook.dev/",
+      "role": "component behavior and accessibility documentation",
+      "checked_at": "2026-08-25T06:49:01.863600+00:00",
+      "enumeration": "https://github.com/raunofreib/ui-playbook/blob/master/src/pages/index.tsx",
+      "discovered_count": 10,
+      "cataloged_count": 9,
+      "visual_reviewed_count": 0,
+      "completeness": "partial",
+      "count_proof": {
+        "homepage_component_cards": 10,
+        "homepage_published_cards": 9,
+        "homepage_teaser_cards": 1,
+        "published_mdx_files": 9,
+        "published_sets_equal": true
+      },
+      "blockers": [
+        "radio is listed on the homepage as teaser:true but has no src/pages/play/radio.mdx route.",
+        "The latest documentation-page change is dated 2021-06-30, so external ARIA/library links and implementation advice require freshness review."
+      ],
+      "resume_condition": "Resume when the official homepage changes radio from teaser:true or an accessible src/pages/play/radio.mdx route appears; then add the radio entry and rerun the homepage-to-MDX set equality check.",
+      "newest": {
+        "title": "Avatar",
+        "url": "https://uiplaybook.dev/play/avatar",
+        "date": "2021-06-30T16:26:34+03:00"
+      },
+      "latest_strategy": "Official repository git history for src/pages/play/*.mdx."
+    },
+    {
+      "id": "inspora",
+      "name": "inspora",
+      "home": "https://www.inspora.design/",
+      "role": "social UI and motion inspiration feed",
+      "checked_at": "2026-08-25",
+      "enumeration": "https://www.inspora.design/api/posts?view=latest",
+      "discovered_count": 106,
+      "cataloged_count": 106,
+      "visual_reviewed_count": 10,
+      "completeness": "partial",
+      "count_proof": "partial",
+      "blockers": [
+        "Live site, /api/posts, robots.txt and sitemap.xml return Vercel Security Checkpoint HTTP 429.",
+        "No public sitemap or production DB; 106 routes are recoverable public evidence, not proof no unindexed/archived route exists.",
+        "11 titles unresolved after cached-page retries.",
+        "Inspora repo has no license; Inspora/X assets are reference-only.",
+        "FxTwitter is a third-party public-metadata fallback."
+      ],
+      "resume_condition": "Re-enumerate the authoritative source and diff stable IDs when its blocked public interface changes.",
+      "newest": {
+        "title": "Watch face",
+        "url": "https://www.inspora.design/posts/1-39",
+        "date": "Sun Aug 23 10:09:01 +0000 2026"
+      }
+    },
+    {
+      "id": "oa-design",
+      "name": "oa-design",
+      "home": "https://github.com/OpenLabs-so/oa-design",
+      "role": "implemented product design language",
+      "checked_at": "2026-08-25",
+      "enumeration": "https://github.com/OpenLabs-so/oa-design",
+      "discovered_count": 70,
+      "cataloged_count": 70,
+      "visual_reviewed_count": 0,
+      "completeness": "complete",
+      "count_proof": "full at pinned HEAD",
+      "blockers": [],
+      "resume_condition": null,
+      "newest": {
+        "title": null,
+        "url": "https://github.com/OpenLabs-so/oa-design/commit/bd200daeac8eca2501139cb0fa29cc12e4709303",
+        "date": "2026-08-20T22:25:26+03:00"
+      }
+    },
+    {
+      "id": "jakub-skills",
+      "name": "jakub-skills",
+      "home": "https://github.com/jakubkrehel/skills",
+      "role": "evidence-first interface review guidance",
+      "checked_at": "2026-08-25",
+      "enumeration": "https://github.com/jakubkrehel/skills",
+      "discovered_count": 46,
+      "cataloged_count": 46,
+      "visual_reviewed_count": 0,
+      "completeness": "complete",
+      "count_proof": "full at pinned HEAD",
+      "blockers": [],
+      "resume_condition": null,
+      "newest": {
+        "title": null,
+        "url": "https://github.com/jakubkrehel/skills/commit/ca483852de23d48ab4f4ea71da37dad12bd70a95",
+        "date": "2026-08-25T00:30:11+02:00"
+      }
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "ui-ux-pro-max",
+      "home": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "role": "searchable design, UX, motion, type, color, and stack datasets",
+      "checked_at": "2026-08-25",
+      "enumeration": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "discovered_count": 7827,
+      "cataloged_count": 7827,
+      "visual_reviewed_count": 0,
+      "completeness": "complete",
+      "count_proof": "full canonical data at pinned HEAD",
+      "blockers": [
+        "validate_data.py fails 4 stale catalog-summary hashes: google-fonts.csv, google-font-licenses.json, icons.csv, phosphor-icons-upstream.json."
+      ],
+      "resume_condition": null,
+      "newest": {
+        "title": null,
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/c87cdc226f85b28040c6f15c1d29b5684fd32121",
+        "date": "2026-08-24T23:56:41+07:00"
+      }
+    },
+    {
+      "id": "x-design",
+      "name": "Local X design intake",
+      "home": "https://x.com/",
+      "role": "locally captured design discovery and primary media links",
+      "checked_at": "2026-08-25",
+      "enumeration": [
+        "reference/encyclopedia/sources.md"
+      ],
+      "discovered_count": 17,
+      "cataloged_count": 17,
+      "visual_reviewed_count": 0,
+      "completeness": "complete",
+      "count_proof": "complete",
+      "blockers": [],
+      "resume_condition": null,
+      "newest": {
+        "title": null,
+        "url": null,
+        "date": null
+      },
+      "latest_strategy": "Refresh the local X intake, then re-extract explicitly promoted design status IDs and inspect attached primary media."
+    }
+  ]
+}

@@ -1,6 +1,11 @@
 ---
 name: premium-design
-description: Builds premium, editorial-grade web interfaces for high-end brands, luxury products, design-forward SaaS, and creative portfolios. TRIGGER when the user wants an editorial, luxe, high-end, premium, creative agency, magazine-style, or fashion-brand website. Explicit triggers: 'premium design', 'luxe', 'editorial', 'high end', 'atelier', 'make it premium', 'make it luxe', 'fashion brand', 'creative agency site', 'portfolio site'. Use this instead of the general `design` skill when the aesthetic target is refined / editorial / premium rather than standard SaaS.
+description: >-
+  Builds premium, editorial-grade web interfaces for high-end brands, luxury products,
+  design-forward SaaS, and creative portfolios. Trigger for editorial, luxe, high-end,
+  premium, creative-agency, magazine-style, fashion-brand, atelier, or portfolio sites.
+  Use instead of general UI design when the target is refined and editorial rather than
+  standard SaaS; do not use for ordinary dashboards or backend work.
 ---
 
 # Premium Design — Kinetic Luxe
@@ -78,7 +83,14 @@ This skill is for: fashion brands, luxury products, design agencies, creative po
 
 ## Workflow — STEP 0: READ THE CATALOG
 
-Before writing any page, READ:
+Before writing any page, first use the shared impeccable evidence catalog:
+
+1. Read `../impeccable/reference/encyclopedia/catalog.md` and `../impeccable/reference/encyclopedia/specimens.md`.
+2. Run `node <impeccable-skill-base-dir>/scripts/catalog.mjs latest --query "<brand + audience + surface + platform>" --limit 5`. With network access, open two relevant registered sources and one implementation source even when the snapshot is less than 14 days old. If blocked, record `latest check unavailable` and the last dated evidence.
+3. Run `node <impeccable-skill-base-dir>/scripts/catalog.mjs search --query "<brand scene + surface + states>" --limit 8` and choose 2–4 catalog/`LIVE-*`/specimen IDs from different source roles.
+4. Record `borrowed role → concrete element/state → CT-* requirements → surface not copied` for every selected ID. The project's identity and content outrank the catalog; do not copy source typography, palette, imagery, branded geometry, or copy.
+
+Then READ the local premium system:
 1. `references/design-tokens.md` — colors, typography scale, spacing
 2. `references/motion-principles.md` — easing, timing, motion philosophy
 3. The matching category `.md` in `references/catalog/` — variants available
@@ -120,8 +132,9 @@ Before reporting done:
 
 1. **Foundation read**: `design-tokens.md` + `motion-principles.md` were read BEFORE any code was written.
 2. **Catalog consulted**: A specific variant was chosen from the catalog. Name it.
-3. **Fonts loaded**: The required display + body fonts are loaded via `<link>` in `index.html` OR CSS `@import`. System fonts break the premium feel.
-4. **Single accent color**: The design uses ONE accent color (plus neutrals). No rainbow palettes.
-5. **Motion timing**: At least one section uses scroll-driven motion (not just page-load fades). Easing is `easeOutExpo` or similar — not default `easeOut`.
-6. **Composition breaks**: At least one section uses asymmetric layout, intentional whitespace, or scale contrast. Not all equal-column grids.
-7. **Mobile**: Tested at 375px. Display type scales down but keeps the character (bigger than standard mobile H1).
+3. **Current external evidence**: Shared catalog `latest` + `search` ran; selected catalog/`LIVE-*`/specimen IDs map to visible elements and state contracts, with non-copy boundaries recorded.
+4. **Fonts loaded**: The required display + body fonts are loaded via `<link>` in `index.html` OR CSS `@import`. System fonts break the premium feel.
+5. **Single accent color**: The design uses ONE accent color (plus neutrals). No rainbow palettes.
+6. **Motion timing**: At least one section uses scroll-driven motion (not just page-load fades). Easing is `easeOutExpo` or similar — not default `easeOut`.
+7. **Composition breaks**: At least one section uses asymmetric layout, intentional whitespace, or scale contrast. Not all equal-column grids.
+8. **Mobile**: Tested at 375px. Display type scales down but keeps the character (bigger than standard mobile H1).
