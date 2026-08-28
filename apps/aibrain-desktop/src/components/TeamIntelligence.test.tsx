@@ -59,6 +59,15 @@ describe("TeamIntelligenceView", () => {
     expect(html).toContain("잘못된 시간")
   })
 
+  it("labels builds without git provenance as unverified", () => {
+    const html = renderToStaticMarkup(
+      <TeamIntelligenceView data={{ ...baseline, build: { ...baseline.build, commit: "unrecorded" } }} refreshing={false} onRefresh={() => undefined} />,
+    )
+    expect(html).toContain("출처 미기록")
+    expect(html).toContain("검증되지 않은 빌드")
+    expect(html).not.toContain("unrecor")
+  })
+
   it("shows an actionable error instead of an infinite loader on first-load failure", () => {
     const html = renderToStaticMarkup(
       <TeamIntelligenceLoadState data={null} error="원장을 읽을 수 없음" refreshing={false} onRetry={() => undefined} />,

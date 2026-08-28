@@ -6,12 +6,14 @@ use std::{
     fs::OpenOptions,
     io::Write,
     path::{Path, PathBuf},
+    sync::atomic::{AtomicU64, Ordering},
     thread,
-    time::Duration,
+    time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
 pub const SCHEMA_VERSION: &str = "aibrain-team-intelligence/v1";
 const BASELINE: &str = include_str!("../../contracts/team-intelligence-v1.example.json");
+static TEMP_NONCE: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -190,6 +192,18 @@ fn ensure_parent(path: &Path) -> Result<&Path, String> {
     Ok(parent)
 }
 
+fn temporary_path(path: &Path, purpose: &str) -> PathBuf {
+    let timestamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos();
+    let nonce = TEMP_NONCE.fetch_add(1, Ordering::Relaxed);
+    path.with_extension(format!(
+        "{purpose}-{}-{timestamp}-{nonce}.tmp",
+        std::process::id()
+    ))
+}
+
 #[cfg(windows)]
 fn replace_file_atomically(source: &Path, destination: &Path) -> std::io::Result<()> {
     use std::{iter, os::windows::ffi::OsStrExt};
@@ -236,11 +250,10 @@ fn replace_file_atomically(source: &Path, destination: &Path) -> std::io::Result
 
 fn write_atomic_replacing(path: &Path, body: &str) -> Result<(), String> {
     ensure_parent(path)?;
-    let temporary = path.with_extension(format!("tmp-{}", std::process::id()));
+    let temporary = temporary_path(path, "replace");
     let mut file = OpenOptions::new()
         .write(true)
-        .create(true)
-        .truncate(true)
+        .create_new(true)
         .open(&temporary)
         .map_err(|error| format!("Team Intelligence 임시 원장을 쓰지 못했습니다: {error}"))?;
     file.write_all(body.as_bytes())
@@ -255,7 +268,7 @@ fn write_atomic_replacing(path: &Path, body: &str) -> Result<(), String> {
 
 fn write_create_new_atomic(path: &Path, body: &str) -> Result<bool, String> {
     ensure_parent(path)?;
-    let temporary = path.with_extension(format!("new-{}.tmp", std::process::id()));
+    let temporary = temporary_path(path, "create");
     let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -549,11 +562,9 @@ fn validate_snapshot_shape(snapshot: &Snapshot) -> Result<(), String> {
             return Err(format!("팀 ID가 비었거나 중복되었습니다: {}", team.id));
         }
         let mut capabilities = HashSet::new();
-        if team
-            .capabilities
-            .iter()
-            .any(|item| item.trim().is_empty() || !capabilities.insert(item))
-        {
+        if team.capabilities.iter().any(|item| {
+            item.trim().is_empty() || item.trim() != item || !capabilities.insert(item.as_str())
+        }) {
             return Err(format!(
                 "팀 {}의 역량 ID가 비었거나 중복되었습니다",
                 team.id
@@ -577,10 +588,9 @@ fn validate_snapshot_shape(snapshot: &Snapshot) -> Result<(), String> {
             ("evidenceIds", &item.evidence_ids),
         ] {
             let mut unique = HashSet::new();
-            if values
-                .iter()
-                .any(|value| value.trim().is_empty() || !unique.insert(value))
-            {
+            if values.iter().any(|value| {
+                value.trim().is_empty() || value.trim() != value || !unique.insert(value.as_str())
+            }) {
                 return Err(format!(
                     "지식 {}의 {name}가 비었거나 중복되었습니다",
                     item.id
@@ -693,7 +703,7 @@ fn summarize_team(team: TeamDefinition, knowledge: &[KnowledgeView]) -> TeamSumm
 
 #[cfg(test)]
 mod tests {
-    use super::{load_resilient_at, load_snapshot_from_at, BASELINE};
+    use super::{load_resilient_at, load_snapshot_from_at, temporary_path, BASELINE};
     use chrono::{TimeZone, Utc};
     use std::{
         path::PathBuf,
@@ -832,6 +842,32 @@ mod tests {
         let error = load_snapshot_from_at(&target, now()).unwrap_err();
         assert!(error.contains("중복"));
         std::fs::remove_file(target).unwrap();
+    }
+
+    #[test]
+    fn whitespace_variant_array_ids_are_rejected() {
+        let body = BASELINE
+            .replace(
+                "\"source\": {\n    \"kind\": \"manual-baseline\"",
+                "\"source\": {\n    \"kind\": \"agent-os-export\"",
+            )
+            .replace(
+                "\"knowledge\": []",
+                "\"knowledge\": [{\"id\":\"K-1\",\"teamId\":\"coding\",\"title\":\"x\",\"summary\":\"x\",\"status\":\"candidate\",\"capabilityIds\":[\"implementation\",\" implementation\"],\"projectIds\":[],\"evidenceIds\":[],\"producerActor\":\"x\",\"reviewerActor\":null,\"reviewerIndependent\":false,\"verifiedAt\":null,\"revalidateAfter\":null,\"observedOutcome\":null,\"recurrencePrevented\":false}]",
+            );
+        let target = write("whitespace-arrays", &body);
+        let error = load_snapshot_from_at(&target, now()).unwrap_err();
+        assert!(error.contains("비었거나 중복"));
+        std::fs::remove_file(target).unwrap();
+    }
+
+    #[test]
+    fn temporary_paths_are_unique_within_one_process() {
+        let target = path("temp-unique");
+        assert_ne!(
+            temporary_path(&target, "replace"),
+            temporary_path(&target, "replace")
+        );
     }
 
     #[test]

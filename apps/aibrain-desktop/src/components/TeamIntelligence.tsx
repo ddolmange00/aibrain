@@ -36,6 +36,11 @@ function statusLabel(status: string) {
   return ({ candidate: "후보", verified: "검증됨", applied: "적용됨", rejected: "기각", superseded: "대체됨" } as Record<string, string>)[status] ?? status
 }
 
+function buildLabel(commit: string) {
+  if (commit === "unrecorded") return "출처 미기록"
+  return `${commit.slice(0, 7)}${commit.includes("-dirty") ? "-dirty" : ""}`
+}
+
 function TeamCard({ team }: { team: TeamSummary }) {
   const coverage = team.coverage.total === 0 ? 0 : Math.round((team.coverage.validated / team.coverage.total) * 100)
   return (
@@ -98,6 +103,7 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
     () => data.knowledge.filter((item) => item.evidenceValidated && !item.revalidationDue).length,
     [data.knowledge],
   )
+  const unverifiedBuild = data.build.commit === "unrecorded" || data.build.commit.includes("-dirty")
 
   if (data.source.kind === "unavailable") {
     return (
@@ -111,7 +117,7 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
   return (
     <section className="team-intelligence">
       <div className="team-source-bar">
-        <div><Badge className={sourceTone(data.source.kind)}>{data.source.label}</Badge><span>스냅샷 {formatMoment(data.generatedAt)} · 앱 v{data.build.appVersion} · {data.build.commit.slice(0, 7)}{data.build.commit.includes("-dirty") ? "-dirty" : ""}</span>{data.build.commit.includes("-dirty") && <Badge variant="destructive">DIRTY BUILD</Badge>}</div>
+        <div><Badge className={sourceTone(data.source.kind)}>{data.source.label}</Badge><span>스냅샷 {formatMoment(data.generatedAt)} · 앱 v{data.build.appVersion} · {buildLabel(data.build.commit)}</span>{unverifiedBuild && <Badge variant="destructive">검증되지 않은 빌드</Badge>}</div>
         <Button size="sm" variant="outline" onClick={onRefresh} disabled={refreshing}><RefreshCw className={refreshing ? "animate-spin" : ""} />팀 원장 다시 읽기</Button>
       </div>
       {data.source.kind === "manual-baseline" && <div className="manual-banner"><ShieldCheck size={17} /><div><strong>수동 기준선</strong><span>팀 구조만 등록된 시작점입니다. 검증 근거가 들어오기 전까지 성장 수치는 0으로 유지됩니다.</span></div></div>}
