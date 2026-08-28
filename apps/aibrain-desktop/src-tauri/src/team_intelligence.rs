@@ -4,9 +4,19 @@ use std::{
     collections::{HashMap, HashSet},
     fs,
     path::{Path, PathBuf},
+    thread,
+    time::Duration,
 };
 
 pub const SCHEMA_VERSION: &str = "aibrain-team-intelligence/v1";
+const BASELINE: &str = include_str!("../../contracts/team-intelligence-v1.example.json");
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BuildProvenance {
+    pub app_version: String,
+    pub commit: String,
+}
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -14,6 +24,7 @@ pub struct TeamIntelligenceSource {
     pub kind: String,
     pub label: String,
     pub snapshot_path: String,
+    pub trust_status: String,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -91,6 +102,7 @@ pub struct ReviewQueueItem {
 pub struct TeamIntelligenceResponse {
     pub schema_version: String,
     pub generated_at: Option<String>,
+    pub build: BuildProvenance,
     pub source: TeamIntelligenceSource,
     pub teams: Vec<TeamSummary>,
     pub knowledge: Vec<KnowledgeView>,
@@ -147,6 +159,15 @@ struct KnowledgeItem {
     recurrence_prevented: bool,
 }
 
+fn build_provenance() -> BuildProvenance {
+    BuildProvenance {
+        app_version: env!("CARGO_PKG_VERSION").to_string(),
+        commit: option_env!("AIBRAIN_BUILD_COMMIT")
+            .unwrap_or("unrecorded")
+            .to_string(),
+    }
+}
+
 pub fn snapshot_path() -> Result<PathBuf, String> {
     dirs::data_local_dir()
         .map(|directory| directory.join("aibrain").join("team-intelligence-v1.json"))
@@ -155,19 +176,70 @@ pub fn snapshot_path() -> Result<PathBuf, String> {
 
 #[tauri::command]
 pub fn team_intelligence() -> Result<TeamIntelligenceResponse, String> {
-    let path = snapshot_path()?;
-    load_snapshot_from(&path)
+    load_resilient_at(&snapshot_path()?, Utc::now())
 }
 
-pub fn load_snapshot_from(path: &Path) -> Result<TeamIntelligenceResponse, String> {
+fn write_atomic(path: &Path, body: &str) -> Result<(), String> {
+    let parent = path
+        .parent()
+        .ok_or_else(|| "Team Intelligence 원장 상위 경로가 없습니다".to_string())?;
+    fs::create_dir_all(parent)
+        .map_err(|error| format!("Team Intelligence 원장 폴더를 만들지 못했습니다: {error}"))?;
+    let temporary = path.with_extension(format!("tmp-{}", std::process::id()));
+    fs::write(&temporary, body)
+        .map_err(|error| format!("Team Intelligence 임시 원장을 쓰지 못했습니다: {error}"))?;
+    fs::rename(&temporary, path).map_err(|error| {
+        format!("Team Intelligence 원장을 원자적으로 게시하지 못했습니다: {error}")
+    })
+}
+
+fn load_resilient_at(path: &Path, now: DateTime<Utc>) -> Result<TeamIntelligenceResponse, String> {
+    if !path.is_file() {
+        write_atomic(path, BASELINE)?;
+    }
+    let mut last_error = String::new();
+    for delay in [0, 50, 150] {
+        if delay > 0 {
+            thread::sleep(Duration::from_millis(delay));
+        }
+        match load_snapshot_from_at(path, now) {
+            Ok(response) => {
+                if let Ok(body) = fs::read_to_string(path) {
+                    let _ = write_atomic(&path.with_extension("last-good.json"), &body);
+                }
+                return Ok(response);
+            }
+            Err(error) => last_error = error,
+        }
+    }
+
+    let last_good = path.with_extension("last-good.json");
+    if last_good.is_file() {
+        let mut response = load_snapshot_from_at(&last_good, now)?;
+        response.source.snapshot_path = path.to_string_lossy().to_string();
+        response.warnings.insert(
+            0,
+            format!("최신 원장을 읽지 못해 마지막 정상본을 표시합니다: {last_error}"),
+        );
+        return Ok(response);
+    }
+    Err(last_error)
+}
+
+fn load_snapshot_from_at(
+    path: &Path,
+    now: DateTime<Utc>,
+) -> Result<TeamIntelligenceResponse, String> {
     if !path.is_file() {
         return Ok(TeamIntelligenceResponse {
             schema_version: SCHEMA_VERSION.into(),
             generated_at: None,
+            build: build_provenance(),
             source: TeamIntelligenceSource {
                 kind: "unavailable".into(),
                 label: "Agent OS 연결 대기".into(),
                 snapshot_path: path.to_string_lossy().to_string(),
+                trust_status: "unavailable".into(),
             },
             teams: Vec::new(),
             knowledge: Vec::new(),
@@ -181,63 +253,80 @@ pub fn load_snapshot_from(path: &Path) -> Result<TeamIntelligenceResponse, Strin
         .map_err(|error| format!("Team Intelligence 원장을 읽지 못했습니다: {error}"))?;
     let snapshot: Snapshot = serde_json::from_str(&body)
         .map_err(|error| format!("Team Intelligence 원장 형식이 잘못되었습니다: {error}"))?;
-    if snapshot.schema_version != SCHEMA_VERSION {
-        return Err(format!(
-            "지원하지 않는 Team Intelligence 스키마입니다: {}",
-            snapshot.schema_version
-        ));
-    }
-    let generated_at = DateTime::parse_from_rfc3339(&snapshot.generated_at)
-        .map_err(|error| format!("generatedAt이 RFC3339 형식이 아닙니다: {error}"))?
-        .with_timezone(&Utc);
-    if !matches!(
-        snapshot.source.kind.as_str(),
-        "agent-os-export" | "manual-baseline"
-    ) {
-        return Err(format!(
-            "지원하지 않는 Team Intelligence source.kind입니다: {}",
-            snapshot.source.kind
-        ));
-    }
+    validate_snapshot_shape(&snapshot)?;
+
+    DateTime::parse_from_rfc3339(&snapshot.generated_at)
+        .map_err(|error| format!("generatedAt이 RFC3339 형식이 아닙니다: {error}"))?;
+    let trust_status = match snapshot.source.kind.as_str() {
+        "manual-baseline" => {
+            if !snapshot.knowledge.is_empty()
+                || !snapshot.evidence.is_empty()
+                || !snapshot.review_queue.is_empty()
+            {
+                return Err("manual-baseline에는 지식·근거·검토 항목을 넣을 수 없습니다".into());
+            }
+            "baseline-only"
+        }
+        "agent-os-export" => "untrusted-export",
+        kind => {
+            return Err(format!(
+                "지원하지 않는 Team Intelligence source.kind입니다: {kind}"
+            ))
+        }
+    };
 
     let evidence_by_id: HashMap<&str, &Evidence> = snapshot
         .evidence
         .iter()
         .map(|item| (item.id.as_str(), item))
         .collect();
-    let team_ids: HashSet<&str> = snapshot.teams.iter().map(|team| team.id.as_str()).collect();
+    let teams_by_id: HashMap<&str, &TeamDefinition> = snapshot
+        .teams
+        .iter()
+        .map(|team| (team.id.as_str(), team))
+        .collect();
     let mut warnings = Vec::new();
     let mut knowledge = Vec::with_capacity(snapshot.knowledge.len());
 
     for item in &snapshot.knowledge {
         let mut issues = Vec::new();
-        if !team_ids.contains(item.team_id.as_str()) {
+        if let Some(team) = teams_by_id.get(item.team_id.as_str()) {
+            for capability in &item.capability_ids {
+                if !team.capabilities.contains(capability) {
+                    issues.push(format!("팀에 없는 역량을 참조합니다: {capability}"));
+                }
+            }
+        } else {
             issues.push("등록되지 않은 팀을 참조합니다".to_string());
         }
+
         let verified_like = matches!(item.status.as_str(), "verified" | "applied");
+        let mut revalidation_due = false;
         if verified_like {
+            issues.push("서명된 Agent OS 검증 체인이 없어 성장 지표에 승격할 수 없습니다".into());
             if item.evidence_ids.is_empty() {
                 issues.push("검증 근거가 없습니다".to_string());
             }
             for evidence_id in &item.evidence_ids {
                 match evidence_by_id.get(evidence_id.as_str()) {
                     Some(evidence) if evidence.knowledge_id == item.id => {
-                        if evidence.uri.trim().is_empty() || evidence.captured_at.trim().is_empty()
-                        {
-                            issues.push(format!("근거 {evidence_id}의 필수 필드가 비었습니다"));
+                        if evidence.uri.trim().is_empty() {
+                            issues.push(format!("근거 {evidence_id}의 URI가 비었습니다"));
                         }
                         if DateTime::parse_from_rfc3339(&evidence.captured_at).is_err() {
                             issues.push(format!(
                                 "근거 {evidence_id}의 capturedAt이 RFC3339 형식이 아닙니다"
                             ));
                         }
-                        if let Some(hash) = &evidence.sha256 {
-                            if hash.len() != 64
-                                || !hash.chars().all(|character| character.is_ascii_hexdigit())
-                            {
-                                issues
-                                    .push(format!("근거 {evidence_id}의 SHA-256이 잘못되었습니다"));
-                            }
+                        match evidence.sha256.as_deref() {
+                            Some(hash)
+                                if hash.len() == 64
+                                    && hash.chars().all(|character| {
+                                        character.is_ascii_digit()
+                                            || ('a'..='f').contains(&character)
+                                    }) => {}
+                            _ => issues
+                                .push(format!("근거 {evidence_id}의 소문자 SHA-256이 필요합니다")),
                         }
                     }
                     Some(_) => issues.push(format!("근거 {evidence_id}가 다른 지식을 가리킵니다")),
@@ -252,18 +341,28 @@ pub fn load_snapshot_from(path: &Path) -> Result<TeamIntelligenceResponse, Strin
                 Some(_) => issues.push("생산자와 검수자가 같습니다".to_string()),
                 None => issues.push("검수자가 없습니다".to_string()),
             }
-            if item.verified_at.is_none() {
-                issues.push("검증 시각이 없습니다".to_string());
+            match item.verified_at.as_deref() {
+                Some(value) if DateTime::parse_from_rfc3339(value).is_ok() => {}
+                Some(_) => issues.push("verifiedAt이 RFC3339 형식이 아닙니다".into()),
+                None => issues.push("검증 시각이 없습니다".into()),
             }
+            revalidation_due = match item.revalidate_after.as_deref() {
+                Some(value) => match DateTime::parse_from_rfc3339(value) {
+                    Ok(deadline) => deadline.with_timezone(&Utc) <= now,
+                    Err(_) => {
+                        issues.push("revalidateAfter가 RFC3339 형식이 아닙니다".into());
+                        true
+                    }
+                },
+                None => {
+                    issues.push("재검증 기한이 없습니다".into());
+                    true
+                }
+            };
         }
-        let revalidation_due = item
-            .revalidate_after
-            .as_deref()
-            .and_then(|value| DateTime::parse_from_rfc3339(value).ok())
-            .map(|deadline| deadline.with_timezone(&Utc) <= generated_at)
-            .unwrap_or(false);
-        let evidence_validated = verified_like && issues.is_empty();
-        if verified_like && !evidence_validated {
+
+        let evidence_validated = false;
+        if verified_like {
             warnings.push(format!(
                 "{}는 성장 지표에서 제외했습니다: {}",
                 item.id,
@@ -297,14 +396,15 @@ pub fn load_snapshot_from(path: &Path) -> Result<TeamIntelligenceResponse, Strin
         .into_iter()
         .map(|team| summarize_team(team, &knowledge))
         .collect();
-
     Ok(TeamIntelligenceResponse {
         schema_version: snapshot.schema_version,
         generated_at: Some(snapshot.generated_at),
+        build: build_provenance(),
         source: TeamIntelligenceSource {
             kind: snapshot.source.kind,
             label: snapshot.source.label,
             snapshot_path: path.to_string_lossy().to_string(),
+            trust_status: trust_status.into(),
         },
         teams,
         knowledge,
@@ -312,6 +412,63 @@ pub fn load_snapshot_from(path: &Path) -> Result<TeamIntelligenceResponse, Strin
         review_queue: snapshot.review_queue,
         warnings,
     })
+}
+
+fn validate_snapshot_shape(snapshot: &Snapshot) -> Result<(), String> {
+    if snapshot.schema_version != SCHEMA_VERSION {
+        return Err(format!(
+            "지원하지 않는 Team Intelligence 스키마입니다: {}",
+            snapshot.schema_version
+        ));
+    }
+    let mut team_ids = HashSet::new();
+    for team in &snapshot.teams {
+        if team.id.trim().is_empty() || !team_ids.insert(team.id.as_str()) {
+            return Err(format!("팀 ID가 비었거나 중복되었습니다: {}", team.id));
+        }
+        let mut capabilities = HashSet::new();
+        if team
+            .capabilities
+            .iter()
+            .any(|item| item.trim().is_empty() || !capabilities.insert(item))
+        {
+            return Err(format!(
+                "팀 {}의 역량 ID가 비었거나 중복되었습니다",
+                team.id
+            ));
+        }
+    }
+    let mut knowledge_ids = HashSet::new();
+    for item in &snapshot.knowledge {
+        if item.id.trim().is_empty() || !knowledge_ids.insert(item.id.as_str()) {
+            return Err(format!("지식 ID가 비었거나 중복되었습니다: {}", item.id));
+        }
+        if !matches!(
+            item.status.as_str(),
+            "candidate" | "verified" | "applied" | "rejected" | "superseded"
+        ) {
+            return Err(format!("지원하지 않는 지식 상태입니다: {}", item.status));
+        }
+    }
+    let mut evidence_ids = HashSet::new();
+    for item in &snapshot.evidence {
+        if item.id.trim().is_empty() || !evidence_ids.insert(item.id.as_str()) {
+            return Err(format!("근거 ID가 비었거나 중복되었습니다: {}", item.id));
+        }
+        if !knowledge_ids.contains(item.knowledge_id.as_str()) {
+            return Err(format!("근거 {}가 없는 지식을 참조합니다", item.id));
+        }
+    }
+    let mut review_ids = HashSet::new();
+    for item in &snapshot.review_queue {
+        if item.id.trim().is_empty() || !review_ids.insert(item.id.as_str()) {
+            return Err(format!("검토 ID가 비었거나 중복되었습니다: {}", item.id));
+        }
+        if !knowledge_ids.contains(item.knowledge_id.as_str()) {
+            return Err(format!("검토 {}가 없는 지식을 참조합니다", item.id));
+        }
+    }
+    Ok(())
 }
 
 fn summarize_team(team: TeamDefinition, knowledge: &[KnowledgeView]) -> TeamSummary {
@@ -331,7 +488,6 @@ fn summarize_team(team: TeamDefinition, knowledge: &[KnowledgeView]) -> TeamSumm
         .filter(|item| fresh(&item) && item.verified_at.is_some())
         .collect();
     latest.sort_by(|left, right| right.verified_at.cmp(&left.verified_at));
-
     TeamSummary {
         id: team.id,
         name: team.name,
@@ -348,12 +504,9 @@ fn summarize_team(team: TeamDefinition, knowledge: &[KnowledgeView]) -> TeamSumm
             .count(),
         applied_count: items
             .iter()
-            .filter(|item| item.status == "applied" && item.evidence_validated)
+            .filter(|item| item.status == "applied" && fresh(item))
             .count(),
-        revalidation_due_count: items
-            .iter()
-            .filter(|item| item.evidence_validated && item.revalidation_due)
-            .count(),
+        revalidation_due_count: items.iter().filter(|item| item.revalidation_due).count(),
         rejected_count: items
             .iter()
             .filter(|item| item.status == "rejected")
@@ -362,7 +515,7 @@ fn summarize_team(team: TeamDefinition, knowledge: &[KnowledgeView]) -> TeamSumm
             .iter()
             .filter(|item| {
                 item.status == "applied"
-                    && item.evidence_validated
+                    && fresh(item)
                     && item.project_ids.iter().collect::<HashSet<_>>().len() >= 2
             })
             .count(),
@@ -370,7 +523,7 @@ fn summarize_team(team: TeamDefinition, knowledge: &[KnowledgeView]) -> TeamSumm
             .iter()
             .filter(|item| {
                 item.status == "applied"
-                    && item.evidence_validated
+                    && fresh(item)
                     && item.recurrence_prevented
                     && item
                         .observed_outcome
@@ -393,93 +546,98 @@ fn summarize_team(team: TeamDefinition, knowledge: &[KnowledgeView]) -> TeamSumm
 
 #[cfg(test)]
 mod tests {
-    use super::load_snapshot_from;
+    use super::{load_resilient_at, load_snapshot_from_at, BASELINE};
+    use chrono::{TimeZone, Utc};
     use std::{
         path::PathBuf,
         time::{SystemTime, UNIX_EPOCH},
     };
 
-    fn missing_snapshot_path() -> PathBuf {
+    fn path(label: &str) -> PathBuf {
         let nonce = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
         std::env::temp_dir().join(format!(
-            "aibrain-team-intelligence-missing-{}-{nonce}.json",
+            "aibrain-team-{label}-{}-{nonce}.json",
             std::process::id()
         ))
     }
-
-    fn write_snapshot(label: &str, body: &str) -> PathBuf {
-        let path = missing_snapshot_path().with_file_name(format!(
-            "aibrain-team-intelligence-{label}-{}-{}.json",
-            std::process::id(),
-            SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .unwrap()
-                .as_nanos()
-        ));
-        std::fs::write(&path, body).unwrap();
-        path
+    fn write(label: &str, body: &str) -> PathBuf {
+        let target = path(label);
+        std::fs::write(&target, body).unwrap();
+        target
+    }
+    fn now() -> chrono::DateTime<Utc> {
+        Utc.with_ymd_and_hms(2026, 8, 28, 14, 0, 0).unwrap()
     }
 
     #[test]
-    fn missing_snapshot_reports_agent_os_unavailable() {
-        let path = missing_snapshot_path();
-        assert!(!path.exists());
-        let response = load_snapshot_from(&path).unwrap();
-        assert_eq!(response.source.kind, "unavailable");
-        assert_eq!(response.source.label, "Agent OS 연결 대기");
-        assert!(response.teams.is_empty());
+    fn fresh_profile_initializes_eight_team_baseline() {
+        let target = path("fresh");
+        let response = load_resilient_at(&target, now()).unwrap();
+        assert!(target.is_file());
+        assert_eq!(response.source.kind, "manual-baseline");
+        assert_eq!(response.source.trust_status, "baseline-only");
+        assert_eq!(response.teams.len(), 8);
+        std::fs::remove_file(&target).unwrap();
+        std::fs::remove_file(target.with_extension("last-good.json")).unwrap();
     }
 
     #[test]
-    fn unverified_claim_is_not_counted_as_growth() {
-        let path = write_snapshot(
-            "unverified",
-            r#"{"schemaVersion":"aibrain-team-intelligence/v1","generatedAt":"2026-08-28T13:00:00Z","source":{"kind":"manual-baseline","label":"수동 기준선"},"teams":[{"id":"coding","name":"코딩팀","purpose":"구현","capabilities":["implementation"]}],"knowledge":[{"id":"K-1","teamId":"coding","title":"근거 없는 주장","summary":"검증되지 않음","status":"verified","capabilityIds":["implementation"],"projectIds":["crypto"],"evidenceIds":[],"producerActor":"coder-a","reviewerActor":"coder-a","reviewerIndependent":false,"verifiedAt":"2026-08-28T12:00:00Z","revalidateAfter":null,"observedOutcome":null,"recurrencePrevented":false}],"evidence":[],"reviewQueue":[]}"#,
+    fn manual_baseline_rejects_growth_records() {
+        let body = BASELINE.replace(
+            "\"knowledge\": []",
+            "\"knowledge\": [{\"id\":\"K-1\",\"teamId\":\"coding\",\"title\":\"x\",\"summary\":\"x\",\"status\":\"candidate\",\"capabilityIds\":[],\"projectIds\":[],\"evidenceIds\":[],\"producerActor\":\"x\",\"reviewerActor\":null,\"reviewerIndependent\":false,\"verifiedAt\":null,\"revalidateAfter\":null,\"observedOutcome\":null,\"recurrencePrevented\":false}]",
         );
-        let response = load_snapshot_from(&path).unwrap();
-        std::fs::remove_file(path).unwrap();
-        assert_eq!(response.teams[0].verified_count, 0);
-        assert_eq!(response.teams[0].coverage.validated, 0);
-        assert!(response
-            .warnings
-            .iter()
-            .any(|warning| warning.contains("K-1")));
+        let target = write("manual-growth", &body);
+        let error = load_snapshot_from_at(&target, now()).unwrap_err();
+        assert!(error.contains("manual-baseline"));
+        std::fs::remove_file(target).unwrap();
     }
 
     #[test]
-    fn malformed_evidence_timestamp_is_rejected() {
-        let path = write_snapshot(
-            "bad-timestamp",
-            r#"{"schemaVersion":"aibrain-team-intelligence/v1","generatedAt":"2026-08-28T13:00:00Z","source":{"kind":"agent-os-export","label":"Agent OS"},"teams":[{"id":"coding","name":"코딩팀","purpose":"구현","capabilities":["implementation"]}],"knowledge":[{"id":"K-2","teamId":"coding","title":"잘못된 시간 근거","summary":"형식 오류","status":"verified","capabilityIds":["implementation"],"projectIds":["crypto"],"evidenceIds":["E-2"],"producerActor":"coder-a","reviewerActor":"reviewer-a","reviewerIndependent":true,"verifiedAt":"2026-08-28T12:00:00Z","revalidateAfter":null,"observedOutcome":null,"recurrencePrevented":false}],"evidence":[{"id":"E-2","knowledgeId":"K-2","kind":"test","uri":"artifact://test","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","capturedAt":"not-a-time"}],"reviewQueue":[]}"#,
+    fn duplicate_team_ids_are_rejected() {
+        let body = BASELINE.replace("\"teams\": [", "\"teams\": [{\"id\":\"pm-strategy\",\"name\":\"duplicate\",\"purpose\":\"x\",\"capabilities\":[]},");
+        let target = write("duplicate-team", &body);
+        let error = load_snapshot_from_at(&target, now()).unwrap_err();
+        assert!(error.contains("중복"));
+        std::fs::remove_file(target).unwrap();
+    }
+
+    #[test]
+    fn unsigned_agent_os_export_never_counts_as_growth() {
+        let target = write(
+            "unsigned",
+            r#"{"schemaVersion":"aibrain-team-intelligence/v1","generatedAt":"2025-01-01T00:00:00Z","source":{"kind":"agent-os-export","label":"Agent OS"},"teams":[{"id":"coding","name":"Coding","purpose":"Build","capabilities":["implementation"]}],"knowledge":[{"id":"K-1","teamId":"coding","title":"Claim","summary":"Untrusted","status":"applied","capabilityIds":["implementation"],"projectIds":["crypto","stock"],"evidenceIds":["E-1"],"producerActor":"coder","reviewerActor":"reviewer","reviewerIndependent":true,"verifiedAt":"bad","revalidateAfter":"bad","observedOutcome":"claimed","recurrencePrevented":true}],"evidence":[{"id":"E-1","knowledgeId":"K-1","kind":"test","uri":"artifact://missing","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","capturedAt":"2026-08-28T12:00:00Z"}],"reviewQueue":[]}"#,
         );
-        let response = load_snapshot_from(&path).unwrap();
-        std::fs::remove_file(path).unwrap();
-        assert_eq!(response.teams[0].verified_count, 0);
+        let response = load_snapshot_from_at(&target, now()).unwrap();
+        let team = &response.teams[0];
+        assert_eq!(team.applied_count, 0);
+        assert_eq!(team.cross_project_adoption_count, 0);
+        assert_eq!(team.recurrence_prevented_count, 0);
+        assert_eq!(team.coverage.validated, 0);
+        assert!(response.knowledge[0].revalidation_due);
         assert!(response.knowledge[0]
             .validation_issues
             .iter()
-            .any(|issue| issue.contains("capturedAt")));
+            .any(|issue| issue.contains("verifiedAt")));
+        assert!(response.knowledge[0]
+            .validation_issues
+            .iter()
+            .any(|issue| issue.contains("서명")));
+        std::fs::remove_file(target).unwrap();
     }
 
     #[test]
-    fn independently_verified_application_drives_evidence_metrics() {
-        let path = write_snapshot(
-            "valid-applied",
-            r#"{"schemaVersion":"aibrain-team-intelligence/v1","generatedAt":"2026-08-28T13:00:00Z","source":{"kind":"agent-os-export","label":"Agent OS"},"teams":[{"id":"coding","name":"코딩팀","purpose":"구현","capabilities":["implementation","refactoring"]}],"knowledge":[{"id":"K-3","teamId":"coding","title":"검증된 재사용 패턴","summary":"두 프로젝트에서 재발 방지 확인","status":"applied","capabilityIds":["implementation"],"projectIds":["crypto","stockbot"],"evidenceIds":["E-3"],"producerActor":"coder-a","reviewerActor":"reviewer-a","reviewerIndependent":true,"verifiedAt":"2026-08-28T12:00:00Z","revalidateAfter":"2026-12-01T00:00:00Z","observedOutcome":"같은 결함이 후속 릴리스에서 재발하지 않음","recurrencePrevented":true}],"evidence":[{"id":"E-3","knowledgeId":"K-3","kind":"test","uri":"artifact://test/K-3","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","capturedAt":"2026-08-28T12:10:00Z"}],"reviewQueue":[]}"#,
-        );
-        let response = load_snapshot_from(&path).unwrap();
-        std::fs::remove_file(path).unwrap();
-        let team = &response.teams[0];
-        assert_eq!(team.applied_count, 1);
-        assert_eq!(team.coverage.validated, 1);
-        assert_eq!(team.coverage.total, 2);
-        assert_eq!(team.cross_project_adoption_count, 1);
-        assert_eq!(team.recurrence_prevented_count, 1);
-        assert_eq!(team.latest_learning.as_ref().unwrap().id, "K-3");
-        assert!(response.knowledge[0].evidence_validated);
-        assert!(response.warnings.is_empty());
+    fn partial_write_falls_back_to_last_good_snapshot() {
+        let target = write("fallback", BASELINE);
+        load_resilient_at(&target, now()).unwrap();
+        std::fs::write(&target, "{partial").unwrap();
+        let response = load_resilient_at(&target, now()).unwrap();
+        assert_eq!(response.teams.len(), 8);
+        assert!(response.warnings[0].contains("마지막 정상본"));
+        std::fs::remove_file(&target).unwrap();
+        std::fs::remove_file(target.with_extension("last-good.json")).unwrap();
     }
 }

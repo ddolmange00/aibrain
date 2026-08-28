@@ -9,7 +9,7 @@ use models::{
     AnswerResponse, DashboardStats, FolderSummary, InboxItem, QueueItem, RefreshResult,
     SearchResult,
 };
-use std::{collections::BTreeMap, fs};
+use std::{collections::BTreeMap, fs, path::Path};
 use store::Store;
 
 fn ensure_index() -> Result<(std::path::PathBuf, Store), String> {
@@ -79,8 +79,13 @@ fn list_inbox() -> Result<Vec<InboxItem>, String> {
 #[tauri::command]
 fn rebuild_index(with_embeddings: bool) -> Result<DashboardStats, String> {
     let root = scanner::repo_root().map_err(|e| e.to_string())?;
-    let (_, chunks) = scanner::scan(&root).map_err(|e| e.to_string())?;
     let mut store = Store::open().map_err(|e| e.to_string())?;
+    rebuild_store(&root, &mut store, with_embeddings)?;
+    dashboard()
+}
+
+fn rebuild_store(root: &Path, store: &mut Store, with_embeddings: bool) -> Result<(), String> {
+    let (_, chunks) = scanner::scan(root).map_err(|e| e.to_string())?;
     store.replace_chunks(&chunks).map_err(|e| e.to_string())?;
     if with_embeddings {
         if !ollama::has_model(ollama::EMBEDDING_MODEL) {
@@ -103,7 +108,7 @@ fn rebuild_index(with_embeddings: bool) -> Result<DashboardStats, String> {
             store.save_embeddings(&values).map_err(|e| e.to_string())?;
         }
     }
-    dashboard()
+    Ok(())
 }
 
 #[tauri::command]
@@ -172,6 +177,10 @@ fn knowledge_map() -> Result<Vec<FolderSummary>, String> {
 #[tauri::command]
 fn ask_aibrain(question: String) -> Result<AnswerResponse, String> {
     let (_, store) = ensure_index()?;
+    ask_with_store(&store, question)
+}
+
+fn ask_with_store(store: &Store, question: String) -> Result<AnswerResponse, String> {
     let sources = search_internal(&store, question.trim(), 8)?;
     if sources.is_empty() {
         return Ok(AnswerResponse {
@@ -361,19 +370,32 @@ mod tests {
     #[test]
     #[ignore = "requires local Ollama models"]
     fn live_rag_answers_with_sources() {
-        let response = super::ask_aibrain("기획서 작성은 어떻게 해야 해?".to_string()).unwrap();
+        let root = super::scanner::repo_root().unwrap();
+        let (_, chunks) = super::scanner::scan(&root).unwrap();
+        let path = isolated_db_path("live-rag");
+        let mut store = super::Store::open_at(&path).unwrap();
+        store.replace_chunks(&chunks).unwrap();
+        let response =
+            super::ask_with_store(&store, "기획서 작성은 어떻게 해야 해?".to_string()).unwrap();
         println!("{}", response.answer);
         assert!(!response.sources.is_empty());
         assert!(
             response.answer.contains("[S"),
             "answer must cite retrieved sources"
         );
+        drop(store);
+        fs::remove_dir_all(path.parent().unwrap()).unwrap();
     }
 
     #[test]
     #[ignore = "requires local embedding model and may take several minutes"]
     fn build_complete_semantic_index() {
-        let stats = super::rebuild_index(true).unwrap();
-        assert!(stats.embedding_ready);
+        let root = super::scanner::repo_root().unwrap();
+        let path = isolated_db_path("semantic-index");
+        let mut store = super::Store::open_at(&path).unwrap();
+        super::rebuild_store(&root, &mut store, true).unwrap();
+        assert_eq!(store.embedding_count(), store.chunk_count());
+        drop(store);
+        fs::remove_dir_all(path.parent().unwrap()).unwrap();
     }
 }

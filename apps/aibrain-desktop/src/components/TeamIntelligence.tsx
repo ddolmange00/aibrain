@@ -19,13 +19,15 @@ type Tab = "teams" | "knowledge" | "review"
 
 function formatMoment(value: string | null) {
   if (!value) return "기록 없음"
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return "잘못된 시간"
   return new Intl.DateTimeFormat("ko-KR", {
     year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit",
-  }).format(new Date(value))
+  }).format(date)
 }
 
 function sourceTone(kind: TeamIntelligenceResponse["source"]["kind"]) {
-  if (kind === "agent-os-export") return "source-live"
+  if (kind === "agent-os-export") return "source-offline"
   if (kind === "manual-baseline") return "source-manual"
   return "source-offline"
 }
@@ -92,6 +94,10 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
     due: result.due + team.revalidationDueCount,
     recurrence: result.recurrence + team.recurrencePreventedCount,
   }), { verified: 0, applied: 0, due: 0, recurrence: 0 }), [data.teams])
+  const validatedKnowledge = useMemo(
+    () => data.knowledge.filter((item) => item.evidenceValidated && !item.revalidationDue).length,
+    [data.knowledge],
+  )
 
   if (data.source.kind === "unavailable") {
     return (
@@ -105,20 +111,21 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
   return (
     <section className="team-intelligence">
       <div className="team-source-bar">
-        <div><Badge className={sourceTone(data.source.kind)}>{data.source.label}</Badge><span>스냅샷 {formatMoment(data.generatedAt)}</span></div>
+        <div><Badge className={sourceTone(data.source.kind)}>{data.source.label}</Badge><span>스냅샷 {formatMoment(data.generatedAt)} · 앱 v{data.build.appVersion} · {data.build.commit.slice(0, 7)}</span></div>
         <Button size="sm" variant="outline" onClick={onRefresh} disabled={refreshing}><RefreshCw className={refreshing ? "animate-spin" : ""} />팀 원장 새로고침</Button>
       </div>
       {data.source.kind === "manual-baseline" && <div className="manual-banner"><ShieldCheck size={17} /><div><strong>수동 기준선</strong><span>팀 구조만 등록된 시작점입니다. 검증 근거가 들어오기 전까지 성장 수치는 0으로 유지됩니다.</span></div></div>}
+      {data.source.trustStatus === "untrusted-export" && <div className="team-warning"><AlertTriangle size={17} /><div><strong>Agent OS 신뢰 체인 미연결</strong><span>서명·검수자 권한을 검증할 수 없어 모든 지식은 기록으로만 표시하고 성장 수치에서는 제외합니다.</span></div></div>}
       {data.warnings.length > 0 && <div className="team-warning"><AlertTriangle size={17} /><div><strong>성장 집계에서 {data.warnings.length}건 제외</strong><span>{data.warnings[0]}</span></div></div>}
       <div className="team-overview-grid">
-        <Card><CardContent><FileCheck2 /><div><span>검증된 지식</span><strong>{totals.verified}</strong><small>독립 검수·근거 통과</small></div></CardContent></Card>
+        <Card><CardContent><FileCheck2 /><div><span>검증된 지식</span><strong>{totals.verified}</strong><small>서명된 신뢰 체인 통과</small></div></CardContent></Card>
         <Card><CardContent><CheckCircle2 /><div><span>프로젝트 적용</span><strong>{totals.applied}</strong><small>적용 증거 연결</small></div></CardContent></Card>
         <Card><CardContent><ShieldCheck /><div><span>관측된 재발 방지</span><strong>{totals.recurrence}</strong><small>결과 기록이 있는 건만</small></div></CardContent></Card>
         <Card><CardContent><Clock3 /><div><span>재검증 필요</span><strong>{totals.due}</strong><small>유효기간 경과</small></div></CardContent></Card>
       </div>
       <div className="team-tabs" role="tablist">
         <button className={tab === "teams" ? "active" : ""} onClick={() => setTab("teams")}>팀별 성장</button>
-        <button className={tab === "knowledge" ? "active" : ""} onClick={() => setTab("knowledge")}>검증 지식 {data.knowledge.length}</button>
+        <button className={tab === "knowledge" ? "active" : ""} onClick={() => setTab("knowledge")}>검증 지식 {validatedKnowledge} · 전체 기록 {data.knowledge.length}</button>
         <button className={tab === "review" ? "active" : ""} onClick={() => setTab("review")}>검토 대기 {data.reviewQueue.length}</button>
       </div>
       {tab === "teams" ? <div className="team-grid">{data.teams.map((team) => <TeamCard team={team} key={team.id} />)}</div>
@@ -140,7 +147,6 @@ export function TeamIntelligence() {
     finally { setRefreshing(false) }
   }
   useEffect(() => { void load() }, [])
-  if (error) return <div className="error-banner"><span>{error}</span><button onClick={() => void load()}>다시 시도</button></div>
   if (!data) return <div className="map-loading"><LoaderCircle className="animate-spin" />팀 지식 원장을 읽는 중입니다</div>
-  return <TeamIntelligenceView data={data} refreshing={refreshing} onRefresh={() => void load()} />
+  return <>{error && <div className="error-banner"><span>{error} · 마지막 정상 화면을 유지합니다.</span><button onClick={() => void load()}>다시 시도</button></div>}<TeamIntelligenceView data={data} refreshing={refreshing} onRefresh={() => void load()} /></>
 }

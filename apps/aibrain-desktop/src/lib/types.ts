@@ -77,6 +77,7 @@ export type TeamIntelligenceSource = {
   kind: "agent-os-export" | "manual-baseline" | "unavailable"
   label: string
   snapshotPath: string
+  trustStatus: "baseline-only" | "untrusted-export" | "unavailable"
 }
 
 export type TeamCoverage = {
@@ -142,6 +143,10 @@ export type TeamReviewQueueItem = {
 export type TeamIntelligenceResponse = {
   schemaVersion: string
   generatedAt: string | null
+  build: {
+    appVersion: string
+    commit: string
+  }
   source: TeamIntelligenceSource
   teams: TeamSummary[]
   knowledge: TeamKnowledge[]
