@@ -2,6 +2,7 @@ mod models;
 mod ollama;
 mod scanner;
 mod store;
+mod team_intelligence;
 
 use chrono::{DateTime, Local};
 use models::{
@@ -262,7 +263,8 @@ pub fn run() {
             enqueue_source,
             list_queue,
             list_inbox,
-            runtime_info
+            runtime_info,
+            team_intelligence::team_intelligence
         ])
         .run(tauri::generate_context!())
         .expect("aibrain desktop 실행 실패");
