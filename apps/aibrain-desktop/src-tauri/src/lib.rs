@@ -3,6 +3,7 @@ mod ollama;
 mod scanner;
 mod store;
 mod team_intelligence;
+mod team_intelligence_signature;
 
 use chrono::{DateTime, Local};
 use models::{

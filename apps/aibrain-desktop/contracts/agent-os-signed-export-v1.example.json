@@ -1,0 +1,22 @@
+{
+  "envelopeVersion": "agent-os-signed-export/v1",
+  "exportId": "example-export-not-for-production",
+  "sequence": 1,
+  "previousExportDigest": null,
+  "instanceId": "example-instance",
+  "epoch": 1,
+  "mode": "full",
+  "includedThroughEventSequence": 0,
+  "policyVersion": "agent-os-policy/v1",
+  "issuerPrincipalId": "agent-os-exporter",
+  "keyId": "example-key-not-pinned",
+  "algorithm": "Ed25519",
+  "audience": "aibrain:team-intelligence:v1",
+  "issuedAt": "2026-08-29T00:00:00Z",
+  "notBefore": "2026-08-29T00:00:00Z",
+  "expiresAt": "2026-08-29T00:10:00Z",
+  "nonce": "AAAAAAAAAAAAAAAAAAAAAA",
+  "payloadSha256": "6788b23235f1e676a522c31bdb3d8adb86e86054fd17c354dd2e3e0ac18bb043",
+  "payloadBase64": "eyJzY2hlbWFWZXJzaW9uIjoiYWlicmFpbi10ZWFtLWludGVsbGlnZW5jZS92MSIsImdlbmVyYXRlZEF0IjoiMjAyNi0wOC0yOVQwMDowMDowMFoiLCJzb3VyY2UiOnsia2luZCI6ImFnZW50LW9zLWV4cG9ydCIsImxhYmVsIjoiQWdlbnQgT1MifSwidGVhbXMiOltdLCJrbm93bGVkZ2UiOltdLCJldmlkZW5jZSI6W10sInJldmlld1F1ZXVlIjpbXX0=",
+  "signatureBase64": "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA=="
+}

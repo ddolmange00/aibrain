@@ -1,3 +1,6 @@
+use crate::team_intelligence_signature::{
+    commit_replay_state_at, reject_duplicate_json_keys, verify_envelope_with_pin_at,
+};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -12,6 +15,16 @@ use std::{
 };
 
 pub const SCHEMA_VERSION: &str = "aibrain-team-intelligence/v1";
+const REQUIRED_TEAM_IDS: [&str; 8] = [
+    "pm-strategy",
+    "research",
+    "coding",
+    "independent-review",
+    "market-data-validation",
+    "uiux-production",
+    "visual-validation",
+    "operations-knowledge",
+];
 const BASELINE: &str = include_str!("../../contracts/team-intelligence-v1.example.json");
 static TEMP_NONCE: AtomicU64 = AtomicU64::new(0);
 
@@ -29,6 +42,13 @@ pub struct TeamIntelligenceSource {
     pub label: String,
     pub snapshot_path: String,
     pub trust_status: String,
+    pub export_id: Option<String>,
+    pub export_sequence: Option<u64>,
+    pub key_id: Option<String>,
+    pub instance_id: Option<String>,
+    pub epoch: Option<u64>,
+    pub included_through_event_sequence: Option<u64>,
+    pub policy_version: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -82,7 +102,7 @@ pub struct KnowledgeView {
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Evidence {
     pub id: String,
     pub knowledge_id: String,
@@ -93,7 +113,7 @@ pub struct Evidence {
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ReviewQueueItem {
     pub id: String,
     pub knowledge_id: String,
@@ -116,7 +136,7 @@ pub struct TeamIntelligenceResponse {
 }
 
 #[derive(Debug, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Snapshot {
     schema_version: String,
     generated_at: String,
@@ -128,12 +148,14 @@ struct Snapshot {
 }
 
 #[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct SnapshotSource {
     kind: String,
     label: String,
 }
 
 #[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct TeamDefinition {
     id: String,
     name: String,
@@ -142,7 +164,7 @@ struct TeamDefinition {
 }
 
 #[derive(Debug, Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct KnowledgeItem {
     id: String,
     team_id: String,
@@ -181,6 +203,16 @@ pub fn snapshot_path() -> Result<PathBuf, String> {
 #[tauri::command]
 pub fn team_intelligence() -> Result<TeamIntelligenceResponse, String> {
     load_resilient_at(&snapshot_path()?, Utc::now())
+}
+
+fn trust_paths(snapshot: &Path) -> Result<(PathBuf, PathBuf), String> {
+    let parent = snapshot
+        .parent()
+        .ok_or_else(|| "Team Intelligence 신뢰 상태 상위 경로가 없습니다".to_string())?;
+    Ok((
+        parent.join("trusted-agent-os-keys-v1.json"),
+        parent.join("agent-os-replay-state-v1.json"),
+    ))
 }
 
 fn ensure_parent(path: &Path) -> Result<&Path, String> {
@@ -332,7 +364,8 @@ fn load_resilient_at(path: &Path, now: DateTime<Utc>) -> Result<TeamIntelligence
         if delay > 0 {
             thread::sleep(Duration::from_millis(delay));
         }
-        match read_validated_snapshot(path, now) {
+        let (registry, replay) = trust_paths(path)?;
+        match read_validated_source(path, &registry, &replay, now) {
             Ok((mut response, body)) => {
                 if let Err(error) = write_atomic_replacing(&last_good, &body) {
                     response
@@ -362,15 +395,112 @@ fn load_snapshot_from_at(
     path: &Path,
     now: DateTime<Utc>,
 ) -> Result<TeamIntelligenceResponse, String> {
-    read_validated_snapshot(path, now).map(|(response, _)| response)
+    let (registry, replay) = trust_paths(path)?;
+    read_validated_source(path, &registry, &replay, now).map(|(response, _)| response)
 }
 
-fn read_validated_snapshot(
+fn read_validated_source(
     path: &Path,
+    registry_path: &Path,
+    replay_path: &Path,
     now: DateTime<Utc>,
+) -> Result<(TeamIntelligenceResponse, String), String> {
+    read_validated_source_with_pin(
+        path,
+        registry_path,
+        replay_path,
+        now,
+        option_env!("AIBRAIN_AGENT_OS_SERVICE_KEY_SHA256"),
+    )
+}
+
+fn read_validated_source_with_pin(
+    path: &Path,
+    registry_path: &Path,
+    replay_path: &Path,
+    now: DateTime<Utc>,
+    out_of_band_service_fingerprint: Option<&str>,
 ) -> Result<(TeamIntelligenceResponse, String), String> {
     let body = fs::read_to_string(path)
         .map_err(|error| format!("Team Intelligence 원장을 읽지 못했습니다: {error}"))?;
+    let value: serde_json::Value = serde_json::from_str(&body)
+        .map_err(|error| format!("Team Intelligence 원장 형식이 잘못되었습니다: {error}"))?;
+    if value.get("envelopeVersion").is_none() {
+        return response_from_snapshot_body(&body, path, now).map(|response| (response, body));
+    }
+    let receipt = verify_envelope_with_pin_at(
+        &body,
+        registry_path,
+        replay_path,
+        now,
+        out_of_band_service_fingerprint,
+    )
+    .map_err(|error| format!("Agent OS 서명 체인 오류: {error}"))?;
+    let payload = std::str::from_utf8(&receipt.payload)
+        .map_err(|error| format!("Agent OS payload가 UTF-8이 아닙니다: {error}"))?;
+    reject_duplicate_json_keys(payload, "Agent OS Team Intelligence payload")?;
+    let signed_snapshot: Snapshot = serde_json::from_str(payload)
+        .map_err(|error| format!("Agent OS payload 원장 형식이 잘못되었습니다: {error}"))?;
+    validate_snapshot_shape(&signed_snapshot)?;
+    if receipt.trust_status == "trusted-baseline"
+        && (!signed_snapshot.knowledge.is_empty()
+            || !signed_snapshot.evidence.is_empty()
+            || !signed_snapshot.review_queue.is_empty())
+    {
+        return Err("proof chain unsupported: v0는 zero-knowledge 서명 기준선만 승인합니다".into());
+    }
+    let signed_team_ids: HashSet<&str> = signed_snapshot
+        .teams
+        .iter()
+        .map(|team| team.id.as_str())
+        .collect();
+    if signed_team_ids.len() != REQUIRED_TEAM_IDS.len()
+        || REQUIRED_TEAM_IDS
+            .iter()
+            .any(|team_id| !signed_team_ids.contains(team_id))
+    {
+        return Err("Agent OS full export에는 등록된 8개 팀이 정확히 포함되어야 합니다".into());
+    }
+    let mut response = response_from_snapshot_body(payload, path, now)?;
+    if response.source.kind != "agent-os-export" {
+        return Err("Agent OS 서명 payload source.kind가 agent-os-export가 아닙니다".into());
+    }
+    response.source.trust_status = receipt.trust_status.clone();
+    response.source.export_id = Some(receipt.export_id.clone());
+    response.source.export_sequence = Some(receipt.sequence);
+    response.source.key_id = Some(receipt.key_id.clone());
+    response.source.instance_id = Some(receipt.instance_id.clone());
+    response.source.epoch = Some(receipt.epoch);
+    response.source.included_through_event_sequence = Some(receipt.included_through_event_sequence);
+    response.source.policy_version = Some(receipt.policy_version.clone());
+    commit_replay_state_at(&receipt, replay_path)
+        .map_err(|error| format!("Agent OS replay 상태 승격 오류: {error}"))?;
+    Ok((response, body))
+}
+
+#[cfg(test)]
+fn load_snapshot_with_trust_and_pin_at(
+    path: &Path,
+    registry_path: &Path,
+    replay_path: &Path,
+    now: DateTime<Utc>,
+    out_of_band_service_fingerprint: Option<&str>,
+) -> Result<TeamIntelligenceResponse, String> {
+    read_validated_source_with_pin(
+        path,
+        registry_path,
+        replay_path,
+        now,
+        out_of_band_service_fingerprint,
+    )
+    .map(|(response, _)| response)
+}
+
+fn response_from_snapshot_body(
+    body: &str,
+    path: &Path,
+    now: DateTime<Utc>,
+) -> Result<TeamIntelligenceResponse, String> {
     let snapshot: Snapshot = serde_json::from_str(&body)
         .map_err(|error| format!("Team Intelligence 원장 형식이 잘못되었습니다: {error}"))?;
     validate_snapshot_shape(&snapshot)?;
@@ -539,6 +669,13 @@ fn read_validated_snapshot(
             label: snapshot.source.label,
             snapshot_path: path.to_string_lossy().to_string(),
             trust_status: trust_status.into(),
+            export_id: None,
+            export_sequence: None,
+            key_id: None,
+            instance_id: None,
+            epoch: None,
+            included_through_event_sequence: None,
+            policy_version: None,
         },
         teams,
         knowledge,
@@ -546,7 +683,7 @@ fn read_validated_snapshot(
         review_queue,
         warnings,
     };
-    Ok((response, body))
+    Ok(response)
 }
 
 fn validate_snapshot_shape(snapshot: &Snapshot) -> Result<(), String> {
@@ -703,7 +840,10 @@ fn summarize_team(team: TeamDefinition, knowledge: &[KnowledgeView]) -> TeamSumm
 
 #[cfg(test)]
 mod tests {
-    use super::{load_resilient_at, load_snapshot_from_at, temporary_path, BASELINE};
+    use super::{
+        load_resilient_at, load_snapshot_from_at, load_snapshot_with_trust_and_pin_at,
+        temporary_path, BASELINE,
+    };
     use chrono::{TimeZone, Utc};
     use std::{
         path::PathBuf,
@@ -884,5 +1024,194 @@ mod tests {
             .any(|warning| warning.contains("정상본을 갱신하지 못했습니다")));
         std::fs::remove_file(target).unwrap();
         std::fs::remove_dir(last_good).unwrap();
+    }
+    fn signed_now() -> chrono::DateTime<Utc> {
+        Utc.with_ymd_and_hms(2026, 8, 29, 0, 1, 0).unwrap()
+    }
+
+    #[test]
+    fn signed_zero_growth_export_is_a_trusted_baseline_with_chain_provenance() {
+        let payload: serde_json::Value = serde_json::from_str(BASELINE).unwrap();
+        let mut payload = payload;
+        payload["source"]["kind"] = serde_json::json!("agent-os-export");
+        payload["source"]["label"] = serde_json::json!("Agent OS");
+        let (body, registry, replay) =
+            crate::team_intelligence_signature::tests::fixture_with_payload(
+                "service-isolated",
+                payload,
+            );
+        let target = write("signed-zero", &body);
+
+        let pin = crate::team_intelligence_signature::tests::registry_fingerprint(&registry);
+        let response = load_snapshot_with_trust_and_pin_at(
+            &target,
+            &registry,
+            &replay,
+            signed_now(),
+            Some(&pin),
+        )
+        .unwrap();
+
+        assert_eq!(response.source.trust_status, "trusted-baseline");
+        assert_eq!(response.source.export_sequence, Some(1));
+        assert_eq!(response.source.key_id.as_deref(), Some("key-a"));
+        assert_eq!(
+            response
+                .teams
+                .iter()
+                .map(|team| team.verified_count)
+                .sum::<usize>(),
+            0
+        );
+        assert!(replay.is_file());
+        std::fs::remove_file(target).unwrap();
+        std::fs::remove_file(registry).unwrap();
+        std::fs::remove_file(replay).unwrap();
+    }
+
+    #[test]
+    fn signed_growth_is_rejected_before_replay_state_advances() {
+        let payload = serde_json::json!({
+            "schemaVersion":"aibrain-team-intelligence/v1","generatedAt":"2026-08-29T00:00:00Z",
+            "source":{"kind":"agent-os-export","label":"Agent OS"},
+            "teams":[{"id":"coding","name":"Coding","purpose":"Build","capabilities":["implementation"]}],
+            "knowledge":[{"id":"K-1","teamId":"coding","title":"claim","summary":"unsupported","status":"verified","capabilityIds":["implementation"],"projectIds":[],"evidenceIds":[],"producerActor":"producer","reviewerActor":"reviewer","reviewerIndependent":true,"verifiedAt":"2026-08-29T00:00:00Z","revalidateAfter":"2026-09-29T00:00:00Z","observedOutcome":null,"recurrencePrevented":false}],
+            "evidence":[],"reviewQueue":[]
+        });
+        let (body, registry, replay) =
+            crate::team_intelligence_signature::tests::fixture_with_payload(
+                "service-isolated",
+                payload,
+            );
+        let target = write("signed-growth", &body);
+
+        let pin = crate::team_intelligence_signature::tests::registry_fingerprint(&registry);
+        let error = load_snapshot_with_trust_and_pin_at(
+            &target,
+            &registry,
+            &replay,
+            signed_now(),
+            Some(&pin),
+        )
+        .unwrap_err();
+
+        assert!(error.contains("proof chain unsupported"));
+        assert!(!replay.exists());
+        std::fs::remove_file(target).unwrap();
+        std::fs::remove_file(registry).unwrap();
+    }
+
+    #[test]
+    fn self_asserted_service_class_without_out_of_band_pin_cannot_raise_metrics() {
+        let mut payload: serde_json::Value = serde_json::from_str(BASELINE).unwrap();
+        payload["source"]["kind"] = serde_json::json!("agent-os-export");
+        payload["source"]["label"] = serde_json::json!("Agent OS self-asserted");
+        payload["knowledge"] = serde_json::json!([{
+            "id":"K-1","teamId":"coding","title":"claim","summary":"same-user claim",
+            "status":"verified","capabilityIds":["implementation"],"projectIds":["crypto"],
+            "evidenceIds":["E-1"],"producerActor":"producer","reviewerActor":"reviewer",
+            "reviewerIndependent":true,"verifiedAt":"2026-08-29T00:00:00Z",
+            "revalidateAfter":"2026-09-29T00:00:00Z","observedOutcome":null,
+            "recurrencePrevented":false
+        }]);
+        payload["evidence"] = serde_json::json!([{
+            "id":"E-1","knowledgeId":"K-1","kind":"test","uri":"artifact://claim",
+            "sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "capturedAt":"2026-08-29T00:00:00Z"
+        }]);
+        let (body, registry, replay) =
+            crate::team_intelligence_signature::tests::fixture_with_payload(
+                "service-isolated",
+                payload,
+            );
+        let target = write("self-asserted-service", &body);
+
+        let response =
+            load_snapshot_with_trust_and_pin_at(&target, &registry, &replay, signed_now(), None)
+                .unwrap();
+
+        assert_eq!(response.source.trust_status, "signed-untrusted");
+        assert!(!response.knowledge[0].evidence_validated);
+        assert_eq!(
+            response
+                .teams
+                .iter()
+                .map(|team| team.verified_count)
+                .sum::<usize>(),
+            0
+        );
+        assert_eq!(
+            response
+                .teams
+                .iter()
+                .map(|team| team.applied_count)
+                .sum::<usize>(),
+            0
+        );
+        assert!(
+            replay.exists(),
+            "미신뢰 관측 stream도 독립 replay namespace를 유지해야 합니다"
+        );
+        std::fs::remove_file(target).unwrap();
+        std::fs::remove_file(registry).unwrap();
+        std::fs::remove_file(replay).unwrap();
+    }
+
+    #[test]
+    fn trusted_full_baseline_requires_the_eight_registered_teams() {
+        let payload = serde_json::json!({
+            "schemaVersion":"aibrain-team-intelligence/v1","generatedAt":"2026-08-29T00:00:00Z",
+            "source":{"kind":"agent-os-export","label":"Agent OS"},
+            "teams":[],"knowledge":[],"evidence":[],"reviewQueue":[]
+        });
+        let (body, registry, replay) =
+            crate::team_intelligence_signature::tests::fixture_with_payload(
+                "service-isolated",
+                payload,
+            );
+        let target = write("signed-empty-teams", &body);
+
+        let pin = crate::team_intelligence_signature::tests::registry_fingerprint(&registry);
+        let error = load_snapshot_with_trust_and_pin_at(
+            &target,
+            &registry,
+            &replay,
+            signed_now(),
+            Some(&pin),
+        )
+        .unwrap_err();
+
+        assert!(error.contains("8개 팀"));
+        assert!(!replay.exists());
+        std::fs::remove_file(target).unwrap();
+        std::fs::remove_file(registry).unwrap();
+    }
+
+    #[test]
+    fn signed_payload_unknown_fields_are_rejected_before_replay_state_advances() {
+        let mut payload: serde_json::Value = serde_json::from_str(BASELINE).unwrap();
+        payload["source"]["kind"] = serde_json::json!("agent-os-export");
+        payload["ambiguousAuthorization"] = serde_json::json!(true);
+        let (body, registry, replay) =
+            crate::team_intelligence_signature::tests::fixture_with_payload(
+                "service-isolated",
+                payload,
+            );
+        let target = write("signed-unknown-payload", &body);
+
+        let pin = crate::team_intelligence_signature::tests::registry_fingerprint(&registry);
+        let error = load_snapshot_with_trust_and_pin_at(
+            &target,
+            &registry,
+            &replay,
+            signed_now(),
+            Some(&pin),
+        )
+        .unwrap_err();
+
+        assert!(error.contains("unknown") || error.contains("알 수 없는"));
+        assert!(!replay.exists());
+        std::fs::remove_file(target).unwrap();
+        std::fs::remove_file(registry).unwrap();
     }
 }

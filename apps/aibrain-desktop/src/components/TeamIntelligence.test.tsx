@@ -7,7 +7,7 @@ const baseline: TeamIntelligenceResponse = {
   schemaVersion: "aibrain-team-intelligence/v1",
   generatedAt: "2026-08-28T13:00:00Z",
   build: { appVersion: "0.1.1", commit: "278cdbe48b343388" },
-  source: { kind: "manual-baseline", label: "수동 기준선", snapshotPath: "C:\\baseline.json", trustStatus: "baseline-only" },
+  source: { kind: "manual-baseline", label: "수동 기준선", snapshotPath: "C:\\baseline.json", trustStatus: "baseline-only", exportId: null, exportSequence: null, keyId: null, instanceId: null, epoch: null, includedThroughEventSequence: null, policyVersion: null },
   teams: [{
     id: "coding",
     name: "코딩팀",
@@ -75,5 +75,55 @@ describe("TeamIntelligenceView", () => {
     expect(html).toContain("원장을 읽을 수 없음")
     expect(html).toContain("다시 시도")
     expect(html).not.toContain("읽는 중")
+  })
+
+  it("shows verified Agent OS baseline provenance without claiming growth", () => {
+    const trusted = {
+      ...baseline,
+      source: {
+        ...baseline.source,
+        kind: "agent-os-export",
+        label: "Agent OS",
+        trustStatus: "trusted-baseline",
+        exportSequence: 1,
+        keyId: "key-a",
+        instanceId: "instance-a",
+        epoch: 1,
+      },
+    } as unknown as TeamIntelligenceResponse
+    const html = renderToStaticMarkup(
+      <TeamIntelligenceView data={trusted} refreshing={false} onRefresh={() => undefined} />,
+    )
+    expect(html).toContain("Agent OS 검증됨")
+    expect(html).toContain("sequence 1")
+    expect(html).toContain("key-a")
+    expect(html).toContain("검증된 0-growth 기준선")
+  })
+
+  it("shows an explicit invalid-chain error", () => {
+    const html = renderToStaticMarkup(
+      <TeamIntelligenceLoadState data={null} error="Agent OS 서명 체인 오류: replay rollback" refreshing={false} onRetry={() => undefined} />,
+    )
+    expect(html).toContain("Agent OS 서명 체인 오류")
+    expect(html).toContain("replay rollback")
+  })
+
+  it("does not label a signed but unpinned export as verified", () => {
+    const signedUntrusted = {
+      ...baseline,
+      source: {
+        ...baseline.source,
+        kind: "agent-os-export",
+        label: "Agent OS",
+        trustStatus: "signed-untrusted",
+        exportSequence: 1,
+        keyId: "key-a",
+      },
+    } as TeamIntelligenceResponse
+    const html = renderToStaticMarkup(
+      <TeamIntelligenceView data={signedUntrusted} refreshing={false} onRefresh={() => undefined} />,
+    )
+    expect(html).toContain("서명 확인·서비스 신뢰 미승격")
+    expect(html).not.toContain("Agent OS 검증됨")
   })
 })

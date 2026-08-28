@@ -26,9 +26,10 @@ function formatMoment(value: string | null) {
   }).format(date)
 }
 
-function sourceTone(kind: TeamIntelligenceResponse["source"]["kind"]) {
-  if (kind === "agent-os-export") return "source-offline"
-  if (kind === "manual-baseline") return "source-manual"
+function sourceTone(source: TeamIntelligenceResponse["source"]) {
+  if (source.trustStatus === "trusted-baseline") return "source-live"
+  if (source.kind === "agent-os-export") return "source-offline"
+  if (source.kind === "manual-baseline") return "source-manual"
   return "source-offline"
 }
 
@@ -117,11 +118,12 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
   return (
     <section className="team-intelligence">
       <div className="team-source-bar">
-        <div><Badge className={sourceTone(data.source.kind)}>{data.source.label}</Badge><span>스냅샷 {formatMoment(data.generatedAt)} · 앱 v{data.build.appVersion} · {buildLabel(data.build.commit)}</span>{unverifiedBuild && <Badge variant="destructive">검증되지 않은 빌드</Badge>}</div>
+        <div><Badge className={sourceTone(data.source)}>{data.source.trustStatus === "trusted-baseline" ? "Agent OS 검증됨" : data.source.label}</Badge><span>스냅샷 {formatMoment(data.generatedAt)} · 앱 v{data.build.appVersion} · {buildLabel(data.build.commit)}</span>{unverifiedBuild && <Badge variant="destructive">검증되지 않은 빌드</Badge>}</div>
         <Button size="sm" variant="outline" onClick={onRefresh} disabled={refreshing}><RefreshCw className={refreshing ? "animate-spin" : ""} />팀 원장 다시 읽기</Button>
       </div>
       {data.source.kind === "manual-baseline" && <div className="manual-banner"><ShieldCheck size={17} /><div><strong>수동 기준선</strong><span>팀 구조만 등록된 시작점입니다. 검증 근거가 들어오기 전까지 성장 수치는 0으로 유지됩니다.</span></div></div>}
-      {data.source.trustStatus === "untrusted-export" && <div className="team-warning"><AlertTriangle size={17} /><div><strong>Agent OS 신뢰 체인 미연결</strong><span>서명·검수자 권한을 검증할 수 없어 모든 지식은 기록으로만 표시하고 성장 수치에서는 제외합니다.</span></div></div>}
+      {data.source.trustStatus === "trusted-baseline" && <div className="manual-banner"><ShieldCheck size={17} /><div><strong>검증된 0-growth 기준선</strong><span>서명·핀·scope·replay 검증 통과 · sequence {data.source.exportSequence ?? "기록 없음"} · key {data.source.keyId ?? "기록 없음"} · instance {data.source.instanceId ?? "기록 없음"} / epoch {data.source.epoch ?? "기록 없음"}</span></div></div>}
+      {(data.source.trustStatus === "untrusted-export" || data.source.trustStatus === "signed-untrusted") && <div className="team-warning"><AlertTriangle size={17} /><div><strong>{data.source.trustStatus === "signed-untrusted" ? "서명 확인·서비스 신뢰 미승격" : "Agent OS 신뢰 체인 미연결"}</strong><span>서비스 격리 키와 검수 권한을 신뢰할 수 없어 모든 지식은 기록으로만 표시하고 성장 수치에서는 제외합니다.</span></div></div>}
       {data.warnings.length > 0 && <div className="team-warning"><AlertTriangle size={17} /><div><strong>원장 경고 {data.warnings.length}건</strong>{data.warnings.map((warning) => <span key={warning}>{warning}</span>)}</div></div>}
       <div className="team-overview-grid">
         <Card><CardContent><FileCheck2 /><div><span>검증된 지식</span><strong>{totals.verified}</strong><small>서명된 신뢰 체인 통과</small></div></CardContent></Card>
