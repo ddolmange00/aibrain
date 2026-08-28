@@ -23,10 +23,16 @@ fn main() {
         "tauri.conf.json",
         "../src",
         "../contracts",
+        "../public",
         "../package.json",
         "../package-lock.json",
+        "../tsconfig.json",
+        "../tsconfig.node.json",
         "../vite.config.ts",
         "../index.html",
+        "capabilities",
+        "icons",
+        "Cargo.lock",
     ] {
         println!("cargo:rerun-if-changed={path}");
     }
