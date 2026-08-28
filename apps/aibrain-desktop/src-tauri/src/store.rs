@@ -3,7 +3,11 @@ use anyhow::{Context, Result};
 use chrono::Utc;
 use rusqlite::{params, Connection};
 use sha2::{Digest, Sha256};
-use std::{collections::HashMap, fs, path::PathBuf};
+use std::{
+    collections::HashMap,
+    fs,
+    path::{Path, PathBuf},
+};
 
 pub struct Store {
     pub connection: Connection,
@@ -11,11 +15,15 @@ pub struct Store {
 
 impl Store {
     pub fn open() -> Result<Self> {
-        let state = dirs::data_local_dir()
-            .unwrap_or_else(std::env::temp_dir)
-            .join("aibrain");
-        fs::create_dir_all(&state).context("aibrain 로컬 상태 폴더를 만들 수 없습니다")?;
-        let connection = Connection::open(state.join("desktop.sqlite3"))?;
+        Self::open_at(Self::db_path())
+    }
+
+    pub fn open_at(path: impl AsRef<Path>) -> Result<Self> {
+        let path = path.as_ref();
+        if let Some(parent) = path.parent() {
+            fs::create_dir_all(parent).context("aibrain 로컬 상태 폴더를 만들 수 없습니다")?;
+        }
+        let connection = Connection::open(path)?;
         connection.execute_batch("PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS chunks (id INTEGER PRIMARY KEY, path TEXT NOT NULL, title TEXT NOT NULL, heading TEXT NOT NULL, content TEXT NOT NULL, domain TEXT NOT NULL, kind TEXT NOT NULL, modified_at TEXT NOT NULL, content_hash TEXT NOT NULL UNIQUE, embedding TEXT); CREATE INDEX IF NOT EXISTS idx_chunks_path ON chunks(path); CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL); CREATE TABLE IF NOT EXISTS queue (id INTEGER PRIMARY KEY, source_kind TEXT NOT NULL, value TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE(source_kind, value));")?;
         Ok(Self { connection })
     }

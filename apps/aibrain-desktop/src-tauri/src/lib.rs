@@ -270,6 +270,33 @@ pub fn run() {
 
 #[cfg(test)]
 mod tests {
+    use std::{
+        fs,
+        path::PathBuf,
+        time::{SystemTime, UNIX_EPOCH},
+    };
+
+    fn isolated_db_path(label: &str) -> PathBuf {
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let directory =
+            std::env::temp_dir().join(format!("aibrain-{label}-{}-{nonce}", std::process::id()));
+        fs::create_dir_all(&directory).unwrap();
+        directory.join("desktop.sqlite3")
+    }
+
+    #[test]
+    fn store_can_open_explicit_database_path() {
+        let path = isolated_db_path("open-at");
+        let store = super::Store::open_at(&path).unwrap();
+        assert_eq!(store.chunk_count(), 0);
+        assert!(path.is_file());
+        drop(store);
+        fs::remove_dir_all(path.parent().unwrap()).unwrap();
+    }
+
     #[test]
     fn repository_root_is_detectable() {
         assert!(super::scanner::repo_root()
@@ -283,13 +310,16 @@ mod tests {
         let root = super::scanner::repo_root().unwrap();
         let (documents, chunks) = super::scanner::scan(&root).unwrap();
         assert!(documents.len() > 40, "expected curated aibrain documents");
-        let mut store = super::Store::open().unwrap();
+        let path = isolated_db_path("planning-guidance");
+        let mut store = super::Store::open_at(&path).unwrap();
         store.replace_chunks(&chunks).unwrap();
         let results = store.search("기획서 작성", None, 8).unwrap();
         assert!(!results.is_empty());
         assert!(results
             .iter()
             .any(|item| item.path.contains("write") || item.snippet.contains("기획서")));
+        drop(store);
+        fs::remove_dir_all(path.parent().unwrap()).unwrap();
     }
 
     #[test]
@@ -315,7 +345,9 @@ mod tests {
         if items.is_empty() {
             return; // 로컬 수집함이 비어 있는 환경(예: fresh clone)에서는 파싱 대상이 없다
         }
-        assert!(items.iter().all(|item| item.path.starts_with("sources/inbox/items/")));
+        assert!(items
+            .iter()
+            .all(|item| item.path.starts_with("sources/inbox/items/")));
         assert!(items.iter().any(|item| !item.category.is_empty()));
         assert!(items.iter().any(|item| !item.source_url.is_empty()));
         // captured_at 내림차순 정렬 확인
