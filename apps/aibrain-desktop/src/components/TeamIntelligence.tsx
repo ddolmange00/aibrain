@@ -102,7 +102,7 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
   if (data.source.kind === "unavailable") {
     return (
       <section className="team-intelligence">
-        <div className="team-source-bar"><div><Badge className="source-offline">{data.source.label}</Badge><span>Team Intelligence v1</span></div><Button size="sm" variant="outline" onClick={onRefresh} disabled={refreshing}><RefreshCw className={refreshing ? "animate-spin" : ""} />팀 원장 새로고침</Button></div>
+        <div className="team-source-bar"><div><Badge className="source-offline">{data.source.label}</Badge><span>Team Intelligence v1</span></div><Button size="sm" variant="outline" onClick={onRefresh} disabled={refreshing}><RefreshCw className={refreshing ? "animate-spin" : ""} />팀 원장 다시 읽기</Button></div>
         <Card className="team-empty"><CardContent><DatabaseZap /><h2>아직 연결된 팀 원장이 없습니다</h2><p>Agent OS가 만들어질 때까지 Windows의 수동 기준선 파일을 읽도록 설계되어 있습니다. 문서 수나 토큰 수를 팀 성장으로 대신 표시하지 않습니다.</p><code>{data.source.snapshotPath}</code></CardContent></Card>
       </section>
     )
@@ -111,12 +111,12 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
   return (
     <section className="team-intelligence">
       <div className="team-source-bar">
-        <div><Badge className={sourceTone(data.source.kind)}>{data.source.label}</Badge><span>스냅샷 {formatMoment(data.generatedAt)} · 앱 v{data.build.appVersion} · {data.build.commit.slice(0, 7)}</span></div>
-        <Button size="sm" variant="outline" onClick={onRefresh} disabled={refreshing}><RefreshCw className={refreshing ? "animate-spin" : ""} />팀 원장 새로고침</Button>
+        <div><Badge className={sourceTone(data.source.kind)}>{data.source.label}</Badge><span>스냅샷 {formatMoment(data.generatedAt)} · 앱 v{data.build.appVersion} · {data.build.commit.slice(0, 7)}{data.build.commit.includes("-dirty") ? "-dirty" : ""}</span>{data.build.commit.includes("-dirty") && <Badge variant="destructive">DIRTY BUILD</Badge>}</div>
+        <Button size="sm" variant="outline" onClick={onRefresh} disabled={refreshing}><RefreshCw className={refreshing ? "animate-spin" : ""} />팀 원장 다시 읽기</Button>
       </div>
       {data.source.kind === "manual-baseline" && <div className="manual-banner"><ShieldCheck size={17} /><div><strong>수동 기준선</strong><span>팀 구조만 등록된 시작점입니다. 검증 근거가 들어오기 전까지 성장 수치는 0으로 유지됩니다.</span></div></div>}
       {data.source.trustStatus === "untrusted-export" && <div className="team-warning"><AlertTriangle size={17} /><div><strong>Agent OS 신뢰 체인 미연결</strong><span>서명·검수자 권한을 검증할 수 없어 모든 지식은 기록으로만 표시하고 성장 수치에서는 제외합니다.</span></div></div>}
-      {data.warnings.length > 0 && <div className="team-warning"><AlertTriangle size={17} /><div><strong>성장 집계에서 {data.warnings.length}건 제외</strong><span>{data.warnings[0]}</span></div></div>}
+      {data.warnings.length > 0 && <div className="team-warning"><AlertTriangle size={17} /><div><strong>원장 경고 {data.warnings.length}건</strong>{data.warnings.map((warning) => <span key={warning}>{warning}</span>)}</div></div>}
       <div className="team-overview-grid">
         <Card><CardContent><FileCheck2 /><div><span>검증된 지식</span><strong>{totals.verified}</strong><small>서명된 신뢰 체인 통과</small></div></CardContent></Card>
         <Card><CardContent><CheckCircle2 /><div><span>프로젝트 적용</span><strong>{totals.applied}</strong><small>적용 증거 연결</small></div></CardContent></Card>
@@ -147,6 +147,16 @@ export function TeamIntelligence() {
     finally { setRefreshing(false) }
   }
   useEffect(() => { void load() }, [])
+  return <TeamIntelligenceLoadState data={data} error={error} refreshing={refreshing} onRetry={() => void load()} />
+}
+
+export function TeamIntelligenceLoadState({ data, error, refreshing, onRetry }: {
+  data: TeamIntelligenceResponse | null
+  error: string
+  refreshing: boolean
+  onRetry: () => void
+}) {
+  if (!data && error) return <div className="error-banner"><span>{error}</span><button onClick={onRetry}>다시 시도</button></div>
   if (!data) return <div className="map-loading"><LoaderCircle className="animate-spin" />팀 지식 원장을 읽는 중입니다</div>
-  return <>{error && <div className="error-banner"><span>{error} · 마지막 정상 화면을 유지합니다.</span><button onClick={() => void load()}>다시 시도</button></div>}<TeamIntelligenceView data={data} refreshing={refreshing} onRefresh={() => void load()} /></>
+  return <>{error && <div className="error-banner"><span>{error} · 마지막 정상 화면을 유지합니다.</span><button onClick={onRetry}>다시 시도</button></div>}<TeamIntelligenceView data={data} refreshing={refreshing} onRefresh={onRetry} /></>
 }

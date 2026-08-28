@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { TeamIntelligenceView } from "./TeamIntelligence"
+import { TeamIntelligenceLoadState, TeamIntelligenceView } from "./TeamIntelligence"
 import type { TeamIntelligenceResponse } from "@/lib/types"
 
 const baseline: TeamIntelligenceResponse = {
@@ -57,5 +57,14 @@ describe("TeamIntelligenceView", () => {
       <TeamIntelligenceView data={{ ...baseline, generatedAt: "bad-date" }} refreshing={false} onRefresh={() => undefined} />,
     )
     expect(html).toContain("잘못된 시간")
+  })
+
+  it("shows an actionable error instead of an infinite loader on first-load failure", () => {
+    const html = renderToStaticMarkup(
+      <TeamIntelligenceLoadState data={null} error="원장을 읽을 수 없음" refreshing={false} onRetry={() => undefined} />,
+    )
+    expect(html).toContain("원장을 읽을 수 없음")
+    expect(html).toContain("다시 시도")
+    expect(html).not.toContain("읽는 중")
   })
 })
