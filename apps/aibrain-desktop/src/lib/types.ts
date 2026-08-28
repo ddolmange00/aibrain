@@ -77,7 +77,7 @@ export type TeamIntelligenceSource = {
   kind: "agent-os-export" | "manual-baseline" | "unavailable"
   label: string
   snapshotPath: string
-  trustStatus: "baseline-only" | "untrusted-export" | "signed-untrusted" | "trusted-baseline" | "unavailable"
+  trustStatus: "baseline-only" | "untrusted-export" | "signed-untrusted" | "trusted-baseline" | "stale-receipt" | "unavailable"
   exportId: string | null
   exportSequence: number | null
   keyId: string | null

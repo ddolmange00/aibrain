@@ -1,8 +1,13 @@
 use crate::team_intelligence_signature::{
-    commit_replay_state_at, reject_duplicate_json_keys, verify_envelope_with_pin_at,
+    accept_verified_receipt_at, load_latest_cached_receipt_at, read_bounded_utf8,
+    reject_duplicate_json_keys, reject_json_string_limits,
+    verify_envelope_with_pin_allow_expired_at, VerificationFailure,
 };
 use chrono::{DateTime, Utc};
-use serde::{Deserialize, Serialize};
+use serde::{
+    de::{Error as DeError, IgnoredAny, MapAccess, Visitor},
+    Deserialize, Serialize,
+};
 use std::{
     collections::{HashMap, HashSet},
     fs,
@@ -10,8 +15,7 @@ use std::{
     io::Write,
     path::{Path, PathBuf},
     sync::atomic::{AtomicU64, Ordering},
-    thread,
-    time::{Duration, SystemTime, UNIX_EPOCH},
+    time::{SystemTime, UNIX_EPOCH},
 };
 
 pub const SCHEMA_VERSION: &str = "aibrain-team-intelligence/v1";
@@ -26,16 +30,23 @@ const REQUIRED_TEAM_IDS: [&str; 8] = [
     "operations-knowledge",
 ];
 const BASELINE: &str = include_str!("../../contracts/team-intelligence-v1.example.json");
+const MAX_INPUT_BYTES: usize = 4 * 1024 * 1024;
+const MAX_TEAMS: usize = 64;
+const MAX_KNOWLEDGE: usize = 5_000;
+const MAX_EVIDENCE: usize = 10_000;
+const MAX_REVIEW_QUEUE: usize = 5_000;
+const MAX_ID_BYTES: usize = 256;
+const MAX_URI_BYTES: usize = 4_096;
 static TEMP_NONCE: AtomicU64 = AtomicU64::new(0);
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct BuildProvenance {
     pub app_version: String,
     pub commit: String,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TeamIntelligenceSource {
     pub kind: String,
@@ -51,14 +62,14 @@ pub struct TeamIntelligenceSource {
     pub policy_version: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Coverage {
     pub validated: usize,
     pub total: usize,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TeamSummary {
     pub id: String,
@@ -78,7 +89,7 @@ pub struct TeamSummary {
     pub coverage: Coverage,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KnowledgeView {
     pub id: String,
@@ -121,7 +132,7 @@ pub struct ReviewQueueItem {
     pub priority: String,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TeamIntelligenceResponse {
     pub schema_version: String,
@@ -145,6 +156,74 @@ struct Snapshot {
     knowledge: Vec<KnowledgeItem>,
     evidence: Vec<Evidence>,
     review_queue: Vec<ReviewQueueItem>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum IngressKind {
+    Signed,
+    LegacyUnsigned,
+}
+
+struct IngressVisitor;
+
+impl<'de> Visitor<'de> for IngressVisitor {
+    type Value = IngressKind;
+
+    fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
+        formatter.write_str("Agent OS signed envelope 또는 Team Intelligence v1 snapshot object")
+    }
+
+    fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
+    where
+        A: MapAccess<'de>,
+    {
+        let mut signed_marker = false;
+        let mut schema_version = None;
+        while let Some(key) = map.next_key::<String>()? {
+            match key.as_str() {
+                "schemaVersion" => schema_version = Some(map.next_value::<String>()?),
+                "envelopeVersion"
+                | "signatureBase64"
+                | "payloadBase64"
+                | "payloadSha256"
+                | "previousExportDigest"
+                | "exportId"
+                | "sequence"
+                | "instanceId"
+                | "epoch"
+                | "keyId"
+                | "algorithm"
+                | "audience"
+                | "nonce" => {
+                    signed_marker = true;
+                    map.next_value::<IgnoredAny>()?;
+                }
+                _ => {
+                    map.next_value::<IgnoredAny>()?;
+                }
+            }
+        }
+        if signed_marker {
+            Ok(IngressKind::Signed)
+        } else if schema_version.as_deref() == Some(SCHEMA_VERSION) {
+            Ok(IngressKind::LegacyUnsigned)
+        } else {
+            Err(A::Error::custom(
+                "signed marker도 Team Intelligence v1 schemaVersion도 없습니다",
+            ))
+        }
+    }
+}
+
+fn ingress_kind(body: &str) -> Result<IngressKind, String> {
+    reject_duplicate_json_keys(body, "Team Intelligence 원장")?;
+    let mut deserializer = serde_json::Deserializer::from_str(body);
+    let kind = serde::Deserializer::deserialize_map(&mut deserializer, IngressVisitor)
+        .map_err(|error| format!("Team Intelligence ingress 형식이 잘못되었습니다: {error}"))?;
+    deserializer.end().map_err(|error| {
+        format!("Team Intelligence ingress 뒤에 허용되지 않은 데이터가 있습니다: {error}")
+    })?;
+    Ok(kind)
 }
 
 #[derive(Debug, Deserialize)]
@@ -205,12 +284,23 @@ pub fn team_intelligence() -> Result<TeamIntelligenceResponse, String> {
     load_resilient_at(&snapshot_path()?, Utc::now())
 }
 
-fn trust_paths(snapshot: &Path) -> Result<(PathBuf, PathBuf), String> {
+fn trust_paths(snapshot: &Path) -> Result<(PathBuf, PathBuf, PathBuf), String> {
+    #[cfg(test)]
+    {
+        return Ok((
+            snapshot.with_extension("trusted-keys.json"),
+            snapshot.with_extension("receipts.sqlite3"),
+            snapshot.with_extension("legacy-replay.json"),
+        ));
+    }
+    #[cfg(not(test))]
     let parent = snapshot
         .parent()
         .ok_or_else(|| "Team Intelligence 신뢰 상태 상위 경로가 없습니다".to_string())?;
+    #[cfg(not(test))]
     Ok((
         parent.join("trusted-agent-os-keys-v1.json"),
+        parent.join("agent-os-receipts-v1.sqlite3"),
         parent.join("agent-os-replay-state-v1.json"),
     ))
 }
@@ -343,8 +433,95 @@ fn baseline_body(now: DateTime<Utc>) -> Result<String, String> {
 }
 
 fn load_resilient_at(path: &Path, now: DateTime<Utc>) -> Result<TeamIntelligenceResponse, String> {
+    let (registry, receipt_db, legacy_replay) = trust_paths(path)?;
+    load_resilient_with_trust_at(
+        path,
+        &registry,
+        &receipt_db,
+        &legacy_replay,
+        now,
+        option_env!("AIBRAIN_AGENT_OS_SERVICE_KEY_SHA256"),
+    )
+}
+
+fn stale_cached_response(
+    receipt_db: &Path,
+    reason: &str,
+) -> Result<Option<TeamIntelligenceResponse>, String> {
+    let Some(cached) = load_latest_cached_receipt_at(receipt_db)? else {
+        return Ok(None);
+    };
+    let mut response: TeamIntelligenceResponse = serde_json::from_str(&cached.projection_json)
+        .map_err(|error| format!("Agent OS cached projection이 손상되었습니다: {error}"))?;
+    if response.schema_version != SCHEMA_VERSION
+        || response.source.trust_status != "trusted-baseline"
+    {
+        return Err(
+            "Agent OS cached projection의 schema 또는 원래 trust 상태가 유효하지 않습니다".into(),
+        );
+    }
+    response.source.trust_status = "stale-receipt".into();
+    response.source.label = format!("{} (만료된 receipt)", response.source.label);
+    response.source.snapshot_path = receipt_db.to_string_lossy().to_string();
+    for item in &mut response.knowledge {
+        item.evidence_validated = false;
+        item.revalidation_due = false;
+        item.validation_issues
+            .push("cached receipt는 stale 표시 전용이며 성장 지표에 포함되지 않습니다".into());
+    }
+    for team in &mut response.teams {
+        team.knowledge_count = 0;
+        team.candidate_count = 0;
+        team.verified_count = 0;
+        team.applied_count = 0;
+        team.revalidation_due_count = 0;
+        team.rejected_count = 0;
+        team.cross_project_adoption_count = 0;
+        team.recurrence_prevented_count = 0;
+        team.last_verified_at = None;
+        team.latest_learning = None;
+        team.coverage.validated = 0;
+    }
+    response.evidence.clear();
+    response.review_queue.clear();
+    response.warnings.insert(
+        0,
+        format!(
+            "{reason}; cached receipt는 stale·metrics 0으로만 표시합니다 (receipt expiresAt={})",
+            cached.expires_at
+        ),
+    );
+    Ok(Some(response))
+}
+
+fn load_resilient_with_trust_at(
+    path: &Path,
+    registry: &Path,
+    receipt_db: &Path,
+    legacy_replay: &Path,
+    now: DateTime<Utc>,
+    out_of_band_service_fingerprint: Option<&str>,
+) -> Result<TeamIntelligenceResponse, String> {
     let last_good = path.with_extension("last-good.json");
+    if legacy_replay.is_file() && !receipt_db.exists() {
+        return Err(format!(
+            "legacy replay JSON은 자동 마이그레이션하지 않습니다: {}. installer가 retired 보관 처리한 뒤 새 epoch sequence 1로 시작해야 합니다",
+            legacy_replay.to_string_lossy()
+        ));
+    }
     if !path.is_file() {
+        if let Some(response) = stale_cached_response(
+            receipt_db,
+            &format!("최신 Agent OS 원장이 없습니다: {}", path.to_string_lossy()),
+        )? {
+            return Ok(response);
+        }
+        if receipt_db.exists() {
+            return Err(
+                "Agent OS receipt DB가 존재하지만 표시 가능한 trusted cached receipt가 없습니다"
+                    .into(),
+            );
+        }
         if last_good.is_file() {
             let mut response = load_snapshot_from_at(&last_good, now)?;
             response.warnings.insert(
@@ -359,56 +536,63 @@ fn load_resilient_at(path: &Path, now: DateTime<Utc>) -> Result<TeamIntelligence
         let body = baseline_body(now)?;
         let _ = write_create_new_atomic(path, &body)?;
     }
-    let mut last_error = String::new();
-    for delay in [0, 50, 150] {
-        if delay > 0 {
-            thread::sleep(Duration::from_millis(delay));
-        }
-        let (registry, replay) = trust_paths(path)?;
-        match read_validated_source(path, &registry, &replay, now) {
-            Ok((mut response, body)) => {
-                if let Err(error) = write_atomic_replacing(&last_good, &body) {
+    let body = read_bounded_utf8(path, MAX_INPUT_BYTES, "Team Intelligence 원장")?;
+    let kind = ingress_kind(&body)?;
+    if kind == IngressKind::LegacyUnsigned && receipt_db.exists() {
+        return Err(
+            "Agent OS receipt DB가 존재해 unsigned snapshot downgrade를 거부했습니다".into(),
+        );
+    }
+    match read_validated_body_with_pin_typed(
+        &body,
+        path,
+        registry,
+        receipt_db,
+        now,
+        out_of_band_service_fingerprint,
+    ) {
+        Ok((mut response, accepted_body)) => {
+            if kind == IngressKind::LegacyUnsigned {
+                if let Err(error) = write_atomic_replacing(&last_good, &accepted_body) {
                     response
                         .warnings
                         .insert(0, format!("마지막 정상본을 갱신하지 못했습니다: {error}"));
                 }
-                return Ok(response);
             }
-            Err(error) => last_error = error,
+            Ok(response)
         }
+        Err(failure) if kind == IngressKind::Signed && failure.is_expired() => {
+            if let Some(response) = stale_cached_response(
+                receipt_db,
+                &format!("최신 Agent OS 원장이 만료되었습니다: {failure}"),
+            )? {
+                Ok(response)
+            } else {
+                Err(failure.to_string())
+            }
+        }
+        Err(failure) => Err(failure.to_string()),
     }
-    if last_good.is_file() {
-        let mut response = load_snapshot_from_at(&last_good, now)?;
-        response.warnings.insert(
-            0,
-            format!(
-                "최신 원장 {}을 읽지 못해 마지막 정상본을 표시합니다: {last_error}",
-                path.to_string_lossy()
-            ),
-        );
-        return Ok(response);
-    }
-    Err(last_error)
 }
 
 fn load_snapshot_from_at(
     path: &Path,
     now: DateTime<Utc>,
 ) -> Result<TeamIntelligenceResponse, String> {
-    let (registry, replay) = trust_paths(path)?;
-    read_validated_source(path, &registry, &replay, now).map(|(response, _)| response)
+    let (registry, receipt_db, _) = trust_paths(path)?;
+    read_validated_source(path, &registry, &receipt_db, now).map(|(response, _)| response)
 }
 
 fn read_validated_source(
     path: &Path,
     registry_path: &Path,
-    replay_path: &Path,
+    receipt_db_path: &Path,
     now: DateTime<Utc>,
 ) -> Result<(TeamIntelligenceResponse, String), String> {
     read_validated_source_with_pin(
         path,
         registry_path,
-        replay_path,
+        receipt_db_path,
         now,
         option_env!("AIBRAIN_AGENT_OS_SERVICE_KEY_SHA256"),
     )
@@ -417,37 +601,67 @@ fn read_validated_source(
 fn read_validated_source_with_pin(
     path: &Path,
     registry_path: &Path,
-    replay_path: &Path,
+    receipt_db_path: &Path,
     now: DateTime<Utc>,
     out_of_band_service_fingerprint: Option<&str>,
 ) -> Result<(TeamIntelligenceResponse, String), String> {
-    let body = fs::read_to_string(path)
-        .map_err(|error| format!("Team Intelligence 원장을 읽지 못했습니다: {error}"))?;
-    let value: serde_json::Value = serde_json::from_str(&body)
-        .map_err(|error| format!("Team Intelligence 원장 형식이 잘못되었습니다: {error}"))?;
-    if value.get("envelopeVersion").is_none() {
-        return response_from_snapshot_body(&body, path, now).map(|response| (response, body));
-    }
-    let receipt = verify_envelope_with_pin_at(
+    let body = read_bounded_utf8(path, MAX_INPUT_BYTES, "Team Intelligence 원장")?;
+    read_validated_body_with_pin_typed(
         &body,
+        path,
         registry_path,
-        replay_path,
+        receipt_db_path,
         now,
         out_of_band_service_fingerprint,
     )
-    .map_err(|error| format!("Agent OS 서명 체인 오류: {error}"))?;
-    let payload = std::str::from_utf8(&receipt.payload)
-        .map_err(|error| format!("Agent OS payload가 UTF-8이 아닙니다: {error}"))?;
-    reject_duplicate_json_keys(payload, "Agent OS Team Intelligence payload")?;
-    let signed_snapshot: Snapshot = serde_json::from_str(payload)
-        .map_err(|error| format!("Agent OS payload 원장 형식이 잘못되었습니다: {error}"))?;
-    validate_snapshot_shape(&signed_snapshot)?;
+    .map_err(|failure| failure.to_string())
+}
+
+fn read_validated_body_with_pin_typed(
+    body: &str,
+    path: &Path,
+    registry_path: &Path,
+    receipt_db_path: &Path,
+    now: DateTime<Utc>,
+    out_of_band_service_fingerprint: Option<&str>,
+) -> Result<(TeamIntelligenceResponse, String), VerificationFailure> {
+    let kind = ingress_kind(body).map_err(VerificationFailure::integrity)?;
+    if kind == IngressKind::LegacyUnsigned {
+        return response_from_snapshot_body(&body, path, now)
+            .map(|response| (response, body.to_owned()))
+            .map_err(VerificationFailure::integrity);
+    }
+    let (receipt, expired) = verify_envelope_with_pin_allow_expired_at(
+        &body,
+        registry_path,
+        receipt_db_path,
+        now,
+        out_of_band_service_fingerprint,
+    )
+    .map_err(|failure| {
+        VerificationFailure::integrity(format!("Agent OS 서명 체인 오류: {failure}"))
+    })?;
+    let payload = std::str::from_utf8(&receipt.payload).map_err(|error| {
+        VerificationFailure::integrity(format!("Agent OS payload가 UTF-8이 아닙니다: {error}"))
+    })?;
+    reject_duplicate_json_keys(payload, "Agent OS Team Intelligence payload")
+        .map_err(VerificationFailure::integrity)?;
+    reject_json_string_limits(payload, "Agent OS Team Intelligence payload")
+        .map_err(VerificationFailure::integrity)?;
+    let signed_snapshot: Snapshot = serde_json::from_str(payload).map_err(|error| {
+        VerificationFailure::integrity(format!(
+            "Agent OS payload 원장 형식이 잘못되었습니다: {error}"
+        ))
+    })?;
+    validate_snapshot_shape(&signed_snapshot).map_err(VerificationFailure::integrity)?;
     if receipt.trust_status == "trusted-baseline"
         && (!signed_snapshot.knowledge.is_empty()
             || !signed_snapshot.evidence.is_empty()
             || !signed_snapshot.review_queue.is_empty())
     {
-        return Err("proof chain unsupported: v0는 zero-knowledge 서명 기준선만 승인합니다".into());
+        return Err(VerificationFailure::integrity(
+            "proof chain unsupported: v0는 zero-knowledge 서명 기준선만 승인합니다",
+        ));
     }
     let signed_team_ids: HashSet<&str> = signed_snapshot
         .teams
@@ -459,11 +673,21 @@ fn read_validated_source_with_pin(
             .iter()
             .any(|team_id| !signed_team_ids.contains(team_id))
     {
-        return Err("Agent OS full export에는 등록된 8개 팀이 정확히 포함되어야 합니다".into());
+        return Err(VerificationFailure::integrity(
+            "Agent OS full export에는 등록된 8개 팀이 정확히 포함되어야 합니다",
+        ));
     }
-    let mut response = response_from_snapshot_body(payload, path, now)?;
+    if expired {
+        return Err(VerificationFailure::expired(
+            "Agent OS export가 만료되었습니다",
+        ));
+    }
+    let mut response =
+        response_from_snapshot_body(payload, path, now).map_err(VerificationFailure::integrity)?;
     if response.source.kind != "agent-os-export" {
-        return Err("Agent OS 서명 payload source.kind가 agent-os-export가 아닙니다".into());
+        return Err(VerificationFailure::integrity(
+            "Agent OS 서명 payload source.kind가 agent-os-export가 아닙니다",
+        ));
     }
     response.source.trust_status = receipt.trust_status.clone();
     response.source.export_id = Some(receipt.export_id.clone());
@@ -473,23 +697,27 @@ fn read_validated_source_with_pin(
     response.source.epoch = Some(receipt.epoch);
     response.source.included_through_event_sequence = Some(receipt.included_through_event_sequence);
     response.source.policy_version = Some(receipt.policy_version.clone());
-    commit_replay_state_at(&receipt, replay_path)
-        .map_err(|error| format!("Agent OS replay 상태 승격 오류: {error}"))?;
-    Ok((response, body))
+    let projection = serde_json::to_string(&response).map_err(|error| {
+        VerificationFailure::integrity(format!("Agent OS projection 직렬화 오류: {error}"))
+    })?;
+    accept_verified_receipt_at(&receipt, receipt_db_path, &projection, now).map_err(|error| {
+        VerificationFailure::integrity(format!("Agent OS receipt·cursor 원자 승격 오류: {error}"))
+    })?;
+    Ok((response, body.to_owned()))
 }
 
 #[cfg(test)]
 fn load_snapshot_with_trust_and_pin_at(
     path: &Path,
     registry_path: &Path,
-    replay_path: &Path,
+    receipt_db_path: &Path,
     now: DateTime<Utc>,
     out_of_band_service_fingerprint: Option<&str>,
 ) -> Result<TeamIntelligenceResponse, String> {
     read_validated_source_with_pin(
         path,
         registry_path,
-        replay_path,
+        receipt_db_path,
         now,
         out_of_band_service_fingerprint,
     )
@@ -501,6 +729,8 @@ fn response_from_snapshot_body(
     path: &Path,
     now: DateTime<Utc>,
 ) -> Result<TeamIntelligenceResponse, String> {
+    reject_duplicate_json_keys(body, "Team Intelligence 원장")?;
+    reject_json_string_limits(body, "Team Intelligence 원장")?;
     let snapshot: Snapshot = serde_json::from_str(&body)
         .map_err(|error| format!("Team Intelligence 원장 형식이 잘못되었습니다: {error}"))?;
     validate_snapshot_shape(&snapshot)?;
@@ -693,15 +923,35 @@ fn validate_snapshot_shape(snapshot: &Snapshot) -> Result<(), String> {
             snapshot.schema_version
         ));
     }
+    if snapshot.teams.len() > MAX_TEAMS
+        || snapshot.knowledge.len() > MAX_KNOWLEDGE
+        || snapshot.evidence.len() > MAX_EVIDENCE
+        || snapshot.review_queue.len() > MAX_REVIEW_QUEUE
+    {
+        return Err(format!(
+            "Team Intelligence 항목 상한을 초과했습니다 (teams {MAX_TEAMS}, knowledge {MAX_KNOWLEDGE}, evidence {MAX_EVIDENCE}, reviewQueue {MAX_REVIEW_QUEUE})"
+        ));
+    }
+    let valid_id = |value: &str| {
+        !value.trim().is_empty() && value.trim() == value && value.len() <= MAX_ID_BYTES
+    };
     let mut team_ids = HashSet::new();
     for team in &snapshot.teams {
-        if team.id.trim().is_empty() || !team_ids.insert(team.id.as_str()) {
+        if !valid_id(&team.id) || !team_ids.insert(team.id.as_str()) {
             return Err(format!("팀 ID가 비었거나 중복되었습니다: {}", team.id));
         }
+        if team.name.is_empty() || team.purpose.is_empty() || team.capabilities.len() > 256 {
+            return Err(format!(
+                "팀 {}의 이름·목적·역량 수가 유효하지 않습니다",
+                team.id
+            ));
+        }
         let mut capabilities = HashSet::new();
-        if team.capabilities.iter().any(|item| {
-            item.trim().is_empty() || item.trim() != item || !capabilities.insert(item.as_str())
-        }) {
+        if team
+            .capabilities
+            .iter()
+            .any(|item| !valid_id(item) || !capabilities.insert(item.as_str()))
+        {
             return Err(format!(
                 "팀 {}의 역량 ID가 비었거나 중복되었습니다",
                 team.id
@@ -710,8 +960,22 @@ fn validate_snapshot_shape(snapshot: &Snapshot) -> Result<(), String> {
     }
     let mut knowledge_ids = HashSet::new();
     for item in &snapshot.knowledge {
-        if item.id.trim().is_empty() || !knowledge_ids.insert(item.id.as_str()) {
+        if !valid_id(&item.id)
+            || !valid_id(&item.team_id)
+            || !knowledge_ids.insert(item.id.as_str())
+        {
             return Err(format!("지식 ID가 비었거나 중복되었습니다: {}", item.id));
+        }
+        if item.title.is_empty()
+            || item.summary.is_empty()
+            || item.capability_ids.len() > 256
+            || item.project_ids.len() > 256
+            || item.evidence_ids.len() > 256
+        {
+            return Err(format!(
+                "지식 {}의 필드 또는 참조 수가 유효하지 않습니다",
+                item.id
+            ));
         }
         if !matches!(
             item.status.as_str(),
@@ -725,9 +989,10 @@ fn validate_snapshot_shape(snapshot: &Snapshot) -> Result<(), String> {
             ("evidenceIds", &item.evidence_ids),
         ] {
             let mut unique = HashSet::new();
-            if values.iter().any(|value| {
-                value.trim().is_empty() || value.trim() != value || !unique.insert(value.as_str())
-            }) {
+            if values
+                .iter()
+                .any(|value| !valid_id(value) || !unique.insert(value.as_str()))
+            {
                 return Err(format!(
                     "지식 {}의 {name}가 비었거나 중복되었습니다",
                     item.id
@@ -737,7 +1002,13 @@ fn validate_snapshot_shape(snapshot: &Snapshot) -> Result<(), String> {
     }
     let mut evidence_ids = HashSet::new();
     for item in &snapshot.evidence {
-        if item.id.trim().is_empty() || !evidence_ids.insert(item.id.as_str()) {
+        if !valid_id(&item.id)
+            || !valid_id(&item.knowledge_id)
+            || item.kind.is_empty()
+            || item.uri.is_empty()
+            || item.uri.len() > MAX_URI_BYTES
+            || !evidence_ids.insert(item.id.as_str())
+        {
             return Err(format!("근거 ID가 비었거나 중복되었습니다: {}", item.id));
         }
         if !knowledge_ids.contains(item.knowledge_id.as_str()) {
@@ -746,7 +1017,12 @@ fn validate_snapshot_shape(snapshot: &Snapshot) -> Result<(), String> {
     }
     let mut review_ids = HashSet::new();
     for item in &snapshot.review_queue {
-        if item.id.trim().is_empty() || !review_ids.insert(item.id.as_str()) {
+        if !valid_id(&item.id)
+            || !valid_id(&item.knowledge_id)
+            || item.reason.is_empty()
+            || !valid_id(&item.priority)
+            || !review_ids.insert(item.id.as_str())
+        {
             return Err(format!("검토 ID가 비었거나 중복되었습니다: {}", item.id));
         }
         if !knowledge_ids.contains(item.knowledge_id.as_str()) {
@@ -841,8 +1117,8 @@ fn summarize_team(team: TeamDefinition, knowledge: &[KnowledgeView]) -> TeamSumm
 #[cfg(test)]
 mod tests {
     use super::{
-        load_resilient_at, load_snapshot_from_at, load_snapshot_with_trust_and_pin_at,
-        temporary_path, BASELINE,
+        load_resilient_at, load_resilient_with_trust_at, load_snapshot_from_at,
+        load_snapshot_with_trust_and_pin_at, temporary_path, BASELINE,
     };
     use chrono::{TimeZone, Utc};
     use std::{
@@ -934,13 +1210,12 @@ mod tests {
     }
 
     #[test]
-    fn partial_write_falls_back_to_last_good_snapshot() {
+    fn malformed_present_primary_fails_closed_instead_of_hiding_behind_last_good() {
         let target = write("fallback", BASELINE);
         load_resilient_at(&target, now()).unwrap();
         std::fs::write(&target, "{partial").unwrap();
-        let response = load_resilient_at(&target, now()).unwrap();
-        assert_eq!(response.teams.len(), 8);
-        assert!(response.warnings[0].contains("마지막 정상본"));
+        let error = load_resilient_at(&target, now()).unwrap_err();
+        assert!(error.contains("ingress") || error.contains("JSON"));
         std::fs::remove_file(&target).unwrap();
         std::fs::remove_file(target.with_extension("last-good.json")).unwrap();
     }
@@ -1213,5 +1488,276 @@ mod tests {
         assert!(!replay.exists());
         std::fs::remove_file(target).unwrap();
         std::fs::remove_file(registry).unwrap();
+    }
+
+    #[test]
+    fn missing_and_expired_signed_primary_use_receipt_only_as_stale_metrics_zero() {
+        let mut payload: serde_json::Value = serde_json::from_str(BASELINE).unwrap();
+        payload["source"]["kind"] = serde_json::json!("agent-os-export");
+        payload["source"]["label"] = serde_json::json!("Agent OS");
+        let (body, registry, receipt_db) =
+            crate::team_intelligence_signature::tests::fixture_with_payload(
+                "service-isolated",
+                payload,
+            );
+        let target = write("stale-receipt", &body);
+        let legacy = path("legacy-unused");
+        let pin = crate::team_intelligence_signature::tests::registry_fingerprint(&registry);
+        let accepted = load_resilient_with_trust_at(
+            &target,
+            &registry,
+            &receipt_db,
+            &legacy,
+            signed_now(),
+            Some(&pin),
+        )
+        .unwrap();
+        assert_eq!(accepted.source.trust_status, "trusted-baseline");
+
+        let connection = rusqlite::Connection::open(&receipt_db).unwrap();
+        let before: (i64, i64, i64) = (
+            connection
+                .query_row("SELECT COUNT(*) FROM accepted_receipts", [], |row| {
+                    row.get(0)
+                })
+                .unwrap(),
+            connection
+                .query_row("SELECT COUNT(*) FROM replay_nonces", [], |row| row.get(0))
+                .unwrap(),
+            connection
+                .query_row("SELECT last_sequence FROM replay_streams", [], |row| {
+                    row.get(0)
+                })
+                .unwrap(),
+        );
+        drop(connection);
+
+        std::fs::remove_file(&target).unwrap();
+        let missing = load_resilient_with_trust_at(
+            &target,
+            &registry,
+            &receipt_db,
+            &legacy,
+            signed_now(),
+            Some(&pin),
+        )
+        .unwrap();
+        assert_eq!(missing.source.trust_status, "stale-receipt");
+        assert_eq!(missing.teams[0].knowledge_count, 0);
+        assert_eq!(missing.teams[0].verified_count, 0);
+        assert_eq!(missing.teams[0].applied_count, 0);
+        assert_eq!(missing.teams[0].coverage.validated, 0);
+        assert!(missing.review_queue.is_empty());
+
+        std::fs::write(&target, &body).unwrap();
+        let expired_now = Utc.with_ymd_and_hms(2026, 8, 29, 0, 11, 0).unwrap();
+        let expired = load_resilient_with_trust_at(
+            &target,
+            &registry,
+            &receipt_db,
+            &legacy,
+            expired_now,
+            Some(&pin),
+        )
+        .unwrap();
+        assert_eq!(expired.source.trust_status, "stale-receipt");
+        let connection = rusqlite::Connection::open(&receipt_db).unwrap();
+        let after: (i64, i64, i64) = (
+            connection
+                .query_row("SELECT COUNT(*) FROM accepted_receipts", [], |row| {
+                    row.get(0)
+                })
+                .unwrap(),
+            connection
+                .query_row("SELECT COUNT(*) FROM replay_nonces", [], |row| row.get(0))
+                .unwrap(),
+            connection
+                .query_row("SELECT last_sequence FROM replay_streams", [], |row| {
+                    row.get(0)
+                })
+                .unwrap(),
+        );
+        assert_eq!(
+            before, after,
+            "stale reads must not mutate receipt or cursor state"
+        );
+        drop(connection);
+        std::fs::remove_file(target).unwrap();
+        std::fs::remove_file(registry).unwrap();
+        std::fs::remove_file(receipt_db).unwrap();
+    }
+
+    #[test]
+    fn signed_integrity_failure_never_hides_behind_cached_receipt() {
+        let mut payload: serde_json::Value = serde_json::from_str(BASELINE).unwrap();
+        payload["source"]["kind"] = serde_json::json!("agent-os-export");
+        let (body, registry, receipt_db) =
+            crate::team_intelligence_signature::tests::fixture_with_payload(
+                "service-isolated",
+                payload,
+            );
+        let target = write("integrity-fail", &body);
+        let legacy = path("legacy-unused-integrity");
+        let pin = crate::team_intelligence_signature::tests::registry_fingerprint(&registry);
+        load_resilient_with_trust_at(
+            &target,
+            &registry,
+            &receipt_db,
+            &legacy,
+            signed_now(),
+            Some(&pin),
+        )
+        .unwrap();
+
+        let mut tampered: serde_json::Value = serde_json::from_str(&body).unwrap();
+        let signature = tampered["signatureBase64"].as_str().unwrap();
+        tampered["signatureBase64"] = serde_json::json!(format!("A{}", &signature[1..]));
+        tampered["expiresAt"] = serde_json::json!("2026-08-29T00:00:30Z");
+        std::fs::write(&target, serde_json::to_vec(&tampered).unwrap()).unwrap();
+        let expired_now = Utc.with_ymd_and_hms(2026, 8, 29, 0, 11, 0).unwrap();
+        let error = load_resilient_with_trust_at(
+            &target,
+            &registry,
+            &receipt_db,
+            &legacy,
+            expired_now,
+            Some(&pin),
+        )
+        .unwrap_err();
+        assert!(error.contains("서명"));
+        assert!(!error.contains("stale·metrics 0"));
+
+        std::fs::write(&target, &body).unwrap();
+        let registry_original = std::fs::read(&registry).unwrap();
+        let mut broken_registry: serde_json::Value =
+            serde_json::from_slice(&registry_original).unwrap();
+        broken_registry["keys"][0]["fingerprintSha256"] =
+            serde_json::json!("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        std::fs::write(&registry, serde_json::to_vec(&broken_registry).unwrap()).unwrap();
+        let error = load_resilient_with_trust_at(
+            &target,
+            &registry,
+            &receipt_db,
+            &legacy,
+            expired_now,
+            Some(&pin),
+        )
+        .unwrap_err();
+        assert!(error.contains("fingerprint"));
+
+        std::fs::write(&registry, registry_original).unwrap();
+        let mut broken_chain: serde_json::Value = serde_json::from_str(&body).unwrap();
+        broken_chain["sequence"] = serde_json::json!(2);
+        broken_chain["previousExportDigest"] =
+            serde_json::json!("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+        broken_chain["nonce"] = serde_json::json!("MDAwMDAwMDAwMDAwMDAwMA");
+        std::fs::write(
+            &target,
+            crate::team_intelligence_signature::tests::resign(broken_chain),
+        )
+        .unwrap();
+        let error = load_resilient_with_trust_at(
+            &target,
+            &registry,
+            &receipt_db,
+            &legacy,
+            expired_now,
+            Some(&pin),
+        )
+        .unwrap_err();
+        assert!(error.contains("previousExportDigest"));
+
+        let mut missing_version: serde_json::Value = serde_json::from_str(&body).unwrap();
+        missing_version
+            .as_object_mut()
+            .unwrap()
+            .remove("envelopeVersion");
+        std::fs::write(&target, serde_json::to_vec(&missing_version).unwrap()).unwrap();
+        let last_good = target.with_extension("last-good.json");
+        std::fs::write(&last_good, BASELINE).unwrap();
+        let error = load_resilient_with_trust_at(
+            &target,
+            &registry,
+            &receipt_db,
+            &legacy,
+            expired_now,
+            Some(&pin),
+        )
+        .unwrap_err();
+        assert!(error.contains("envelopeVersion") || error.contains("서명 봉투"));
+        assert!(!error.contains("마지막 정상본"));
+        std::fs::remove_file(target).unwrap();
+        std::fs::remove_file(last_good).unwrap();
+        std::fs::remove_file(registry).unwrap();
+        std::fs::remove_file(receipt_db).unwrap();
+    }
+
+    #[test]
+    fn legacy_json_replay_is_never_auto_migrated_or_overwritten() {
+        let mut payload: serde_json::Value = serde_json::from_str(BASELINE).unwrap();
+        payload["source"]["kind"] = serde_json::json!("agent-os-export");
+        let (body, registry, receipt_db) =
+            crate::team_intelligence_signature::tests::fixture_with_payload(
+                "service-isolated",
+                payload,
+            );
+        let target = write("legacy-boundary", &body);
+        let legacy = write(
+            "legacy-replay",
+            r#"{"schemaVersion":"aibrain-agent-os-replay-state/v1","streams":[{"lastSequence":42}]}"#,
+        );
+        let legacy_before = std::fs::read(&legacy).unwrap();
+        let pin = crate::team_intelligence_signature::tests::registry_fingerprint(&registry);
+        let error = load_resilient_with_trust_at(
+            &target,
+            &registry,
+            &receipt_db,
+            &legacy,
+            signed_now(),
+            Some(&pin),
+        )
+        .unwrap_err();
+        assert!(error.contains("자동 마이그레이션하지 않습니다"));
+        assert!(!receipt_db.exists());
+        assert_eq!(std::fs::read(&legacy).unwrap(), legacy_before);
+        std::fs::remove_file(target).unwrap();
+        std::fs::remove_file(registry).unwrap();
+        std::fs::remove_file(legacy).unwrap();
+    }
+
+    #[test]
+    fn production_ingress_rejects_depth_and_node_floods_before_routing() {
+        for (label, body) in [
+            (
+                "depth-flood",
+                format!("{}0{}", "[".repeat(33), "]".repeat(33)),
+            ),
+            (
+                "node-flood",
+                format!(
+                    "[{}]",
+                    (0..100_001).map(|_| "0").collect::<Vec<_>>().join(",")
+                ),
+            ),
+        ] {
+            let target = write(label, &body);
+            let registry = path(&format!("{label}-registry"));
+            let receipt_db = path(&format!("{label}-receipts"));
+            let legacy = path(&format!("{label}-legacy"));
+            let error = load_resilient_with_trust_at(
+                &target,
+                &registry,
+                &receipt_db,
+                &legacy,
+                signed_now(),
+                None,
+            )
+            .unwrap_err();
+            assert!(
+                error.contains("깊이") || error.contains("노드"),
+                "{label}: {error}"
+            );
+            std::fs::remove_file(target).unwrap();
+        }
     }
 }

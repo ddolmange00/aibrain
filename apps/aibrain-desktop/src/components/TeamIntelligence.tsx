@@ -28,6 +28,7 @@ function formatMoment(value: string | null) {
 
 function sourceTone(source: TeamIntelligenceResponse["source"]) {
   if (source.trustStatus === "trusted-baseline") return "source-live"
+  if (source.trustStatus === "stale-receipt") return "source-stale"
   if (source.kind === "agent-os-export") return "source-offline"
   if (source.kind === "manual-baseline") return "source-manual"
   return "source-offline"
@@ -123,6 +124,7 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
       </div>
       {data.source.kind === "manual-baseline" && <div className="manual-banner"><ShieldCheck size={17} /><div><strong>수동 기준선</strong><span>팀 구조만 등록된 시작점입니다. 검증 근거가 들어오기 전까지 성장 수치는 0으로 유지됩니다.</span></div></div>}
       {data.source.trustStatus === "trusted-baseline" && <div className="manual-banner"><ShieldCheck size={17} /><div><strong>검증된 0-growth 기준선</strong><span>서명·핀·scope·replay 검증 통과 · sequence {data.source.exportSequence ?? "기록 없음"} · key {data.source.keyId ?? "기록 없음"} · instance {data.source.instanceId ?? "기록 없음"} / epoch {data.source.epoch ?? "기록 없음"}</span></div></div>}
+      {data.source.trustStatus === "stale-receipt" && <div className="team-warning"><AlertTriangle size={17} /><div><strong>만료된 검증 receipt · 성장 지표 0</strong><span>최신 Agent OS 원장이 없거나 만료되어 마지막 검증 projection을 참고용으로만 표시합니다. 운영·성장 수치에는 반영하지 않습니다.</span></div></div>}
       {(data.source.trustStatus === "untrusted-export" || data.source.trustStatus === "signed-untrusted") && <div className="team-warning"><AlertTriangle size={17} /><div><strong>{data.source.trustStatus === "signed-untrusted" ? "서명 확인·서비스 신뢰 미승격" : "Agent OS 신뢰 체인 미연결"}</strong><span>서비스 격리 키와 검수 권한을 신뢰할 수 없어 모든 지식은 기록으로만 표시하고 성장 수치에서는 제외합니다.</span></div></div>}
       {data.warnings.length > 0 && <div className="team-warning"><AlertTriangle size={17} /><div><strong>원장 경고 {data.warnings.length}건</strong>{data.warnings.map((warning) => <span key={warning}>{warning}</span>)}</div></div>}
       <div className="team-overview-grid">

@@ -126,4 +126,23 @@ describe("TeamIntelligenceView", () => {
     expect(html).toContain("서명 확인·서비스 신뢰 미승격")
     expect(html).not.toContain("Agent OS 검증됨")
   })
+
+  it("marks cached receipts stale and makes the zero-metric rule explicit", () => {
+    const stale = {
+      ...baseline,
+      source: {
+        ...baseline.source,
+        kind: "agent-os-export",
+        label: "Agent OS (만료된 receipt)",
+        trustStatus: "stale-receipt",
+        exportSequence: 1,
+      },
+    } as TeamIntelligenceResponse
+    const html = renderToStaticMarkup(
+      <TeamIntelligenceView data={stale} refreshing={false} onRefresh={() => undefined} />,
+    )
+    expect(html).toContain("만료된 검증 receipt · 성장 지표 0")
+    expect(html).toContain("운영·성장 수치에는 반영하지 않습니다")
+    expect(html).not.toContain("Agent OS 검증됨")
+  })
 })

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "aibrain-trusted-agent-os-keys/v1",
+  "keys": [
+    {
+      "keyId": "agent-os-development-2026-08-29",
+      "algorithm": "Ed25519",
+      "publicKeyDerBase64": "MCowBQYDK2VwAyEA4HI6ccExKEVtwvkXg3KPGAq0xeYoUaQow5ejgpnZziE=",
+      "trustClass": "development",
+      "allowedInstanceId": "windows-ddolm-agent-os-v0",
+      "allowedEpoch": 1,
+      "audiences": ["aibrain:team-intelligence:v1"],
+      "status": "enabled",
+      "notBefore": "2026-08-28T00:00:00Z",
+      "expiresAt": "2027-01-01T00:00:00Z",
+      "fingerprintSha256": "7e1a23956244f434a7bbf58866687964682d62e1bd94b2038b698bedf49b0bb4"
+    }
+  ]
+}
