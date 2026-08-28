@@ -72,3 +72,80 @@ export type QueueItem = {
   status: string
   createdAt: string
 }
+
+export type TeamIntelligenceSource = {
+  kind: "agent-os-export" | "manual-baseline" | "unavailable"
+  label: string
+  snapshotPath: string
+}
+
+export type TeamCoverage = {
+  validated: number
+  total: number
+}
+
+export type TeamKnowledge = {
+  id: string
+  teamId: string
+  title: string
+  summary: string
+  status: string
+  capabilityIds: string[]
+  projectIds: string[]
+  evidenceIds: string[]
+  producerActor: string
+  reviewerActor: string | null
+  reviewerIndependent: boolean
+  verifiedAt: string | null
+  revalidateAfter: string | null
+  observedOutcome: string | null
+  recurrencePrevented: boolean
+  evidenceValidated: boolean
+  revalidationDue: boolean
+  validationIssues: string[]
+}
+
+export type TeamSummary = {
+  id: string
+  name: string
+  purpose: string
+  capabilities: string[]
+  knowledgeCount: number
+  candidateCount: number
+  verifiedCount: number
+  appliedCount: number
+  revalidationDueCount: number
+  rejectedCount: number
+  crossProjectAdoptionCount: number
+  recurrencePreventedCount: number
+  lastVerifiedAt: string | null
+  latestLearning: TeamKnowledge | null
+  coverage: TeamCoverage
+}
+
+export type TeamEvidence = {
+  id: string
+  knowledgeId: string
+  kind: string
+  uri: string
+  sha256: string | null
+  capturedAt: string
+}
+
+export type TeamReviewQueueItem = {
+  id: string
+  knowledgeId: string
+  reason: string
+  priority: string
+}
+
+export type TeamIntelligenceResponse = {
+  schemaVersion: string
+  generatedAt: string | null
+  source: TeamIntelligenceSource
+  teams: TeamSummary[]
+  knowledge: TeamKnowledge[]
+  evidence: TeamEvidence[]
+  reviewQueue: TeamReviewQueueItem[]
+  warnings: string[]
+}

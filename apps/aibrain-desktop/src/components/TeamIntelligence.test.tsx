@@ -1,0 +1,52 @@
+import { renderToStaticMarkup } from "react-dom/server"
+import { describe, expect, it } from "vitest"
+import { TeamIntelligenceView } from "./TeamIntelligence"
+import type { TeamIntelligenceResponse } from "@/lib/types"
+
+const baseline: TeamIntelligenceResponse = {
+  schemaVersion: "aibrain-team-intelligence/v1",
+  generatedAt: "2026-08-28T13:00:00Z",
+  source: { kind: "manual-baseline", label: "수동 기준선", snapshotPath: "C:\\baseline.json" },
+  teams: [{
+    id: "coding",
+    name: "코딩팀",
+    purpose: "설계를 검증 가능한 코드로 구현",
+    capabilities: ["implementation"],
+    knowledgeCount: 0,
+    candidateCount: 0,
+    verifiedCount: 0,
+    appliedCount: 0,
+    revalidationDueCount: 0,
+    rejectedCount: 0,
+    crossProjectAdoptionCount: 0,
+    recurrencePreventedCount: 0,
+    lastVerifiedAt: null,
+    latestLearning: null,
+    coverage: { validated: 0, total: 1 },
+  }],
+  knowledge: [],
+  evidence: [],
+  reviewQueue: [],
+  warnings: [],
+}
+
+describe("TeamIntelligenceView", () => {
+  it("labels a manual zero baseline without inventing growth", () => {
+    const html = renderToStaticMarkup(
+      <TeamIntelligenceView data={baseline} refreshing={false} onRefresh={() => undefined} />,
+    )
+    expect(html).toContain("수동 기준선")
+    expect(html).toContain("코딩팀")
+    expect(html).toContain("검증된 지식")
+    expect(html).toContain("0 / 1")
+    expect(html).not.toContain("샘플 데이터")
+  })
+
+  it("explains that Agent OS is not connected when the snapshot is missing", () => {
+    const html = renderToStaticMarkup(
+      <TeamIntelligenceView data={{ ...baseline, generatedAt: null, source: { ...baseline.source, kind: "unavailable", label: "Agent OS 연결 대기" }, teams: [] }} refreshing={false} onRefresh={() => undefined} />,
+    )
+    expect(html).toContain("Agent OS 연결 대기")
+    expect(html).toContain("아직 연결된 팀 원장이 없습니다")
+  })
+})

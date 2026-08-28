@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core"
-import type { AnswerResponse, DashboardStats, FolderSummary, InboxItem, QueueItem, RefreshResult, SearchResult } from "./types"
+import type { AnswerResponse, DashboardStats, FolderSummary, InboxItem, QueueItem, RefreshResult, SearchResult, TeamIntelligenceResponse } from "./types"
 
 export const api = {
   dashboard: () => invoke<DashboardStats>("dashboard"),
@@ -11,4 +11,5 @@ export const api = {
   queue: () => invoke<QueueItem[]>("list_queue"),
   inbox: () => invoke<InboxItem[]>("list_inbox"),
   enqueue: (sourceKind: string, value: string) => invoke<QueueItem[]>("enqueue_source", { sourceKind, value }),
+  teamIntelligence: () => invoke<TeamIntelligenceResponse>("team_intelligence"),
 }

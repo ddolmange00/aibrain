@@ -3,6 +3,7 @@ import {
   Archive, ArrowUpRight, BookOpen, Bot, BrainCircuit, CheckCircle2, ChevronRight,
   Clock3, Database, ExternalLink, FileSearch, FolderTree, Inbox, Layers3, Link2,
   LoaderCircle, MessageSquareText, Plus, RefreshCw, Search, Send, Sparkles,
+  UsersRound,
 } from "lucide-react"
 import { openUrl } from "@tauri-apps/plugin-opener"
 import { Badge } from "@/components/ui/badge"
@@ -20,11 +21,13 @@ import "./App.css"
 
 const DocumentDrawer = lazy(() => import("@/components/DocumentDrawer").then((module) => ({ default: module.DocumentDrawer })))
 const KnowledgeMap = lazy(() => import("@/components/KnowledgeMap").then((module) => ({ default: module.KnowledgeMap })))
+const TeamIntelligence = lazy(() => import("@/components/TeamIntelligence").then((module) => ({ default: module.TeamIntelligence })))
 
-type View = "home" | "ask" | "explore" | "map" | "inbox" | "queue"
+type View = "home" | "teams" | "ask" | "explore" | "map" | "inbox" | "queue"
 
 const nav = [
   { id: "home" as const, label: "한눈에 보기", icon: Layers3 },
+  { id: "teams" as const, label: "팀 인텔리전스", icon: UsersRound },
   { id: "ask" as const, label: "aibrain에게 질문", icon: MessageSquareText },
   { id: "explore" as const, label: "자료 탐색", icon: FileSearch },
   { id: "map" as const, label: "지식 지도", icon: FolderTree },
@@ -169,8 +172,8 @@ function App() {
           <header className="topbar">
             <div><span className="eyebrow">LOCAL · PRIVATE · SOURCE-GROUNDED</span><h1>{nav.find((item) => item.id === view)?.label}</h1></div>
             <div className="flex items-center gap-2">
-              {stats?.indexStale && <span className="stale-badge" title="파일이 변경된 뒤 검색 색인이 갱신되지 않았습니다">색인 갱신 필요</span>}
-              <Button size="sm" onClick={() => void refreshAll()} disabled={busy}><RefreshCw className={busy ? "animate-spin" : ""} />최신화</Button>
+              {view !== "teams" && stats?.indexStale && <span className="stale-badge" title="파일이 변경된 뒤 검색 색인이 갱신되지 않았습니다">색인 갱신 필요</span>}
+              {view !== "teams" && <Button size="sm" onClick={() => void refreshAll()} disabled={busy}><RefreshCw className={busy ? "animate-spin" : ""} />문서·검색 최신화</Button>}
             </div>
           </header>
 
@@ -193,6 +196,8 @@ function App() {
                   </section>
                   <section className="question-strip"><div><Bot size={22} /><div><strong>저장된 지식에 바로 질문해보세요</strong><span>답변에는 실제 파일 근거가 함께 표시됩니다.</span></div></div><Button onClick={() => setView("ask")}>질문하기 <ArrowUpRight /></Button></section>
                 </>
+              ) : view === "teams" ? (
+                <Suspense fallback={<div className="map-loading"><LoaderCircle className="animate-spin" />팀 인텔리전스를 준비하는 중입니다</div>}><TeamIntelligence /></Suspense>
               ) : view === "ask" ? (
                 <section className="ask-layout">
                   <div className="ask-main">
