@@ -16,9 +16,25 @@ fn watch_git_path(path: &str) {
 }
 
 fn main() {
-    println!("cargo:rerun-if-changed=build.rs");
+    for path in [
+        "build.rs",
+        "src",
+        "Cargo.toml",
+        "tauri.conf.json",
+        "../src",
+        "../contracts",
+        "../package.json",
+        "../package-lock.json",
+        "../vite.config.ts",
+        "../index.html",
+    ] {
+        println!("cargo:rerun-if-changed={path}");
+    }
     if let Some(head_path) = git_output(&["rev-parse", "--git-path", "HEAD"]) {
         watch_git_path(&head_path);
+    }
+    if let Some(index_path) = git_output(&["rev-parse", "--git-path", "index"]) {
+        watch_git_path(&index_path);
     }
     if let Some(reference) = git_output(&["symbolic-ref", "-q", "HEAD"]) {
         if let Some(reference_path) = git_output(&["rev-parse", "--git-path", &reference]) {
@@ -30,7 +46,14 @@ fn main() {
     }
 
     let mut commit = git_output(&["rev-parse", "HEAD"]).unwrap_or_else(|| "unrecorded".to_string());
-    let dirty = git_output(&["status", "--porcelain", "--untracked-files=no"]).is_some();
+    let dirty = git_output(&[
+        "status",
+        "--porcelain",
+        "--untracked-files=all",
+        "--",
+        ":(top)apps/aibrain-desktop",
+    ])
+    .is_some();
     if dirty {
         commit.push_str("-dirty");
     }

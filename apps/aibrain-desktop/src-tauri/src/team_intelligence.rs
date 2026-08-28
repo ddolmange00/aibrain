@@ -190,6 +190,50 @@ fn ensure_parent(path: &Path) -> Result<&Path, String> {
     Ok(parent)
 }
 
+#[cfg(windows)]
+fn replace_file_atomically(source: &Path, destination: &Path) -> std::io::Result<()> {
+    use std::{iter, os::windows::ffi::OsStrExt};
+
+    #[link(name = "Kernel32")]
+    unsafe extern "system" {
+        fn MoveFileExW(
+            existing_file_name: *const u16,
+            new_file_name: *const u16,
+            flags: u32,
+        ) -> i32;
+    }
+
+    const MOVEFILE_REPLACE_EXISTING: u32 = 0x0000_0001;
+    const MOVEFILE_WRITE_THROUGH: u32 = 0x0000_0008;
+    let source_wide: Vec<u16> = source
+        .as_os_str()
+        .encode_wide()
+        .chain(iter::once(0))
+        .collect();
+    let destination_wide: Vec<u16> = destination
+        .as_os_str()
+        .encode_wide()
+        .chain(iter::once(0))
+        .collect();
+    let result = unsafe {
+        MoveFileExW(
+            source_wide.as_ptr(),
+            destination_wide.as_ptr(),
+            MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH,
+        )
+    };
+    if result == 0 {
+        Err(std::io::Error::last_os_error())
+    } else {
+        Ok(())
+    }
+}
+
+#[cfg(not(windows))]
+fn replace_file_atomically(source: &Path, destination: &Path) -> std::io::Result<()> {
+    fs::rename(source, destination)
+}
+
 fn write_atomic_replacing(path: &Path, body: &str) -> Result<(), String> {
     ensure_parent(path)?;
     let temporary = path.with_extension(format!("tmp-{}", std::process::id()));
@@ -203,13 +247,10 @@ fn write_atomic_replacing(path: &Path, body: &str) -> Result<(), String> {
         .and_then(|_| file.sync_all())
         .map_err(|error| format!("Team Intelligence 임시 원장을 확정하지 못했습니다: {error}"))?;
     drop(file);
-    if path.exists() {
-        fs::remove_file(path).map_err(|error| {
-            format!("이전 Team Intelligence 정상본을 교체하지 못했습니다: {error}")
-        })?;
-    }
-    fs::rename(&temporary, path)
-        .map_err(|error| format!("Team Intelligence 정상본을 게시하지 못했습니다: {error}"))
+    replace_file_atomically(&temporary, path).map_err(|error| {
+        let _ = fs::remove_file(&temporary);
+        format!("Team Intelligence 정상본을 원자적으로 교체하지 못했습니다: {error}")
+    })
 }
 
 fn write_create_new_atomic(path: &Path, body: &str) -> Result<bool, String> {
