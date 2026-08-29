@@ -23,25 +23,54 @@ fn watch_git_path(path: &str) {
     }
 }
 
+const WATCHED_BUILD_INPUTS: &[&str] = &[
+    "build.rs",
+    "src",
+    "Cargo.toml",
+    "tauri.conf.json",
+    "../src",
+    "../contracts",
+    "../public",
+    "../package.json",
+    "../package-lock.json",
+    "../tsconfig.json",
+    "../tsconfig.node.json",
+    "../vite.config.ts",
+    "../index.html",
+    "../.env",
+    "../.env.local",
+    "../.env.production",
+    "../.env.production.local",
+    "capabilities",
+    "icons",
+    "Cargo.lock",
+];
+
+const GIT_BUILD_INPUTS: &[&str] = &[
+    ":(top)apps/aibrain-desktop/src-tauri/build.rs",
+    ":(top)apps/aibrain-desktop/src-tauri/src",
+    ":(top)apps/aibrain-desktop/src-tauri/Cargo.toml",
+    ":(top)apps/aibrain-desktop/src-tauri/Cargo.lock",
+    ":(top)apps/aibrain-desktop/src-tauri/tauri.conf.json",
+    ":(top)apps/aibrain-desktop/src-tauri/capabilities",
+    ":(top)apps/aibrain-desktop/src-tauri/icons",
+    ":(top)apps/aibrain-desktop/src",
+    ":(top)apps/aibrain-desktop/contracts",
+    ":(top)apps/aibrain-desktop/public",
+    ":(top)apps/aibrain-desktop/package.json",
+    ":(top)apps/aibrain-desktop/package-lock.json",
+    ":(top)apps/aibrain-desktop/tsconfig.json",
+    ":(top)apps/aibrain-desktop/tsconfig.node.json",
+    ":(top)apps/aibrain-desktop/vite.config.ts",
+    ":(top)apps/aibrain-desktop/index.html",
+    ":(top)apps/aibrain-desktop/.env",
+    ":(top)apps/aibrain-desktop/.env.local",
+    ":(top)apps/aibrain-desktop/.env.production",
+    ":(top)apps/aibrain-desktop/.env.production.local",
+];
+
 fn main() {
-    for path in [
-        "build.rs",
-        "src",
-        "Cargo.toml",
-        "tauri.conf.json",
-        "../src",
-        "../contracts",
-        "../public",
-        "../package.json",
-        "../package-lock.json",
-        "../tsconfig.json",
-        "../tsconfig.node.json",
-        "../vite.config.ts",
-        "../index.html",
-        "capabilities",
-        "icons",
-        "Cargo.lock",
-    ] {
+    for path in WATCHED_BUILD_INPUTS {
         println!("cargo:rerun-if-changed={path}");
     }
     if let Some(head_path) = git_output(&["rev-parse", "--git-path", "HEAD"]) {
@@ -60,24 +89,19 @@ fn main() {
     }
 
     let mut commit = git_output(&["rev-parse", "HEAD"]).unwrap_or_else(|| "unrecorded".to_string());
-    let tracked_dirty = !git_success(&[
+    let mut tracked_arguments = vec![
         "diff",
         "--quiet",
         "--no-ext-diff",
         "--ignore-submodules",
         "HEAD",
         "--",
-        ":(top)apps/aibrain-desktop",
-    ])
-    .unwrap_or(false);
-    let untracked_dirty = git_output(&[
-        "ls-files",
-        "--others",
-        "--exclude-standard",
-        "--",
-        ":(top)apps/aibrain-desktop",
-    ])
-    .is_some();
+    ];
+    tracked_arguments.extend_from_slice(GIT_BUILD_INPUTS);
+    let tracked_dirty = !git_success(&tracked_arguments).unwrap_or(false);
+    let mut untracked_arguments = vec!["ls-files", "--others", "--exclude-standard", "--"];
+    untracked_arguments.extend_from_slice(GIT_BUILD_INPUTS);
+    let untracked_dirty = git_output(&untracked_arguments).is_some();
     let dirty = tracked_dirty || untracked_dirty;
     if dirty {
         commit.push_str("-dirty");
