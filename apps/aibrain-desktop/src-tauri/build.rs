@@ -37,10 +37,6 @@ const WATCHED_BUILD_INPUTS: &[&str] = &[
     "../tsconfig.node.json",
     "../vite.config.ts",
     "../index.html",
-    "../.env",
-    "../.env.local",
-    "../.env.production",
-    "../.env.production.local",
     "capabilities",
     "icons",
     "Cargo.lock",
@@ -63,10 +59,6 @@ const GIT_BUILD_INPUTS: &[&str] = &[
     ":(top)apps/aibrain-desktop/tsconfig.node.json",
     ":(top)apps/aibrain-desktop/vite.config.ts",
     ":(top)apps/aibrain-desktop/index.html",
-    ":(top)apps/aibrain-desktop/.env",
-    ":(top)apps/aibrain-desktop/.env.local",
-    ":(top)apps/aibrain-desktop/.env.production",
-    ":(top)apps/aibrain-desktop/.env.production.local",
 ];
 
 fn main() {
