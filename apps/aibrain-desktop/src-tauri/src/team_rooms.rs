@@ -708,8 +708,7 @@ fn diversify(mut scored: Vec<ScoredItem>, limit: usize) -> Vec<ScoredItem> {
         .map(|entry| entry.item.source.as_str())
         .collect::<HashSet<_>>()
         .len()
-        .min(3)
-        .min(limit);
+        .min(3);
     let mut selected = Vec::new();
     let mut selected_ids = HashSet::new();
     let mut source_counts: HashMap<String, usize> = HashMap::new();
@@ -759,14 +758,6 @@ fn diversify(mut scored: Vec<ScoredItem>, limit: usize) -> Vec<ScoredItem> {
         covered.extend(candidate.matched_terms.iter().cloned());
         selected.push(candidate.clone());
     }
-    selected.sort_by(|left, right| {
-        right.score.cmp(&left.score).then_with(|| {
-            left.item
-                .position
-                .unwrap_or(i64::MAX)
-                .cmp(&right.item.position.unwrap_or(i64::MAX))
-        })
-    });
     selected
 }
 
@@ -797,24 +788,19 @@ fn catalog_file(root: &Path, manifest_dir: &Path, reference: &str) -> Result<Pat
     Ok(path)
 }
 
-fn hash_file_content(path: &Path, max_bytes: u64, hasher: &mut Sha256) -> Result<()> {
-    let mut source = File::open(path)?;
-    let mut buffer = [0u8; 64 * 1024];
-    let mut hashed = 0u64;
-    loop {
-        let read = source.read(&mut buffer)?;
-        if read == 0 {
-            return Ok(());
-        }
-        hashed = hashed.saturating_add(read as u64);
-        if hashed > max_bytes {
-            bail!(
-                "파일 content digest 크기 제한을 초과했습니다: {}",
-                path.display()
-            );
-        }
-        hasher.update(&buffer[..read]);
+fn read_bounded_bytes(path: &Path, max_bytes: u64) -> Result<Vec<u8>> {
+    let metadata = fs::metadata(path)
+        .with_context(|| format!("파일을 읽을 수 없습니다: {}", path.display()))?;
+    if metadata.len() > max_bytes {
+        bail!("파일 크기 제한을 초과했습니다: {}", path.display());
     }
+    let source = File::open(path)?;
+    let mut bytes = Vec::with_capacity(metadata.len() as usize);
+    source.take(max_bytes + 1).read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > max_bytes {
+        bail!("파일 크기 제한을 초과했습니다: {}", path.display());
+    }
+    Ok(bytes)
 }
 
 fn load_catalog(root: &Path, manifest_path: &Path) -> Result<CatalogCache> {
@@ -844,7 +830,7 @@ fn load_catalog(root: &Path, manifest_path: &Path) -> Result<CatalogCache> {
     let manifest_dir = manifest_path
         .parent()
         .context("디자인 카탈로그 경로 오류")?;
-    let mut paths = Vec::new();
+    let mut files = Vec::new();
     let mut declared = HashSet::new();
     let mut total_bytes = 0u64;
     let mut signature_hasher = Sha256::new();
@@ -869,11 +855,12 @@ fn load_catalog(root: &Path, manifest_path: &Path) -> Result<CatalogCache> {
         if total_bytes > MAX_CATALOG_TOTAL_BYTES {
             bail!("디자인 카탈로그 전체 크기 제한을 초과했습니다");
         }
+        let bytes = read_bounded_bytes(&path, MAX_CATALOG_FILE_BYTES)?;
         signature_hasher.update(reference.as_bytes());
         signature_hasher.update(path.as_os_str().to_string_lossy().as_bytes());
-        signature_hasher.update(metadata.len().to_le_bytes());
-        hash_file_content(&path, MAX_CATALOG_FILE_BYTES, &mut signature_hasher)?;
-        paths.push(path);
+        signature_hasher.update((bytes.len() as u64).to_le_bytes());
+        signature_hasher.update(&bytes);
+        files.push((path, bytes));
     }
     let signature = format!("{:x}", signature_hasher.finalize());
     let cache = CATALOG_CACHE.get_or_init(|| Mutex::new(None));
@@ -890,8 +877,8 @@ fn load_catalog(root: &Path, manifest_path: &Path) -> Result<CatalogCache> {
     revision_hasher.update(manifest_text.as_bytes());
     let mut items = Vec::with_capacity(manifest.item_count);
     let mut ids = HashSet::new();
-    for path in paths {
-        let mut reader = BufReader::new(File::open(&path)?);
+    for (path, bytes) in files {
+        let mut reader = BufReader::new(bytes.as_slice());
         let mut line_number = 0usize;
         while let Some(line) = read_limited_line(&mut reader, MAX_CATALOG_LINE_BYTES)? {
             line_number += 1;
@@ -1120,7 +1107,7 @@ pub fn search_team_visuals(
 #[cfg(test)]
 mod tests {
     use super::{
-        hash_file_content, load_team_room_at, media_kind, search_team_visuals_at, TEAM_IDS,
+        load_team_room_at, media_kind, read_bounded_bytes, search_team_visuals_at, TEAM_IDS,
     };
     use sha2::{Digest, Sha256};
     use std::{
@@ -1249,10 +1236,10 @@ mod tests {
         let path = root.join("domains/design/catalog/items/mock.jsonl");
         fs::write(&path, b"AAAA").unwrap();
         let mut first = Sha256::new();
-        hash_file_content(&path, 16, &mut first).unwrap();
+        first.update(read_bounded_bytes(&path, 16).unwrap());
         fs::write(&path, b"BBBB").unwrap();
         let mut second = Sha256::new();
-        hash_file_content(&path, 16, &mut second).unwrap();
+        second.update(read_bounded_bytes(&path, 16).unwrap());
         assert_ne!(first.finalize(), second.finalize());
         fs::remove_dir_all(root).unwrap();
     }
@@ -1294,9 +1281,9 @@ mod tests {
         let cases: [(&str, [&str; 5]); 5] = [
             ("editorial travel landing responsive", ["60fps:flighty-delay-intel-landing", "ui-ux-pro-max:google-fonts-csv-32", "designspells:using-the-konami-code-on-vercels-landing-page-unlocks-hidden-controls-for", "abtest:customized-landing-page-for-paid-traffic", "uxsnaps:a96b012b-a598-41ad-a235-cc158c1fa058"]),
             ("booking date range mobile", ["inspora:1-30", "designspells:stacked-trail-serves-as-an-indication-of-the-date-youre-browsing-relative-to", "60fps:district-play-intro-header-animation", "ui-ux-pro-max:products-csv-104", "uxsnaps:32b78779-4732-46f1-83ac-8d2a005bec09"]),
-            ("AI agent dashboard permission loading", ["60fps:remy-ai-health-permission-animation", "60fps:lume-load-weather-interaction", "uxsnaps:6ca6d10f-7342-4a6e-b412-1f6a5a879b15", "inspora:1-37", "x-design:2090525353940820049"]),
-            ("creative canvas editor selection", ["uxsnaps:66e388f4-6e9c-44a3-8a62-8ae20da9213d", "inspora:9-8", "designspells:infinite-canvas-for-browsing-a-cluster-on-cosmos", "60fps:apple-touch-and-hold-gesture", "ui-ux-pro-max:products-csv-128"]),
-            ("checkout trial consent error", ["abtest:how-your-free-trial-works", "abtest:streamlining-checkout-process", "projects-by-if:opt-in-to-give-consent", "60fps:exoplan-pricing-free-trial-toggle-text-button-animation", "uxsnaps:23f52664-fef5-44be-b27f-5a008f028582"]),
+            ("AI agent dashboard permission loading", ["60fps:lume-load-weather-interaction", "uxsnaps:6ca6d10f-7342-4a6e-b412-1f6a5a879b15", "inspora:1-37", "60fps:remy-ai-health-permission-animation", "x-design:2090525353940820049"]),
+            ("creative canvas editor selection", ["60fps:apple-touch-and-hold-gesture", "uxsnaps:66e388f4-6e9c-44a3-8a62-8ae20da9213d", "inspora:9-8", "designspells:infinite-canvas-for-browsing-a-cluster-on-cosmos", "ui-ux-pro-max:products-csv-128"]),
+            ("checkout trial consent error", ["abtest:how-your-free-trial-works", "projects-by-if:opt-in-to-give-consent", "60fps:exoplan-pricing-free-trial-toggle-text-button-animation", "uxsnaps:23f52664-fef5-44be-b27f-5a008f028582", "abtest:streamlining-checkout-process"]),
         ];
         for (query, expected_ids) in cases {
             let page = search_team_visuals_at(&root, "uiux-production", query, 5, None).unwrap();
@@ -1310,5 +1297,36 @@ mod tests {
                 "{query}"
             );
         }
+
+        let first = search_team_visuals_at(
+            &root,
+            "uiux-production",
+            "booking date range mobile",
+            5,
+            None,
+        )
+        .unwrap();
+        let second = search_team_visuals_at(
+            &root,
+            "uiux-production",
+            "booking date range mobile",
+            5,
+            first.next_cursor.as_deref(),
+        )
+        .unwrap();
+        assert_eq!(
+            second
+                .items
+                .iter()
+                .map(|item| item.id.as_str())
+                .collect::<Vec<_>>(),
+            [
+                "abtest:clearer-pricing-estimate",
+                "designspells:upon-entering-your-date-of-birth-tinder-celebrates-your-birthday-if-it-was",
+                "uxsnaps:6e33b43f-0c42-47e5-8f7c-66101a237807",
+                "projects-by-if:multi-factor-authentication-using-text-message",
+                "60fps:airbnb-slider",
+            ]
+        );
     }
 }

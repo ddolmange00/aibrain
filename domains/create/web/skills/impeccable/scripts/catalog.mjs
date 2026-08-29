@@ -214,7 +214,9 @@ function diversify(scored, limit) {
   const sourceCounts = new Map();
   const coveredTerms = new Set();
   const availableSources = new Set(scored.map(({ item }) => item.source)).size;
-  const targetSources = Math.min(3, availableSources, limit);
+  // Keep the ranking independent of the requested page size so paginated
+  // callers observe one stable prefix instead of a different top set per limit.
+  const targetSources = Math.min(3, availableSources);
 
   while (selected.length < limit && selectedIds.size < scored.length) {
     const requireNewSource = sourceCounts.size < targetSources;
@@ -257,14 +259,7 @@ function diversify(scored, limit) {
     );
     for (const term of candidate.matchedTerms ?? []) coveredTerms.add(term);
   }
-  return selected
-    .slice(0, limit)
-    .sort(
-      (a, b) =>
-        b.score - a.score ||
-        (a.item.position ?? Number.MAX_SAFE_INTEGER) -
-          (b.item.position ?? Number.MAX_SAFE_INTEGER),
-    );
+  return selected.slice(0, limit);
 }
 
 function search(options) {

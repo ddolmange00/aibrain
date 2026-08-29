@@ -105,6 +105,15 @@ for (const testCase of cases) {
     results.every((result) => !result.archived),
     `${testCase.query}: archived result leaked into default search`,
   );
+
+  const extended = JSON.parse(
+    run(["search", "--query", testCase.query, "--limit", "10", "--json"]),
+  );
+  assert.deepEqual(
+    extended.slice(0, 5).map((result) => result.id),
+    results.map((result) => result.id),
+    `${testCase.query}: ranking must remain prefix-stable across limits`,
+  );
 }
 
 const latest = JSON.parse(fs.readFileSync(latestPath, "utf8"));
