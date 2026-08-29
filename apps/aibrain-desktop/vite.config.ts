@@ -9,6 +9,10 @@ const host = process.env.TAURI_DEV_HOST;
 // https://vite.dev/config/
 export default defineConfig(async () => ({
   plugins: [react(), tailwindcss()],
+  // Build inputs are repository files plus explicitly supplied process env.
+  // Do not let untracked .env files silently change a signed desktop bundle.
+  envDir: false,
+
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
