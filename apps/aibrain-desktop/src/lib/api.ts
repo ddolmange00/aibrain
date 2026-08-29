@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core"
-import type { AnswerResponse, DashboardStats, FolderSummary, InboxItem, QueueItem, RefreshResult, SearchResult, TeamIntelligenceResponse, TeamRoomResponse, TeamVisualSearchResponse } from "./types"
+import type { AnswerResponse, DashboardStats, FolderSummary, InboxItem, QueueItem, RefreshResult, SearchResult, TeamArchiveItem, TeamArchivePage, TeamArchiveResponse, TeamIntelligenceResponse, TeamRoomResponse } from "./types"
 
 export const api = {
   dashboard: () => invoke<DashboardStats>("dashboard"),
@@ -13,5 +13,7 @@ export const api = {
   enqueue: (sourceKind: string, value: string) => invoke<QueueItem[]>("enqueue_source", { sourceKind, value }),
   teamIntelligence: () => invoke<TeamIntelligenceResponse>("team_intelligence"),
   teamRoom: (teamId: string) => invoke<TeamRoomResponse>("team_room", { teamId }),
-  searchTeamVisuals: (teamId: string, query: string, limit = 24, cursor?: string) => invoke<TeamVisualSearchResponse>("search_team_visuals", { teamId, query, limit, cursor }),
+  teamArchive: (teamId: string) => invoke<TeamArchiveResponse>("team_archive", { teamId }),
+  browseTeamArchive: (teamId: string, nodeId: string, limit = 24, cursor?: string) => invoke<TeamArchivePage>("browse_team_archive", { teamId, nodeId, limit, cursor }),
+  teamArchiveItem: (teamId: string, nodeId: string, itemId: string) => invoke<TeamArchiveItem>("team_archive_item", { teamId, nodeId, itemId }),
 }

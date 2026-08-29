@@ -14,11 +14,15 @@ describe("Team Room app routing", () => {
   it("restores the teams view and team id from a deep link", () => {
     expect(routeFromHash("#/teams/coding")).toEqual({ view: "teams", teamId: "coding" })
     expect(routeFromHash("#/teams")).toEqual({ view: "teams", teamId: "" })
+    expect(routeFromHash("#/teams/uiux-production/archive/calendar/projects-by-if%3Acalendar"))
+      .toEqual({ view: "teams", teamId: "uiux-production", archiveNodeId: "calendar", archiveItemId: "projects-by-if:calendar" })
   })
 
   it("rejects malformed team routes", () => {
     expect(routeFromHash("#team/coding")).toBeNull()
     expect(routeFromHash("#/teams/../coding")).toBeNull()
+    expect(routeFromHash("#/teams/uiux-production/archive/../../secrets")).toBeNull()
+    expect(routeFromHash("#/teams/uiux-production/archive/calendar/%E0%A4%A")).toBeNull()
   })
 
   it("restores a deep link in the mounted app", async () => {

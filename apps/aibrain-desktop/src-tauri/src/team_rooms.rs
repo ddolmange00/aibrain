@@ -111,6 +111,21 @@ pub struct TeamVisualSearchResponse {
     pub catalog_revision: String,
 }
 
+#[derive(Debug, Clone)]
+pub(crate) struct CatalogArchiveRecord {
+    pub id: String,
+    pub source: String,
+    pub title: String,
+    pub summary: String,
+    pub categories: Vec<String>,
+    pub tags: Vec<String>,
+    pub evidence_tier: Option<String>,
+    pub screen_type: Option<String>,
+    pub product: Option<String>,
+    pub media_url: Option<String>,
+    pub archived: bool,
+}
+
 #[derive(Debug, Deserialize)]
 struct CatalogManifest {
     schema: String,
@@ -1086,22 +1101,49 @@ pub fn search_team_visuals_at(
     })
 }
 
+pub(crate) fn catalog_archive_records_at(
+    root: &Path,
+) -> Result<(String, Vec<CatalogArchiveRecord>)> {
+    let catalogs: Vec<PathBuf> = read_resources(root)?
+        .into_iter()
+        .filter(|resource| {
+            resource.kind == "design-catalog"
+                && resource.team_ids.iter().any(|id| id == "uiux-production")
+        })
+        .map(|resource| safe_existing_ref(root, &resource.canonical_ref))
+        .collect::<Result<_>>()?;
+    if catalogs.len() != 1 {
+        bail!("UIUX팀에는 정확히 하나의 디자인 카탈로그가 연결되어야 합니다");
+    }
+    let catalog = load_catalog(root, &catalogs[0])?;
+    let records = catalog
+        .items
+        .iter()
+        .map(|item| CatalogArchiveRecord {
+            id: item.id.clone(),
+            source: item.source.clone(),
+            title: item.title.clone(),
+            summary: item
+                .description
+                .clone()
+                .or(item.summary.clone())
+                .unwrap_or_else(|| "로컬 카탈로그 메타데이터".to_owned()),
+            categories: item.categories.clone(),
+            tags: item.tags.clone(),
+            evidence_tier: item.evidence_tier.clone(),
+            screen_type: item.screen_type.clone(),
+            product: item.product.clone(),
+            media_url: item.media_url.clone(),
+            archived: item.archived,
+        })
+        .collect();
+    Ok((catalog.revision, records))
+}
+
 #[tauri::command]
 pub fn team_room(team_id: String) -> Result<TeamRoomResponse, String> {
     let root = crate::scanner::repo_root().map_err(|error| error.to_string())?;
     load_team_room_at(&root, &team_id).map_err(|error| error.to_string())
-}
-
-#[tauri::command]
-pub fn search_team_visuals(
-    team_id: String,
-    query: String,
-    limit: usize,
-    cursor: Option<String>,
-) -> Result<TeamVisualSearchResponse, String> {
-    let root = crate::scanner::repo_root().map_err(|error| error.to_string())?;
-    search_team_visuals_at(&root, &team_id, &query, limit, cursor.as_deref())
-        .map_err(|error| error.to_string())
 }
 
 #[cfg(test)]

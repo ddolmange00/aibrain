@@ -2,6 +2,7 @@ mod models;
 mod ollama;
 mod scanner;
 mod store;
+mod team_archives;
 mod team_intelligence;
 mod team_intelligence_signature;
 mod team_rooms;
@@ -276,8 +277,10 @@ pub fn run() {
             list_inbox,
             runtime_info,
             team_intelligence::team_intelligence,
-            team_rooms::team_room,
-            team_rooms::search_team_visuals
+            team_archives::team_archive,
+            team_archives::browse_team_archive,
+            team_archives::team_archive_item,
+            team_rooms::team_room
         ])
         .run(tauri::generate_context!())
         .expect("aibrain desktop 실행 실패");

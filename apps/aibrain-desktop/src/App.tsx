@@ -25,10 +25,12 @@ const TeamIntelligence = lazy(() => import("@/components/TeamIntelligence").then
 
 type View = "home" | "teams" | "ask" | "explore" | "map" | "inbox" | "queue"
 
-export function routeFromHash(hash: string): { view: View; teamId: string } | null {
+export function routeFromHash(hash: string): { view: View; teamId: string; archiveNodeId?: string; archiveItemId?: string } | null {
   if (hash === "#/teams") return { view: "teams", teamId: "" }
-  const match = /^#\/teams\/([a-z0-9-]+)$/.exec(hash)
-  return match ? { view: "teams", teamId: match[1] } : null
+  const match = /^#\/teams\/([a-z0-9-]+)(?:\/archive\/([a-z0-9-]+)(?:\/([^/?#]+))?)?$/.exec(hash)
+  if (!match) return null
+  try { return { view: "teams", teamId: match[1], archiveNodeId: match[2], archiveItemId: match[3] ? decodeURIComponent(match[3]) : undefined } }
+  catch { return null }
 }
 
 function currentRoute() {

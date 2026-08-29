@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "aibrain-team-archive-media-policy/v1",
+  "defaultAction": "rights-pending",
+  "sources": [
+    {"sourceId":"projects-by-if","action":"download-allowed","hosts":["catalogue.projectsbyif.com"],"pathPrefixes":["/images/"],"mediaKinds":["svg"],"license":"CC-BY-4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","rightsEvidenceUrl":"https://catalogue.projectsbyif.com/","attribution":"Projects by IF, CC BY 4.0","verifiedAt":"2026-08-29","revalidateAfter":"2026-11-27"},
+    {"sourceId":"60fps","action":"restricted","reason":"공식 약관이 bulk download, mirror, cache, standalone reference library를 금지합니다."},
+    {"sourceId":"designspells","action":"rights-pending","reason":"미디어 재배포 라이선스가 확인되지 않았습니다."},
+    {"sourceId":"uxsnaps","action":"rights-pending","reason":"미디어 재배포 라이선스가 확인되지 않았습니다."},
+    {"sourceId":"inspora","action":"restricted","reason":"카탈로그가 NOASSERTION, reference-only로 기록합니다."},
+    {"sourceId":"abtest","action":"rights-pending","reason":"robots 허용은 재배포 라이선스가 아닙니다."},
+    {"sourceId":"x-design","action":"rights-pending","reason":"원저작자별 미디어 재사용 권리가 확인되지 않았습니다."},
+    {"sourceId":"ui-playbook","action":"metadata-only","reason":"MIT 저장소 코드·문서만 허용합니다."},
+    {"sourceId":"oa-design","action":"metadata-only","reason":"MIT 저장소 코드·문서만 허용합니다."},
+    {"sourceId":"jakub-skills","action":"metadata-only","reason":"MIT 저장소 코드·문서만 허용합니다."},
+    {"sourceId":"ui-ux-pro-max","action":"metadata-only","reason":"MIT 저장소 데이터만 허용합니다."}
+  ]
+}

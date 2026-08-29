@@ -1,0 +1,17 @@
+{"teamId":"pm-strategy","resourceId":"pm-goal-lock","nodeIds":["goals-kpi","risks-gates"]}
+{"teamId":"pm-strategy","resourceId":"pm-writing-plans","nodeIds":["roadmap"]}
+{"teamId":"research","resourceId":"research-agent-guide","nodeIds":["methods","primary-sources"]}
+{"teamId":"research","resourceId":"research-knowledge-format","nodeIds":["quality","reusable-findings"]}
+{"teamId":"coding","resourceId":"coding-contract","nodeIds":["architecture","debugging","security"]}
+{"teamId":"coding","resourceId":"coding-execution","nodeIds":["patterns","tooling","release"]}
+{"teamId":"independent-review","resourceId":"review-code","nodeIds":["criteria","architecture-review","code-quality","test-adequacy"]}
+{"teamId":"independent-review","resourceId":"review-fp-check","nodeIds":["findings","false-positives","reproductions"]}
+{"teamId":"independent-review","resourceId":"visual-audit","nodeIds":["criteria","test-adequacy"]}
+{"teamId":"market-data-validation","resourceId":"market-agent-contract","nodeIds":["markets","data-contracts","strategies","backtest"]}
+{"teamId":"market-data-validation","resourceId":"market-crypto-research","nodeIds":["crypto","signals","regime-stress"]}
+{"teamId":"market-data-validation","resourceId":"market-stock-analysis","nodeIds":["stocks","signals","execution-reality"]}
+{"teamId":"uiux-production","resourceId":"uiux-design-contracts","nodeIds":["visual-system","accessibility"]}
+{"teamId":"uiux-production","resourceId":"visual-specimens","nodeIds":["reviewed"]}
+{"teamId":"operations-knowledge","resourceId":"research-knowledge-format","nodeIds":["knowledge-lifecycle"]}
+{"teamId":"operations-knowledge","resourceId":"ops-safe-probe","nodeIds":["hosts-services","runtime-health","monitoring-logs"]}
+{"teamId":"operations-knowledge","resourceId":"ops-file-lifecycle","nodeIds":["knowledge-lifecycle","backup-restore"]}

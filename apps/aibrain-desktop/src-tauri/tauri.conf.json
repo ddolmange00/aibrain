@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "aibrain",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "identifier": "com.ddolm.aibrain",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -21,7 +21,11 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: https://asset.localhost https://framerusercontent.com https://catalogue.projectsbyif.com https://cdn.sanity.io https://pbs.twimg.com https://media.inspora.design; media-src 'self' https://video.gumlet.io https://video.twimg.com https://cdn.designspells.com; connect-src 'self' ipc: http://ipc.localhost"
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: https://asset.localhost; media-src 'self' asset: https://asset.localhost; connect-src 'self' ipc: http://ipc.localhost",
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$LOCALDATA/aibrain/team-archives/media/sha256/**"]
+      }
     }
   },
   "bundle": {

@@ -193,24 +193,54 @@ export type TeamRoomResponse = {
   validationIssues: string[]
 }
 
-export type TeamVisualReference = {
+export type TeamArchiveNode = {
   id: string
-  source: string
-  title: string
-  sourceUrl: string | null
-  mediaUrl: string | null
-  mediaKind: "image" | "video" | "none"
-  categories: string[]
-  tags: string[]
-  contractRefs: string[]
-  evidenceTier: string | null
-  claimStrength: string | null
-  screenType: string | null
-  product: string | null
+  parentId: string | null
+  label: string
+  description: string
+  itemCount: number
+  localReadyCount: number
+  metadataOnlyCount: number
 }
 
-export type TeamVisualSearchResponse = {
-  items: TeamVisualReference[]
+export type TeamArchiveProfile = {
+  teamId: string
+  title: string
+  description: string
+  defaultNode: string
+  nodes: TeamArchiveNode[]
+}
+
+export type TeamArchiveResponse = {
+  schemaVersion: "aibrain-team-archive/v1"
+  sourcePath: string
+  revision: string
+  profile: TeamArchiveProfile
+}
+
+export type TeamArchiveItem = {
+  id: string
+  title: string
+  summary: string
+  itemKind: string
+  source: string
+  status: string
+  canonicalRef: string | null
+  localMediaUrl: string | null
+  mediaKind: string
+  rightsStatus: string
+  downloadStatus: string
+  classification: string
+  reviewStatus: string
+  tags: string[]
+}
+
+export type TeamArchivePage = {
+  teamId: string
+  nodeId: string
+  revision: string
+  items: TeamArchiveItem[]
   nextCursor: string | null
-  catalogRevision: string
+  localAssetCount: number
+  totalCount: number
 }
