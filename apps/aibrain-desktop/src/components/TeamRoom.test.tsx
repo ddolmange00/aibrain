@@ -49,6 +49,10 @@ function roomFor(teamId: string, title: string): TeamRoomResponse {
   return { ...room, teamId, roleSlots: [{ ...room.roleSlots[0], id: `${teamId}-role`, title }] }
 }
 
+function visual(id: string, title: string) {
+  return { id, source: "mock", title, sourceUrl: null, mediaUrl: null, mediaKind: "none" as const, categories: [], tags: [], contractRefs: [], evidenceTier: null, claimStrength: null, screenType: null, product: null }
+}
+
 describe("TeamRoomView", () => {
   it("renders a team-specific room without pretending role slots are assigned members", () => {
     const html = renderToStaticMarkup(<TeamRoomView team={team} room={room} knowledge={[]} visuals={[]} activeTab="members" onTabChange={() => undefined} onBack={() => undefined} onOpenDocument={() => undefined} onSearchVisuals={() => undefined} visualSearching={false} trustStatus={source.trustStatus} hasMoreVisuals={false} onLoadMoreVisuals={() => undefined} />)
@@ -103,7 +107,42 @@ describe("TeamRoomView", () => {
     const research = { ...team, id: "research", name: "리서치팀" }
     view.rerender(<TeamRoom team={research} knowledge={[]} source={source} onBack={() => undefined} />)
     expect(await screen.findByText("리서치 역할")).toBeTruthy()
-    await act(async () => { search.resolve({ items: [{ id: "old-visual", source: "mock", title: "이전 팀 결과", sourceUrl: null, mediaUrl: null, mediaKind: "none", categories: [], tags: [], contractRefs: [], evidenceTier: null, claimStrength: null, screenType: null, product: null }], nextCursor: null, catalogRevision: "r1" }); await search.promise })
+    await act(async () => { search.resolve({ items: [visual("old-visual", "이전 팀 결과")], nextCursor: null, catalogRevision: "r1" }); await search.promise })
     expect(screen.queryByText("이전 팀 결과")).toBeNull()
+  })
+
+  it("clears a successful visual result immediately when the team changes", async () => {
+    vi.mocked(api.teamRoom)
+      .mockResolvedValueOnce(roomFor("uiux-production", "UI 역할"))
+      .mockResolvedValueOnce(roomFor("research", "리서치 역할"))
+    vi.mocked(api.searchTeamVisuals).mockResolvedValueOnce({ items: [visual("ui-result", "UI 팀 결과")], nextCursor: "next", catalogRevision: "r1" })
+    const view = render(<TeamRoom team={team} knowledge={[]} source={source} onBack={() => undefined} />)
+    expect(await screen.findByText("UI 역할")).toBeTruthy()
+    fireEvent.click(screen.getByRole("tab", { name: "디자인·시각 레퍼런스" }))
+    fireEvent.change(screen.getByPlaceholderText(/calendar widget/), { target: { value: "calendar" } })
+    fireEvent.click(screen.getByRole("button", { name: "카탈로그 검색" }))
+    expect(await screen.findByText("UI 팀 결과")).toBeTruthy()
+    const research = { ...team, id: "research", name: "리서치팀" }
+    view.rerender(<TeamRoom team={research} knowledge={[]} source={source} onBack={() => undefined} />)
+    expect(screen.queryByText("UI 팀 결과")).toBeNull()
+    expect(await screen.findByText("리서치 역할")).toBeTruthy()
+  })
+
+  it("removes the prior success result when a replacement search fails", async () => {
+    vi.mocked(api.teamRoom).mockResolvedValue(roomFor("uiux-production", "UI 역할"))
+    vi.mocked(api.searchTeamVisuals)
+      .mockResolvedValueOnce({ items: [visual("first", "첫 검색 결과")], nextCursor: null, catalogRevision: "r1" })
+      .mockRejectedValueOnce(new Error("catalog unavailable"))
+    render(<TeamRoom team={team} knowledge={[]} source={source} onBack={() => undefined} />)
+    expect(await screen.findByText("UI 역할")).toBeTruthy()
+    fireEvent.click(screen.getByRole("tab", { name: "디자인·시각 레퍼런스" }))
+    const input = screen.getByPlaceholderText(/calendar widget/)
+    fireEvent.change(input, { target: { value: "calendar" } })
+    fireEvent.click(screen.getByRole("button", { name: "카탈로그 검색" }))
+    expect(await screen.findByText("첫 검색 결과")).toBeTruthy()
+    fireEvent.change(input, { target: { value: "dashboard" } })
+    fireEvent.click(screen.getByRole("button", { name: "카탈로그 검색" }))
+    expect(await screen.findByText(/catalog unavailable/)).toBeTruthy()
+    expect(screen.queryByText("첫 검색 결과")).toBeNull()
   })
 })
