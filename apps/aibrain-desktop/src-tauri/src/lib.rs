@@ -4,6 +4,7 @@ mod scanner;
 mod store;
 mod team_intelligence;
 mod team_intelligence_signature;
+mod team_rooms;
 
 use chrono::{DateTime, Local};
 use models::{
@@ -274,7 +275,9 @@ pub fn run() {
             list_queue,
             list_inbox,
             runtime_info,
-            team_intelligence::team_intelligence
+            team_intelligence::team_intelligence,
+            team_rooms::team_room,
+            team_rooms::search_team_visuals
         ])
         .run(tauri::generate_context!())
         .expect("aibrain desktop 실행 실패");

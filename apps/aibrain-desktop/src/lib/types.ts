@@ -161,3 +161,49 @@ export type TeamIntelligenceResponse = {
   reviewQueue: TeamReviewQueueItem[]
   warnings: string[]
 }
+
+export type TeamRoleSlot = {
+  id: string
+  title: string
+  responsibility: string
+  assignmentStatus: "unassigned" | "assigned"
+  providerPolicy: string
+  instructions: string[]
+  instructionRefs: string[]
+}
+
+export type TeamResourceLink = {
+  id: string
+  teamIds: string[]
+  kind: "guide" | "method" | "tool" | "source" | "playbook" | "dataset" | "design-catalog" | "reference"
+  title: string
+  summary: string
+  status: "baseline" | "candidate" | "validated" | "superseded" | "retired"
+  canonicalRef: string
+  tags: string[]
+}
+
+export type TeamRoomResponse = {
+  schemaVersion: "aibrain-team-room/v1"
+  teamId: string
+  sourcePath: string
+  principles: string[]
+  roleSlots: TeamRoleSlot[]
+  resources: TeamResourceLink[]
+  validationIssues: string[]
+}
+
+export type TeamVisualReference = {
+  id: string
+  source: string
+  title: string
+  sourceUrl: string | null
+  mediaUrl: string | null
+  mediaKind: "image" | "video" | "none"
+  categories: string[]
+  tags: string[]
+  evidenceTier: string | null
+  claimStrength: string | null
+  screenType: string | null
+  product: string | null
+}

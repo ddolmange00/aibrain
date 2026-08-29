@@ -21,7 +21,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: https://asset.localhost; connect-src 'self' ipc: http://ipc.localhost"
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: https://asset.localhost https://framerusercontent.com https://cdn.designspells.com https://catalogue.projectsbyif.com https://cdn.sanity.io https://pbs.twimg.com; media-src 'self' https://video.gumlet.io https://video.twimg.com; connect-src 'self' ipc: http://ipc.localhost"
     }
   },
   "bundle": {

@@ -1,0 +1,2 @@
+# Golden signature fixtures are exact byte contracts shared with the Node exporter.
+apps/aibrain-desktop/contracts/*.golden.json text eol=lf

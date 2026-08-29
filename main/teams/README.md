@@ -1,0 +1,15 @@
+# Team Room 연결 색인
+
+이 폴더는 팀별 HTML 본문이나 지식 복사본을 저장하지 않습니다.
+
+- 팀 ID·이름·목적·역량: Agent OS / Team Intelligence 정본
+- 역할 지침: `main/agents`, `main/instructions`, `main/skills`
+- 검증 지식: `domains`
+- 실제 배치·작업·근거: Agent OS 원장
+- 이 폴더: 위 정본을 Team Room에 연결하는 작은 색인
+
+`role-links.v1.json`은 역할 슬롯과 지침 파일을 연결합니다. `assignmentStatus=unassigned`는 실제 모델이나 에이전트가 아직 배정되지 않았다는 뜻입니다.
+
+`resource-links.v1.jsonl`은 한 줄에 한 자료를 기록합니다. 본문을 복사하지 말고 AIbrain 루트 기준 `canonicalRef`를 사용합니다. 새 자료는 후보로 연결하고, 별도 검증 없이 팀 성장으로 계산하지 않습니다.
+
+디자인 예시는 기존 `impeccable` 카탈로그를 읽습니다. 원격 미디어는 로컬 보유 자산이 아니며, 화면에서도 외부 출처로 표시합니다.

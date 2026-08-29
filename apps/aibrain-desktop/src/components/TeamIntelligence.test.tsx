@@ -41,6 +41,8 @@ describe("TeamIntelligenceView", () => {
     expect(html).toContain("검증된 지식")
     expect(html).toContain("0 / 1")
     expect(html).toContain("v0.1.1")
+    expect(html).toContain("코딩팀 팀 룸 열기")
+    expect(html).toContain("팀 룸 열기")
     expect(html).not.toContain("샘플 데이터")
   })
 
