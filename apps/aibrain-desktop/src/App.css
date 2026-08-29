@@ -131,6 +131,8 @@ button, input, textarea { font: inherit; }
 .team-room-boundary strong,.team-room-boundary span { display: block; }
 .team-room-boundary strong { font-size: 10px; }
 .team-room-boundary span { margin-top: 2px; color: #67807a; font-size: 9px; }
+.team-room-boundary.team-room-untrusted { border-color: #fac8c8; color: #892929; background: #fff1f1; }
+.team-room-reference-heading { margin-top: 24px; }
 .team-room-principles { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; }
 .team-room-principles div { display: flex; align-items: center; gap: 9px; padding: 11px 13px; border: 1px solid #e2e9e7; border-radius: 10px; color: #4f615d; background: white; font-size: 9px; }
 .team-room-principles span { color: #2ba58f; font-size: 8px; font-weight: 800; }
@@ -188,5 +190,6 @@ button, input, textarea { font: inherit; }
 .visual-reference-copy p { margin: 0 0 9px; color: #788682; font-size: 8px; }
 .visual-reference-copy small,.visual-reference-copy code { display: block; margin-top: 7px; color: #7a8885; font-size: 7px; line-height: 1.45; }
 .visual-reference-copy code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.visual-source-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 9px; padding: 0; border: 0; color: #197363; background: transparent; font-size: 8px; font-weight: 700; }
 
 @media (max-width: 1200px) { .stats-grid,.team-overview-grid { grid-template-columns: 1fr 1fr; }.ask-layout { grid-template-columns: 1fr 290px; }.hero-orbit { margin-right: 20px; }.results-grid { grid-template-columns: 1fr 1fr; }.team-grid { grid-template-columns: 1fr; }.team-role-grid,.team-resource-grid,.visual-reference-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.team-room-hero { align-items: stretch; flex-direction: column; }.team-room-summary { min-width: 0; }.team-room-principles { grid-template-columns: 1fr; } }

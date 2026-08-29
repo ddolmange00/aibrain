@@ -207,3 +207,9 @@ export type TeamVisualReference = {
   screenType: string | null
   product: string | null
 }
+
+export type TeamVisualSearchResponse = {
+  items: TeamVisualReference[]
+  nextCursor: string | null
+  catalogRevision: string
+}

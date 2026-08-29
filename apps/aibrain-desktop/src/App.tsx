@@ -25,6 +25,17 @@ const TeamIntelligence = lazy(() => import("@/components/TeamIntelligence").then
 
 type View = "home" | "teams" | "ask" | "explore" | "map" | "inbox" | "queue"
 
+export function routeFromHash(hash: string): { view: View; teamId: string } | null {
+  if (hash === "#/teams") return { view: "teams", teamId: "" }
+  const match = /^#\/teams\/([a-z0-9-]+)$/.exec(hash)
+  return match ? { view: "teams", teamId: match[1] } : null
+}
+
+function currentRoute() {
+  if (typeof window === "undefined") return null
+  return routeFromHash(window.location.hash)
+}
+
 const nav = [
   { id: "home" as const, label: "한눈에 보기", icon: Layers3 },
   { id: "teams" as const, label: "팀 인텔리전스", icon: UsersRound },
@@ -75,7 +86,9 @@ function SourceCard({ result, index, onOpen }: { result: SearchResult; index?: n
 }
 
 function App() {
-  const [view, setView] = useState<View>("home")
+  const initialRoute = currentRoute()
+  const [view, setView] = useState<View>(initialRoute?.view ?? "home")
+  const [selectedTeamId, setSelectedTeamId] = useState(initialRoute?.teamId ?? "")
   const [stats, setStats] = useState<DashboardStats | null>(null)
   const [queue, setQueue] = useState<QueueItem[]>([])
   const [loading, setLoading] = useState(true)
@@ -100,6 +113,36 @@ function App() {
   }
 
   useEffect(() => { void load() }, [])
+
+  useEffect(() => {
+    const syncRoute = () => {
+      const route = currentRoute()
+      if (route) { setView(route.view); setSelectedTeamId(route.teamId) }
+      else { setSelectedTeamId("") }
+    }
+    window.addEventListener("popstate", syncRoute)
+    window.addEventListener("hashchange", syncRoute)
+    return () => { window.removeEventListener("popstate", syncRoute); window.removeEventListener("hashchange", syncRoute) }
+  }, [])
+
+  function navigateView(next: View) {
+    setView(next); setSelectedTeamId("")
+    if (next === "teams") window.history.pushState({ aibrainView: "teams" }, "", "#/teams")
+    else if (window.location.hash.startsWith("#/teams")) window.history.pushState({ aibrainView: next }, "", `${window.location.pathname}${window.location.search}`)
+  }
+
+  function openTeam(teamId: string) {
+    window.history.pushState({ aibrainTeamOrigin: true }, "", `#/teams/${teamId}`)
+    setView("teams"); setSelectedTeamId(teamId)
+  }
+
+  function closeTeam() {
+    if (window.history.state?.aibrainTeamOrigin) window.history.back()
+    else {
+      window.history.replaceState({ aibrainView: "teams" }, "", "#/teams")
+      setView("teams"); setSelectedTeamId("")
+    }
+  }
 
   async function refreshAll() {
     setBusy(true); setError(""); setNotice("")
@@ -158,7 +201,7 @@ function App() {
       <div className="app-shell">
         <aside className="sidebar">
           <div className="brand"><div className="brand-mark"><BrainCircuit size={21} /></div><div><strong>aibrain</strong><span>local knowledge OS</span></div></div>
-          <nav>{nav.map(({ id, label, icon: Icon }) => <button key={id} className={view === id ? "nav-item active" : "nav-item"} onClick={() => setView(id)}><Icon size={18} /><span>{label}</span>{view === id && <ChevronRight className="ml-auto" size={15} />}</button>)}</nav>
+          <nav>{nav.map(({ id, label, icon: Icon }) => <button key={id} className={view === id ? "nav-item active" : "nav-item"} onClick={() => navigateView(id)}><Icon size={18} /><span>{label}</span>{view === id && <ChevronRight className="ml-auto" size={15} />}</button>)}</nav>
           <div className="sidebar-spacer" />
           <div className="system-panel">
             <div className="system-row"><span className={stats?.llmReady ? "status-dot online" : "status-dot"} /><span>로컬 LLM</span><small>{stats?.llmReady ? "준비됨" : "확인 필요"}</small></div>
@@ -197,7 +240,7 @@ function App() {
                   <section className="question-strip"><div><Bot size={22} /><div><strong>저장된 지식에 바로 질문해보세요</strong><span>답변에는 실제 파일 근거가 함께 표시됩니다.</span></div></div><Button onClick={() => setView("ask")}>질문하기 <ArrowUpRight /></Button></section>
                 </>
               ) : view === "teams" ? (
-                <Suspense fallback={<div className="map-loading"><LoaderCircle className="animate-spin" />팀 인텔리전스를 준비하는 중입니다</div>}><TeamIntelligence /></Suspense>
+                <Suspense fallback={<div className="map-loading"><LoaderCircle className="animate-spin" />팀 인텔리전스를 준비하는 중입니다</div>}><TeamIntelligence selectedTeamId={selectedTeamId} onOpenTeam={openTeam} onCloseTeam={closeTeam} /></Suspense>
               ) : view === "ask" ? (
                 <section className="ask-layout">
                   <div className="ask-main">

@@ -14,6 +14,9 @@ type Props = {
   data: TeamIntelligenceResponse
   refreshing: boolean
   onRefresh: () => void
+  selectedTeamId?: string
+  onOpenTeam?: (teamId: string) => void
+  onCloseTeam?: () => void
 }
 
 type Tab = "teams" | "knowledge" | "review"
@@ -42,11 +45,6 @@ function statusLabel(status: string) {
 function buildLabel(commit: string) {
   if (commit === "unrecorded") return "출처 미기록"
   return `${commit.slice(0, 7)}${commit.includes("-dirty") ? "-dirty" : ""}`
-}
-
-function teamIdFromHash() {
-  if (typeof window === "undefined") return ""
-  return window.location.hash.startsWith("#team/") ? window.location.hash.slice(6) : ""
 }
 
 function TeamCard({ team, onOpen }: { team: TeamSummary; onOpen: () => void }) {
@@ -99,16 +97,9 @@ function KnowledgeRow({ item, onSelect }: { item: TeamKnowledge; onSelect: () =>
   )
 }
 
-export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
+export function TeamIntelligenceView({ data, refreshing, onRefresh, selectedTeamId = "", onOpenTeam, onCloseTeam }: Props) {
   const [tab, setTab] = useState<Tab>("teams")
   const [selected, setSelected] = useState<TeamKnowledge | null>(null)
-  const [selectedTeamId, setSelectedTeamId] = useState(teamIdFromHash)
-  useEffect(() => {
-    if (typeof window === "undefined") return
-    const readHash = () => setSelectedTeamId(teamIdFromHash())
-    window.addEventListener("hashchange", readHash)
-    return () => window.removeEventListener("hashchange", readHash)
-  }, [])
   const totals = useMemo(() => data.teams.reduce((result, team) => ({
     verified: result.verified + team.verifiedCount,
     applied: result.applied + team.appliedCount,
@@ -123,7 +114,7 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
   const selectedTeam = data.teams.find((team) => team.id === selectedTeamId)
 
   if (selectedTeam) {
-    return <TeamRoom team={selectedTeam} knowledge={data.knowledge} onBack={() => { if (typeof window !== "undefined") window.location.hash = ""; setSelectedTeamId("") }} />
+    return <TeamRoom key={selectedTeam.id} team={selectedTeam} knowledge={data.knowledge} source={data.source} onBack={() => onCloseTeam?.()} />
   }
 
   if (data.source.kind === "unavailable") {
@@ -157,7 +148,7 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
         <button className={tab === "knowledge" ? "active" : ""} onClick={() => setTab("knowledge")}>검증 지식 {validatedKnowledge} · 전체 기록 {data.knowledge.length}</button>
         <button className={tab === "review" ? "active" : ""} onClick={() => setTab("review")}>검토 대기 {data.reviewQueue.length}</button>
       </div>
-      {tab === "teams" ? <div className="team-grid">{data.teams.map((team) => <TeamCard team={team} key={team.id} onOpen={() => { if (typeof window !== "undefined") window.location.hash = `team/${team.id}`; setSelectedTeamId(team.id) }} />)}</div>
+      {tab === "teams" ? <div className="team-grid">{data.teams.map((team) => <TeamCard team={team} key={team.id} onOpen={() => onOpenTeam?.(team.id)} />)}</div>
         : tab === "knowledge" ? <Card><CardContent className="team-list">{data.knowledge.length > 0 ? data.knowledge.map((item) => <KnowledgeRow key={item.id} item={item} onSelect={() => setSelected(item)} />) : <div className="team-list-empty"><FileCheck2 /><p>아직 등록된 지식 후보가 없습니다.</p></div>}</CardContent></Card>
           : <Card><CardContent className="team-list">{data.reviewQueue.length > 0 ? data.reviewQueue.map((item) => <div className="review-row" key={item.id}><AlertTriangle size={16} /><div><strong>{item.knowledgeId}</strong><span>{item.reason}</span></div><Badge variant="outline">{item.priority}</Badge></div>) : <div className="team-list-empty"><ShieldCheck /><p>현재 검토 대기 항목이 없습니다.</p></div>}</CardContent></Card>}
       {selected && <div className="team-detail-overlay" onClick={() => setSelected(null)}><aside className="team-detail" onClick={(event) => event.stopPropagation()}><header><div><span>KNOWLEDGE EVIDENCE</span><h2>{selected.title}</h2></div><Button variant="ghost" onClick={() => setSelected(null)}>닫기</Button></header><div className="team-detail-body"><Badge className={selected.evidenceValidated ? "source-live" : "source-offline"}>{selected.evidenceValidated ? "근거 검증됨" : "검증 제외"}</Badge><p>{selected.summary}</p><dl><div><dt>생산자</dt><dd>{selected.producerActor}</dd></div><div><dt>독립 검수자</dt><dd>{selected.reviewerActor ?? "없음"}</dd></div><div><dt>프로젝트</dt><dd>{selected.projectIds.join(", ") || "없음"}</dd></div><div><dt>근거 ID</dt><dd>{selected.evidenceIds.join(", ") || "없음"}</dd></div><div><dt>검증 시각</dt><dd>{formatMoment(selected.verifiedAt)}</dd></div><div><dt>관측 결과</dt><dd>{selected.observedOutcome ?? "기록 없음"}</dd></div></dl>{selected.validationIssues.length > 0 && <div className="validation-issues"><strong>집계 제외 사유</strong>{selected.validationIssues.map((issue) => <span key={issue}>{issue}</span>)}</div>}</div></aside></div>}
@@ -165,7 +156,7 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh }: Props) {
   )
 }
 
-export function TeamIntelligence() {
+export function TeamIntelligence({ selectedTeamId = "", onOpenTeam, onCloseTeam }: { selectedTeamId?: string; onOpenTeam?: (teamId: string) => void; onCloseTeam?: () => void }) {
   const [data, setData] = useState<TeamIntelligenceResponse | null>(null)
   const [error, setError] = useState("")
   const [refreshing, setRefreshing] = useState(false)
@@ -176,16 +167,19 @@ export function TeamIntelligence() {
     finally { setRefreshing(false) }
   }
   useEffect(() => { void load() }, [])
-  return <TeamIntelligenceLoadState data={data} error={error} refreshing={refreshing} onRetry={() => void load()} />
+  return <TeamIntelligenceLoadState data={data} error={error} refreshing={refreshing} onRetry={() => void load()} selectedTeamId={selectedTeamId} onOpenTeam={onOpenTeam} onCloseTeam={onCloseTeam} />
 }
 
-export function TeamIntelligenceLoadState({ data, error, refreshing, onRetry }: {
+export function TeamIntelligenceLoadState({ data, error, refreshing, onRetry, selectedTeamId, onOpenTeam, onCloseTeam }: {
   data: TeamIntelligenceResponse | null
   error: string
   refreshing: boolean
   onRetry: () => void
+  selectedTeamId?: string
+  onOpenTeam?: (teamId: string) => void
+  onCloseTeam?: () => void
 }) {
   if (!data && error) return <div className="error-banner"><span>{error}</span><button onClick={onRetry}>다시 시도</button></div>
   if (!data) return <div className="map-loading"><LoaderCircle className="animate-spin" />팀 지식 원장을 읽는 중입니다</div>
-  return <>{error && <div className="error-banner"><span>{error} · 마지막 정상 화면을 유지합니다.</span><button onClick={onRetry}>다시 시도</button></div>}<TeamIntelligenceView data={data} refreshing={refreshing} onRefresh={onRetry} /></>
+  return <>{error && <div className="error-banner"><span>{error} · 마지막 정상 화면을 유지합니다.</span><button onClick={onRetry}>다시 시도</button></div>}<TeamIntelligenceView data={data} refreshing={refreshing} onRefresh={onRetry} selectedTeamId={selectedTeamId} onOpenTeam={onOpenTeam} onCloseTeam={onCloseTeam} /></>
 }
