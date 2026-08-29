@@ -9,6 +9,14 @@ fn git_output(arguments: &[&str]) -> Option<String> {
         .filter(|value| !value.is_empty())
 }
 
+fn git_success(arguments: &[&str]) -> Option<bool> {
+    std::process::Command::new("git")
+        .args(arguments)
+        .status()
+        .ok()
+        .map(|status| status.success())
+}
+
 fn watch_git_path(path: &str) {
     if let Ok(absolute) = std::fs::canonicalize(path) {
         println!("cargo:rerun-if-changed={}", absolute.display());
@@ -52,14 +60,25 @@ fn main() {
     }
 
     let mut commit = git_output(&["rev-parse", "HEAD"]).unwrap_or_else(|| "unrecorded".to_string());
-    let dirty = git_output(&[
-        "status",
-        "--porcelain",
-        "--untracked-files=all",
+    let tracked_dirty = !git_success(&[
+        "diff",
+        "--quiet",
+        "--no-ext-diff",
+        "--ignore-submodules",
+        "HEAD",
+        "--",
+        ":(top)apps/aibrain-desktop",
+    ])
+    .unwrap_or(false);
+    let untracked_dirty = git_output(&[
+        "ls-files",
+        "--others",
+        "--exclude-standard",
         "--",
         ":(top)apps/aibrain-desktop",
     ])
     .is_some();
+    let dirty = tracked_dirty || untracked_dirty;
     if dirty {
         commit.push_str("-dirty");
     }
