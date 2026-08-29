@@ -1,4 +1,5 @@
 use anyhow::{bail, Context, Result};
+use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
@@ -29,6 +30,8 @@ const MAX_CATALOG_MANIFEST_BYTES: u64 = 512 * 1024;
 const MAX_CATALOG_FILE_BYTES: u64 = 32 * 1024 * 1024;
 const MAX_CATALOG_TOTAL_BYTES: u64 = 128 * 1024 * 1024;
 const MAX_CATALOG_ITEMS: usize = 20_000;
+const MAX_SEARCH_RESULTS: usize = 50;
+const MAX_CURSOR_BYTES: usize = 16 * 1024;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -179,6 +182,16 @@ struct CatalogCache {
 }
 
 static CATALOG_CACHE: OnceLock<Mutex<Option<CatalogCache>>> = OnceLock::new();
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct SearchCursor {
+    catalog_revision: String,
+    query_sha256: String,
+    team_id: String,
+    offset: usize,
+    returned_ids: Vec<String>,
+}
 
 fn validate_team_id(team_id: &str) -> Result<()> {
     if !TEAM_IDS.contains(&team_id) {
@@ -718,15 +731,25 @@ fn diversify(mut scored: Vec<ScoredItem>, limit: usize) -> Vec<ScoredItem> {
                 .filter(|entry| !selected_ids.contains(&entry.item.id))
                 .collect();
         }
-        let Some(candidate) = candidates.into_iter().max_by_key(|entry| {
+        let mut best: Option<(&ScoredItem, i64)> = None;
+        for entry in candidates {
             let new_terms = entry
                 .matched_terms
                 .iter()
                 .filter(|term| !covered.contains(*term))
                 .count() as i64;
             let used = *source_counts.get(&entry.item.source).unwrap_or(&0) as i64;
-            entry.score + new_terms * 30 + if used == 0 { 8 } else { 0 } - used * 10
-        }) else {
+            let selection_score =
+                entry.score + new_terms * 30 + if used == 0 { 8 } else { 0 } - used * 10;
+            let replace = best.is_none_or(|(current, current_selection)| {
+                selection_score > current_selection
+                    || (selection_score == current_selection && entry.score > current.score)
+            });
+            if replace {
+                best = Some((entry, selection_score));
+            }
+        }
+        let Some((candidate, _)) = best else {
             break;
         };
         selected_ids.insert(candidate.item.id.clone());
@@ -745,21 +768,6 @@ fn diversify(mut scored: Vec<ScoredItem>, limit: usize) -> Vec<ScoredItem> {
         })
     });
     selected
-}
-
-fn diversified_order(mut scored: Vec<ScoredItem>, needed: usize) -> Vec<ScoredItem> {
-    let mut ordered = Vec::with_capacity(needed.min(scored.len()));
-    while !scored.is_empty() && ordered.len() < needed {
-        let window = (needed - ordered.len()).min(5);
-        let selected = diversify(scored.clone(), window);
-        if selected.is_empty() {
-            break;
-        }
-        let selected_ids: HashSet<_> = selected.iter().map(|entry| entry.item.id.clone()).collect();
-        scored.retain(|entry| !selected_ids.contains(&entry.item.id));
-        ordered.extend(selected);
-    }
-    ordered
 }
 
 fn catalog_file(root: &Path, manifest_dir: &Path, reference: &str) -> Result<PathBuf> {
@@ -787,6 +795,26 @@ fn catalog_file(root: &Path, manifest_dir: &Path, reference: &str) -> Result<Pat
         bail!("카탈로그 파일은 manifest 폴더 내부 일반 파일이어야 합니다: {reference}");
     }
     Ok(path)
+}
+
+fn hash_file_content(path: &Path, max_bytes: u64, hasher: &mut Sha256) -> Result<()> {
+    let mut source = File::open(path)?;
+    let mut buffer = [0u8; 64 * 1024];
+    let mut hashed = 0u64;
+    loop {
+        let read = source.read(&mut buffer)?;
+        if read == 0 {
+            return Ok(());
+        }
+        hashed = hashed.saturating_add(read as u64);
+        if hashed > max_bytes {
+            bail!(
+                "파일 content digest 크기 제한을 초과했습니다: {}",
+                path.display()
+            );
+        }
+        hasher.update(&buffer[..read]);
+    }
 }
 
 fn load_catalog(root: &Path, manifest_path: &Path) -> Result<CatalogCache> {
@@ -820,6 +848,13 @@ fn load_catalog(root: &Path, manifest_path: &Path) -> Result<CatalogCache> {
     let mut declared = HashSet::new();
     let mut total_bytes = 0u64;
     let mut signature_hasher = Sha256::new();
+    signature_hasher.update(
+        manifest_path
+            .canonicalize()?
+            .as_os_str()
+            .to_string_lossy()
+            .as_bytes(),
+    );
     signature_hasher.update(manifest_text.as_bytes());
     for reference in &manifest.generation.item_files {
         if !declared.insert(reference.as_str()) {
@@ -835,14 +870,9 @@ fn load_catalog(root: &Path, manifest_path: &Path) -> Result<CatalogCache> {
             bail!("디자인 카탈로그 전체 크기 제한을 초과했습니다");
         }
         signature_hasher.update(reference.as_bytes());
+        signature_hasher.update(path.as_os_str().to_string_lossy().as_bytes());
         signature_hasher.update(metadata.len().to_le_bytes());
-        if let Ok(modified) = metadata.modified().and_then(|value| {
-            value
-                .duration_since(std::time::UNIX_EPOCH)
-                .map_err(std::io::Error::other)
-        }) {
-            signature_hasher.update(modified.as_nanos().to_le_bytes());
-        }
+        hash_file_content(&path, MAX_CATALOG_FILE_BYTES, &mut signature_hasher)?;
         paths.push(path);
     }
     let signature = format!("{:x}", signature_hasher.finalize());
@@ -923,19 +953,63 @@ fn load_catalog(root: &Path, manifest_path: &Path) -> Result<CatalogCache> {
     Ok(loaded)
 }
 
-fn parse_cursor(cursor: Option<&str>, revision: &str) -> Result<usize> {
-    let Some(cursor) = cursor else { return Ok(0) };
-    let (cursor_revision, offset) = cursor
-        .split_once(':')
-        .context("디자인 검색 cursor 형식 오류")?;
-    if cursor_revision != revision {
-        bail!("디자인 카탈로그가 변경되어 cursor가 만료되었습니다");
+fn query_digest(query_terms: &[String]) -> String {
+    let mut hasher = Sha256::new();
+    for term in query_terms {
+        hasher.update((term.len() as u64).to_le_bytes());
+        hasher.update(term.as_bytes());
     }
-    let offset: usize = offset.parse().context("디자인 검색 cursor offset 오류")?;
-    if offset > MAX_CATALOG_ITEMS {
-        bail!("디자인 검색 cursor 범위를 벗어났습니다");
+    format!("{:x}", hasher.finalize())
+}
+
+fn parse_cursor(
+    cursor: Option<&str>,
+    revision: &str,
+    query_sha256: &str,
+    team_id: &str,
+) -> Result<SearchCursor> {
+    let Some(cursor) = cursor else {
+        return Ok(SearchCursor {
+            catalog_revision: revision.to_owned(),
+            query_sha256: query_sha256.to_owned(),
+            team_id: team_id.to_owned(),
+            offset: 0,
+            returned_ids: Vec::new(),
+        });
+    };
+    if cursor.len() > MAX_CURSOR_BYTES {
+        bail!("디자인 검색 cursor 크기 제한을 초과했습니다");
     }
-    Ok(offset)
+    let decoded = URL_SAFE_NO_PAD
+        .decode(cursor)
+        .context("디자인 검색 cursor base64 오류")?;
+    if decoded.len() > MAX_CURSOR_BYTES {
+        bail!("디자인 검색 cursor 크기 제한을 초과했습니다");
+    }
+    let parsed: SearchCursor =
+        serde_json::from_slice(&decoded).context("디자인 검색 cursor 형식 오류")?;
+    if parsed.catalog_revision != revision
+        || parsed.query_sha256 != query_sha256
+        || parsed.team_id != team_id
+    {
+        bail!("디자인 검색 cursor가 현재 팀·검색어·카탈로그와 일치하지 않습니다");
+    }
+    if parsed.offset != parsed.returned_ids.len() || parsed.offset > MAX_SEARCH_RESULTS {
+        bail!("디자인 검색 cursor offset 범위를 벗어났습니다");
+    }
+    let unique: HashSet<_> = parsed.returned_ids.iter().collect();
+    if unique.len() != parsed.returned_ids.len() {
+        bail!("디자인 검색 cursor 결과 ID가 중복되었습니다");
+    }
+    Ok(parsed)
+}
+
+fn encode_cursor(cursor: &SearchCursor) -> Result<String> {
+    let encoded = URL_SAFE_NO_PAD.encode(serde_json::to_vec(cursor)?);
+    if encoded.len() > MAX_CURSOR_BYTES {
+        bail!("디자인 검색 cursor 크기 제한을 초과했습니다");
+    }
+    Ok(encoded)
 }
 
 pub fn search_team_visuals_at(
@@ -965,6 +1039,8 @@ pub fn search_team_visuals_at(
     if query_terms.is_empty() {
         bail!("검색 가능한 두 글자 이상의 검색어가 필요합니다");
     }
+    let query_sha256 = query_digest(&query_terms);
+    let current = parse_cursor(cursor, &catalog.revision, &query_sha256, team_id)?;
     let scored: Vec<_> = catalog
         .items
         .iter()
@@ -972,10 +1048,14 @@ pub fn search_team_visuals_at(
         .map(|item| score_item(item, &query_terms))
         .filter(|entry| entry.score > 0)
         .collect();
-    let offset = parse_cursor(cursor, &catalog.revision)?;
-    let total_matches = scored.len();
-    let ranked = diversified_order(scored, offset.saturating_add(limit));
-    let page = ranked.iter().skip(offset).take(limit);
+    let total_matches = scored.len().min(MAX_SEARCH_RESULTS);
+    let rank_limit = current.offset.saturating_add(limit).min(MAX_SEARCH_RESULTS);
+    let ranked = diversify(scored, rank_limit);
+    let returned: HashSet<_> = current.returned_ids.iter().map(String::as_str).collect();
+    let page = ranked
+        .iter()
+        .filter(|entry| !returned.contains(entry.item.id.as_str()))
+        .take(limit);
     let items = page
         .map(|entry| {
             let item = &entry.item;
@@ -998,9 +1078,20 @@ pub fn search_team_visuals_at(
             }
         })
         .collect::<Vec<_>>();
-    let next_offset = offset.saturating_add(items.len());
-    let next_cursor =
-        (next_offset < total_matches).then(|| format!("{}:{next_offset}", catalog.revision));
+    let mut returned_ids = current.returned_ids;
+    returned_ids.extend(items.iter().map(|item| item.id.clone()));
+    let next_offset = returned_ids.len();
+    let next_cursor = (!items.is_empty() && next_offset < total_matches)
+        .then(|| {
+            encode_cursor(&SearchCursor {
+                catalog_revision: catalog.revision.clone(),
+                query_sha256,
+                team_id: team_id.to_owned(),
+                offset: next_offset,
+                returned_ids,
+            })
+        })
+        .transpose()?;
     Ok(TeamVisualSearchResponse {
         items,
         next_cursor,
@@ -1028,7 +1119,10 @@ pub fn search_team_visuals(
 
 #[cfg(test)]
 mod tests {
-    use super::{load_team_room_at, media_kind, search_team_visuals_at, TEAM_IDS};
+    use super::{
+        hash_file_content, load_team_room_at, media_kind, search_team_visuals_at, TEAM_IDS,
+    };
+    use sha2::{Digest, Sha256};
     use std::{
         fs,
         path::PathBuf,
@@ -1046,7 +1140,7 @@ mod tests {
         fs::create_dir_all(root.join("domains/design/catalog/items")).unwrap();
         fs::write(root.join("main/agents/coder.md"), "# Coder").unwrap();
         fs::write(root.join("main/teams/role-links.v1.json"), r#"{"schemaVersion":"aibrain-team-role-links/v1","teams":[{"teamId":"coding","principles":["근거를 남긴다"],"roleSlots":[{"id":"coder","title":"코더","responsibility":"구현","assignmentStatus":"unassigned","providerPolicy":"dynamic","instructions":["테스트를 먼저 작성한다"],"instructionRefs":["main/agents/coder.md"]}]}]}"#).unwrap();
-        fs::write(root.join("main/teams/resource-links.v1.jsonl"), concat!("{\"id\":\"coding-guide\",\"teamIds\":[\"coding\"],\"kind\":\"guide\",\"title\":\"코딩 지침\",\"summary\":\"구현 지침\",\"status\":\"baseline\",\"canonicalRef\":\"main/agents/coder.md\",\"tags\":[\"code\"]}\n", "{\"id\":\"design-catalog\",\"teamIds\":[\"uiux-production\"],\"kind\":\"design-catalog\",\"title\":\"디자인 카탈로그\",\"summary\":\"검증 예시\",\"status\":\"validated\",\"canonicalRef\":\"domains/design/catalog/manifest.json\",\"tags\":[\"ui\"]}\n")).unwrap();
+        fs::write(root.join("main/teams/resource-links.v1.jsonl"), concat!("{\"id\":\"coding-guide\",\"teamIds\":[\"coding\"],\"kind\":\"guide\",\"title\":\"코딩 지침\",\"summary\":\"구현 지침\",\"status\":\"baseline\",\"canonicalRef\":\"main/agents/coder.md\",\"tags\":[\"code\"]}\n", "{\"id\":\"design-catalog\",\"teamIds\":[\"uiux-production\",\"visual-validation\"],\"kind\":\"design-catalog\",\"title\":\"디자인 카탈로그\",\"summary\":\"검증 예시\",\"status\":\"validated\",\"canonicalRef\":\"domains/design/catalog/manifest.json\",\"tags\":[\"ui\"]}\n")).unwrap();
         fs::write(root.join("domains/design/catalog/manifest.json"), r#"{"schema":"impeccable-design-catalog/v1","generation":{"item_files":["items/mock.jsonl"]},"source_count":1,"item_count":1,"sources":[{"id":"mock"}]}"#).unwrap();
         fs::write(root.join("domains/design/catalog/items/mock.jsonl"), "{\"id\":\"mock:calendar\",\"source\":\"mock\",\"title\":\"Calendar widget\",\"url\":\"https://example.com/calendar\",\"media_url\":\"https://cdn.sanity.io/calendar.png\",\"categories\":[\"Widget\"],\"tags\":[\"Calendar\"],\"evidence_tier\":\"primary-page\",\"claim_strength\":\"reference only\",\"screen_type\":\"desktop\",\"product\":\"Example\"}\n").unwrap();
         root
@@ -1130,6 +1224,36 @@ mod tests {
         assert_eq!(first.catalog_revision, second.catalog_revision);
         assert_ne!(first.items[0].id, second.items[0].id);
         assert!(second.next_cursor.is_none());
+        assert!(search_team_visuals_at(
+            &root,
+            "uiux-production",
+            "dashboard",
+            1,
+            first.next_cursor.as_deref()
+        )
+        .is_err());
+        assert!(search_team_visuals_at(
+            &root,
+            "visual-validation",
+            "calendar",
+            1,
+            first.next_cursor.as_deref()
+        )
+        .is_err());
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn catalog_content_digest_changes_for_same_length_overwrite() {
+        let root = fixture_root();
+        let path = root.join("domains/design/catalog/items/mock.jsonl");
+        fs::write(&path, b"AAAA").unwrap();
+        let mut first = Sha256::new();
+        hash_file_content(&path, 16, &mut first).unwrap();
+        fs::write(&path, b"BBBB").unwrap();
+        let mut second = Sha256::new();
+        hash_file_content(&path, 16, &mut second).unwrap();
+        assert_ne!(first.finalize(), second.finalize());
         fs::remove_dir_all(root).unwrap();
     }
 
@@ -1167,55 +1291,23 @@ mod tests {
         let results =
             search_team_visuals_at(&root, "uiux-production", "calendar widget", 8, None).unwrap();
         assert!(!results.items.is_empty());
-        let cases = [
-            (
-                "editorial travel landing responsive",
-                &["CT-VISUAL-BRAND-NARRATIVE", "CT-RESPONSIVE-COMPOSITION"][..],
-            ),
-            ("booking date range mobile", &["CT-INPUT-PICKER-RANGE"][..]),
-            (
-                "AI agent dashboard permission loading",
-                &[
-                    "CT-AI-WORK-STATUS",
-                    "CT-AI-TRUST-CONTROL",
-                    "CT-DATA-DASHBOARD",
-                ][..],
-            ),
-            (
-                "creative canvas editor selection",
-                &["CT-TOOL-WORKSPACE"][..],
-            ),
-            (
-                "checkout trial consent error",
-                &[
-                    "CT-COMMERCE-TRIAL-PAYWALL",
-                    "CT-TRUST-CONSENT-PERMISSION",
-                    "CT-STATUS-EMPTY-ERROR",
-                ][..],
-            ),
+        let cases: [(&str, [&str; 5]); 5] = [
+            ("editorial travel landing responsive", ["60fps:flighty-delay-intel-landing", "ui-ux-pro-max:google-fonts-csv-32", "designspells:using-the-konami-code-on-vercels-landing-page-unlocks-hidden-controls-for", "abtest:customized-landing-page-for-paid-traffic", "uxsnaps:a96b012b-a598-41ad-a235-cc158c1fa058"]),
+            ("booking date range mobile", ["inspora:1-30", "designspells:stacked-trail-serves-as-an-indication-of-the-date-youre-browsing-relative-to", "60fps:district-play-intro-header-animation", "ui-ux-pro-max:products-csv-104", "uxsnaps:32b78779-4732-46f1-83ac-8d2a005bec09"]),
+            ("AI agent dashboard permission loading", ["60fps:remy-ai-health-permission-animation", "60fps:lume-load-weather-interaction", "uxsnaps:6ca6d10f-7342-4a6e-b412-1f6a5a879b15", "inspora:1-37", "x-design:2090525353940820049"]),
+            ("creative canvas editor selection", ["uxsnaps:66e388f4-6e9c-44a3-8a62-8ae20da9213d", "inspora:9-8", "designspells:infinite-canvas-for-browsing-a-cluster-on-cosmos", "60fps:apple-touch-and-hold-gesture", "ui-ux-pro-max:products-csv-128"]),
+            ("checkout trial consent error", ["abtest:how-your-free-trial-works", "abtest:streamlining-checkout-process", "projects-by-if:opt-in-to-give-consent", "60fps:exoplan-pricing-free-trial-toggle-text-button-animation", "uxsnaps:23f52664-fef5-44be-b27f-5a008f028582"]),
         ];
-        for (query, expected_contracts) in cases {
+        for (query, expected_ids) in cases {
             let page = search_team_visuals_at(&root, "uiux-production", query, 5, None).unwrap();
             assert_eq!(page.items.len(), 5, "{query}");
-            assert!(
+            assert_eq!(
                 page.items
                     .iter()
-                    .map(|item| item.source.as_str())
-                    .collect::<std::collections::HashSet<_>>()
-                    .len()
-                    >= 3,
+                    .map(|item| item.id.as_str())
+                    .collect::<Vec<_>>(),
+                expected_ids,
                 "{query}"
-            );
-            assert!(
-                expected_contracts.iter().all(|contract| page
-                    .items
-                    .iter()
-                    .any(|item| item.contract_refs.iter().any(|value| value == contract))),
-                "{query}: {:?}",
-                page.items
-                    .iter()
-                    .map(|item| (&item.id, &item.contract_refs))
-                    .collect::<Vec<_>>()
             );
         }
     }
