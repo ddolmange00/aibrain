@@ -1,6 +1,6 @@
 [package]
 name = "aibrain-desktop"
-version = "0.1.1"
+version = "0.1.2"
 description = "Local-first dashboard and knowledge assistant for aibrain"
 authors = ["ddolm"]
 edition = "2021"
