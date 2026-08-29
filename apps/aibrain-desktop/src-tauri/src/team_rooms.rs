@@ -93,6 +93,7 @@ pub struct TeamVisualReference {
     pub media_kind: String,
     pub categories: Vec<String>,
     pub tags: Vec<String>,
+    pub contract_refs: Vec<String>,
     pub evidence_tier: Option<String>,
     pub claim_strength: Option<String>,
     pub screen_type: Option<String>,
@@ -404,29 +405,26 @@ fn media_kind(media_url: Option<&str>) -> &'static str {
     };
     let host = url.host_str().unwrap_or_default();
     let path = url.path().to_ascii_lowercase();
-    if [".mp4", ".webm", ".mov"]
-        .iter()
-        .any(|ext| path.ends_with(ext))
-        || matches!(
-            host,
-            "video.gumlet.io" | "video.twimg.com" | "cdn.designspells.com"
-        )
-    {
+    let video_host = matches!(
+        host,
+        "video.gumlet.io" | "video.twimg.com" | "cdn.designspells.com"
+    );
+    if video_host {
         return "video";
     }
-    if [".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif", ".svg"]
-        .iter()
-        .any(|ext| path.ends_with(ext))
-        || matches!(
-            host,
-            "framerusercontent.com"
-                | "catalogue.projectsbyif.com"
-                | "cdn.sanity.io"
-                | "pbs.twimg.com"
-                | "media.inspora.design"
-        )
-    {
-        return "image";
+    let image_host = matches!(
+        host,
+        "framerusercontent.com"
+            | "catalogue.projectsbyif.com"
+            | "cdn.sanity.io"
+            | "pbs.twimg.com"
+            | "media.inspora.design"
+    );
+    if image_host {
+        let video_extension = [".mp4", ".webm", ".mov"]
+            .iter()
+            .any(|ext| path.ends_with(ext));
+        return if video_extension { "none" } else { "image" };
     }
     "none"
 }
@@ -749,6 +747,21 @@ fn diversify(mut scored: Vec<ScoredItem>, limit: usize) -> Vec<ScoredItem> {
     selected
 }
 
+fn diversified_order(mut scored: Vec<ScoredItem>, needed: usize) -> Vec<ScoredItem> {
+    let mut ordered = Vec::with_capacity(needed.min(scored.len()));
+    while !scored.is_empty() && ordered.len() < needed {
+        let window = (needed - ordered.len()).min(5);
+        let selected = diversify(scored.clone(), window);
+        if selected.is_empty() {
+            break;
+        }
+        let selected_ids: HashSet<_> = selected.iter().map(|entry| entry.item.id.clone()).collect();
+        scored.retain(|entry| !selected_ids.contains(&entry.item.id));
+        ordered.extend(selected);
+    }
+    ordered
+}
+
 fn catalog_file(root: &Path, manifest_dir: &Path, reference: &str) -> Result<PathBuf> {
     let relative = Path::new(reference);
     if reference.is_empty()
@@ -952,17 +965,16 @@ pub fn search_team_visuals_at(
     if query_terms.is_empty() {
         bail!("검색 가능한 두 글자 이상의 검색어가 필요합니다");
     }
-    let ranked = diversify(
-        catalog
-            .items
-            .iter()
-            .filter(|item| !item.archived)
-            .map(|item| score_item(item, &query_terms))
-            .filter(|entry| entry.score > 0)
-            .collect(),
-        MAX_CATALOG_ITEMS,
-    );
+    let scored: Vec<_> = catalog
+        .items
+        .iter()
+        .filter(|item| !item.archived)
+        .map(|item| score_item(item, &query_terms))
+        .filter(|entry| entry.score > 0)
+        .collect();
     let offset = parse_cursor(cursor, &catalog.revision)?;
+    let total_matches = scored.len();
+    let ranked = diversified_order(scored, offset.saturating_add(limit));
     let page = ranked.iter().skip(offset).take(limit);
     let items = page
         .map(|entry| {
@@ -978,6 +990,7 @@ pub fn search_team_visuals_at(
                 media_url,
                 categories: item.categories.clone(),
                 tags: item.tags.clone(),
+                contract_refs: item.contract_refs.clone(),
                 evidence_tier: item.evidence_tier.clone(),
                 claim_strength: item.claim_strength.clone(),
                 screen_type: item.screen_type.clone(),
@@ -987,7 +1000,7 @@ pub fn search_team_visuals_at(
         .collect::<Vec<_>>();
     let next_offset = offset.saturating_add(items.len());
     let next_cursor =
-        (next_offset < ranked.len()).then(|| format!("{}:{next_offset}", catalog.revision));
+        (next_offset < total_matches).then(|| format!("{}:{next_offset}", catalog.revision));
     Ok(TeamVisualSearchResponse {
         items,
         next_cursor,
@@ -1015,7 +1028,7 @@ pub fn search_team_visuals(
 
 #[cfg(test)]
 mod tests {
-    use super::{load_team_room_at, search_team_visuals_at, TEAM_IDS};
+    use super::{load_team_room_at, media_kind, search_team_visuals_at, TEAM_IDS};
     use std::{
         fs,
         path::PathBuf,
@@ -1098,6 +1111,45 @@ mod tests {
     }
 
     #[test]
+    fn paginates_a_stable_catalog_revision_without_repeating_items() {
+        let root = fixture_root();
+        fs::write(root.join("domains/design/catalog/items/mock.jsonl"), concat!(
+            "{\"id\":\"mock:calendar-a\",\"source\":\"mock\",\"title\":\"Calendar A\",\"contract_refs\":[\"CT-INPUT-PICKER-RANGE\"]}\n",
+            "{\"id\":\"mock:calendar-b\",\"source\":\"mock\",\"title\":\"Calendar B\",\"contract_refs\":[\"CT-INPUT-PICKER-RANGE\"]}\n"
+        )).unwrap();
+        fs::write(root.join("domains/design/catalog/manifest.json"), r#"{"schema":"impeccable-design-catalog/v1","generation":{"item_files":["items/mock.jsonl"]},"source_count":1,"item_count":2,"sources":[{"id":"mock"}]}"#).unwrap();
+        let first = search_team_visuals_at(&root, "uiux-production", "calendar", 1, None).unwrap();
+        let second = search_team_visuals_at(
+            &root,
+            "uiux-production",
+            "calendar",
+            1,
+            first.next_cursor.as_deref(),
+        )
+        .unwrap();
+        assert_eq!(first.catalog_revision, second.catalog_revision);
+        assert_ne!(first.items[0].id, second.items[0].id);
+        assert!(second.next_cursor.is_none());
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn classifies_actual_video_and_image_hosts_by_media_contract() {
+        assert_eq!(
+            media_kind(Some("https://cdn.designspells.com/videos/example.mp4")),
+            "video"
+        );
+        assert_eq!(
+            media_kind(Some("https://media.inspora.design/example.webp")),
+            "image"
+        );
+        assert_eq!(
+            media_kind(Some("https://untrusted.example/example.png")),
+            "none"
+        );
+    }
+
+    #[test]
     fn checked_in_links_load_for_all_eight_teams_and_real_catalog_searches() {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("../../..")
@@ -1115,14 +1167,56 @@ mod tests {
         let results =
             search_team_visuals_at(&root, "uiux-production", "calendar widget", 8, None).unwrap();
         assert!(!results.items.is_empty());
-        let parity = search_team_visuals_at(
-            &root,
-            "uiux-production",
-            "booking date range mobile",
-            5,
-            None,
-        )
-        .unwrap();
-        assert_eq!(parity.items.len(), 5);
+        let cases = [
+            (
+                "editorial travel landing responsive",
+                &["CT-VISUAL-BRAND-NARRATIVE", "CT-RESPONSIVE-COMPOSITION"][..],
+            ),
+            ("booking date range mobile", &["CT-INPUT-PICKER-RANGE"][..]),
+            (
+                "AI agent dashboard permission loading",
+                &[
+                    "CT-AI-WORK-STATUS",
+                    "CT-AI-TRUST-CONTROL",
+                    "CT-DATA-DASHBOARD",
+                ][..],
+            ),
+            (
+                "creative canvas editor selection",
+                &["CT-TOOL-WORKSPACE"][..],
+            ),
+            (
+                "checkout trial consent error",
+                &[
+                    "CT-COMMERCE-TRIAL-PAYWALL",
+                    "CT-TRUST-CONSENT-PERMISSION",
+                    "CT-STATUS-EMPTY-ERROR",
+                ][..],
+            ),
+        ];
+        for (query, expected_contracts) in cases {
+            let page = search_team_visuals_at(&root, "uiux-production", query, 5, None).unwrap();
+            assert_eq!(page.items.len(), 5, "{query}");
+            assert!(
+                page.items
+                    .iter()
+                    .map(|item| item.source.as_str())
+                    .collect::<std::collections::HashSet<_>>()
+                    .len()
+                    >= 3,
+                "{query}"
+            );
+            assert!(
+                expected_contracts.iter().all(|contract| page
+                    .items
+                    .iter()
+                    .any(|item| item.contract_refs.iter().any(|value| value == contract))),
+                "{query}: {:?}",
+                page.items
+                    .iter()
+                    .map(|item| (&item.id, &item.contract_refs))
+                    .collect::<Vec<_>>()
+            );
+        }
     }
 }

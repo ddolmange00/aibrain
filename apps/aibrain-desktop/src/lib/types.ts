@@ -202,6 +202,7 @@ export type TeamVisualReference = {
   mediaKind: "image" | "video" | "none"
   categories: string[]
   tags: string[]
+  contractRefs: string[]
   evidenceTier: string | null
   claimStrength: string | null
   screenType: string | null
