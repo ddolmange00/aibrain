@@ -194,6 +194,7 @@ struct AssetManifest {
     source_id: String,
     source_snapshot: String,
     generated_at: String,
+    policy_digest_algorithm: String,
     policy_digest: String,
     license: AssetLicense,
     rights_evidence: RightsEvidence,
@@ -403,9 +404,58 @@ fn load_archive_links(root: &Path, profiles: &[TeamArchiveProfile]) -> Result<Ve
     Ok(rows)
 }
 
+fn canonical_policy_json(value: &serde_json::Value, output: &mut Vec<u8>) -> Result<()> {
+    match value {
+        serde_json::Value::Null => output.extend_from_slice(b"null"),
+        serde_json::Value::Bool(value) => {
+            output.extend_from_slice(if *value { b"true" } else { b"false" })
+        }
+        serde_json::Value::String(value) => {
+            output.extend_from_slice(serde_json::to_string(value)?.as_bytes())
+        }
+        serde_json::Value::Number(_) => {
+            bail!("canonical-policy-json-v1은 숫자를 허용하지 않습니다")
+        }
+        serde_json::Value::Array(values) => {
+            output.push(b'[');
+            for (index, value) in values.iter().enumerate() {
+                if index > 0 {
+                    output.push(b',');
+                }
+                canonical_policy_json(value, output)?;
+            }
+            output.push(b']');
+        }
+        serde_json::Value::Object(values) => {
+            output.push(b'{');
+            let mut entries: Vec<_> = values.iter().collect();
+            entries.sort_by(|(left, _), (right, _)| left.as_bytes().cmp(right.as_bytes()));
+            for (index, (key, value)) in entries.into_iter().enumerate() {
+                if index > 0 {
+                    output.push(b',');
+                }
+                output.extend_from_slice(serde_json::to_string(key)?.as_bytes());
+                output.push(b':');
+                canonical_policy_json(value, output)?;
+            }
+            output.push(b'}');
+        }
+    }
+    Ok(())
+}
+
+fn canonical_policy_digest(text: &str) -> Result<String> {
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
+    let value: serde_json::Value = serde_json::from_str(text)?;
+    let mut canonical = Vec::new();
+    canonical_policy_json(&value, &mut canonical)?;
+    Ok(format!("{:x}", Sha256::digest(canonical)))
+}
+
 fn load_rights(root: &Path) -> Result<RightsData> {
     let text = read_bounded(root, MEDIA_POLICY_REF, 256 * 1024)?;
-    let file: MediaPolicyFile = serde_json::from_str(&text)?;
+    let text = text.strip_prefix('\u{feff}').unwrap_or(&text);
+    let file: MediaPolicyFile = serde_json::from_str(text)?;
     if file.schema_version != "aibrain-team-archive-media-policy/v1"
         || file.default_action != "rights-pending"
     {
@@ -469,7 +519,7 @@ fn load_rights(root: &Path) -> Result<RightsData> {
         }
     }
     Ok(RightsData {
-        revision: format!("{:x}", Sha256::digest(text.as_bytes())),
+        revision: canonical_policy_digest(text)?,
         sources: map,
     })
 }
@@ -651,6 +701,7 @@ fn load_stored_assets(
         .get("projects-by-if")
         .context("projects-by-if rights policy 누락")?;
     if policy.action != "download-allowed"
+        || file.policy_digest_algorithm != "canonical-policy-json-v1"
         || file.policy_digest != rights.revision
         || file.source_id != "projects-by-if"
         || file.source_snapshot != "2026-08-25"
@@ -1180,12 +1231,39 @@ pub fn team_archive_item(
 #[cfg(test)]
 mod tests {
     use super::{
-        assert_sanitized_svg, browse_team_archive_at, load_archive_profiles_at, team_archive_at,
-        team_archive_item_at, uiux_priority,
+        assert_sanitized_svg, browse_team_archive_at, canonical_policy_digest,
+        load_archive_profiles_at, team_archive_at, team_archive_item_at, uiux_priority,
+        MEDIA_POLICY_REF,
     };
     use std::path::Path;
     fn root() -> std::path::PathBuf {
         Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..")
+    }
+    #[test]
+    fn policy_digest_ignores_formatting_and_object_key_order() {
+        let compact = r#"{"schemaVersion":"v1","defaultAction":"hold","sources":[{"sourceId":"a","action":"restricted","reason":"이유"}]}"#;
+        let reformatted = "\r\n{\r\n  \"sources\": [{\"reason\": \"이유\", \"action\": \"restricted\", \"sourceId\": \"a\"}],\r\n  \"defaultAction\": \"hold\",\r\n  \"schemaVersion\": \"v1\"\r\n}\r\n";
+        assert_eq!(
+            canonical_policy_digest(compact).unwrap(),
+            canonical_policy_digest(reformatted).unwrap()
+        );
+        assert_ne!(
+            canonical_policy_digest(r#"{"sources":[{"sourceId":"a"},{"sourceId":"b"}]}"#).unwrap(),
+            canonical_policy_digest(r#"{"sources":[{"sourceId":"b"},{"sourceId":"a"}]}"#).unwrap()
+        );
+        assert_ne!(
+            canonical_policy_digest(r#"{"action":"hold"}"#).unwrap(),
+            canonical_policy_digest(r#"{"action":"allow"}"#).unwrap()
+        );
+        assert!(canonical_policy_digest(r#"{"ttl":1}"#).is_err());
+    }
+    #[test]
+    fn current_policy_matches_cross_runtime_golden() {
+        let text = std::fs::read_to_string(root().join(MEDIA_POLICY_REF)).unwrap();
+        assert_eq!(
+            canonical_policy_digest(&text).unwrap(),
+            "d7a65413851c829b9172678098c7b5545276fd589dc2ff008a2d993b82951177"
+        );
     }
     #[test]
     fn profiles_define_eight_distinct_archives() {

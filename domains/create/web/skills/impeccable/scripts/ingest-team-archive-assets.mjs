@@ -188,6 +188,25 @@ export function assertSafeStaticSvg(bytes) {
 
 function sha256(bytes) { return createHash("sha256").update(bytes).digest("hex") }
 
+function canonicalPolicyJson(value) {
+  if (value === null) return "null"
+  if (typeof value === "string" || typeof value === "boolean") return JSON.stringify(value)
+  if (typeof value === "number") throw new Error("policy numbers are not supported by canonical-policy-json-v1")
+  if (Array.isArray(value)) return `[${value.map(canonicalPolicyJson).join(",")}]`
+  if (typeof value === "object") {
+    const keys = Object.keys(value).sort((left, right) => Buffer.compare(Buffer.from(left), Buffer.from(right)))
+    return `{${keys.map((key) => `${JSON.stringify(key)}:${canonicalPolicyJson(value[key])}`).join(",")}}`
+  }
+  throw new Error("unsupported policy JSON value")
+}
+
+export function canonicalPolicyDigest(bytesOrText) {
+  let text = Buffer.isBuffer(bytesOrText) ? bytesOrText.toString("utf8") : String(bytesOrText)
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1)
+  const canonical = Buffer.from(canonicalPolicyJson(JSON.parse(text)), "utf8")
+  return sha256(canonical)
+}
+
 function readJsonl(path) {
   return readFileSync(path, "utf8").split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line))
 }
@@ -360,7 +379,8 @@ export async function ingestProjectsByIf({
     sourceId: "projects-by-if",
     sourceSnapshot: SOURCE_SNAPSHOT,
     generatedAt,
-    policyDigest: sha256(policyBytes),
+    policyDigestAlgorithm: "canonical-policy-json-v1",
+    policyDigest: canonicalPolicyDigest(policyBytes),
     license: { spdx: rule.license, url: rule.licenseUrl, attribution: rule.attribution, verifiedAt: rule.verifiedAt },
     rightsEvidence: { url: rule.rightsEvidenceUrl, finalUrl: rights.finalUrl, fetchedAt: generatedAt, sha256: rightsDigest, relativePath: rightsRelativePath, bytes: rights.bytes.length, mime: "text/html" },
     records,

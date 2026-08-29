@@ -3,7 +3,7 @@ import { createHash } from "node:crypto"
 import { existsSync, mkdtempSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { ingestProjectsByIf, recoverArchivePublication, sanitizeStaticSvg } from "./ingest-team-archive-assets.mjs"
+import { canonicalPolicyDigest, ingestProjectsByIf, recoverArchivePublication, sanitizeStaticSvg } from "./ingest-team-archive-assets.mjs"
 
 function png(width, height) {
   const bytes = Buffer.alloc(24)
@@ -65,6 +65,20 @@ writeFileSync(policyPath, JSON.stringify({
   defaultAction: "rights-pending",
   sources: [{ sourceId: "projects-by-if", action: "download-allowed", hosts: ["catalogue.projectsbyif.com"], pathPrefixes: ["/images/"], mediaKinds: ["svg"], license: "CC-BY-4.0", licenseUrl, rightsEvidenceUrl: rightsUrl, attribution: "Projects by IF, CC BY 4.0", verifiedAt: "2026-08-29" }],
 }))
+const semanticPolicy = JSON.parse(readFileSync(policyPath, "utf8"))
+const reformattedPolicy = Buffer.from(`\ufeff\r\n${JSON.stringify({
+  sources: semanticPolicy.sources,
+  defaultAction: semanticPolicy.defaultAction,
+  schemaVersion: semanticPolicy.schemaVersion,
+}, null, 4)}\r\n`)
+assert.equal(canonicalPolicyDigest(readFileSync(policyPath)), canonicalPolicyDigest(reformattedPolicy))
+const arrayOrderA = Buffer.from('{"sources":[{"sourceId":"a"},{"sourceId":"b"}],"enabled":true}')
+const arrayOrderB = Buffer.from('{"enabled":true,"sources":[{"sourceId":"b"},{"sourceId":"a"}]}')
+assert.notEqual(canonicalPolicyDigest(arrayOrderA), canonicalPolicyDigest(arrayOrderB))
+assert.notEqual(canonicalPolicyDigest('{"action":"hold"}'), canonicalPolicyDigest('{"action":"allow"}'))
+assert.throws(() => canonicalPolicyDigest('{"ttl":1}'), /numbers are not supported/)
+const repositoryPolicy = new URL("../../../../../../main/teams/archives/media-policy.v1.json", import.meta.url)
+assert.equal(canonicalPolicyDigest(readFileSync(repositoryPolicy)), "d7a65413851c829b9172678098c7b5545276fd589dc2ff008a2d993b82951177")
 const fetchImpl = async (url) => {
   if (String(url) === rightsUrl) return new Response(rightsHtml, { status: 200, headers: { "content-type": "text/html", "content-length": String(rightsHtml.length) } })
   if (String(url) === sourceUrl) return new Response(fixtureSvg, { status: 200, headers: { "content-type": "image/svg+xml", "content-length": String(fixtureSvg.length) } })
@@ -80,7 +94,8 @@ const manifestBytes = readFileSync(join(outputDir, pointer.manifestPath))
 assert.equal(createHash("sha256").update(manifestBytes).digest("hex"), pointer.manifestSha256)
 const manifest = JSON.parse(manifestBytes)
 assert.equal(manifest.schemaVersion, "aibrain-team-archive-assets/v2")
-assert.equal(manifest.policyDigest, createHash("sha256").update(readFileSync(policyPath)).digest("hex"))
+assert.equal(manifest.policyDigestAlgorithm, "canonical-policy-json-v1")
+assert.equal(manifest.policyDigest, canonicalPolicyDigest(readFileSync(policyPath)))
 assert.deepEqual(manifest.rightsEvidence, {
   url: rightsUrl,
   finalUrl: rightsUrl,
