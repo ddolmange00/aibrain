@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { convertFileSrc } from "@tauri-apps/api/core"
-import { Archive, BookOpen, Database, FileStack, ImageOff, LoaderCircle, Search, ShieldCheck, X } from "lucide-react"
+import { Archive, BookOpen, Database, FileStack, LoaderCircle, Search, ShieldCheck, X } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { api } from "@/lib/api"
@@ -20,7 +20,7 @@ function depthFor(nodeId: string, archive: TeamArchiveResponse) {
 function ArchiveMedia({ item }: { item: TeamArchiveItem }) {
   if (item.localMediaUrl && item.mediaKind === "image") return <img src={convertFileSrc(item.localMediaUrl)} alt={`${item.title} 로컬 아카이브`} loading="lazy" />
   if (item.localMediaUrl && item.mediaKind === "video") return <video src={convertFileSrc(item.localMediaUrl)} controls preload="metadata" />
-  return <div className="archive-card-placeholder"><ImageOff /><span>{item.downloadStatus === "metadata-only" ? "로컬 메타데이터" : "로컬 미디어 없음"}</span><small>{item.source}</small></div>
+  return null
 }
 
 function classificationLabel(value: string) {
@@ -196,6 +196,7 @@ export function TeamArchive({ teamId, onOpenDocument }: { teamId: string; onOpen
   }, [selectedItem])
 
   const active = archive?.profile.nodes.find((node) => node.id === activeNode)
+  const localGallery = archive?.profile.nodes.find((node) => node.id === "offline-ready")
   const visibleItems = useMemo(() => {
     const needle = filter.trim().toLocaleLowerCase()
     if (!needle) return page?.items ?? []
@@ -242,21 +243,24 @@ export function TeamArchive({ teamId, onOpenDocument }: { teamId: string; onOpen
         <div className="archive-status-strip">
           <span><Database />전체 {page?.totalCount ?? active?.itemCount ?? 0}개 · 로드 {page?.items.length ?? 0}개 · 현재 필터 표시 {visibleItems.length}개</span><span>이 분류의 검증된 로컬 자산 {page?.localAssetCount ?? active?.localReadyCount ?? 0}개</span>
           {teamId === "uiux-production" && <span className="archive-rights-note">권리 미확인 자료는 메타데이터만 표시</span>}
+          {teamId === "uiux-production" && activeNode !== "offline-ready" && (page?.localAssetCount ?? active?.localReadyCount ?? 0) === 0 && (localGallery?.localReadyCount ?? 0) > 0 &&
+            <button type="button" className="archive-local-gallery-link" onClick={() => void browse("offline-ready")}>검증된 로컬 이미지 {localGallery!.localReadyCount.toLocaleString()}개 보기</button>}
         </div>
         {error && <div className="error-banner"><span>{error}</span></div>}
         {busy && !page ? <div className="map-loading"><LoaderCircle className="animate-spin" />{active?.label ?? "분류"} 자료를 구성하는 중입니다</div>
           : visibleItems.length === 0 ? <div className="archive-empty"><FileStack /><h3>이 분류에 연결된 로컬 자료가 없습니다</h3><p>빈 분류를 다른 팀의 디자인 자료로 채우지 않습니다. 해당 팀의 검증 자료가 연결될 때 여기에 누적됩니다.</p></div>
           : <div className="archive-card-grid">{visibleItems.map((item) => <article className="archive-card" key={item.id}>
-              <div className="archive-card-media"><ArchiveMedia item={item} /><Badge>{item.downloadStatus === "local-document" ? "로컬 문서" : item.downloadStatus === "metadata-only" ? "메타데이터" : item.downloadStatus}</Badge></div>
-              <div className="archive-card-copy"><div><Badge variant="outline">{item.itemKind}</Badge><Badge variant="outline">{item.rightsStatus}</Badge><Badge variant="outline">{classificationLabel(item.classification)}</Badge><Badge variant="outline">{reviewLabel(item.reviewStatus)}</Badge>{reviewEvidenceLabel(item.reviewStatus) && <Badge variant="outline">{reviewEvidenceLabel(item.reviewStatus)}</Badge>}</div><h4>{item.title}</h4><p>{item.summary}</p><div className="resource-tags">{item.tags.slice(0, 6).map((tag) => <span key={tag}>{tag}</span>)}</div><Button type="button" variant="outline" aria-label={`${item.title} 상세 보기`} onClick={(event) => openItem(item, event.currentTarget)}>상세 보기</Button></div>
+              {item.localMediaUrl && <div className="archive-card-media"><ArchiveMedia item={item} /><Badge>{item.downloadStatus === "local-document" ? "로컬 문서" : item.downloadStatus}</Badge></div>}
+              <div className="archive-card-copy"><div className="archive-card-badges"><Badge variant="outline">{item.itemKind}</Badge><Badge variant="outline">{item.rightsStatus}</Badge><Badge variant="outline">{classificationLabel(item.classification)}</Badge><Badge variant="outline">{reviewLabel(item.reviewStatus)}</Badge>{reviewEvidenceLabel(item.reviewStatus) && <Badge variant="outline">{reviewEvidenceLabel(item.reviewStatus)}</Badge>}</div>{item.downloadStatus === "metadata-only" && <div className="archive-media-status">미디어 미보관 · 메타데이터만 제공</div>}<h4>{item.title}</h4><p>{item.summary}</p><div className="resource-tags">{item.tags.slice(0, 6).map((tag) => <span key={tag}>{tag}</span>)}</div><Button type="button" variant="outline" aria-label={`${item.title} 상세 보기`} onClick={(event) => openItem(item, event.currentTarget)}>상세 보기</Button></div>
             </article>)}</div>}
         {page?.nextCursor && <Button variant="outline" disabled={busy} onClick={() => void browse(activeNode, page.nextCursor!)}>{busy ? <LoaderCircle className="animate-spin" /> : null}더 보기</Button>}
       </div>
     </div>
-    {selectedItem && <aside className="archive-detail" aria-label={`${selectedItem.title} 상세`}>
+    {selectedItem && <aside className={`archive-detail${selectedItem.localMediaUrl ? "" : " archive-detail-metadata"}`} aria-label={`${selectedItem.title} 상세`}>
       <button ref={closeButton} className="archive-detail-close" onClick={closeItem} aria-label="상세 닫기"><X /></button>
       <ArchiveMedia item={selectedItem} />
       <div className="archive-detail-copy"><span>{archive.profile.title} · {active?.label}</span><h3>{selectedItem.title}</h3><p>{selectedItem.summary}</p>
+        {selectedItem.downloadStatus === "metadata-only" && <div className="archive-detail-media-status">이 자료는 분류와 설명만 보관되어 있으며, 표시할 로컬 미디어는 없습니다.</div>}
         <dl><div><dt>자료 유형</dt><dd>{selectedItem.itemKind}</dd></div><div><dt>분류 방식</dt><dd>{classificationLabel(selectedItem.classification)}</dd></div><div><dt>분류 검토</dt><dd>{reviewLabel(selectedItem.reviewStatus)}</dd></div>{reviewEvidenceLabel(selectedItem.reviewStatus) && <div><dt>검토 증거</dt><dd>{reviewEvidenceLabel(selectedItem.reviewStatus)}</dd></div>}<div><dt>권리 상태</dt><dd>{selectedItem.rightsStatus}</dd></div><div><dt>보관 상태</dt><dd>{selectedItem.downloadStatus}</dd></div><div><dt>출처</dt><dd>{selectedItem.source}</dd></div></dl>
         <div className="resource-tags">{selectedItem.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         {selectedItem.canonicalRef && <button className="canonical-ref" onClick={() => onOpenDocument(selectedItem.canonicalRef!)}><BookOpen />로컬 정본 열기</button>}

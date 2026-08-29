@@ -115,8 +115,8 @@
     {
       "teamId": "uiux-production",
       "title": "UIUX 제작 아카이브",
-      "description": "화면·컴포넌트·모션·흐름을 검색 없이 분류별로 탐색하는 로컬 메타데이터 아카이브입니다.",
-      "defaultNode": "dashboard",
+      "description": "화면·컴포넌트·모션·흐름을 검색 없이 분류별로 탐색하는 로컬 자산·메타데이터 아카이브입니다.",
+      "defaultNode": "offline-ready",
       "nodes": [
         {"id":"screens","parentId":null,"label":"화면 유형","description":"제품 표면별 화면 레퍼런스"},
         {"id":"dashboard","parentId":"screens","label":"대시보드","description":"모니터링·분석·트레이딩·운영 화면"},
@@ -177,7 +177,7 @@
         {"id":"collections","parentId":null,"label":"컬렉션","description":"검토 상태와 선택 모음"},
         {"id":"all","parentId":"collections","label":"전체 아카이브","description":"분류 여부와 관계없이 수집된 모든 로컬 메타데이터"},
         {"id":"reviewed","parentId":"collections","label":"카탈로그 검토 표본","description":"원본 미디어 검토 표시는 있으나 검토자와 시각은 기록되지 않은 표본"},
-        {"id":"offline-ready","parentId":"collections","label":"오프라인 준비됨","description":"권리와 해시 검증 후 로컬 저장된 자산"}
+        {"id":"offline-ready","parentId":"collections","label":"검증된 로컬 이미지","description":"권리와 해시 검증 후 실제 로컬에 저장된 이미지"}
       ]
     },
     {

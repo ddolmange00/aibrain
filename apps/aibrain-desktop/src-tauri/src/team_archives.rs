@@ -1281,6 +1281,14 @@ mod tests {
         ] {
             assert!(ui.nodes.iter().any(|n| n.id == id))
         }
+        assert_eq!(ui.default_node, "offline-ready");
+        let local =
+            browse_team_archive_at(&root(), "uiux-production", "offline-ready", 30, None).unwrap();
+        assert_eq!(local.local_asset_count, local.total_count);
+        assert!(local
+            .items
+            .iter()
+            .all(|item| item.local_media_url.is_some()));
         let visual = p.iter().find(|x| x.team_id == "visual-validation").unwrap();
         assert!(visual.nodes.iter().any(|n| n.id == "project-evidence"));
         assert!(!visual.nodes.iter().any(|n| n.id == "dashboard"))

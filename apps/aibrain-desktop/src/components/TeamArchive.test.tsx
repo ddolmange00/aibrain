@@ -19,6 +19,7 @@ const nodes = [
   { id: "screens", parentId: null, label: "화면 유형", description: "화면", itemCount: 1, localReadyCount: 0, metadataOnlyCount: 1 },
   { id: "dashboard", parentId: "screens", label: "대시보드", description: "분석 화면", itemCount: 1, localReadyCount: 0, metadataOnlyCount: 1 },
   { id: "calendar", parentId: null, label: "달력", description: "달력", itemCount: 1, localReadyCount: 0, metadataOnlyCount: 1 },
+  { id: "offline-ready", parentId: null, label: "로컬 이미지", description: "검증된 로컬 이미지", itemCount: 67, localReadyCount: 67, metadataOnlyCount: 0 },
 ]
 
 function archive(teamId = "uiux-production"): TeamArchiveResponse {
@@ -53,6 +54,51 @@ describe("TeamArchive", () => {
     expect(await screen.findByRole("complementary", { name: /Trading dashboard 상세/ })).toBeTruthy()
     expect(screen.queryByRole("dialog")).toBeNull()
     expect(window.location.hash).toBe("#/teams/uiux-production/archive/dashboard/d1")
+  })
+
+  it("does not present metadata-only records as broken images and links to the local gallery", async () => {
+    const local = { ...item("local", "로컬 표본", "reviewed"), localMediaUrl: "C:/local/media.svg", mediaKind: "image", downloadStatus: "local-asset-stored" }
+    vi.mocked(api.teamArchive).mockResolvedValue(archive())
+    vi.mocked(api.browseTeamArchive).mockImplementation(async (_teamId, nodeId) => {
+      if (nodeId === "offline-ready") return { ...page(nodeId, [local]), localAssetCount: 1 }
+      return page(nodeId, [item("d1", "Trading dashboard")])
+    })
+    render(<TeamArchive teamId="uiux-production" onOpenDocument={() => undefined} />)
+
+    expect(await screen.findByText("Trading dashboard")).toBeTruthy()
+    expect(document.querySelector(".archive-card-placeholder")).toBeNull()
+    expect(screen.getByText("미디어 미보관 · 메타데이터만 제공")).toBeTruthy()
+
+    fireEvent.click(screen.getByRole("button", { name: "검증된 로컬 이미지 67개 보기" }))
+    const image = await screen.findByRole("img", { name: /로컬 표본 로컬 아카이브/ })
+    expect(image.getAttribute("src")).toBe("asset://localhost/C:/local/media.svg")
+    expect(api.browseTeamArchive).toHaveBeenLastCalledWith("uiux-production", "offline-ready", 24, undefined)
+  })
+
+  it("does not mislabel a local document as metadata-only when it has no media URL", async () => {
+    const localDocument = {
+      ...item("coding-contract", "코딩 계약", "reviewed"),
+      itemKind: "contract",
+      canonicalRef: "main/teams/coding-contract.md",
+      mediaKind: "document",
+      rightsStatus: "internal",
+      downloadStatus: "local-document",
+      classification: "explicit-membership",
+    }
+    vi.mocked(api.teamArchive).mockResolvedValue({
+      ...archive("coding"),
+      profile: { teamId: "coding", title: "코딩 아카이브", description: "코딩 지식", defaultNode: "architecture", nodes: [
+        { id: "architecture", parentId: null, label: "아키텍처", description: "계약", itemCount: 1, localReadyCount: 1, metadataOnlyCount: 0 },
+      ] },
+    })
+    vi.mocked(api.browseTeamArchive).mockResolvedValue({ ...page("architecture", [localDocument]), teamId: "coding", localAssetCount: 1 })
+    render(<TeamArchive teamId="coding" onOpenDocument={() => undefined} />)
+
+    expect(await screen.findByText("코딩 계약")).toBeTruthy()
+    expect(screen.queryByText("미디어 미보관 · 메타데이터만 제공")).toBeNull()
+    fireEvent.click(screen.getByRole("button", { name: "코딩 계약 상세 보기" }))
+    expect(await screen.findByRole("button", { name: /로컬 정본 열기/ })).toBeTruthy()
+    expect(screen.queryByText(/표시할 로컬 미디어는 없습니다/)).toBeNull()
   })
 
   it("renders the visual validation taxonomy without design inspiration shelves", async () => {
