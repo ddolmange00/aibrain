@@ -1,10 +1,12 @@
 ---
 name: fp-check
-description: "Systematically verifies suspected security bugs to eliminate false positives, producing a TRUE POSITIVE or FALSE POSITIVE verdict with documented evidence for each. Use when asked whether a specific finding is real, exploitable, or a false positive, or to verify or validate a suspected vulnerability — not for hunting or discovering new bugs."
+description: "검수·스캐너가 지목한 특정 취약점·버그가 진짜인지 판정할 때('이거 진짜 취약점이야?/오탐 아니야?/이 finding 검증해줘') — 증거 붙은 TRUE/FALSE POSITIVE verdict. 새 버그를 찾는 용도는 아님."
 allowed-tools: Read Grep Glob LSP Bash Task Write Edit AskUserQuestion TaskCreate TaskUpdate TaskList TaskGet
 ---
 
 # False Positive Check
+
+> **완료 정의**: 지목된 finding마다 증거(재현·코드 경로)가 붙은 TRUE POSITIVE / FALSE POSITIVE verdict를 냈을 때. verdict 없는 '가능성 있음'은 미완.
 
 ## When to Use
 

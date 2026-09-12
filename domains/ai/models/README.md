@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-08-16
+updated: 2026-09-13
 tags: [aibrain, domain, ai-models]
 parent: ai
 ---
@@ -40,6 +40,20 @@ parent: ai
 - **핵심**: **win 12GB VRAM(현행 주력)**: 판정선 = VRAM 예산 9,530 MiB(local-ai-win.md §3) · gemma4:12b 100% GPU 적재·한국어 9초 · deepseek-r1:14b(REFUTE)·qwen3.5:9b(한국어 대량·256K ctx)·gemma4:26b-a4b(MoE 활성 4B라 초과에도 실용) 실측 가동 · **mac 16GB(구)**: 7~8B(Q4) 쾌적·14B 빠듯·32B+ 무리.
 - **근거**: main/local-ai-win.md 2026-08-08~09 실측 · @iwashi86(구 mac 관찰)
 - **적용**: installed.yaml `env.win.ollama`(win 현행) · `local_llm:` 절(mac 전용)
+
+### llmfit · OmniRoute — 하드웨어 적합 모델 탐색 + 다중 프로바이더 게이트웨이 (도구, 미설치 · 2026-09-13)
+- **정의**: 로컬 모델 선택과 프로바이더 라우팅을 자동화하는 오픈소스 2종(gh api 실존 확인).
+- **핵심**:
+  - **llmfit**(`AlexsJones/llmfit`, MIT, 36k★) — 내 GPU/RAM에 **어떤 모델이 어느 양자화로 맞는지** 한 명령으로 판정·다운로드·벤치. 현행 수동 판정선(local-ai-win.md §3 VRAM 예산 9,530MiB)을 대체할 수 있는지 실측 후 결정 — **12GB VRAM 기준 gemma4/qwen3.5 판정과 일치하는지가 채택 조건**.
+  - **OmniRoute**(`diegosouzapw/OmniRoute`, MIT, 65k★) — 단일 엔드포인트로 352 프로바이더·1200+ 모델 라우팅(무료 게이트웨이). ⚠️ **키가 게이트웨이를 경유** — 셀프호스트가 아니면 코드·키 외부 송출 표면. 로컬 배포 전제로만 후보. 현행 orca 로컬 LLM 배정(gemma4:12b 단일 적재)과의 충돌 검토 필요.
+- **근거**: @charliejhills (2026-09-11) → gh api 확인(별·라이선스). 성능 주장은 미검증.
+- **적용**: `미적용` — llmfit은 저위험(로컬 읽기) → 1회 실측 후 판정.
+
+### 2026-09-13 좋아요 관찰 (비등재·게이트)
+- **"2.8T 모델을 4GB GPU에서" 레이어별 추론**(@thesupermanmx) — 도구명 부재 `미확인`. 원리(레이어 1개씩 적재·MoE는 라우팅된 전문가만 스트리밍)는 실존 계열(AirLLM류)이나 **디스크 대역폭 한계로 토큰 속도가 실용 밖** — 실측 없이 "돌아간다" 표현 금지.
+- **시한부 무료 티어**(Ox Alpha 1M ctx·Solar Pro 4 주말·Hermes 무료 7모델·codebuddy DeepSeek v4·젠스파크 크레딧) — 저지능 작업(압축·요약·단순 스캔)을 무료 모델로 넘겨 토큰을 아낀다는 **라우팅 아이디어는 §7-0 sonnet/로컬 일꾼 배정과 동일**, 특정 프로모는 등재 안 함(만료·약관).
+- Fable-Fusion "무검열 27B" 재등장 — 위 "오픈 웨이트 관찰" 게이트 그대로(미채택).
+- AI 학습 유튜브 5선(@laterinfo_)·JPM ML 리포트는 [../ml](../ml/README.md)·[invest/stocks](../../invest/stocks/README.md) 소관.
 
 ---
 ## ⭐ 로컬-우선 LLM 구축 스택 (2026-07-12 조사 — ⚠️ **mac(M4 16GB) 전제 절** · win 현행은 위 "로컬 LLM 실전"과 local-ai-win.md)

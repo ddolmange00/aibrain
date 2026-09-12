@@ -10,6 +10,8 @@ stock run_eval.py 와의 차이: 임시 커맨드 파일 1개를 고립 테스�
 eval set 형식: {"evals": [{"id", "query", "expected": "<skill>"|"none", "note"}]}
 env 주의: 부모 Claude Code 세션의 CLAUDE* 환경변수가 남으면 중첩 claude -p 가
 교착한다(2026-07-12 실측) — clean env 로 실행한다.
+Windows 주의: stdout 파이프를 select() 로 기다리면 소켓 아닌 파이프라 WinError 가 나 모델 호출
+전에 죽는다(2026-08-22 실측 "소켓 오류") → 리더 스레드 + queue 로 읽는다(2026-09-13).
 """
 
 from __future__ import annotations
@@ -17,9 +19,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import select
+import queue
 import subprocess
 import sys
+import threading
 import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -27,7 +30,22 @@ from pathlib import Path
 
 
 def clean_env() -> dict:
-    keep = ("HOME", "PATH", "USER", "SHELL", "LANG", "LC_ALL")
+    """부모 세션의 CLAUDE* 변수를 떨군 최소 환경.
+
+    Windows 주의(2026-09-13 실측): keep 목록에 `SystemRoot` 가 없으면 claude 가
+    `error: The %SystemRoot% environment variable is not set. Bun needs this set in order
+    for network requests to work.` 로 rc=1·stdout 0바이트로 죽는다 — 모델 호출 전에 죽으므로
+    모든 프로브가 조용히 `none`(무발동)으로 기록돼 측정 전체가 거짓 정상이 된다(§3-O②).
+    아래 Windows 필수 변수는 CLAUDE* 와 무관하므로 keep 해도 교착 방지 목적은 유지된다.
+    """
+    keep = (
+        "HOME", "PATH", "USER", "SHELL", "LANG", "LC_ALL",
+        # Windows 필수 — 없으면 런타임이 기동 자체를 못 한다
+        "SystemRoot", "SystemDrive", "windir", "COMSPEC", "PATHEXT",
+        "TEMP", "TMP", "USERPROFILE", "APPDATA", "LOCALAPPDATA",
+        "ProgramData", "ProgramFiles", "ProgramFiles(x86)",
+        "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE", "OS",
+    )
     env = {k: os.environ[k] for k in keep if k in os.environ}
     env["TERM"] = "dumb"
     return env
@@ -53,6 +71,17 @@ def run_single_query(query: str, timeout: int, arena: str, model: str | None) ->
     )
     buffer = ""
     pending_skill_json = None  # accumulating input json for a Skill tool_use
+    lines_q: "queue.Queue[bytes | None]" = queue.Queue()
+
+    def _reader() -> None:
+        try:
+            for raw in iter(process.stdout.readline, b""):
+                lines_q.put(raw)
+        finally:
+            lines_q.put(None)
+
+    threading.Thread(target=_reader, daemon=True).start()
+    eof = False
 
     def finish():
         out["duration_s"] = round(time.time() - start, 1)
@@ -63,18 +92,16 @@ def run_single_query(query: str, timeout: int, arena: str, model: str | None) ->
 
     try:
         while time.time() - start < timeout:
-            if process.poll() is not None:
-                rest = process.stdout.read()
-                if rest:
-                    buffer += rest.decode("utf-8", errors="replace")
-                if "\n" not in buffer:
-                    return finish()
-            ready, _, _ = select.select([process.stdout], [], [], 1.0)
-            if ready:
-                chunk = os.read(process.stdout.fileno(), 65536)
-                if not chunk and process.poll() is not None:
-                    return finish()
-                buffer += chunk.decode("utf-8", errors="replace")
+            if eof and "\n" not in buffer:
+                return finish()
+            try:
+                raw = lines_q.get(timeout=1.0)
+            except queue.Empty:
+                continue
+            if raw is None:
+                eof = True
+            else:
+                buffer += raw.decode("utf-8", errors="replace")
 
             while "\n" in buffer:
                 line, buffer = buffer.split("\n", 1)
@@ -142,7 +169,7 @@ def main():
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
-    data = json.loads(Path(args.eval_set).read_text())
+    data = json.loads(Path(args.eval_set).read_text(encoding="utf-8"))
     evals = data["evals"] if isinstance(data, dict) else data
     if args.only:
         keep = {int(x) for x in args.only.split(",")}
@@ -198,7 +225,7 @@ def main():
         "by_expected": {k: {**v, "hit_rate": round(v["passed"] / v["n"], 2)} for k, v in sorted(groups.items())},
         "confusion": {k: dict(c) for k, c in confusion.items()},
     }
-    Path(args.out).write_text(json.dumps({"summary": summary, "results": results}, ensure_ascii=False, indent=2))
+    Path(args.out).write_text(json.dumps({"summary": summary, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"\n== {summary['passed']}/{summary['total']} passed ==")
     for k, v in summary["by_expected"].items():

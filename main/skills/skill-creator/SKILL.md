@@ -1,9 +1,11 @@
 ---
 name: skill-creator
-description: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.
+description: "스킬을 새로 만들거나 기존 스킬·description을 고치고 eval로 발동률·성능을 측정할 때('스킬 만들어줘/스킬 description 최적화해줘/스킬 벤치마크'). Create, edit, or optimize a skill and run evals."
 ---
 
 # Skill Creator
+
+> **완료 정의**: 스킬 파일(SKILL.md + 필요 references) + eval 실행 결과(발동률 또는 성능 수치)를 함께 냈을 때. 측정 없는 '개선됨'은 미완.
 
 A skill for creating new skills and iteratively improving them.
 

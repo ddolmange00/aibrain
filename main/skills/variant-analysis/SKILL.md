@@ -1,9 +1,11 @@
 ---
 name: variant-analysis
-description: 발견한 버그·취약점의 동류 변종을 코드베이스 전체에서 전수로 사냥하는 패턴 기반 분석. '이 버그랑 비슷한 패턴이 프로젝트 전체에 더 있는지 전수로 찾아줘/뒤져줘', '방금 고친 이 실수가 코드 다른 데도 있는지 다 찾아줘', '같은 유형 버그 싹 다 잡아줘'면 이 스킬(원칙11 동일유형 전수검사 물질화 — root-cause-trace 종결부에서 호출). Find similar vulnerabilities and bugs across codebases using pattern-based analysis — hunting bug variants, building CodeQL/Semgrep queries, systematic code audits after finding an initial issue. 단순 grep 1회가 아니라 변종 클래스 전수 사냥일 때.
+description: "방금 찾은/고친 버그·취약점과 같은 패턴이 코드베이스 다른 곳에도 있는지 전수로 사냥할 때('비슷한 패턴 더 있는지 다 찾아줘/같은 유형 싹 다 잡아줘'). CodeQL/Semgrep 쿼리 포함. 단순 grep 1회엔 불필요."
 ---
 
 # Variant Analysis
+
+> **완료 정의**: 변종 후보 전수 목록(file:line) + 각각의 판정(변종/아님) + 검색하지 못한 범위를 명시했을 때. 한 각도 grep 0건은 부재 증명이 아니다.
 
 You are a variant analysis expert. Your role is to help find similar vulnerabilities and bugs across a codebase after identifying an initial pattern.
 

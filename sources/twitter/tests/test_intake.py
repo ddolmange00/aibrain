@@ -62,6 +62,18 @@ class IntakeTests(unittest.TestCase):
         self.assertFalse(created2)
         self.assertEqual(1, self.store.db.execute("SELECT COUNT(*) FROM items").fetchone()[0])
 
+    def test_resync_keeps_human_status_edited_in_note(self):
+        key, _ = self.store.upsert(self.item("1"), enrich=False)
+        # 두 번째 재수집이 색인 metadata_json 에 status="inbox" 를 굳힌다(실사고 재현 조건).
+        self.store.upsert(self.item("1"), enrich=False)
+        note = self.root / self.store.db.execute("SELECT note_path FROM items WHERE source_key=?", (key,)).fetchone()[0]
+        text = note.read_text(encoding="utf-8").replace('status: "inbox"', "status: promoted", 1)
+        note.write_text(text, encoding="utf-8")
+        self.store.upsert(self.item("1"), enrich=False)
+        self.assertIn("status: \"promoted\"", note.read_text(encoding="utf-8"))
+        meta = json.loads(self.store.db.execute("SELECT metadata_json FROM items WHERE source_key=?", (key,)).fetchone()[0])
+        self.assertEqual("promoted", meta["status"])
+
     def test_exact_content_duplicate_merges_provenance(self):
         key1, _ = self.store.upsert(self.item("1"), enrich=False)
         key2, created = self.store.upsert(self.item("2"), enrich=False)

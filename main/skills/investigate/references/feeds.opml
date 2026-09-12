@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>aibrain investigate 고정 피드 (AI·에이전트·엔지니어링·퀀트)</title>
+    <dateCreated>2026-09-13</dateCreated>
+    <ownerName>aibrain main/skills/investigate</ownerName>
+  </head>
+  <body>
+    <outline text="엔지니어링·개발">
+      <outline type="rss" text="Better Programming - Medium" title="Better Programming - Medium" xmlUrl="https://medium.com/feed/better-programming" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Coding Horror" title="Coding Horror" xmlUrl="https://feeds.feedburner.com/codinghorror" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Engineering at Meta" title="Engineering at Meta" xmlUrl="https://engineering.fb.com/feed/" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Engineering at Slack" title="Engineering at Slack" xmlUrl="https://slack.engineering/feed" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Etsy Engineering | Code as Craft" title="Etsy Engineering | Code as Craft" xmlUrl="https://codeascraft.com/feed/atom/" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="GitLab" title="GitLab" xmlUrl="https://about.gitlab.com/atom.xml" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Google Developers Blog" title="Google Developers Blog" xmlUrl="http://feeds.feedburner.com/GDBcode" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="HackerNoon.com - Medium" title="HackerNoon.com - Medium" xmlUrl="https://medium.com/feed/hackernoon" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="InfoQ" title="InfoQ" xmlUrl="https://feed.infoq.com" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Martin Fowler" title="Martin Fowler" xmlUrl="https://martinfowler.com/feed.atom" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Joel on Software" title="Joel on Software" xmlUrl="https://www.joelonsoftware.com/feed/" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Stack Overflow Blog" title="Stack Overflow Blog" xmlUrl="https://stackoverflow.blog/feed/" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="The GitHub Blog" title="The GitHub Blog" xmlUrl="https://github.blog/feed/" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="The JetBrains Blog" title="The JetBrains Blog" xmlUrl="https://blog.jetbrains.com/feed" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="The Airbnb Tech Blog - Medium" title="The Airbnb Tech Blog - Medium" xmlUrl="https://medium.com/feed/airbnb-engineering" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="overreacted — A blog by Dan Abramov" title="overreacted — A blog by Dan Abramov" xmlUrl="https://overreacted.io/rss.xml" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="programming" title="programming" xmlUrl="https://www.reddit.com/r/programming/.rss" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Robert Heaton | Blog" title="Robert Heaton | Blog" xmlUrl="https://robertheaton.com/feed.xml" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Scott Hanselman&#x27;s Blog" title="Scott Hanselman&#x27;s Blog" xmlUrl="http://feeds.hanselman.com/ScottHanselman" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Stack Abuse" title="Stack Abuse" xmlUrl="https://stackabuse.com/rss/" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="Java, SQL and jOOQ." title="Java, SQL and jOOQ." xmlUrl="https://blog.jooq.org/feed" htmlUrl="" category="Programming"/>
+      <outline type="rss" text="A List Apart: The Full Feed" title="A List Apart: The Full Feed" xmlUrl="https://alistapart.com/main/feed/" htmlUrl="" category="Web Development"/>
+      <outline type="rss" text="CSS-Tricks" title="CSS-Tricks" xmlUrl="https://css-tricks.com/feed/" htmlUrl="" category="Web Development"/>
+      <outline type="rss" text="David Walsh Blog" title="David Walsh Blog" xmlUrl="https://davidwalsh.name/feed" htmlUrl="" category="Web Development"/>
+    </outline>
+    <outline text="AI·기술 동향(AI 전용 피드는 원본에 없음 — 아래는 AI 보도가 실리는 일반 기술 소스)">
+      <outline type="rss" text="Hacker News" title="Hacker News" xmlUrl="https://news.ycombinator.com/rss" htmlUrl="" category="Tech"/>
+      <outline type="rss" text="Hacker News: Front Page" title="Hacker News: Front Page" xmlUrl="https://hnrss.org/frontpage" htmlUrl="" category="Startups"/>
+      <outline type="rss" text="Ars Technica - All content" title="Ars Technica - All content" xmlUrl="http://feeds.arstechnica.com/arstechnica/index" htmlUrl="" category="Tech"/>
+      <outline type="rss" text="The Verge" title="The Verge" xmlUrl="https://www.theverge.com/rss/index.xml" htmlUrl="" category="Tech"/>
+      <outline type="rss" text="Crunch Hype" title="Crunch Hype" xmlUrl="http://feeds.feedburner.com/TechCrunch" htmlUrl="" category="Tech"/>
+      <outline type="rss" text="VentureBeat" title="VentureBeat" xmlUrl="https://feeds.feedburner.com/venturebeat/SZYF" htmlUrl="" category="Startups"/>
+      <outline type="rss" text="www.theregister.com - Articles" title="www.theregister.com - Articles" xmlUrl="https://www.theregister.com/headlines.rss" htmlUrl="" category="Tech"/>
+      <outline type="rss" text="Slashdot" title="Slashdot" xmlUrl="http://rss.slashdot.org/Slashdot/slashdotMain" htmlUrl="" category="Tech"/>
+      <outline type="rss" text="Stratechery by Ben Thompson" title="Stratechery by Ben Thompson" xmlUrl="http://stratechery.com/feed/" htmlUrl="" category="Tech"/>
+      <outline type="rss" text="The Keyword" title="The Keyword" xmlUrl="https://www.blog.google/rss/" htmlUrl="" category="Tech"/>
+      <outline type="rss" text="The Next Web" title="The Next Web" xmlUrl="https://thenextweb.com/feed/" htmlUrl="" category="Tech"/>
+      <outline type="rss" text="Product Hunt — The best new products, every day" title="Product Hunt — The best new products, every day" xmlUrl="https://www.producthunt.com/feed" htmlUrl="" category="Startups"/>
+    </outline>
+    <outline text="에이전트·제품·스타트업">
+      <outline type="rss" text="AVC" title="AVC" xmlUrl="https://avc.com/feed/" htmlUrl="" category="Startups"/>
+      <outline type="rss" text="Feld Thoughts" title="Feld Thoughts" xmlUrl="https://feld.com/feed" htmlUrl="" category="Startups"/>
+      <outline type="rss" text="Steve Blank" title="Steve Blank" xmlUrl="https://steveblank.com/feed/" htmlUrl="" category="Startups"/>
+      <outline type="rss" text="Paul Graham: Essays" title="Paul Graham: Essays" xmlUrl="http://www.aaronsw.com/2002/feeds/pgessays.rss" htmlUrl="" category="Startups"/>
+    </outline>
+    <outline text="보안(에이전트 실행 안전 관련)">
+      <outline type="rss" text="Krebs on Security" title="Krebs on Security" xmlUrl="http://krebsonsecurity.com/feed/" htmlUrl="" category="Cyber security"/>
+      <outline type="rss" text="Schneier on Security" title="Schneier on Security" xmlUrl="http://www.schneier.com/blog/index.rdf" htmlUrl="" category="Cyber security"/>
+      <outline type="rss" text="The Hacker News" title="The Hacker News" xmlUrl="http://thehackernews.com/feeds/posts/default" htmlUrl="" category="Cyber security"/>
+      <outline type="rss" text="Technical Information Security Content &amp; Discussion" title="Technical Information Security Content &amp; Discussion" xmlUrl="https://www.reddit.com/r/netsec/.rss" htmlUrl="" category="Cyber security"/>
+      <outline type="rss" text="Google Online Security Blog" title="Google Online Security Blog" xmlUrl="http://googleonlinesecurity.blogspot.com/atom.xml" htmlUrl="" category="Cyber security"/>
+      <outline type="rss" text="www.theregister.com - Articles" title="www.theregister.com - Articles" xmlUrl="http://www.theregister.co.uk/security/headlines.atom" htmlUrl="" category="Cyber security"/>
+    </outline>
+    <outline text="연구·데이터">
+      <outline type="rss" text="Nature" title="Nature" xmlUrl="https://www.nature.com/nature.rss" htmlUrl="" category="Science"/>
+      <outline type="rss" text="Latest Science News -- ScienceDaily" title="Latest Science News -- ScienceDaily" xmlUrl="https://www.sciencedaily.com/rss/all.xml" htmlUrl="" category="Science"/>
+      <outline type="rss" text="Phys.org - latest science and technology news stories" title="Phys.org - latest science and technology news stories" xmlUrl="https://phys.org/rss-feed/" htmlUrl="" category="Science"/>
+      <outline type="rss" text="Science Latest" title="Science Latest" xmlUrl="https://www.wired.com/feed/category/science/latest/rss" htmlUrl="" category="Science"/>
+      <outline type="rss" text="FlowingData" title="FlowingData" xmlUrl="https://flowingdata.com/feed" htmlUrl="" category="Science"/>
+    </outline>
+    <outline text="퀀트·금융">
+      <outline type="rss" text="All News" title="All News" xmlUrl="https://www.investing.com/rss/news.rss" htmlUrl="" category="Business &amp; Economy"/>
+      <outline type="rss" text="Breaking News on Seeking Alpha" title="Breaking News on Seeking Alpha" xmlUrl="https://seekingalpha.com/market_currents.xml" htmlUrl="" category="Business &amp; Economy"/>
+      <outline type="rss" text="US Top News and Analysis" title="US Top News and Analysis" xmlUrl="https://www.cnbc.com/id/100003114/device/rss/rss.html" htmlUrl="" category="Business &amp; Economy"/>
+      <outline type="rss" text="Yahoo Finance" title="Yahoo Finance" xmlUrl="https://finance.yahoo.com/news/rssindex" htmlUrl="" category="Business &amp; Economy"/>
+      <outline type="rss" text="Forbes - Business" title="Forbes - Business" xmlUrl="https://www.forbes.com/business/feed/" htmlUrl="" category="Business &amp; Economy"/>
+      <outline type="rss" text="Economic Times" title="Economic Times" xmlUrl="https://economictimes.indiatimes.com/rssfeedsdefault.cms" htmlUrl="" category="Business &amp; Economy"/>
+      <outline type="rss" text="Nerd&#x27;s Eye View | Kitces.com" title="Nerd&#x27;s Eye View | Kitces.com" xmlUrl="http://feeds.feedblitz.com/kitcesnerdseyeview&amp;x=1" htmlUrl="" category="Personal finance"/>
+      <outline type="rss" text="The Market&#x27;s Compass Technical View" title="The Market&#x27;s Compass Technical View" xmlUrl="https://themarketscompass.substack.com/feed" htmlUrl="" category="Cryptocurrency"/>
+      <outline type="rss" text="Learn To Trade The Market" title="Learn To Trade The Market" xmlUrl="https://www.learntotradethemarket.com/feed" htmlUrl="" category="Personal finance"/>
+    </outline>
+    <outline text="크립토">
+      <outline type="rss" text="Cointelegraph.com News" title="Cointelegraph.com News" xmlUrl="https://cointelegraph.com/rss" htmlUrl="" category="Cryptocurrency"/>
+      <outline type="rss" text="Bitcoin News" title="Bitcoin News" xmlUrl="https://news.bitcoin.com/feed/" htmlUrl="" category="Cryptocurrency"/>
+      <outline type="rss" text="CryptoPotato" title="CryptoPotato" xmlUrl="https://cryptopotato.com/feed/" htmlUrl="" category="Cryptocurrency"/>
+      <outline type="rss" text="News - Cryptonews" title="News - Cryptonews" xmlUrl="https://cryptonews.com/news/feed" htmlUrl="" category="Cryptocurrency"/>
+      <outline type="rss" text="NewsBTC" title="NewsBTC" xmlUrl="https://www.newsbtc.com/feed/" htmlUrl="" category="Cryptocurrency"/>
+      <outline type="rss" text="Ethereum Foundation Blog" title="Ethereum Foundation Blog" xmlUrl="https://blog.ethereum.org/feed.xml" htmlUrl="" category="Cryptocurrency"/>
+      <outline type="rss" text="Kraken Blog" title="Kraken Blog" xmlUrl="https://blog.kraken.com/feed/" htmlUrl="" category="Cryptocurrency"/>
+      <outline type="rss" text="DailyCoin" title="DailyCoin" xmlUrl="https://dailycoin.com/feed/" htmlUrl="" category="Cryptocurrency"/>
+      <outline type="rss" text="CryptoCurrency – Finance Magnates | Financial and business news" title="CryptoCurrency – Finance Magnates | Financial and business news" xmlUrl="https://www.financemagnates.com/cryptocurrency/feed/" htmlUrl="" category="Cryptocurrency"/>
+      <outline type="rss" text="cryptocurrency | TechCrunch" title="cryptocurrency | TechCrunch" xmlUrl="https://techcrunch.com/tag/cryptocurrency/feed" htmlUrl="" category="Cryptocurrency"/>
+      <outline type="rss" text="Cryptocurrency News &amp; Discussion" title="Cryptocurrency News &amp; Discussion" xmlUrl="https://www.reddit.com/r/CryptoCurrency/.rss" htmlUrl="" category="Cryptocurrency"/>
+    </outline>
+  </body>
+</opml>

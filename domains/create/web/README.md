@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-08-25
+updated: 2026-09-13
 tags: [aibrain, domain, create, web]
 parent: create
 ---
@@ -10,6 +10,11 @@ parent: create
 > 예쁘고 빠른 웹/UI를 만드는 검증된 도구·디자인시스템·AI 빌더. 조사방법 = [investigate](../../../main/skills/investigate/SKILL.md). ⚠️ 이미 있는 것 위에 얹는다 — 프레임워크/컴포넌트 배선은 **vercel 플러그인 스킬**(`vercel:shadcn`·`vercel:nextjs`·`vercel:react-best-practices`)로 라우팅, 디자인 판단은 **artifact-design**(전역), 차트는 **dataviz**(전역). 설치 = 승인 후.
 
 ## ⭐ 핵심 (양식 = [../../_TEMPLATE/ITEM.md](../../_TEMPLATE/ITEM.md))
+
+### 정보 관계·위계·경계 사용 — 2026-09-10 조사 반영
+- **학습**: radius를 줄이는 것만으로 카드 남용은 해결되지 않는다. 비교는 표, 시간 변화는 시계열, 다수 항목 탐색은 목록/상세부터 검토한다. 정렬·타이포·간격으로 그룹을 만든 뒤 필요한 구분선·표면만 더한다.
+- **판단 절차**: [제품 레이아웃](skills/impeccable/reference/product.md#layout). 여백은 무조건 확대/축소하지 않고 읽기·비교·탐색 비용으로 판정한다. 중요한 조작·선택·포커스의 경계는 유지한다.
+- **근거/한계**: [UIUX 조사 원장](skills/impeccable/reference/encyclopedia/sources.md#2026-09-10--정보-관계와-경계의-사용). Linear2026 개편·디자이너 원문·디자인 갤러리 표본과 NN/G·W3C·Carbon을 대조했다. X 직접 본문 일부 접근 실패, 표본 조사이며 최신 디자인 전수·사용성 효과 입증은 아니다. 사용자 피드백으로 규칙을 보완했으며 앱에 재적용해 검증한 것으로 주장하지 않는다.
 
 ### UI/UX 패턴·방법·구현 백과사전 — impeccable 연동 (A · 2026-08-25)
 - **정의**: 상황→사용자 과업→정확한 패턴명→상태·접근성·구현→검증을 잇는 [선택형 백과사전](skills/impeccable/reference/encyclopedia.md). 좋아요 사례를 스타일 모음으로 복제하지 않고, 공식 표준과 교차검증해 재사용 가능한 설계 계약으로 정리했다.
@@ -52,10 +57,11 @@ parent: create
 - **핵심**:
   - **Kinetics** (kinetics.colorion.co · @csaba_kissi) — **스프링 물리** 기반 인터페이스 애니 99종. 각 효과가 **CSS / React / AI프롬프트** 3형으로 복사 + `stiffness`/`damping` 실시간 튜닝 readout. fixed-duration easing 대신 spring(무게감·자연스러움). 예: Card Resize = height spring, JS layout thrash 0.
   - **Emil Kowalski skills** (github.com/emilkowalski/skills · Vercel·Linear 출신 design engineer) — 설치 `npx skills@latest add emilkowalski/skills`. 5종: **improve-animations**(코드베이스 모션 audit→우선순위 plan, read-only·capable model이 판단→cheap model이 실행), **review-animations**(단일 diff 리뷰), **animation-vocabulary**, **apple-design**, **emil-design-eng**. improve-animations의 **8 audit 축** = 목적&빈도 · easing&duration · physicality&origin · interruptibility · performance · accessibility · cohesion&tokens · missed-opportunities. 블로그 emilkowal.ski/ui(7 practical animation tips · agents-with-taste) · 코스 animations.dev.
-  - **taste 규칙 요체**(emilkowalski, 실측): enter 애니 = ease-**out**(ease-in 금지 — sluggish) · solid border 대신 **semi-transparent shadow** · **100+/day 고빈도 요소**(hover·command·list)일수록 더 미세·빠름 · keyboard action은 애니 금지 · `prefers-reduced-motion` + interruptible 필수 · 기존 easing/duration/spring 토큰을 **확장**(병렬 신설 금지).
-  - (참고·운영엔 과함) GSAP+Lenis 스크롤 시네마틱(@zeuuss_01) · Three.js hover-card(@Oluwaphilemon1) = 랜딩/마케팅용. 운영 대시보드엔 **glass card·부드러운 전환만** 선별 채용. Claude `/design-sync`(@ClaudeDevs) = 디자인시스템↔repo 양방향 동기화.
+  - **2026-09-13 배치 소스 추가**: **CSS 스크롤 트리거 애니메이션 네이티브화**(@clockmaker — Chrome/Edge 146 이상에서 CSS만으로 등장 연출; 버전 수치는 트윗 서술 `미확인`, scroll-driven animations API 계열) — JS 라이브러리(GSAP/Lenis) 전에 네이티브 검토 · 복붙 이펙트 소스: **jakubantalik 4종**(gooey 액체 효과·beam 애니메이션 보더·metal 액체금속 보더·orbs thinking orb — 각 서브도메인 데모) · **amicro**(amicro.vercel.app — React 마이크로 인터랙션·전환, CLI로 1개씩 추가) · **transitions.dev**(전환 컴포넌트) · **pixel2motion**(픽셀 로고→구조화 SVG(mark/dot/wordmark)+motion.css+데모 HTML+motion_spec 4종 산출; 리포 URL 부재 `미확인`).
+  - **taste 적용 범위**: 입장 ease-out·중단 가능한 전환·reduced motion을 고려하고 고빈도 조작은 대기 비용을 줄인다. 얇은 shadow는 특정 표면을 구분하는 선택지이며 모든 border의 대체재가 아니다. 기존 easing/duration/spring 토큰을 확장하되 실제 과업·상태로 효과를 선택한다.
+  - (참고·운영엔 과함) GSAP+Lenis 스크롤 시네마틱(@zeuuss_01) · Three.js hover-card(@Oluwaphilemon1) = 랜딩/마케팅 사례. 운영 대시보드는 상태 변화·선택 연결에 필요한 전환만 검토하며 glass card를 기본 처방으로 삼지 않는다. Claude `/design-sync`(@ClaudeDevs) = 디자인시스템↔repo 양방향 동기화.
 - **근거**: kinetics.colorion.co(정독) · github.com/emilkowalski/skills(improve-animations SKILL.md 정독) — 현행. 원천 = @ddolmange00 X 좋아요 수확 2026-07-13.
-- **적용**: **STOCKBOT 주식·크립토 대시보드 = "crisp dashboard" 성격**(improve-animations 분류) → **절제된 운영형**: 값 변화 flash · 상태 pill glow · 행 enter spring · skeleton 로더만. 고빈도(자동갱신 10초)는 미세·조용·빠르게, 나머지 무동작. Kinetics에서 spring CSS 복붙 → emilkowalski 8축으로 audit. 전역 `dataviz`(차트)·`artifact-design`(판단 기준)과 정합.
+- **적용**: **STOCKBOT 주식·크립토 대시보드 = "crisp dashboard" 성격**(improve-animations 분류). 놓치면 판단이 달라지는 값·상태 변화에만 피드백을 검토하며, 매 갱신의 flash·pill glow·행 spring을 기본으로 넣지 않는다. 실제 빈도·읽기 방해·reduced motion을 emilkowalski 8축으로 검수한다. 전역 `dataviz`(차트)·`artifact-design`(판단 기준)과 정합.
 
 ### 설치된 디자인 스킬 클러스터 — `skills/` 9종 (A~B · 2026-07-19 vetting 통과)
 - **정의**: 이 폴더 `skills/`가 SSOT, `~/.claude/skills/`에 **junction**으로 전역 배포 — 전 프로젝트 자동 발동. "고급스러운 UI" 요청의 실행층. (⚠️ 2026-08-16 감사: 구 "symlink 9종" 주장이 실물 0이었음 — 당일 junction 9종 실배선 + setup-windows.ps1 에 배선 편입으로 봉합. 실사용 후보 = brainstorm-web·coupangwings-ai(둘 다 Next.js+Tailwind v4)·aibrain-desktop.)
@@ -96,10 +102,38 @@ parent: create
   - **차단 계층 3종** — 사용자 상호 차단(UX) · 계정 ban(운영) · IP 차단(수동 + env 영구 목록).
   - **보안 헤더** — `X-Frame-Options`·`nosniff`·HSTS + 프레임워크 지문(`X-Powered-By` 류) 제거.
   - **감사 = 이벤트 링버퍼** — 로그인 실패·레이트리밋 히트를 고정크기 버퍼에 남기고 운영 현황판에 노출(카운트·Top 키·최근 이벤트·외부 연동 상태). **"보이지 않으면 대응도 없다."**
+  - **AI 생성 앱 20항목 보강**(@mdjunaidap, 2026-09-04 — "2시간 만든 앱에 20분 더"): API 키 은닉 · Git 히스토리 시크릿 제거 · 공개 DB 키만 노출 · RLS(행 수준 보안) · 민감 데이터 암호화 · 서버측 인증 강제 · 레코드 접근 잠금 · 필드 변조 차단 · 세션 쿠키 보안 · 비밀번호 해시 · 로그인 레이트리밋 · 봇 방어 · 파라미터화 쿼리 · 전 입력 검증 · 사용자 콘텐츠 이스케이프 · 업로드 제한 · API 응답 최소화 · 보안 헤더 · HTTPS 강제 · 의존성 스캔. 위 항목들과 중복이 많지만 **"Claude에게 한 번에 시키는 체크리스트 프롬프트"** 형태라 실행 도구로 유용.
   - **정직한 한계 명시**(이게 이 체크리스트의 핵심 미덕) — ①**서버리스 인메모리 레이트리밋·이벤트는 인스턴스 단위**다: 합산되지 않고 재시작 시 초기화 → 규모가 커지면 공유 스토어(Redis 류)로 승격해야 하며, 그 전까지는 "리밋이 걸린다"고 과신 금지. ②`NEXT_PUBLIC_*` 등 **클라이언트 노출 env는 공개 키로만** — 지도·분석 키가 여기 들어가면 브라우저에서 그대로 읽힌다. 서버 전용 키(REST·메일 앱비번)는 서버 env에서만.
   - **운영 수칙** — 관리자 시크릿 충분히 길게·주기 교체 · 외부 서비스 키 유출 시 즉시 재발급 · 호스팅 대시보드 2FA · 이상 트래픽 시 플랫폼 방화벽/attack mode.
 - **근거**: origin=project:dongnefriends 소프트런치 보안 문서(실서비스 적용분 — `dongnefriendsapp/chat/docs/SECURITY.md`). 한계 2건은 문서 자체가 명시한 미해결 항목.
 - **적용**: 소비자 웹앱 런치 전 체크. AI 생성 UI는 pre-push 보안 리뷰(위 "AI 웹 빌더" 항목)와 함께. 심화 하드닝(입력 검증·인증·외부 연동 일반론)은 별도 참고팩이 `_vendor`에 회수돼 있으나 **미승격 = 실행 스킬 아님**(승격 절차 = [main/skills README](../../../main/skills/README.md)).
+
+### 에이전트용 디자인 규범 단일 파일 — design.md 계열 (2026-09-13 · 채택할 것은 "도구"가 아니라 "관행")
+- **정의**: 브랜드·제품의 시각 체계(토큰·타이포·간격·컴포넌트·금지 패턴)를 **에이전트가 URL/경로 하나로 읽는 단일 Markdown**으로 두고, 리포 밖 일회성 페이지(리포트·제안서·벤치·브리프)까지 일관되게 만드는 관행.
+- **핵심**:
+  - **Vercel design.md**(vercel.com/design.md — 1차 원문 fetch로 구조 확인): 4부 = ①맥락·철학(독자 중심·근거 무결성) ②**우선순위 순서**(요구 충돌 시 무엇이 이기나 번호 목록) ③**4패스 워크플로**(frame→compose→implement→verify) ④권위 시각 체계(Geist 타이포 역할명·토큰·**공개 클래스명 = 발행된 API, 동의어 발명 금지**·`--vbg-*` 토큰만 읽는 커스텀 CSS·시맨틱 HTML 자식 규정·WCAG 목표). 끝에 **내부 수정 체크리스트**(첫 읽기·언어 정밀·위계·타이포·근거 인코딩·절제·테마/반응형·신뢰) — 단 *"결과물만 내고 점수·과정 일지·자기비판은 노출하지 말라"*(§7-7② reasoning-echo 금지와 같은 방향). @lucas_flatwhite 요지 = "design.md + 스타일시트 + 평가 루프".
+  - **동형 자원**: design.ricoui.com/brands(Apple·Airbnb·Stripe·Notion 등 실브랜드 DESIGN.md 모음 — 학습용, 무단 브랜드 복제 금지) · **Open Analytics DESIGN-SKILL**(`npx getopen-design` — 출시 제품의 실값: 색·squircle·스프링 7종·컴포넌트 레시피 12·레이아웃/모션/랜딩/카피 가이드, MIT; 리포 URL 트윗 부재) · **ui-ux-pro-max-skill**(`nextlevelbuilder/ui-ux-pro-max-skill`, MIT, 127k★ — 업종별 규칙 192·UI 스타일 79·타이포 조합 74·팔레트 192·안티패턴; "코드 전에 디자인 시스템부터 생성") · **jakubkrehel/skills**(MIT, 6.4k★ — `/interface-review`: UI·타이포·레이아웃·색·카피·접근성 다축 검토) · ui-skills.com 상위 5(emil-design-eng·make-interfaces-feel-better·12-principles-of-animation·fixing-accessibility·shadcn — 앞 둘은 이미 설치 클러스터) · "Taste" 스킬(@AI_Caffeine·@alextalksai — 무드 선결정→레이아웃/모션/밀도 조절→AI 템플릿 냄새 차단; 리포 **미확인**, gh 검색 불일치) · skillry.dev·hub.cocoloop.cn(스킬 마켓 — 미검증 마켓 설치 금지).
+  - **판정**: 실행층은 이미 impeccable·premium-design·emilkowalski 클러스터가 있다 → 외부 스킬 추가 설치 없음. **가져갈 것 = "프로젝트마다 design.md 1파일" 관행**(우선순위 순서·발행 API·토큰만·금지 패턴·내부 체크리스트 5요소) — 커맨더센터·STOCKBOT 대시보드·aibrain-desktop이 각자 다른 시각 규칙으로 흩어지는 문제의 해법. ui-ux-pro-max의 "업종별 안티패턴" 표는 impeccable anti-ai 장과 대조해 빠진 것만 흡수.
+- **근거**: vercel.com/design.md(2026-09-13 fetch) · @lucas_flatwhite·@midudev·@uaghazadae·@tom_doerr·@robiartec·@jakubkrehel·@SubhanHQ·@ImranUxi·@EXM7777·@AI_Caffeine·@alextalksai·@trendtech33566 (12건 교차 — 같은 요구의 반복)
+- **적용**: 실행 계획 [sources/final/x-likes-2026-09-system-upgrades.md](../../../sources/final/x-likes-2026-09-system-upgrades.md) §B·§E — 커맨더센터부터 design.md 1파일.
+
+### 에이전트 UI 컴포넌트·렌더링 벤치 — aicss.dev · Generative UI Bench (2026-09-13)
+- **정의**: "에이전트 화면"(thinking·tool call·스트리밍 텍스트·diff·표)을 처음부터 만들지 않기 위한 컴포넌트 라이브러리 + 모델/포맷별 UI 렌더링 벤치.
+- **핵심**: **aicss.dev**(@guillaume_rygn — 에이전트 전용 UI 컴포넌트: thinking·tool calls·stream·diffs·tables 복붙) — 커맨더센터 대화 탭·Team OS 세션 카드의 1차 참조(직접 설치 대신 패턴 판독) · **Generative UI Bench**(@rabi_guha — OpenUI·Google A2UI·Vercel json-render를 6 프로바이더×1000+ 런으로 구조 유효성·실패 모드·토큰·렌더 시간 측정, 방법론·코드 공개 주장) — 에이전트가 UI를 **데이터(JSON)로 내고 렌더러가 그리는** 방식이 표준화 중이라는 신호; 우리 커맨더센터 패널(`panels` kind jsonl/http/md)이 같은 방향.
+- **근거**: @guillaume_rygn·@rabi_guha (2026-08~09) — 사이트 실존만, 품질 미실측.
+- **적용**: `미적용` — 커맨더센터 대화/세션 화면 개편 시 참조.
+
+### 무료 정적 호스팅 — Cloudflare Pages (2026-09-13)
+- **정의**: 정적 사이트를 무료로 배포하는 기본 선택지.
+- **핵심**: GitHub 연결 또는 폴더 드래그 배포 · 무료 = 대역폭 무제한·월 500 빌드·2만 파일·커스텀 도메인 100·자동 SSL·CDN · Functions는 일 10만 요청(@Krongggggg 서술 — 한도 수치는 공식 요금표 재확인 대상 `변동가능`). 정적 리포트·데모·팀 HTML 배포 기본값. (같은 트윗의 주식 매수 권유는 폐기.)
+- **근거**: @Krongggggg (2026-08-05)
+- **적용**: aibrain 팀 HTML·정적 산출물 외부 공유가 필요할 때 1순위.
+
+### 2026-09-13 좋아요 관찰 (비등재)
+- **시각 편집 후 코드 반영**(pen.dev — 지시로 UI 생성·화면에서 직접 수정·코드 반영, Claude Code/Codex 연동, 무료 · WebEditor — 브라우저 HTML 직접 편집) — "사소한 UI 수정마다 토큰 소모" 문제의 해법 방향. Claude Code `design` 캔버스가 같은 역할 → 외부 도구 미도입, 요구는 인정.
+- **모바일 토큰 세트**(@Hartdrawss: Inter Tight 22/28 −0.7px 제목 · 14.5/18 본문 · 버튼 38~46px 원형 inset 하이라이트 · 카드 12~18px 반경·**보더 대신 레이어드 섀도** · 구분선 1px var(--track)) — impeccable foundations와 대조용 수치 샘플, 단독 항목 아님.
+- 갤러리·에피소드형(inspora·bestdesignsonx·Layers·toolfolio·Astryx 170 컴포넌트·Hugeicons·Tabler·배경/그라디언트 모음·QR 트리·팝업 16선·대시보드 16선 이미지) — catalog probe 대상, 등재 없음.
+- **Finviz Matrix**(신규 시각화 도구 발표) — 제품 공지, 미등재.
 
 ## 기존 aibrain 매핑 (중복 회피)
 - artifact-design(전역)=디자인 판단 기준 · dataviz(전역)=차트 · vercel:{shadcn,nextjs,react-best-practices}(플러그인)=배선 · Figma 커넥터=디자인 진입. 이 문서=그 위 *큐레이트 지도*(무엇을 언제).

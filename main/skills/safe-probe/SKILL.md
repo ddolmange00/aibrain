@@ -1,9 +1,11 @@
 ---
 name: safe-probe
-description: "라이브/운영 상태를 건드릴 수 있는 진단·확인 작업 전 필수 가드 — 돌고 있는 봇/서비스 옆에서 상태 확인 스크립트 실행, broker·state store·logger·kill switch·운영 DB 등 상태-영속 컴포넌트의 인스턴스화·직접 호출·조회 전에 반드시 적용(read-only/temp dir/persist-off 격리로 라이브 오염 방지). '라이브인데 확인해봐/운영 DB에서 조회만/실제로 한번 호출해봐' 류 요청이면 이 스킬. 순수 계산·read-only 함수 확인엔 불필요. (aibrain harvest — CRYPTO_PROJECT L-0001 일반화)"
+description: "돌고 있는 봇·서비스·운영 DB·broker·state store·kill switch를 진단·조회·직접 호출하기 전 필수 가드('라이브인데 확인해봐/운영 DB에서 조회만/실제로 한번 호출해봐'). read-only·temp dir·persist-off 격리. 순수 계산·read-only 함수 확인엔 불필요."
 ---
 
 # safe-probe — 라이브 오염 없는 진단 probe
+
+> **완료 정의**: probe가 read-only·temp dir·persist-off 중 하나로 격리됐음을 확인한 뒤 실행하고, 라이브 상태 파일 변경 0을 확인했을 때.
 
 ## 언제
 코드 동작을 확인하려 컴포넌트를 직접 인스턴스화·호출하는 일회성 probe를 짤 때. 특히 **디스크/공유 상태에 영속**하는 컴포넌트(broker·state store·logger·kill-switch·DB).

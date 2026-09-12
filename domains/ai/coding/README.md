@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-08-16
+updated: 2026-09-13
 tags: [aibrain, domain, ai-coding]
 parent: ai
 ---
@@ -18,7 +18,8 @@ parent: ai
   - **2026-07-26 업그레이드**: "65줄 behavioral rules" 재유행(@dunik_7·@Av1dlive·@KyleKim84) — 요지 = 가정 명시·최소 코드·인접 리팩터 금지·성공 정의 후 루프. aibrain PRINCIPLES/CLAUDE 상속이 이미 커버.
   - **rules 분할**: `.claude/rules/*.md`로 CLAUDE.md를 상황별 자동 로드(@LearnerBR) — 전역 skill 잔뜩보다 프로젝트 rules가 컨텍스트 효율.
   - 세팅이 결과의 8할. star 수 마케팅은 무시.
-- **근거**: @sairahul1 · @mikenevermiss · @dunik_7 · @Av1dlive · @LearnerBR · @Krongggggg(Claude Code 공식 37분 운용 영상 추천, 2026-07-26)
+  - **2026-09-13 업그레이드 — 지침은 "더 쓰기"가 아니라 "덜어내기"로 좋아진다**: ①@Raytar — CLAUDE.md 400줄→60줄로 줄이자 결과가 나아짐(Anthropic 엔지니어 2인 강연 인용 — 강연 제목·"시스템 프롬프트 80% 삭제" 수치는 `미확인`) ②**OpenAI 1차 문서**(developers.openai.com "Rethinking skills and prompts for GPT-6 Astra", 2026-09-13 fetch 대조): 지시마다 *"아직 필요한가"* 재검토 · 모델이 **자율 수행하는 행동(테스트 실행 등)에 대한 지시는 삭제**(컨텍스트 낭비) · "매 편집 전 문서 전부 읽어라" 같은 **일괄 요구 → 상황별 포인터**("서비스 경계는 X.md, 스키마 변경은 database.md") · 하위 모델용 과잉 제약어를 상위 모델에 그대로 두면 **과제약**(탐색 조기 중단) · "완료가 무엇인지·1차 구현 후 계속할지"를 앞에 정의. 위 "컨텍스트 rot" 항목과 같은 축 — **aibrain 자기적용 대상**: 전역 주입 PRINCIPLES.md(실측 52KB ≈ 세션마다 고정 소비)는 이 규칙에 정면으로 걸린다 → 실행 계획 = [sources/final/x-likes-2026-09-system-upgrades.md](../../../sources/final/x-likes-2026-09-system-upgrades.md) §A.
+- **근거**: @sairahul1 · @mikenevermiss · @dunik_7 · @Av1dlive · @LearnerBR · @Krongggggg(Claude Code 공식 37분 운용 영상 추천, 2026-07-26) · @Raytar · @OpenAIDevs(2026-09-13 배치, 1차 문서 fetch)
 - **적용**: 전 프로젝트 CLAUDE.md 상속 구조(PRINCIPLES @import) · 대형 프로젝트는 `.claude/rules/` 분할 검토
 
 ### superpowers / agent-skills — 시니어 작업순서 주입 스킬
@@ -117,8 +118,9 @@ parent: ai
   - **Graft**(`NanoNets/Graft` — MIT·npm `@nanonets/graft`·Node≥20·텔레메트리 없음): 리포 분석 → 구성요소별 요약·의존성·관계 Markdown 카드 생성. `npx @nanonets/graft init`로 Claude Code에 skill+MCP+hooks+상태바 연결(Cursor·Codex·Gemini 지원). 자체 벤치(툴 호출 −46%·토큰 −42% 등)는 독립검증 없음.
   - **graphify**(`Graphify-Labs/graphify` — Apache-2.0·Python): 코드+문서+SQL 스키마+PDF를 질의 가능한 지식 그래프로(`/graphify` 스킬). **로컬 결정적 AST 파싱·벡터스토어 없음·전 엣지 설명** — 코드유출 금지 지침 부합 방향.
   - 병용 발상(@NicoGarcia_IA): 아키텍처를 **사람용 인터랙티브 HTML + 에이전트용 JSON({nodes,edges,flows})** 로 이원 산출하는 프롬프트 — 문서화 산출물 설계 참고.
+  - **"코드 지도 먼저 그리고 고치게 하기" 레시피**(@so_ainsight, 2026-08-05 — Codex 사례): 수정 전에 프로젝트 견취도 HTML 1장을 만들게 한다 — 부품 클릭 시 호출원·관련 테스트·근거 코드 표시 · **주역 부품 20개·추적 흐름 3~5본 상한**(첫 화면에 경계와 주 흐름) · 지도 생성 후 바뀐 부품엔 **stale 표시**. 요지 = "어디를 건드리면 뭐가 깨지나"를 먼저 말하게 하는 장치 — PRINCIPLES 원칙 4(수정 전 구조 분석)의 산출물 형식. 다이어그램 산출 스킬 실물 = `tt-a1i/archify`(MIT, 59k★ — 아키텍처·플로우·시퀀스 검증가능 다이어그램)·`cathrynlavery/diagram-design`(MIT, 38k★ — 에디토리얼 38종). 전역 `artifact-diagramming`이 이미 같은 역할 → 설치 대신 20/3~5/stale 규칙만 차용.
 - **핵심 판정**: 기존 serena(LSP 심볼 그래프·설치됨)와 목적 중복 — 도입은 serena 부족 확인 후 1개만 vetting(기존 "코드 의미 그래프 로스터" 항목 게이트 동일).
-- **근거**: @_guillecasaus(Graft)·@NicoGarcia_IA (2026-08-16 X likes) → gh api 검증(2차 패스)
+- **근거**: @_guillecasaus(Graft)·@NicoGarcia_IA (2026-08-16 X likes) → gh api 검증(2차 패스) · @so_ainsight·@yozm_it·@charliejhills(2026-09-13 배치, archify·diagram-design gh api 확인)
 - **적용**: `미적용` — serena 우선, 갭 확인 시 후보.
 
 ### 코드 의미 그래프 / 토큰 절감 도구 (참고 로스터)
@@ -132,3 +134,42 @@ parent: ai
 - **핵심**: Vercel/Railway 월과금 회피 목적 · ⚠️ star·기능 미실측 · 프로덕션 시크릿·SSH 권한 표면 큼 → **승인 전 설치 금지** · create/automation 배포 축 후보로만 기록.
 - **근거**: @hank_aibtc (2026-07-26)
 - **적용**: `미적용` (vetting 대기)
+
+### 스킬 설계 3원칙 — 짧은 description · 구체 트리거 · 라우터형 루트 (OpenAI 1차 문서, 2026-09-13)
+- **정의**: 스킬이 "안 걸리거나·엉뚱하게 걸리거나·읽고도 못 쓰는" 세 실패를 막는 설계 규칙(OpenAI "Rethinking skills and prompts for GPT-6 Astra" 원문 대조 — 모델 무관하게 성립).
+- **핵심**:
+  - **description은 최단**: "언제 쓰는지가 분명해지는 선에서 가능한 한 짧게". 길게 나열하면 글자 예산에서 잘려 매칭이 떨어진다([main/skills README](../../../main/skills/README.md) 신설 게이트 3과 동일 근거).
+  - **트리거는 워크플로 단위로 구체화**: "데이터베이스 작업 시" ✗ → "마이그레이션을 추가·변경할 때" ○. 넓은 범주는 오발동과 미발동을 동시에 만든다.
+  - **루트 문서 = 라우터(progressive disclosure)**: SKILL.md 본문은 최소로, 상세는 하위 리소스 파일로 두고 필요한 것만 읽게 한다 — 관련 없는 지침을 강제로 읽히지 않는다.
+  - **완료 정의를 앞에**: "1차 구현 후 계속 갈지·어디서 멈출지"를 명시(§4 목표계약 ⑥과 동일).
+  - **성능 저하의 전형 원인 = 누적**: 스킬 파일에 팁을 계속 "절로 머지"하면 루트가 비대해져 라우터 기능을 잃는다 — aibrain 데크(`write`·`present`가 "누적 앵커")가 정확히 이 위험군. 측정은 [trigger-evals.json](../../../main/skills/trigger-evals.json) + skill-creator eval.
+- **근거**: developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra (2026-09-13 fetch, 요지 verbatim 대조) · @OpenAIDevs
+- **적용**: 실행 계획 [sources/final/x-likes-2026-09-system-upgrades.md](../../../sources/final/x-likes-2026-09-system-upgrades.md) §B (데크 전 스킬 description 재측정·루트 라우터화)
+
+### 지식관리·문헌 도구 — llm_wiki · PapersGPT(Zotero MCP) · awesome-rss-feeds (도구, 미설치)
+- **정의**: 읽을거리를 "쌓이기만 하는 PDF"에서 "질의 가능한 근거층"으로 바꾸는 로컬 우선 도구 3종 + 방법론 교과서.
+- **핵심**:
+  - **llm_wiki**(`nashsu/llm_wiki`, 19k★) — Karpathy "LLM Wiki" 방법론(문서→자가갱신 위키) 데스크톱 구현. 한국어 교과서 = chaek.org "LLM-Wiki for scientists"(@joonomics, 무료 — 연구실 온보딩용). aibrain 자체가 이 방법론의 수동 구현이므로 **도구 도입보다 방법론 대조**(문서 승격·중복 갱신 규칙)가 쓸모.
+  - **PapersGPT for Zotero**(`papersgpt/papersgpt-for-zotero`, AGPL-3.0, 2.6k★) — Zotero 라이브러리 전체를 로컬 색인해 "이 폴더 논문들의 표본수·p-value 표로" 같은 질의에 **인용 클릭→원문 페이지 이동**. **MCP 플러그인이라 Claude Code에 직결** 가능. ⚠️ "네이티브 C++ 엔진·1,000편 수 분" 주장은 리포 언어 통계와 불일치(@sexyguy 자체 지적) — 속도 주장 미검증.
+  - **awesome-rss-feeds**(`plenaryapp/awesome-rss-feeds`, CC0, 2.8k★) — AI·엔지니어링·연구기관 RSS 718개 + 핵심 200 OPML. `investigate` 외부 조사의 고정 피드 후보(agent-reach RSS 채널로 소비).
+- **근거**: @sexyguy·@joonomics·@AI_Caffeine·@charliejhills (2026-09-13 배치, gh api 확인)
+- **적용**: `미적용` — 논문 조사 파이프가 필요할 때 PapersGPT MCP를 Vetting Gate 후 1순위 · RSS OPML은 investigate 스텝 1.5 고정 소스 후보.
+
+### MCP 서버 로스터 (2026-08 커뮤니티 선호 10종 — 참고)
+- **정의**: 에이전트에 붙여 쓰는 MCP 서버 중 반복 추천되는 것.
+- **핵심**: Playwright(`microsoft/playwright-mcp`) · GitHub(`github/github-mcp-server`) · Parallel AI(웹 리서치) · Rams · Chrome DevTools · Firecrawl · **Context7**(라이브러리 최신 문서 주입 — 환각 API 방지, 위 "grounding" 항목 ②③과 정합) · Cloudflare · Figma · Postman. aibrain 현행 = claude-in-chrome·Playwright(automation)·Figma 커넥터·wigolo(검색/fetch)로 대부분 커버 → **추가 후보는 Context7 하나**(문서 grounding). 나머지는 필요 시.
+- **근거**: @dhruvtwt_ (2026-08-11) — URL 3건만 원문 확인, 나머지 이름만.
+- **적용**: `미적용` — Context7은 라이브러리 API 환각이 실측되면 도입.
+
+### 출력 절제·한국어 품질 플러그인 — i-have-adhd · fluent-korean (참고)
+- **정의**: 에이전트 응답 형식을 바꾸는 소형 스킬/output-style 2종.
+- **핵심**: **i-have-adhd**(`ayghri/i-have-adhd`, MIT, 43k★) — 서론·맺음말 제거, 실행 명령부터, 리스트 5개 상한, 다음 행동 1줄. PRINCIPLES §0(필러 금지·냉정 보고)와 동일 규율 — **설치 불요, 규율 이미 내재**. **fluent-korean**(`snflkd/fluent-korean`, MIT, 1.3k★, 국어학 전공자 제작) — Claude Code output-style 플러그인으로 번역투 제거. 대표님 격식체 규율과 충돌 여부 실측 전 미도입.
+- **근거**: @yozm_it·@hmmmmmm1458 (2026-08 배치, gh api 확인)
+- **적용**: `미적용` — fluent-korean은 output-style 충돌 테스트 후 판단.
+
+### 2026-09-13 좋아요 관찰 (비등재·게이트)
+- **Ponytail**(@_guillecasaus — "코드 생성 80~94% 감소, 쓰기 전 기존 기능·표준 라이브러리 존재 확인 강제") — 원 리포 **미확인**(gh 검색은 포크·벤치 리포만). 규율은 PRINCIPLES 원칙 3·§7-6 via-negativa와 동일 → 도구 아닌 **hook 아이디어**로만 실행 계획 §A.
+- **vibe-coding-prompt-template**(PRD→기술설계→AGENTS.md 순서 템플릿) — `specify` 스킬이 커버, 신규 없음.
+- **reverse-skill**(APK·펌웨어 역공학 스킬) — 용도 밖, 미등재.
+- **약관·보안 경계(전부 reject)**: codex-chatgpt-web(Codex↔ChatGPT 웹 브릿지로 한도 우회) · codebuddy "DeepSeek v4 무제한" · Ox Alpha·Solar Pro 4 한시 무료 · ChatGPT 구독으로 이미지 생성하는 Claude 스킬 — [../models](../models/README.md) "무료 API 우회툴 = APPROVAL 경계" 게이트 동일.
+- **Codex "기존 세션 지휘" 오케스트레이션**은 [../agents](../agents/README.md)에 등재.

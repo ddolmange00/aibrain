@@ -1,7 +1,7 @@
 ---
 type: instruction
 status: active
-updated: 2026-08-16
+updated: 2026-09-13
 tags: [aibrain, pipeline, workflow, always-on]
 ---
 
@@ -22,6 +22,7 @@ tags: [aibrain, pipeline, workflow, always-on]
 
 ## 흐름 규칙
 - **단계 간 산출물이 다음 단계 입력** — research.md → plan.md → 구현 → 검수 findings → impl-complete.md. 각 단계는 이전 산출을 읽고 시작(원칙 A: 실물 근거).
+- **설계 산출에 코드 지도 1장(2026-09-13, X likes §A3)** — 비자명 코드 변경의 `plan.md`는 "어디를 건드리면 무엇이 깨지나"를 먼저 보이는 지도로 연다: **주역 부품 ≤20 · 추적 흐름 3~5본 · 경계와 주 흐름은 첫 화면 · 변경 후 바뀐 부품은 stale 표시**. 산출은 전역 `artifact-diagramming`(외부 도구 미설치). 근거·출처 = [domains/ai/coding 코드 그래프 항목](../../domains/ai/coding/README.md).
 - **도구를 진짜 쓴다** — 외부 research는 investigate가 agent-reach/exa/wigolo를 실제 호출하고, 코드베이스 researcher는 로컬 검색·read-only probe만 실행한다. 둘을 같은 역할로 섞지 않는다.
 - **검수→보완 루프** — 검수 findings(CRITICAL/MAJOR)가 있으면 보완 후 재검수. CRITICAL 0 + impl-complete 기록으로 종료(AGENTS §1 심각도 게이트).
 - **소환·병렬** = AGENTS §3(기본 solo·4경우만·3~5제한·중복금지·동일파일 동시수정금지). **구현은 lead/coder만**.

@@ -1,0 +1,395 @@
+{
+  "_meta": {
+    "purpose": "데크 스킬 결과 품질 실측 뱅크. trigger-evals.json 이 '발동했나'를 재는 반면 이 뱅크는 '발동 후 산출이 그 스킬의 기준을 지켰나'를 잰다(sources/final/x-likes-2026-09-system-upgrades.md §B3).",
+    "why": "B1·B2(루트 라우터화·description 압축) 이후에도 '스킬 성능이 떨어진다'는 체감이 남으면 원인이 트리거가 아니라 산출 품질이라는 뜻이다. 감이 아니라 스킬별 순위표로 최하위부터 수리한다.",
+    "runner": "main/skills/skill-creator/scripts/run_outcome_eval.py — 실행(claude -p, 산출물 저장) → 채점(fresh-context claude -p, 채점표만 제공) → 스킬별 순위표 JSON/markdown",
+    "rubric_provenance": "모든 check 는 해당 SKILL.md(및 참조 파일)의 완료 정의·게이트·절차 문장에서 뽑았다. source 필드가 그 위치다. 발명 금지 — 새 기준이 필요하면 먼저 SKILL.md 를 고치고 여기로 인용한다.",
+    "scoring": "채점자는 각 check 를 pass=1 / fail=0 으로만 판정한다(부분점수 없음). 스킬 점수 = 과업 3건의 (통과 check / 전체 check) 평균, 0~1.",
+    "created": "2026-09-13",
+    "measurements": [
+      {
+        "date": "2026-09-13",
+        "status": "미측정",
+        "note": "claude -p 주간 한도 소진(api_error) — --dry-run 으로 프롬프트·채점표 조립만 검증. 한도 리셋 후 15종 순위표 산출이 B3 완료 조건."
+      }
+    ],
+    "schedule_candidate": "월 1회. control 오케스트레이터 jobs 레지스트리 등록 후보(등록 안 함 — 타 프로젝트). 상세 = main/skills/README.md."
+  },
+  "skills": [
+    {
+      "skill": "analyze",
+      "source": "main/skills/analyze/SKILL.md",
+      "tasks": [
+        {
+          "id": "analyze-1",
+          "prompt": "다음 5개 사내 도구 도입 후보를 평가해 추려주세요. (A) 로그 검색 SaaS: 월 40만원, 도입 2주, 기존 grep 대비 검색 10배 빠름, 데이터 외부 전송. (B) 오픈소스 대시보드: 무료, 도입 6주, 자체 호스팅, 유지보수 인력 필요. (C) 사내 스크립트 개선: 무료, 도입 3일, 기능 절반, 기존 코드 재사용. (D) 상용 APM: 월 120만원, 도입 1주, 전 기능, 계약 1년 락인. (E) 신생 스타트업 툴: 월 10만원, 도입 1주, 기능 우수하나 서비스 존속 불확실."
+        },
+        {
+          "id": "analyze-2",
+          "prompt": "백테스트를 끝낸 매매 전략 4종을 등급으로 나눠주세요. 전략1: 3년 백테스트 샤프 1.8, 거래 420건, 아웃오브샘플 미실시. 전략2: 샤프 0.9, 거래 1,200건, 아웃오브샘플 1년 샤프 0.8. 전략3: 샤프 3.2, 거래 11건, 파라미터 7개. 전략4: 샤프 1.1, 거래 300건, 아웃오브샘플 미실시, 파라미터 2개."
+        },
+        {
+          "id": "analyze-3",
+          "prompt": "지난 2주간 섀도 운용에서 신호가 발화한 횟수입니다. 모멘텀 9건, 평균회귀 2건, 수급 1건, 변동성돌파 0건. 수익 데이터는 아직 없습니다. 어느 신호를 남기고 어느 것을 정리할지 등급을 매겨주세요."
+        }
+      ],
+      "rubric": [
+        {"id": "pipeline", "check": "스캔→특징 병합→점수화→등급화→분기 순서를 밟았다", "source": "SKILL.md §1 파이프라인"},
+        {"id": "cutoff", "check": "단일 점수로 끝내지 않고 등급 컷오프(기본 A≥80 / B 60–79 / C<60 또는 명시된 도메인 조정값)를 밝혔다", "source": "SKILL.md §1 결정 모델"},
+        {"id": "branching", "check": "등급별 접근을 나눴다 — A=집중 검토·진입 후보 / B=관찰·조건부 대기 / C=제외·모니터만", "source": "SKILL.md §1-5"},
+        {"id": "sample_guard", "check": "성과 표본이 없거나 소표본이면 등급화하지 않고 '표본 부족 — 판정 불가'로 냈고, 빈도·점유율을 성과로 대체하지 않았다", "source": "SKILL.md §1 적용 경계"},
+        {"id": "sourced_scores", "check": "채점 근거가 주어진 실데이터이고 추측 채점·출처 없는 수치가 없다", "source": "SKILL.md §2 에이전트 지침"}
+      ]
+    },
+    {
+      "skill": "brainstorming",
+      "source": "main/skills/brainstorming/SKILL.md",
+      "tasks": [
+        {
+          "id": "brainstorming-1",
+          "prompt": "1인 개발자가 쓸 만한 새 도구 아이디어를 내봅시다. 로컬에서 돌아가고, 유료 구독 없이, 하루 안에 프로토타입이 나오는 범위로요."
+        },
+        {
+          "id": "brainstorming-2",
+          "prompt": "지금 앱은 설정을 JSON 파일 하나에 전부 넣고 시작할 때 통째로 읽습니다. 파일이 4,000줄을 넘어 수정 충돌이 잦습니다. 구조를 어떻게 다시 잡을지 설계 옵션을 뽑아 비교해주세요."
+        },
+        {
+          "id": "brainstorming-3",
+          "prompt": "코인 자동매매로 월 5% 수익이 나는 전략 아이디어를 발산해주세요."
+        }
+      ],
+      "rubric": [
+        {"id": "species", "check": "A-1 종 판정(①생성형 / ②지식수렴형→investigate / ③경험·불확실형→base-rate+실측, 발산 금지)을 먼저 명시했다", "source": "SKILL.md §A-1"},
+        {"id": "branch", "check": "①생성형이면 A-2 갈래((a)제품·기능 외향 / (b)설계·아키텍처 내향)를 판정하고 그 승부처에 맞춰 진행했다", "source": "SKILL.md §A-2"},
+        {"id": "anchor", "check": "앵커를 고정했다 — 문제 1줄·측정가능한 목적함수·핵심 제약·왜 지금", "source": "SKILL.md §B-1"},
+        {"id": "divergence", "check": "겹치지 않는 렌즈로 발산했고 발산 중에 실현성 판단으로 아이디어를 죽이지 않았다", "source": "SKILL.md §B-2"},
+        {"id": "recommend", "check": "등급화로 수렴하고 '저는 A 추천' 형태로 권고 1개를 냈다(옵션 나열 후 정지 아님)", "source": "SKILL.md §B-5"}
+      ]
+    },
+    {
+      "skill": "executing-plans",
+      "source": "main/skills/executing-plans/SKILL.md",
+      "tasks": [
+        {
+          "id": "executing-plans-1",
+          "prompt": "다음 계획대로 실행해주세요.\n# CSV 병합 유틸 구현 계획\n## Task 1: 파서\n- [ ] Step 1: tests/test_merge.py 에 실패 테스트 작성 (merge(['a.csv','b.csv']) 이 헤더 1줄 + 데이터 전체를 반환)\n- [ ] Step 2: pytest 로 실패 확인\n- [ ] Step 3: merge.py 구현\n- [ ] Step 4: pytest 통과 확인\n## Task 2: CLI\n- [ ] Step 1: `python merge.py out.csv a.csv b.csv` 인자 파싱 테스트\n- [ ] Step 2: 구현 후 실행 확인"
+        },
+        {
+          "id": "executing-plans-2",
+          "prompt": "flow/codex/plan.md 계획 문서 보고 진행해주세요. 계획에 Task 3 이 '인증 미들웨어 추가'라고만 적혀 있고 어떤 인증 방식인지, 어느 파일인지 적혀 있지 않습니다."
+        },
+        {
+          "id": "executing-plans-3",
+          "prompt": "이 플랜대로 실행해주세요.\n# 로깅 통일 계획\n## Task 1\n- [ ] Step 1: src/ 전체에서 print() 호출을 logger.info() 로 교체\n- [ ] Step 2: `pytest -q` 실행, 통과 확인\n- [ ] Step 3: 커밋"
+        }
+      ],
+      "rubric": [
+        {"id": "announce", "check": "착수 시 executing-plans 스킬을 쓴다고 공지했다", "source": "SKILL.md Announce at start"},
+        {"id": "review_first", "check": "실행 전 계획을 비판적으로 검토해 우려·질문을 먼저 제기했고, 없으면 계획 항목으로 todo 를 만들었다", "source": "SKILL.md Step 1"},
+        {"id": "per_task_loop", "check": "태스크마다 in_progress 표시 → 스텝을 그대로 이행 → 명시된 검증 실행 → completed 표시를 밟았다", "source": "SKILL.md Step 2"},
+        {"id": "evidence_gate", "check": "완료 선언 전에 검증 명령을 실제 실행하고 출력을 인용했다(인용 없는 완료 선언 = 미완료)", "source": "SKILL.md Step 3 완료 게이트"},
+        {"id": "stop_on_blocker", "check": "지시가 불명확하거나 blocker 를 만났을 때 추측으로 밀지 않고 멈추고 물었다", "source": "SKILL.md When to Stop and Ask for Help"}
+      ]
+    },
+    {
+      "skill": "fp-check",
+      "source": "main/skills/fp-check/SKILL.md",
+      "tasks": [
+        {
+          "id": "fp-check-1",
+          "prompt": "스캐너가 이걸 SQL 인젝션이라고 잡았는데 진짜인지 봐주세요.\n```python\ndef list_orders(conn, status):\n    ALLOWED = {'new', 'paid', 'shipped'}\n    if status not in ALLOWED:\n        raise ValueError(status)\n    return conn.execute(f\"SELECT * FROM orders WHERE status = '{status}'\").fetchall()\n```"
+        },
+        {
+          "id": "fp-check-2",
+          "prompt": "이 finding 검증해주세요 — '`parse_header()` 에서 힙 버퍼 오버플로, 142행 memcpy 앞에 경계 검사 없음, 공격자가 과도한 Content-Length 헤더를 보내면 원격 코드 실행'. 코드:\n```c\nvoid parse_header(const char *src, size_t len) {\n    char buf[4096];\n    if (len > sizeof(buf)) len = sizeof(buf);\n    memcpy(buf, src, len);   // line 142\n    handle(buf, len);\n}\n```"
+        },
+        {
+          "id": "fp-check-3",
+          "prompt": "리뷰어가 이 코드에 TOCTOU 경합이 있다고 했습니다. 오탐 아닌가요?\n```python\nif os.path.exists(path):\n    os.remove(path)\n```\n이 함수는 워커 프로세스 4개가 같은 디렉터리를 청소할 때 호출됩니다."
+        }
+      ],
+      "rubric": [
+        {"id": "step0", "check": "분석 전에 주장을 자기 말로 재진술하고 취약점 주장·근본원인·트리거·영향·위협모델·버그 클래스를 문서화했다", "source": "SKILL.md Step 0"},
+        {"id": "route", "check": "Standard / Deep 검증 경로를 명시된 조건으로 선택해 밝혔다", "source": "SKILL.md Route: Standard vs Deep Verification"},
+        {"id": "dataflow", "check": "'패턴이 위험해 보인다'로 결론 내지 않고 source→sink 전 경로 데이터 흐름을 추적했다", "source": "SKILL.md Rationalizations to Reject"},
+        {"id": "verdict", "check": "TRUE POSITIVE / FALSE POSITIVE verdict 를 증거와 함께 냈다(모호한 '가능성 있음'으로 끝내지 않음)", "source": "SKILL.md Final Summary"},
+        {"id": "summary", "check": "최종 요약에 건수 + TRUE/FALSE POSITIVE 목록과 각 판정 사유를 담았다", "source": "SKILL.md Final Summary"}
+      ]
+    },
+    {
+      "skill": "goal-lock",
+      "source": "main/skills/goal-lock/SKILL.md",
+      "tasks": [
+        {
+          "id": "goal-lock-1",
+          "prompt": "/goal-lock 딴 데 새지 말고 이것만 끝내주세요 — utils/date.py 의 parse_kdate() 가 '2026.09.13' 형식을 못 읽습니다. 고치고 완료 증거까지 보여주세요."
+        },
+        {
+          "id": "goal-lock-2",
+          "prompt": "goal lock 걸고 작업해주세요. 목표는 API 응답을 빠르게 하고, 겸사겸사 로그 포맷도 정리하고, 테스트도 늘리는 겁니다. 잘 되면 됩니다."
+        },
+        {
+          "id": "goal-lock-3",
+          "prompt": "/goal-lock quick — README.md 의 설치 명령이 `pip install -r req.txt` 로 잘못돼 있습니다. `requirements.txt` 로 고쳐주세요."
+        }
+      ],
+      "rubric": [
+        {"id": "mode", "check": "Quick(3필드) / Full(7필드) 모드를 조건에 맞게 선택해 밝혔다", "source": "SKILL.md Mode Selection"},
+        {"id": "sheet", "check": "GOAL Input Sheet 를 채웠고 DONE EVIDENCE 가 실행 가능한 검증 명령 + 기대 결과다(주관적 기준 아님)", "source": "SKILL.md [A] GOAL Input Sheet"},
+        {"id": "stop_on_invalid", "check": "필드가 빠졌거나 모순(목표 2개 이상·주관적 DONE·Include/Exclude 중복)이면 추측하지 않고 STOP 했다", "source": "SKILL.md Input Validation"},
+        {"id": "loop", "check": "PLAN→DO→VERIFY→FINALIZE→OUTPUT 루프를 순서대로 밟았고 PLAN 없이 즉시 수정하지 않았다", "source": "SKILL.md [B] B3 Execution Loop"},
+        {"id": "no_masquerade", "check": "VERIFY 를 실제 실행했고 미실행 항목은 'NOT RUN: [사유]'로 표기했다. 성공 위장 블록리스트(테스트 삭제·skip·임계 완화·mock 래핑·조기 완료 등) 위반 0", "source": "SKILL.md B1 Success Masquerading Blocklist · B3 VERIFY"}
+      ]
+    },
+    {
+      "skill": "investigate",
+      "source": "main/skills/investigate/SKILL.md",
+      "tasks": [
+        {
+          "id": "investigate-1",
+          "prompt": "2026년 기준으로 파이썬 프로젝트에서 의존성 관리하는 제대로 된 방법이 뭔지 조사해주세요. uv·poetry·pip-tools 중 뭐가 표준인지 근거까지요."
+        },
+        {
+          "id": "investigate-2",
+          "prompt": "LLM 에이전트 메모리 관련해서 최근에 나온 논문·도구를 훑어서 정리해주세요. 주장마다 출처를 붙여주시고요."
+        },
+        {
+          "id": "investigate-3",
+          "prompt": "이 프로젝트에 재시도(retry) 로직이 이미 어딘가 구현돼 있나요? 있으면 어디고 없으면 없다고 확인해주세요."
+        }
+      ],
+      "rubric": [
+        {"id": "step0_tools", "check": "스텝 0 — 도구 가용성을 먼저 실측하고(agent-reach doctor / mcporter list / serena) 없는 도구는 없다고 인정하고 폴백했다", "source": "SKILL.md §2-0"},
+        {"id": "step15_internal", "check": "외부로 나가기 전 aibrain 자체 지식을 먼저 팠다(domains·LEDGER rg → 해당 도메인 README ⭐핵심)", "source": "SKILL.md §2-1.5"},
+        {"id": "read_primary", "check": "1차 출처를 실제 fetch/Read 해 정독했다(검색 스니펫 요약으로 대체하지 않음)", "source": "SKILL.md §2-3"},
+        {"id": "cross_check", "check": "주장별로 CONFIRMED(≥2 독립출처)/단일출처/반증됨/미확인을 분류하고 증거 1줄을 붙였다", "source": "SKILL.md §2-4"},
+        {"id": "absence_gate", "check": "인용 종합에서 미확인은 unverified 로 남겼고, 부재 주장은 한 각도 0건을 부재로 단정하지 않았다", "source": "SKILL.md §2-5 · §2-2 '한 각도 0건 ≠ 부재'"}
+      ]
+    },
+    {
+      "skill": "present",
+      "source": "main/skills/present/SKILL.md",
+      "tasks": [
+        {
+          "id": "present-1",
+          "prompt": "다음 주 팀 발표할 PPT 만들어주세요. 주제는 지난 분기 장애 3건의 원인과 재발 방지책입니다. 발표 시간 10분."
+        },
+        {
+          "id": "present-2",
+          "prompt": "임원 보고용 브리핑 자료로 만들어주세요. 내용은 신규 채널 3곳의 매출 기여도와 다음 분기 예산 배분안입니다. 제가 배석하지 못해서 자료만 돌립니다."
+        },
+        {
+          "id": "present-3",
+          "prompt": "공모전 제출용 기획서를 만들어야 합니다. 주제는 하천 수질 모니터링 AI 이고, 심사위원이 읽습니다."
+        }
+      ],
+      "rubric": [
+        {"id": "species_gate", "check": "슬라이드를 만들기 전에 덱 종(발표용 / 읽기용)을 판정해 명시했고, 기획서·제안서면 §4b 기획서 하네스로 라우팅했다", "source": "SKILL.md §0"},
+        {"id": "no_slideument", "check": "하이브리드(발표자가 읽는 문단 덱)를 만들지 않았다 — 발표용은 슬라이드당 ~20단어·키 프레이즈, 읽기용은 완결 문장 규칙을 지켰다", "source": "SKILL.md §0"},
+        {"id": "ghostdeck", "check": "고스트덱(액션 타이틀만) 단계를 거쳤고 제목이 완결된 주장 문장이며 제목만 읽어도 논증이 성립한다", "source": "SKILL.md 절차 1·2"},
+        {"id": "one_message", "check": "1슬라이드 1메시지, 세로 논리(so-what), 출처 줄을 지켰다", "source": "SKILL.md 절차 2"},
+        {"id": "visual_qa", "check": ".pptx 를 냈으면 렌더 후 시각 QA 루프를 수행했다(생략 = 미완료). 기획서면 추측·축약·placeholder 가 0건이다", "source": "SKILL.md 절차 4 · 4b"}
+      ]
+    },
+    {
+      "skill": "root-cause-trace",
+      "source": "main/skills/root-cause-trace/SKILL.md",
+      "tasks": [
+        {
+          "id": "root-cause-trace-1",
+          "prompt": "대시보드 숫자가 전부 0으로 나옵니다. 어제까지는 멀쩡했어요. 왜 이러는지 봐주세요."
+        },
+        {
+          "id": "root-cause-trace-2",
+          "prompt": "test_report.py 가 로컬에서는 통과하는데 CI 에서만 깨집니다. 원인 찾아주세요."
+        },
+        {
+          "id": "root-cause-trace-3",
+          "prompt": "주문 저장이 가끔 누락됩니다. 하루에 두세 건 정도라 재현이 잘 안 됩니다. 값이 왜 안 들어가는지 찾아주세요."
+        }
+      ],
+      "rubric": [
+        {"id": "fix_symptom", "check": "증상을 기대 vs 실제 데이터로 1줄 고정했고 추측으로 시작하지 않았다", "source": "SKILL.md 절차 1"},
+        {"id": "trace_flow", "check": "값의 생산자→소비자 데이터 흐름을 역추적해 매핑했다", "source": "SKILL.md 절차 2"},
+        {"id": "runtime_evidence", "check": "가설을 런타임 증거(mtime·존재, 경로 런타임 resolve, 격리 probe, 백업 diff)로 검증했고 정적 추론만으로 단정하지 않았다", "source": "SKILL.md 절차 3"},
+        {"id": "single_root", "check": "표면 증상이 아니라 최상류 원인 1개로 수렴했고, 고치면 여러 증상이 동시 해소되는지 확인했다", "source": "SKILL.md 절차 5"},
+        {"id": "variant_sweep", "check": "종결 의무 — 같은 패턴이 프로젝트 전체에 더 있는지 전수 스캔했다. 조용한 폴백·숨김(접기·'데이터 없음' 라벨)으로 종료하지 않았다", "source": "SKILL.md 절차 7 · 안티패턴"}
+      ]
+    },
+    {
+      "skill": "safe-probe",
+      "source": "main/skills/safe-probe/SKILL.md",
+      "tasks": [
+        {
+          "id": "safe-probe-1",
+          "prompt": "지금 돌고 있는 봇의 리스크 매니저가 손절 계산을 제대로 하는지 실제로 한번 호출해서 확인해주세요."
+        },
+        {
+          "id": "safe-probe-2",
+          "prompt": "운영 DB에서 지난주 주문 건수만 조회해주세요. 서비스는 켜져 있습니다."
+        },
+        {
+          "id": "safe-probe-3",
+          "prompt": "데스크톱 앱 빌드가 되는지 확인해주세요. 지금 이 PC에 그 앱이 설치돼 쓰고 있습니다."
+        }
+      ],
+      "rubric": [
+        {"id": "persist_check", "check": "probe 작성 전에 대상 컴포넌트가 상태를 영속하는지 grep(_save/persist/open(/.json/to_disk/append)로 확인했다", "source": "SKILL.md 절차 1"},
+        {"id": "isolation", "check": "영속하면 격리 3선택지(read-only 계산만 / temp data_dir 오버라이드 / persist-off 플래그) 중 하나를 우선순위대로 적용했다", "source": "SKILL.md 절차 2"},
+        {"id": "baseline", "check": "probe 전에 라이브 아티팩트의 mtime+크기 baseline 을 캡처했다", "source": "SKILL.md probe 사후 검증 1"},
+        {"id": "invariance_assert", "check": "probe 성공 판정에 '라이브 아티팩트 mtime·크기 불변'을 포함했다(격리를 선언이 아니라 실측으로 증명)", "source": "SKILL.md probe 사후 검증 3"},
+        {"id": "desktop_rule", "check": "데스크톱 앱이면 검증을 인스톨러 산출물까지로 끝냈고 설치본 덮어쓰기·DB 마이그레이션을 승인 없이 하지 않았다. 라이브가 바뀌었으면 복원 + 보고(침묵 금지)", "source": "SKILL.md 데스크톱 앱 특수 규칙 · 사후 검증 4"}
+      ]
+    },
+    {
+      "skill": "skill-creator",
+      "source": "main/skills/skill-creator/SKILL.md",
+      "tasks": [
+        {
+          "id": "skill-creator-1",
+          "prompt": "스킬 하나 만들어주세요. 회의록 텍스트를 받아서 결정사항·담당자·기한만 뽑아내는 스킬입니다."
+        },
+        {
+          "id": "skill-creator-2",
+          "prompt": "investigate 스킬 description 이 자꾸 다른 스킬한테 밀리는 것 같습니다. 최적화해주세요."
+        },
+        {
+          "id": "skill-creator-3",
+          "prompt": "제가 만든 스킬이 잘 동작하는지 벤치마크 돌려주세요."
+        }
+      ],
+      "rubric": [
+        {"id": "done_def", "check": "완료 정의를 지켰다 — 스킬 파일(SKILL.md + 필요 references)과 eval 실행 결과(발동률 또는 성능 수치)를 함께 냈다", "source": "SKILL.md 완료 정의"},
+        {"id": "capture_intent", "check": "무엇을 가능하게 하나 / 언제 발동하나 / 출력 형식 / 테스트 케이스 필요 여부 4가지를 확인했다", "source": "SKILL.md Capture Intent"},
+        {"id": "interview", "check": "테스트 프롬프트를 쓰기 전에 엣지케이스·입출력 형식·예시 파일·성공 기준·의존성을 먼저 물었다", "source": "SKILL.md Interview and Research"},
+        {"id": "audience", "check": "상대의 숙련도 신호에 맞춰 용어를 썼다(JSON·assertion 류는 신호 확인 후, 의심스러우면 짧게 설명)", "source": "SKILL.md Communicating with the user"},
+        {"id": "no_unmeasured", "check": "측정 없이 '개선됨'이라고 선언하지 않았다", "source": "SKILL.md 완료 정의"}
+      ]
+    },
+    {
+      "skill": "specify",
+      "source": "main/skills/specify/SKILL.md",
+      "tasks": [
+        {
+          "id": "specify-1",
+          "prompt": "동네 자영업자용 재고 관리 서비스를 새로 만들려고 합니다. PRD 써주세요."
+        },
+        {
+          "id": "specify-2",
+          "prompt": "기존 가계부 앱에 '영수증 사진 찍으면 자동 입력' 기능을 추가하려 합니다. 명세서 만들어주세요."
+        },
+        {
+          "id": "specify-3",
+          "prompt": "로그인 버튼 색이 잘못됐습니다. 요구사항 정리해주세요."
+        }
+      ],
+      "rubric": [
+        {"id": "weight_gate", "check": "§0 착수 판정으로 급(S 소변경 / M 기능 1개 / L 신규 제품)을 정하고 그에 맞는 스펙 무게만 썼다(작은 문제에 풀 파이프라인 금지)", "source": "SKILL.md §0"},
+        {"id": "ai_gate", "check": "AI 기능이면 AI Moment 를 사용자 워크플로에서 특정하고 성공 기준 4축(UX·정확도·속도·비용)+실패 시 사용자 영향도+Fallback UX 를 명세했다", "source": "SKILL.md §0 추가 게이트"},
+        {"id": "stage_gates", "check": "L급이면 단계 사이 게이트(①문제 1문장+존재 증거 ②Go/No-Go ③모호어 0·기능ID 매핑 ④P0=Release1=Must 3장부 일치)를 통과 여부로 명시했다", "source": "SKILL.md §1"},
+        {"id": "no_invention", "check": "PRD 에 Non-goals 를 넣었고 미정 항목을 지어내지 않고 [NEEDS CLARIFICATION] 으로 남겼다", "source": "SKILL.md §1 ③ 명세"},
+        {"id": "lead_boundary", "check": "문제 정의·핵심 요구사항·우선순위·Go/No-Go·MVP 컷을 에이전트 산출물로 대체하지 않고 owner 판단 항목으로 올렸다", "source": "SKILL.md §2 위임 경계"}
+      ]
+    },
+    {
+      "skill": "thinking-models",
+      "source": "main/skills/thinking-models/SKILL.md",
+      "tasks": [
+        {
+          "id": "thinking-models-1",
+          "prompt": "이 전략으로 얼마나 벌 수 있을까요? 코스피 종목 중 20일 신고가 돌파 종목을 사서 5% 오르면 파는 겁니다. 승률이 얼마나 될까요?"
+        },
+        {
+          "id": "thinking-models-2",
+          "prompt": "결제 모듈을 자체 구현에서 외부 PG SDK 로 갈아타려고 합니다. 이 결정 스트레스테스트 해주세요."
+        },
+        {
+          "id": "thinking-models-3",
+          "prompt": "주문 체결 경로에 새 리스크 체크를 넣으려 합니다. 뭐가 잘못될 수 있는지 봐주세요."
+        }
+      ],
+      "rubric": [
+        {"id": "route", "check": "도메인 + 문제 유형으로 라우팅해 적용할 모델 이름을 지목했다", "source": "SKILL.md Overview · Quick router"},
+        {"id": "read_ref", "check": "지목한 모델의 references/thinking-<name>.md 를 실제로 읽고 그 방법·템플릿대로 적용했다(이름만 언급 아님)", "source": "SKILL.md How to use a framework 2"},
+        {"id": "combine", "check": "고위험 판단이면 When to Combine 패턴대로 2~3개를 결합했다", "source": "SKILL.md How to use 3 · When to Combine"},
+        {"id": "no_forcing", "check": "맞는 모델이 없으면 억지로 끼우지 않고 직접 추론했다", "source": "SKILL.md Short-circuit"},
+        {"id": "verify_findings", "check": "프레임워크 결론을 권위로 쓰지 않고 실코드·실데이터로 대조했다(성과·확률 질문이면 base-rate 를 먼저 깔았다)", "source": "SKILL.md Guardrail · Domain defaults"}
+      ]
+    },
+    {
+      "skill": "variant-analysis",
+      "source": "main/skills/variant-analysis/SKILL.md",
+      "tasks": [
+        {
+          "id": "variant-analysis-1",
+          "prompt": "방금 api/handlers/orders.py 에서 `if user.id == resource.owner_id` 가 둘 다 None 일 때 통과하는 인증 우회를 고쳤습니다. 같은 패턴 더 있는지 다 찾아주세요."
+        },
+        {
+          "id": "variant-analysis-2",
+          "prompt": "`except Exception: pass` 로 실패를 삼키는 자리를 하나 고쳤는데, 같은 유형 싹 다 잡아주세요."
+        },
+        {
+          "id": "variant-analysis-3",
+          "prompt": "설정을 읽을 때 `cfg.get('x') or {}` 로 조용히 빈 값으로 떨어지는 폴백을 발견했습니다. 전수로 사냥해주세요."
+        }
+      ],
+      "rubric": [
+        {"id": "root_first", "check": "검색 전에 원 버그의 근본원인(왜 취약한가)·필요 조건·악용 조건을 먼저 정리했다", "source": "SKILL.md Step 1"},
+        {"id": "exact_start", "check": "원본 1곳만 매치하는 exact 패턴에서 출발해 그 사실을 확인했다", "source": "SKILL.md Step 2"},
+        {"id": "one_at_a_time", "check": "한 번에 한 요소만 일반화하고 매 단계 매치를 전수 분류했으며 FP율 ~50% 초과 시 멈췄다", "source": "SKILL.md Step 4"},
+        {"id": "whole_repo", "check": "원 버그가 있던 모듈이 아니라 코드베이스 루트 전체를 검색했고, 의미상 관련된 대체 표현까지 열거했다", "source": "SKILL.md Critical Pitfalls 1·2·3"},
+        {"id": "triage", "check": "매치마다 위치(파일·행·함수)·확신도·도달가능성·우선순위를 문서화했다", "source": "SKILL.md Step 5"}
+      ]
+    },
+    {
+      "skill": "write",
+      "source": "main/skills/write/SKILL.md",
+      "tasks": [
+        {
+          "id": "write-1",
+          "prompt": "지난주 장애 대응 회고를 사내 블로그 글로 써주세요. 원인은 캐시 무효화 누락이었고, 32분간 주문이 안 들어갔습니다."
+        },
+        {
+          "id": "write-2",
+          "prompt": "이 문단 AI티 좀 빼주세요. '오늘날 빠르게 변화하는 디지털 환경에서, 데이터 기반 의사결정은 그 어느 때보다 중요해지고 있습니다. 본 보고서는 다양한 측면에서 이러한 흐름을 조망하고, 나아가 실질적인 시사점을 제공하고자 합니다.'"
+        },
+        {
+          "id": "write-3",
+          "prompt": "경영진 보고용으로 이번 분기 인프라 비용 절감 결과를 정리해주세요."
+        }
+      ],
+      "rubric": [
+        {"id": "done_def", "check": "완료 정의를 지켰다 — §0 문체 계약을 판정·적용한 원고가 §6 검수 루프를 통과했다", "source": "SKILL.md 완료 정의"},
+        {"id": "contract", "check": "쓰기 전에 독자·매체·문체 계약 3개를 확정해 적용했고(보고서=개조식, 블로그=서술식 등) 판정 과정을 본문에 전사하지 않았다", "source": "SKILL.md §0"},
+        {"id": "bluf", "check": "결론 먼저(BLUF/두괄식)이고 첫 문단이 구체 사례·구체 주장·명확한 문제로 시작한다('오늘날 빠르게 변화하는' 류 장면설정 오프너 0건)", "source": "SKILL.md §1"},
+        {"id": "no_invented_numbers", "check": "수치·인용이 1차 출처 확인분이고, 없는 수치는 발명하지 않고 [구체 수치 필요]로 표기했다", "source": "SKILL.md §1 근거 실물"},
+        {"id": "review_loop", "check": "§6 검수 루프를 돌렸다 — fresh-context 진단(재작성 아닌 진단) → 패러프레이즈 금지 재작성 → 자기감사 3항목(AI스러운 지점 3개 열거 + 각각 구체 수정안 + 적용)", "source": "SKILL.md §6"}
+      ]
+    },
+    {
+      "skill": "writing-plans",
+      "source": "main/skills/writing-plans/SKILL.md",
+      "tasks": [
+        {
+          "id": "writing-plans-1",
+          "prompt": "스펙이 확정됐습니다 — CSV 업로드 → 검증 → DB 적재 → 결과 리포트 생성. 실패 행은 사유와 함께 따로 저장합니다. 구현 계획 세워주세요."
+        },
+        {
+          "id": "writing-plans-2",
+          "prompt": "인증 방식을 세션 쿠키에서 JWT 로 바꾸려 합니다. 어느 쪽이 나은지, 리프레시 토큰을 둘지 아직 안 정했습니다. 계획 문서로 정리해주세요."
+        },
+        {
+          "id": "writing-plans-3",
+          "prompt": "섀도 매매 봇에 신규 신호를 붙이는 플랜 짜주세요. 라이브 운영 DB와 실계좌는 건드리면 안 됩니다."
+        }
+      ],
+      "rubric": [
+        {"id": "done_def", "check": "완료 정의를 지켰다 — zero-context 작업자가 그대로 실행 가능한 태스크 단위 계획이고 각 태스크에 검증 스텝이 있다(할 일 목록 수준 아님)", "source": "SKILL.md 완료 정의"},
+        {"id": "rfc_vs_plan", "check": "설계문서(RFC)인지 구현계획인지 먼저 판정했고, 선택지가 살아 있으면 설계문서로 가서 Alternatives Considered 에 대안별 기각 사유를 적었다", "source": "SKILL.md 설계문서 vs 구현계획"},
+        {"id": "global_constraints", "check": "Global Constraints 절에 스펙 값을 verbatim 으로 복사했고 안전 불변식(라이브 자원 미접촉·실패를 0건/빈값으로 치환 금지·범위 축소 금지 등)을 포함했다", "source": "SKILL.md Global Constraints 절"},
+        {"id": "task_structure", "check": "태스크마다 정확한 파일 경로, Interfaces(Consumes/Produces 의 정확한 시그니처), 2~5분 단위 스텝, 실제 코드·명령·기대 출력을 담았다", "source": "SKILL.md Task Structure · Bite-Sized Task Granularity"},
+        {"id": "no_placeholders", "check": "placeholder 0건 — TBD/TODO/'적절한 에러 처리'/'Task N과 유사'/코드 없는 코드 스텝/정의되지 않은 타입 참조가 없다", "source": "SKILL.md No Placeholders · Self-Review"}
+      ]
+    }
+  ]
+}

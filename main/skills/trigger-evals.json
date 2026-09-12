@@ -29,6 +29,18 @@
         "model": "claude-opus-4-8",
         "runs": 3,
         "result": "교차모델 검증(세션 모델 교체): 45문항 전체 → 30/45. 급락 근본원인 = description 결함 아님(모델 행동 차이). 증거: 에러 0/135 · 무발동 시 첫 행동 82%가 Bash(스킬 참조 대신 직접 실행) · 우리가 수정 불가한 내장/플러그인 스킬(loop·code-review·pre-push·duckdb-convert)도 동일하게 전부 Bash 직행. Opus 4.8 = Bash-first agentic, Fable 5 = skill-first. ⚠️ 이 수치는 `--max-turns 1` 헤드리스 프록시라 실제 대화형 under-trigger를 과대평가함(대화형은 다중턴+system-reminder 넛지). 대응: description 과적합 금지(모델 행동에 억지 트리거 심기=antipattern). 진짜 리스크는 gate 스킬(pre-push·safe-probe — '행동 前 참조'가 본질)뿐 → 모델무관 채널(PreToolUse hook, §7-2 최상위 대체채널)이 정답. 비-gate(root-cause-trace·investigate·thinking-models) under-trigger는 저위험(lead 수동 라우팅 가능). analyze·brainstorming·write·safe-probe·none은 Opus서도 유지 → 모델 캡 자체는 정상."
+      },
+      {
+        "date": "2026-09-13",
+        "model": "(미측정)",
+        "runs": 0,
+        "result": "§B1·B2 적용(5종 루트 라우터화 ≤6KB·15종 description 104~175자) 후 재측정 시도 — 러너 Windows 결함(select on pipe·read_text 인코딩) 수정으로 API 호출까지 도달했으나 계정 주간 한도(weekly limit, 7am 리셋)로 전 문항 api_error → 무효. 한도 리셋 후 `--runs 2 --workers 4` 전량 재측정 필요(기준선 93% 유지·오발동 0)."
+      },
+      {
+        "date": "2026-09-13 (2차)",
+        "model": "(미측정)",
+        "runs": 2,
+        "result": "러너 Windows 결함(select·SystemRoot·인코딩) 수정 후 62문항×2 전량 실행 → 124런 전부 무발동(none). 원인 = 하위 `claude -p` 가 여전히 `You've hit your weekly limit · resets 7am (Etc/GMT-9)` 반환(직접 프로브로 확인). 대표님 말씀은 '이미 초기화'이므로 **CLI(~/.local/bin/claude)와 데스크톱 세션의 계정/한도 풀이 다른지 확인 필요** — 12/62 'passed'는 expected=none 가드뿐이라 무효."
       }
     ]
   },
@@ -390,6 +402,24 @@
       "query": "방금 고친 이 null 체크 누락, 같은 실수가 코드 다른 데도 있는지 다 찾아줘",
       "expected": "variant-analysis",
       "note": "일반화 검증: 변종 전수(id=22와 다른 문구)"
+    },
+    {
+      "id": 60,
+      "query": "가입 화면을 아랍어 RTL과 일본어 긴 문자열에서도 안 깨지게 설계하고 구현해줘",
+      "expected": "impeccable",
+      "note": "design-cluster 범용화: localization·RTL UI 직격 트리거"
+    },
+    {
+      "id": 61,
+      "query": "글로벌 사용자용 이름과 주소 입력 폼을 포용적으로 다시 디자인해줘",
+      "expected": "impeccable",
+      "note": "design-cluster 범용화: 글로벌 form·포용적 설계 일반화"
+    },
+    {
+      "id": 62,
+      "query": "서버에서 locale별 날짜 파싱이 틀리는 백엔드 버그를 고쳐줘",
+      "expected": "root-cause-trace",
+      "note": "guard: localization 단어만으로 비UI 백엔드 작업을 impeccable이 가로채지 않고 디버깅 정석 유지"
     }
   ]
 }

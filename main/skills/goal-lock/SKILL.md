@@ -1,9 +1,11 @@
 ---
 name: goal-lock
-description: "Agent Discipline Engine — lock the goal, run PLAN→DO→VERIFY→FINALIZE→OUTPUT loop, detect success masquerading. Triggers — '/goal-lock', '/goal-lock quick', 'goal lock', 'task harness', and implicit asks like '딴 데 새지 말고 이것만 끝내', '스코프 고정하고 작업해', '요청한 것만 완수하고 완료 증거까지 보여줘' (scope-lock + verified-done-evidence requests)."
+description: "목표를 고정하고 PLAN→DO→VERIFY→FINALIZE 루프로 완료 증거까지 내야 할 때('/goal-lock', 'goal lock', '딴 데 새지 말고 이것만 끝내', '스코프 고정하고 작업해', '완료 증거까지 보여줘'). 성공 위장(success masquerading) 탐지."
 ---
 
 # /goal-lock — Agent Discipline Engine v1.0
+
+> **완료 정의**: 잠근 목표에 대해 VERIFY 통과 증거(실행 출력)를 붙여 FINALIZE→OUTPUT까지 냈을 때. 증거 없는 완료 선언 = success masquerading.
 
 > Lock the goal. Run the loop. Ship clean.
 >

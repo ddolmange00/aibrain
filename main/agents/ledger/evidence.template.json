@@ -1,0 +1,14 @@
+{
+  "bundleId": "bundle-1",
+  "revision": 1,
+  "artifacts": [
+    {
+      "artifactId": "result",
+      "kind": "test-result",
+      "path": "C:\\absolute\\path\\to\\result.txt",
+      "mediaType": "text/plain",
+      "environment": "<실행 환경 — 예: pytest 8.x / node --test>",
+      "verificationCommand": "<이 산출물을 다시 만드는 명령 — 실제로 실행한 것만>"
+    }
+  ]
+}

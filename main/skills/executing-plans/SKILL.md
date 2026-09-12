@@ -1,9 +1,11 @@
 ---
 name: executing-plans
-description: Use when you have a written implementation plan to execute in a separate session with review checkpoints
+description: "작성된 구현 계획 문서를 별도 세션에서 체크포인트마다 검토하며 그대로 실행할 때('이 플랜대로 실행해/계획 문서 보고 진행해'). Use when you have a written implementation plan to execute with review checkpoints."
 ---
 
 # Executing Plans
+
+> **완료 정의**: 계획의 전 태스크를 체크포인트마다 검토하며 실행하고, 검증 스텝 통과 증거와 함께 완료 보고했을 때.
 
 ## Overview
 

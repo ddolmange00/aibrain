@@ -1,13 +1,14 @@
 ---
 type: domain
 status: active
-updated: 2026-08-16
+updated: 2026-09-13
 tags: [aibrain, domain, crypto]
 parent: invest
 ---
 # crypto — 코인·크립토 (백과사전 표지)
 
 > 코인·크립토 방향성 매매 지식 베이스. 점수화→등급화 PIPELINE 적용 도메인.
+> 🗺️ 자동매매 11층 화면(크립토+주식) = [../atlas/index.html](../atlas/index.html). 지식(이 폴더)과 뼈대 목차는 분리한다.
 
 ## ⭐ 교차수렴 핵심 (여러 채널 독립 합의)
 
@@ -36,3 +37,10 @@ parent: invest
 - [onchain_signals](research/onchain_signals.md) — 온체인(MVRV·NUPL·SOPR·Netflow 등) — ⭐5 근거
 - [orderflow_microstructure](research/orderflow_microstructure.md) — 오더플로(StopHunt·Liq Cascade·OBI·AVWAP 등) — ⭐1·5 근거
 - [sentiment_macro](research/sentiment_macro.md) — 센티먼트·매크로·옵션(F&G·DXY·FOMC·Max Pain·GEX 등) — ⭐2 근거
+
+## 2026-09-13 X likes 유입 (코인 직접분 + 주식과 공유하는 항목 포인터)
+
+- **적응형 추세추종 150+ 페어 논문**(@0xTatara — 변동성 레짐에 따라 조정, 6시간 모멘텀 시그널 + 70/30 롱숏 배분, 36개월 OOS Sharpe 2.41·MDD −12.7%·Calmar 3.18 주장) — **서지·링크 부재 `미확인`**, 수치는 트윗 주장. 재조사 시 제목 검색 후 원문 확보 전 인용 금지. 구조(레짐별 파라미터 + 다페어 롱숏)만 아이디어 후보.
+- **CVD/오더북 히트맵 광고**(@tika_grabit)·**Wintermute 지갑 독성 모델 학습 일화**(@OctopusTakopi) — 폐기(광고·일화).
+- **주식 README와 공유(코인에 그대로 적용)**: [필터 대신 스케일러](../stocks/README.md#필터-대신-스케일러--레짐-필터의-n-함정--변동성-타깃팅-2026-09-13)(이진 레짐 게이트 → 연속 사이즈 곱수, §3-O④ 실사고 근거) · [백테스트 유죄 추정 4단](../stocks/README.md)(잔차·OOS+비용+다중검정·시도 횟수 기록·생존 사이즈) · [자동 전략 탐색 + Claude↔Codex 직무 분리](../stocks/README.md) · 에이전트 계층 분리·"어떤 봇도 자기 산출을 채점하지 않는다"·리스크 봇 무협상 = [ai/agents 트레이딩 규율](../../ai/agents/README.md).
+- 실행 계획 = [sources/final/x-likes-2026-09-system-upgrades.md](../../../sources/final/x-likes-2026-09-system-upgrades.md) §G.

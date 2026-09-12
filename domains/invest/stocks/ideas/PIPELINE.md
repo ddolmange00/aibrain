@@ -6,6 +6,7 @@
 ## 1. Inputs / Sources
 - 스캔 결과 데이터 (종목 리스트 + 지표): 가격·50/150/200일 SMA·52주 고저·거래량·ADR(20일) / 분기·연간 EPS·ROE(소스: DART 공시·네이버금융 재무) / 시장 대비 상대수익률(RS proxy — 계산법·소스는 블록②)
 - 보조 자료: 수출입 동향 보도자료(MOTIE 매월 1일, 품목별 증감률) · KRX 투자자별 순매수(외인/기관) · 차트 셋업 아카이브(README ⭐스윙 셋업)
+- **Inputs 후보(2026-09-13 X likes §F5 — 라이선스·딜레이 게이트 통과 전 미배선)**: 한국 공공 = 공공데이터포털(오픈 API)·KOSIS(통계청 엑셀)·`yybmion/public-apis-4Kr`(한국 공개 API 목록, MIT) / 미국 무료 = OpenInsider(내부자 매매)·WhaleWisdom(13F 대형 펀드 보유)·Finviz(섹터 히트맵 — `lit26/finvizfinance` MIT로 코드 접근) / MCP = Quiver Quant(의회·내부자·정부계약, 범위·요금 `미확인`). 등재 조건 = 데이터 라이선스·지연·생존편향 확인 → 위 정식 행으로 승격. 출처 = [README 데이터 소스 로스터](../README.md).
 
 ## 2. Stages
 1. 스캔 — 후보 종목 수집

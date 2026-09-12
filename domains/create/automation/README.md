@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-08-16
+updated: 2026-09-13
 tags: [aibrain, domain, create, automation]
 parent: create
 ---
@@ -40,6 +40,24 @@ parent: create
 - **핵심**: ①**n8n 로컬 RSS→요약→알림**(Docker, 데이터 로컬) ②**Playwright 스크래핑→DuckDB 적재**(duckdb 스킬 연계) ③**Hammerspoon+Shortcuts** 핫키 매크로. 선택: 코드·크롤=Playwright · 노코드 로컬=n8n/Activepieces · 스크립트 워크플로=Windmill · Mac 조작=Hammerspoon · 스케줄=cron.
 - **근거**: 조사팀 검증(2026-07-12).
 - **적용**: 작업 성격에 매핑.
+
+### Scrapling — 적응형 스크래퍼 + 스텔스 + MCP (도구, 미설치 · 2026-09-13)
+- **정의**: 사이트 개편 시 셀렉터를 자동 재추적하고, 봇 차단(Cloudflare Turnstile·지문)을 우회하는 Python 스크래핑 프레임워크(`D4Vinci/Scrapling`, BSD-3, 80k★ — gh api 확인).
+- **핵심**: ①**요소 자동 재위치**(셀렉터 유지보수 제거) ②StealthyFetcher/브라우저 스텔스 내장 ③HTML→Markdown·CSS 선택·병렬 수집 ④**MCP 서버 내장** → 에이전트 자연어 지시로 수집. "BeautifulSoup 대비 800배" 등 벤치는 자체 주장 `미검증`. ⚠️ **봇 차단 우회 = 대상 약관 위반 가능** — 공개·허용 데이터에만, 로그인 우회·CAPTCHA 통과 용도 금지(본 세션 규칙과 동일).
+- **근거**: @Gas1688 (2026-08-11) → gh api
+- **적용**: `미적용` — Playwright 배치 크롤이 셀렉터 붕괴로 반복 실패할 때만 Vetting Gate 후보.
+
+### 수집 보조 레시피 3종 (2026-09-13)
+- **AI 크롤러 UA 폴백**(@Saccc_c): 공개 페이지가 curl로 빈 본문일 때 검색/AI 크롤러 UA(`OAI-SearchBot`·`Claude-User`·`Bytespider`)로 재요청하면 완전한 본문이 오는 경우가 있다 — AGENTS.md에 "기본 curl이 비면 크롤러 UA로 재시도" 한 줄. ⚠️ 신원 사칭 성격 — **robots·약관 허용 범위에서만**, 차단 우회 목적 금지(investigate 스텝 1.5 주석 후보).
+- **영상→녹취·요약 파이프**(@Ryrenz, 리포명 부재 `미확인`): 링크 입력 → 플랫폼 자막 우선 → 없으면 Faster-Whisper → LLM 정제·다국어 요약·번역, YouTube·TikTok·bilibili·팟캐스트·로컬 파일(200MB), FastAPI+yt-dlp+FFmpeg, Docker. [../video](../video/README.md) whisper 항목의 파이프라인 완성형 — 도구 없이도 같은 순서로 조립 가능.
+- **RSS 718 OPML**(`plenaryapp/awesome-rss-feeds`) — [ai/coding 지식관리 도구](../../ai/coding/README.md) 항목 참조; n8n "RSS→요약→알림" 워크플로의 피드 소스.
+
+### 2026-09-13 좋아요 관찰 (비등재·게이트)
+- **네이버 블로그 Playwright 세션 저장 우회 글쓰기**(@BBBang9900) — 공식 API 부재를 로그인 세션 우회로 푸는 것 = 약관 위반 → 미등재.
+- **"Jack Dorsey 1인 기업 OS"**(셀프호스트 채널·검색·git·자동화 + 채널에 에이전트 팀원) — 리포명·링크 부재 `미확인`, 미등재.
+- **"Exa/Tavily 대체 무료 검색"**(@shengkunye) — 제품명 부재 마케팅, agent-reach·wigolo가 커버.
+- **Atlas 3D 워크플로 캔버스** — 광고.
+- **Hermes Studio**(에이전트 워크벤치 10k★) — [ai/agents](../../ai/agents/README.md) 관찰절.
 
 ## 기존 aibrain 매핑 (중복 회피)
 - **claude-in-chrome**(MCP)=대화형 브라우저(Playwright와 상보) · **loop/schedule 스킬**=반복·크론(경량 대안, 신설 불요) · **Zapier**(연결됨·미사용)=로컬-우선이면 n8n 대체 · **duckdb 스킬**=스크래핑 데이터 적재.

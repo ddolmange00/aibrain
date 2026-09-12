@@ -1,9 +1,11 @@
 ---
 name: writing-plans
-description: "Use when you have a spec or requirements for a multi-step task, before touching code — 스펙/요구사항이 확정된 뒤 상세 구현 계획 문서를 만들 때('구현 계획 세워줘/계획 문서로 정리해줘/다른 세션에서 그대로 실행할 수 있게 플랜 짜줘'). 산출물은 zero-context 작업자가 그대로 실행 가능한 태스크 단위 계획서(핸드오프 전제). 단순 할 일 목록 정리는 아님."
+description: "스펙·요구사항이 확정된 뒤, 다른 세션이 그대로 실행할 수 있는 태스크 단위 구현 계획 문서를 만들 때('구현 계획 세워줘/플랜 짜줘/계획 문서로 정리해줘'). 단순 할 일 목록은 아님."
 ---
 
 # Writing Plans
+
+> **완료 정의**: zero-context 작업자가 그대로 실행할 수 있는 태스크 단위 계획서(각 태스크에 검증 스텝 포함)를 냈을 때. 할 일 목록 수준이면 미완.
 
 ## Overview
 

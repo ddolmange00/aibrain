@@ -1,9 +1,11 @@
 ---
 name: thinking-models
-description: "성과·확률·수익 예측 질문은 감이 아니라 base-rate부터 — 이 라우터로. '이 매매전략/사업/아이템으로 하면 얼마나 벌릴까·한 달에 얼마 벌 수 있어·승률(성공률) 어느 정도 나올까·될까 안 될까·감 좀 잡아줘' 류가 대표 트리거(PRINCIPLES §7-3 자동 라우팅). 그리고 설계 리뷰·리스크 분석·어려운 결정·계획 스트레스테스트·옵션 선택에 신중한 사고 프레임워크(pre-mortem, red-team, inversion, first-principles, second-order, systems, Bayesian base-rate, margin-of-safety, theory-of-constraints 등)가 필요할 때 — ad-hoc 추론 대신. Mental-model router, entry point to 38 frameworks in references/. (aibrain SSOT 2026-07-12 — 전역은 symlink 배포 사본)"
+description: "'이 전략/사업/아이템으로 얼마나 벌릴까·승률 얼마·될까 안 될까' 같은 성과·확률·수익 질문(base-rate 먼저), 그리고 설계 리뷰·리스크·어려운 결정·계획 스트레스테스트에 사고 프레임워크(pre-mortem·red-team·inversion·second-order 등 38종 라우터)가 필요할 때."
 ---
 
 # Thinking Models — Router
+
+> **완료 정의**: 라우팅한 프레임워크 이름과 그 references 파일을 실제로 적용한 결과를 냈을 때. 성과·확률 질문은 base-rate 수치·출처를 먼저 제시해야 완료.
 
 Single entry point for 38 mental models. Don't memorize them — identify your **domain + problem type**, look it up below, then **read the full framework** from `references/thinking-<name>.md` and apply it.
 

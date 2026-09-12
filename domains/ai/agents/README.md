@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-08-16
+updated: 2026-09-13
 tags: [aibrain, domain, ai-agents]
 parent: ai
 ---
@@ -24,8 +24,9 @@ parent: ai
 - **정의**: MemPalace·Memanto 등 Memory Palace 구조로 에이전트 기억을 로컬 정리하는 도구.
 - **핵심**:
   - 로컬 실행·데이터 미송출·비용 0 · 무작정 검색보다 구조화 저장이 우위(56k★) · aibrain 파일기반 memory 설계와 동형.
+  - **2026-09-13 배치 — 메모리 3계열 추가**: ①**OpenViking**(`volcengine/OpenViking`, AGPL-3.0, 36.8k★ — "자가진화 컨텍스트 DB": 메모리·지식·리소스를 한 저장소로) — 트윗 주장 "대화 기억 정확도 57→80%·입력 토큰 −91%"는 벤더 벤치, **미검증**. AGPL이라 제품 내장 시 라이선스 주의. ②**scope-recall-hermes**(`410979729/scope-recall-hermes`, MIT) — **SQLite 진실 + LanceDB 의미검색 + 하이브리드 재순위 + 스코프 경계**(프로젝트 밖 기억을 끌어오지 않음). aibrain memory(파일)·intake.sqlite(색인)의 2층 구조와 동형 — "스코프 경계"가 우리에 없는 부분. ③**지식그래프 메모리 5단계**(@nicos_ai — "Anthropic 시니어 엔지니어 12p PDF" 출처 `미확인`): Extract(소형 모델이 문서당 1회 S-P-O 트리플 추출, Pydantic 스키마가 유일한 스펙) → Resolve(중형 모델이 설명 문맥으로 동일 개체 병합) → Assemble(정규 노드·타입 엣지·**트리플마다 provenance**) → Query(부분그래프 직렬화, 답마다 엣지 인용) → Repeat(새 문서는 같은 파이프로 **기존 그래프에 병합, 재구축 아님**). 같은 결론을 @antpalkin(kimi 에이전트 스웜 — 300 에이전트 산출을 "문서 더미"가 아니라 자산·지갑을 노드로 한 **하나의 그래프**로 남기고 다음 실행이 같은 그래프에 누적)이 독립 서술 → 교차 수렴. 우리 적용점 = Team OS 아카이브가 "보고서 파일"로 끝나는 지점(실행 계획 §E).
   - **Obsidian Mind**(@Huahuazo, 2026-08-16): 자기조직화 Obsidian 볼트를 코딩 에이전트(Claude Code·Codex CLI·Gemini CLI) 장기 기억으로 — 세션 시작 시 목표/프로젝트/결정 컨텍스트 자동 로드, 종료 시 노트·인덱스 자가 갱신(standup·dump·wrap-up 명령), 크로스 리포 참조. **aibrain(Obsidian 볼트+memory) 운영과 동형 — 설계 대조 참고 1순위.**
-- **근거**: @Krongggggg·@thisguyknowsai·@0xJokker(Memanto)·@aialecs·@AI_Caffeine · @Huahuazo(2026-08-16)
+- **근거**: @Krongggggg·@thisguyknowsai·@0xJokker(Memanto)·@aialecs·@AI_Caffeine · @Huahuazo(2026-08-16) · @moneynena·@GitTrend0x·@nicos_ai·@antpalkin(2026-09-13 배치, 리포는 gh api 확인)
 - **적용**: `미적용` (aibrain memory 설계 참고 후보)
 
 ### Mixture of Agents (MoA) — 서로의 맹점 보완
@@ -68,8 +69,9 @@ parent: ai
 - **정의**: LLM 트레이딩 에이전트를 안전·경제적으로 굴리는 설계 규율 2건.
 - **핵심**:
   - **자가치유 루프 5원칙**(@antpalkin): ①시도당 비용 0(테스트가 유료면 첫 아이디어를 방어하게 됨) ②**kill switch는 코드에**(프롬프트는 요청일 뿐 강제 불가 — PRINCIPLES §7-3 안전 불변식과 정합) ③작성자 아닌 다른 주체가 채점(동일 모델=동일 맹점 — §7-2 모델독립 검수와 동형) ④실패를 시장 맥락과 함께 저장("crash에서 실패, bull에서 유지"가 연구자산) ⑤재시작 말고 재작성.
+  - **계층 분리 + 외부 검증 가능한 kill switch**(@RohOnChain·@antpalkin, 2026-09-09 — 수익·건수 수치는 전부 폐기, 구조만): ①데이터 계층(피드별 병렬) → ②**모니터링 계층이 추론 전에 후보를 걸러** 추론 비용을 줄임(트윗 주장 −70%, 미검증 — 원리는 타당: 비싼 모델은 통과 후보에만) → ③추론 계층(가설 생성·백테스트·유의성 검증 **3역할 분리**) → ④오케스트레이션(자연어 라우팅) → ⑤집행 계층 = **리스크 봇은 협상 권한 0**(드로다운 임계 초과 시 전량 청산, 어떤 봇도 못 막음) → ⑥출력(승인 전략 배포+알림에 Sharpe·DD·윈도우·Kelly 사이즈 동봉). 원칙 2줄 = **"어떤 봇도 자기 산출을 채점하지 않는다"** · **"모든 kill switch는 봇 자신의 주장이 아닌 다른 것으로 점검 가능해야 한다"**. 6-에이전트 깔때기(@antpalkin: 탐지→검증→사이징→한계→원장→**거부권 게이트**; 아이디어 대부분을 죽이는 것이 데스크의 존재 이유 · 진입은 사전 작성한 사다리 주문) — 위 자가치유 5원칙 ③과 §7-2 독립검수의 트레이딩판. 우리 Team OS의 "제작자≠검수자" 원칙과 동일 뿌리 → 봇 성과 보고에 "누가 채점했나" 열이 없으면 미완.
   - **intelligence tax**(@RitOnchain, TradeLens 소개): 에이전트의 사고·뉴스 열람·툴 호출 토큰 비용 + 거래당 슬리피지·수수료를 총수익이 아닌 **순효과**로 감사 — timing effect가 dynamic costs를 엄격히 상회할 때만 생존. gross equity curve 신뢰 금지. (University of Tokyo 발표 주장 — 서지 미확인.)
-- **근거**: @antpalkin·@RitOnchain (2026-08-16 X likes)
+- **근거**: @antpalkin·@RitOnchain (2026-08-16 X likes) · @RohOnChain·@antpalkin(2026-09-13 배치 — 아키텍처 서술만, 수치 폐기)
 - **적용**: CRYPTO/STOCKBOT 에이전트 설계 리뷰 렌즈 · 봇 성과 보고에 토큰·수수료 순효과 열 추가 후보.
 
 ### 격리 실행환경 — Alibaba OpenSandbox (도구, 미설치)
@@ -87,7 +89,9 @@ parent: ai
   - **임계값·정책값은 설정에서** — confidence floor·티어 정책을 코드 하드코딩 추측값이 아니라 활성 정책/설정 파일에서 읽는다.
   - **안전 파이프라인 불변** — 어떤 provider(로컬·클라우드·모델 교체)든 제안은 `파싱 → sanitize → 실행기 → 리스크 게이트 → kill switch → dry-run`을 **전부** 통과. provider 교체가 파이프라인 우회 사유가 되지 않는다.
   - **로깅 경계** — 프롬프트·응답은 리뷰용으로 남기되 **시크릿·API 키·계정 식별자·private token은 절대 로깅 금지**. 외부 provider로 전송도 금지(키는 env에서 읽기만).
-- **근거**: A급 — origin=project:crypto 운영 규율 SSOT(LLM 포지션관리 계약 + provider 무관 안전 파이프라인 명세, 검증 매트릭스에 5케이스 테스트 의무). 규율 문서로 확인했고 **코드 배선 실물 대조는 이 세션 범위 밖**. 원리 정합 = 자가치유 5원칙 ②"kill switch는 프롬프트가 아니라 코드에"(위 트레이딩 항목).
+  - **출력 형식은 프롬프트가 아니라 강제 Function Call로 받는다** — 프롬프트로 JSON을 요구하면 모델이 일반 문장을 돌려주고 파서가 실패한다(실측: HCX-005 최종 응답이 JSON 키 0개의 93자 문장, 같은 모델 조합에서 `response_format=json_schema`는 HTTP 400). 해법 = 출력 전용 private tool(예: `submit_grounded_answer(answer, citation_ids)`) 1개를 `tool_choice`로 강제하고 `citation_ids`의 enum을 **이번 요청의 근거 ID로 제한** → 존재하지 않는 인용이 schema 단계에서 불가능해진다. 문서번호 같은 식별자는 모델이 쓰지 않고 backend가 ID와 결합해 렌더링하며, 모델이 본문에 식별자를 직접 쓰면 결과를 폐기한다.
+  - **실패 로그는 content-free + 단계 분리** — provider·검증 실패 시 `error_stage`·`error_type`·`error_code`·`http_status`만 남기고 질문·도구 결과·원문 응답은 넣지 않는다. 요청·파싱·검증을 한 try/except로 뭉치면 어느 단계가 실패했는지 보이지 않아 오진한다(실사고: 출력 형식 실패가 "근거 유실"처럼 보였다).
+- **근거**: A급 — origin=project:crypto 운영 규율 SSOT(LLM 포지션관리 계약 + provider 무관 안전 파이프라인 명세, 검증 매트릭스에 5케이스 테스트 의무). 규율 문서로 확인했고 **코드 배선 실물 대조는 이 세션 범위 밖**. 원리 정합 = 자가치유 5원칙 ②"kill switch는 프롬프트가 아니라 코드에"(위 트레이딩 항목). 강제 Function Call transport·content-free 로그 = project:미래에셋AI공모전 HCX Function Calling v1.1 장애 분석(2026-08-25, 로컬 재현 실측 — 설계 문서 `docs/superpowers/specs/2026-08-23-hcx-function-calling-design.md`).
 - **적용**: LLM이 부작용 있는 행동을 제안하는 모든 시스템. 검증 매트릭스에 **malformed / unknown action / low confidence / stale context / 범위 밖 값** 5케이스 테스트를 상시 포함(회귀 감지 지점이 여기다).
 
 ### 운영 CLI·설정 다이얼 패턴 (에이전트가 굴리는 장기가동 시스템의 조작면)
@@ -106,8 +110,22 @@ parent: ai
 ### 자가성장 에이전트 / skill 자가개선 (참고·경계)
 - **정의**: 스킬이 스스로 개선된다는 주장의 OSS(skillopt 등) · "자는 동안 에이전트가 돈 번다" 실험 스토리.
 - **핵심**: 방향(교훈→스킬 승격)은 §5와 맞음 · ⚠️ 검증 없는 자기수정=부채 · 수익 실험($ 수치)은 생존편향·일화 → **백과에 수익 숫자 금지** · skillopt 등 설치 전 라이선스·권한 실사.
-- **근거**: @oliviscusAI(skillopt 언급) · @lucas_flatwhite(Codex bounty 일화 — 수치 미등재) · @leafmeta(함정)
+  - **Hermes 생태계 5종(2026-09-13, 전부 gh api 실존·MIT 위주 — 패턴만 차용)**: **hermes-dojo**(`Yonkoo11/hermes-dojo`) = 성능 모니터 → **약한 스킬 식별** → 자동 반복 개선 + 리포트 — "스킬 성능이 떨어진다"를 감으로 말하지 않고 측정하는 루프(우리 trigger-evals는 *발동*만 재고 *결과 품질*은 안 잰다 → 갭). **hermes-skill-factory**(`Romanescu11/hermes-skill-factory`, 라이선스 미표기) = 워크플로를 조용히 관찰해 반복 패턴을 재사용 SKILL.md로 **제안**(자동 생성 아닌 제안) — §5 Reflect→Triage의 자동 관측판. **super-hermes**(`Cranot/super-hermes`) = 분석 프롬프트를 스스로 작성·맹점 반성(메타 추론층). **hermes-plugins**(`42-evey/hermes-plugins`) = 목표관리·에이전트 간 브릿지·모델 토론·비용 통제 23종. scope-recall은 위 메모리 항목. **판정**: 외부 플러그인 코드는 인젝션 표면 → 미설치, **dojo(품질 측정→약한 스킬 우선 수리)와 skill-factory(관찰→제안, 승인 후 생성)만 §5 루프에 이식**.
+- **근거**: @oliviscusAI(skillopt 언급) · @lucas_flatwhite(Codex bounty 일화 — 수치 미등재) · @leafmeta(함정) · @GitTrend0x(Hermes 5종, 2026-09-13 배치)
 - **적용**: IDEA-ONLY · §5 수동 승격 유지가 기본
+
+### 기존 세션 지휘 오케스트레이션 — spawn 말고 "이미 일하던 세션"을 팀으로 묶기 (Codex 2026-07-31 관찰)
+- **정의**: 메인 에이전트가 새 서브에이전트를 만드는 대신, 사이드바에 **이미 존재하는 독립 세션들**(테스트·배포·심사·버그 세션)을 찾아가 상태를 읽고 지시하고 다시 확인하는 오케스트레이션(@lucian__03 실화면 관찰 — Codex 문서화 안 된 기능, 명시 호출 불가).
+- **핵심**:
+  - spawn형(임시 일꾼 생성→결과→종료)과 다른 축: 각 세션이 **자기 맥락·파일 기억을 유지**하고, 팀장은 필요한 세션만 찾아가 확인·지시 → 하나의 거대 채팅에 다 욱여넣지 않아도 됨(컨텍스트 rot 회피). "그 작업을 잘하던 세션을 다시 불러 비슷한 일 시키기"도 가능.
+  - 병목의 재정의: "AI가 일을 못 해서"가 아니라 **사람이 세션 5개를 돌며 PM 노릇을 하는 것**이 마지막 병목 — 팀장 에이전트가 이를 흡수.
+  - 관찰된 구현은 `sleep 30` 폴링(끝났는지 통지받지 못함) — 우리 쪽은 Claude Code가 이미 `ListAgents`/`SendMessage`(기존 세션 주소 지정)와 완료 알림을 제공 → **부족한 건 도구가 아니라 지휘 절차**(어느 세션이 무엇을 맡는지의 등록부 + 완료 신호를 lead가 소비하는 규율).
+- **근거**: @lucian__03 (2026-07-31, 실화면 관찰 서술 — 공식 문서 없음 `미확인`) · Claude Code 도구 실존은 본 세션 도구 목록으로 확인.
+- **적용**: 실행 계획 [sources/final/x-likes-2026-09-system-upgrades.md](../../../sources/final/x-likes-2026-09-system-upgrades.md) §E(커맨더센터 = 세션 등록부 + 완료 신호 소비자).
+
+### 2026-09-13 좋아요 관찰 (비등재)
+- **Paseo**(@0ooooo0 — "Orca 대체, CLI 불편을 GUI로") · **Hermes Studio 10k★** · **OpenClaw**(로컬 실행 어시스턴트, Slack/Telegram 연결) — 전부 "에이전트 작업을 화면에 정리해 폰에서도 본다"는 같은 요구. 우리 답은 커맨더센터(자체) — 경쟁 제품 도입 아님, **화면 요구사항 벤치**(세션 카드·진행·결과·모바일)로만.
+- @shannholmberg "marketing engineer 7단계"(IDE/터미널→모델 차이→하네스→스킬 탐색→컨텍스트→루프→그래프) — 하네스 커리큘럼 항목([../coding](../coding/README.md))과 중복, 신규 없음.
 
 ---
 ## ⭐ 에이전트 구축 프레임워크 (2026-07-12 조사 — 위 항목=패턴/원리, 여긴 구현 프레임워크로 상보)

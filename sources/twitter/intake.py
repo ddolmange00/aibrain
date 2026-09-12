@@ -569,7 +569,9 @@ class BrainStore:
             item["source_key"] = old["source_key"]
             item["captured_at"] = old.get("captured_at") or item["captured_at"]
             # 검수 상태(status)는 사람이 부여한 판정이므로 재수집이 덮어쓰지 않는다.
-            item["status"] = old.get("status") or self._existing_note_status(existing) or "inbox"
+            # 정본은 Markdown 노트이고 SQLite는 재생성 색인이므로 노트의 status가 우선한다
+            # (색인이 낡은 "inbox"를 들고 있어도 노트의 promoted/rejected를 되돌리지 않는다).
+            item["status"] = self._existing_note_status(existing) or old.get("status") or "inbox"
             if hash_merged:
                 for key in ("source", "source_id", "current_source_id", "source_url", "author_id", "author", "created_at"):
                     item[key] = old.get(key, item.get(key))
