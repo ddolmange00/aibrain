@@ -51,6 +51,15 @@ def clean_env() -> dict:
     return env
 
 
+LIMIT_PATTERNS = ("hit your weekly limit", "hit your session limit", "usage limit", "rate limit", "rate_limit")
+
+
+def is_limit_message(text: str) -> bool:
+    """한도·레이트리밋 메시지를 프로브 '무발동'으로 오기록하지 않기 위한 감지(2026-09-13 실사고 2회)."""
+    t = (text or "").lower()
+    return any(k in t for k in LIMIT_PATTERNS)
+
+
 def run_single_query(query: str, timeout: int, arena: str, model: str | None) -> dict:
     """Run one probe. Returns {triggered_skill, first_tool, duration_s, error}."""
     cmd = [
@@ -141,6 +150,9 @@ def run_single_query(query: str, timeout: int, arena: str, model: str | None) ->
                         return finish()  # 도구 없이 종료 = 무발동
                 elif etype == "assistant":  # fallback: full message
                     for c in event.get("message", {}).get("content", []):
+                        if c.get("type") == "text" and is_limit_message(c.get("text", "")):
+                            out["error"] = "api_error: " + c.get("text", "")[:120].strip()
+                            return finish()
                         if c.get("type") == "tool_use":
                             if out["first_tool"] is None:
                                 out["first_tool"] = c.get("name", "")
@@ -148,6 +160,8 @@ def run_single_query(query: str, timeout: int, arena: str, model: str | None) ->
                                 out["triggered_skill"] = c.get("input", {}).get("skill")
                             return finish()
                 elif etype == "result":
+                    if event.get("is_error") or is_limit_message(str(event.get("result", ""))):
+                        out["error"] = "api_error: " + str(event.get("result", ""))[:120].strip()
                     return finish()
         out["error"] = "timeout"
         return finish()
@@ -202,13 +216,14 @@ def main():
         exp = item["expected"]
         # accept = 대안 정답 목록(내장 스킬 등 통제 밖 항목의 정직한 채점용). 미지정 시 expected만.
         accept = set(item.get("accept") or [exp])
-        matches = [((r["triggered_skill"] or "none") in accept) for r in runs]
-        rate = sum(matches) / len(matches)
+        valid_runs = [r for r in runs if not (r.get("error") or "").startswith("api_error")]
+        matches = [((r["triggered_skill"] or "none") in accept) for r in valid_runs]
+        rate = (sum(matches) / len(matches)) if matches else 0.0
         results.append({
             "id": eid, "query": item["query"], "expected": exp, "note": item.get("note", ""),
             "runs": runs, "match_rate": rate, "pass": rate >= 0.5,
         })
-        for r in runs:
+        for r in valid_runs:
             got = r["triggered_skill"] or "none"
             if got not in accept:
                 confusion.setdefault(exp, Counter())[got] += 1
@@ -219,7 +234,9 @@ def main():
         g["n"] += 1
         g["passed"] += int(r["pass"])
 
+    invalid_runs = sum(1 for r in results for x in r["runs"] if (x.get("error") or "").startswith("api_error"))
     summary = {
+        "invalid_runs": invalid_runs,
         "total": len(results),
         "passed": sum(1 for r in results if r["pass"]),
         "by_expected": {k: {**v, "hit_rate": round(v["passed"] / v["n"], 2)} for k, v in sorted(groups.items())},
@@ -227,7 +244,9 @@ def main():
     }
     Path(args.out).write_text(json.dumps({"summary": summary, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"\n== {summary['passed']}/{summary['total']} passed ==")
+    if invalid_runs:
+        print(f"\n!! INVALID: {invalid_runs} run(s) hit an API/usage limit — 점수는 유효 런만으로 계산됐고 배치 전체는 재측정 대상입니다", file=sys.stderr)
+    print(f"\n== {summary['passed']}/{summary['total']} passed" + (f" (invalid runs: {invalid_runs})" if invalid_runs else "") + " ==")
     for k, v in summary["by_expected"].items():
         conf = summary["confusion"].get(k, {})
         print(f"  {k:<28} {v['passed']}/{v['n']}  ({v['hit_rate']:.0%})" + (f"  혼동→ {conf}" if conf else ""))
