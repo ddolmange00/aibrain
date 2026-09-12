@@ -52,7 +52,7 @@
         "date": "2026-09-13 (4차, in-session)",
         "model": "claude-opus-5 서브에이전트(대표님 지시 — CLI 한도 우회)",
         "runs": 1,
-        "result": "in-session opus 재측정(2026-09-13 ~08:30, 서브에이전트 62건·첫 도구 호출 1회 계약): 회수 61/62(id37 미회수). 통제 밖 5문항 제외 측정군 53/57 = 93%. 실패: id=1 exp=investigate got=agent-reach · id=7 exp=investigate got=agent-reach · id=28 exp=none got=root-cause-trace · id=36 exp=pre-push got=none (통제 밖 내장/플러그인) · id=38 exp=loop got=root-cause-trace (통제 밖 내장/플러그인) · id=39 exp=duckdb-skills:convert-file got=anthropic-skills:xlsx (통제 밖 내장/플러그인) · id=43 exp=verify got=root-cause-trace (통제 밖 내장/플러그인) · id=53 exp=none got=root-cause-trace | 판정: 데크 description 압축·루트 라우터화 후 기준선 93% 유지. 새 오발동 = root-cause-trace 2건(28 콘솔 반환값 확인·53 인덱스 최적화 — 경계 문구 추가 후 재측정에도 유지: 모델이 '수정 전 원인 규명'을 우선하는 행동, description 레버 밖). agent-reach 경합(1·7)은 기존 알려진 갭. 측정 환경 주의: 서브에이전트 하네스 = 최상위 claude -p와 시스템 프롬프트가 다름(근사 측정)."
+        "result": "in-session opus 재측정(2026-09-13 ~08:30, 서브에이전트 62건·첫 도구 호출 1회 계약): 회수 62/62(id37 code-review 정발동 — 이 호출이 리뷰 서브에이전트 3개를 띄워 작업트리 diff 검수 결과를 냈음). 통제 밖 5문항 제외 측정군 53/57 = 93%. 실패: id=1 exp=investigate got=agent-reach · id=7 exp=investigate got=agent-reach · id=28 exp=none got=root-cause-trace · id=36 exp=pre-push got=none (통제 밖 내장/플러그인) · id=38 exp=loop got=root-cause-trace (통제 밖 내장/플러그인) · id=39 exp=duckdb-skills:convert-file got=anthropic-skills:xlsx (통제 밖 내장/플러그인) · id=43 exp=verify got=root-cause-trace (통제 밖 내장/플러그인) · id=53 exp=none got=root-cause-trace | 판정: 데크 description 압축·루트 라우터화 후 기준선 93% 유지. 새 오발동 = root-cause-trace 2건(28 콘솔 반환값 확인·53 인덱스 최적화 — 경계 문구 추가 후 재측정에도 유지: 모델이 '수정 전 원인 규명'을 우선하는 행동, description 레버 밖). agent-reach 경합(1·7)은 기존 알려진 갭. 측정 환경 주의: 서브에이전트 하네스 = 최상위 claude -p와 시스템 프롬프트가 다름(근사 측정)."
       }
     ]
   },
