@@ -190,7 +190,7 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 계획 저장 후 실행 경로(이 데크 규약 — 구현은 lead·기계적 반복만 coder, 서브는 탐색·검증·병렬 기계작업만, AGENTS §3):
 
-1. **같은 세션 실행(기본)** — `/executing-plans`로 체크포인트 배치 실행. 태스크 사이 체크포인트에서 fresh-context 서브에이전트 REFUTE(PRINCIPLES §7-2)를 끼운다.
+1. **같은 세션 실행(기본)** — `/executing-plans`로 체크포인트 배치 실행. 검수는 PRINCIPLES §2③(구현 직후 외부 검수)·⑦(최종 검수) 두 지점에서만 한다.
 2. **새 세션 핸드오프** — 계획 파일 경로만 전달하면 새 세션이 zero-context로 실행 가능해야 한다. 이 기준이 계획 완성도의 정의다(No Placeholders 절이 그래서 있다).
 
-명확·저위험이면 1을 묻지 않고 진행(§7-4 능동 직진). 정책급·비가역·외부 발행만 승인 대기.
+계획은 대표님 승인(PRINCIPLES §2①) 뒤에만 실행한다. 승인 전에는 계획 문서 작성·읽기 조사까지만.
