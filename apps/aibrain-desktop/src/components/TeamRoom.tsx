@@ -30,13 +30,14 @@ function EmptyState({ children }: { children: string }) {
   return <div className="team-room-empty"><BookOpen /><p>{children}</p></div>
 }
 
-function OperationsStateBanner({ state }: { state: OperationsReadState }) {
+export function OperationsStateBanner({ state }: { state: OperationsReadState }) {
   return <div className={state.health === "healthy" ? "team-room-boundary" : "team-room-boundary team-room-untrusted"}><ShieldCheck /><div><strong>{state.sourceLabel} · {state.dataOrigin} · 신뢰 {state.trustStatus}</strong><span>{state.message}{state.generatedAt ? ` · 생성 ${state.generatedAt}` : ""}</span>{state.warnings.map((warning) => <span key={warning}>{warning}</span>)}</div></div>
 }
 
 type ParsedLessons = { lessons: TeamLesson[]; invalidLines: number; headerIssue: string }
 
-function parseLessons(body: string, teamId: string): ParsedLessons {
+/** teamId를 주면 그 팀 기록만, 생략하면 전 팀 기록을 최신순으로 돌려준다. */
+export function parseLessons(body: string, teamId?: string): ParsedLessons {
   const lines = body.split(/\r?\n/).map((line) => line.trim()).filter((line) => line.length > 0)
   if (lines.length === 0) return { lessons: [], invalidLines: 0, headerIssue: `${LESSONS_PATH}이 비어 있습니다` }
   let headerIssue = ""
@@ -58,7 +59,7 @@ function parseLessons(body: string, teamId: string): ParsedLessons {
     }
     const required = ["id", "teamId", "roleSlotId", "workId", "project", "date", "lesson", "evidenceRef", "status"] as const
     if (required.some((field) => typeof record[field] !== "string")) { invalidLines += 1; continue }
-    if (record.teamId !== teamId) continue
+    if (teamId !== undefined && record.teamId !== teamId) continue
     lessons.push(record as unknown as TeamLesson)
   }
   lessons.sort((left, right) => right.date.localeCompare(left.date))

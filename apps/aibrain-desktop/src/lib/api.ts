@@ -1,4 +1,4 @@
-import { invoke } from "@tauri-apps/api/core"
+import { invoke } from "./invoke"
 import type { AnswerResponse, DashboardStats, FolderSummary, InboxItem, OperationsArchiveResponse, OperationsOverviewResponse, OperationsWorkDetailResponse, QueueItem, RefreshResult, SearchResponse, TeamArchiveItem, TeamArchivePage, TeamArchiveResponse, TeamIntelligenceResponse, TeamRoomResponse, TeamVisualSearchResponse } from "./types"
 
 export const api = {

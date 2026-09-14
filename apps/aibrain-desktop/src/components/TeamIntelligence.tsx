@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState, type KeyboardEvent } from "react"
 import {
   AlertTriangle, ArrowUpRight, CheckCircle2, Clock3, DatabaseZap,
   FileCheck2, LoaderCircle, RefreshCw, ShieldCheck, Sparkles, UsersRound,
@@ -6,7 +6,11 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { DocumentDrawer } from "@/components/DocumentDrawer"
+import { GrowthLedger } from "@/components/GrowthLedger"
+import { InstructionsPanel, McpPanel, SkillDeckPanel } from "@/components/OperatingManual"
 import { TeamRoom } from "@/components/TeamRoom"
+import { TeamRoster } from "@/components/TeamRoster"
 import { api } from "@/lib/api"
 import type { TeamIntelligenceResponse, TeamKnowledge, TeamSummary } from "@/lib/types"
 
@@ -19,7 +23,7 @@ type Props = {
   onCloseTeam?: () => void
 }
 
-type Tab = "teams" | "knowledge" | "review"
+type Tab = "teams" | "instructions" | "skills" | "mcp" | "growth" | "knowledge" | "review"
 
 function formatMoment(value: string | null) {
   if (!value) return "기록 없음"
@@ -100,6 +104,7 @@ function KnowledgeRow({ item, onSelect }: { item: TeamKnowledge; onSelect: () =>
 export function TeamIntelligenceView({ data, refreshing, onRefresh, selectedTeamId = "", onOpenTeam, onCloseTeam }: Props) {
   const [tab, setTab] = useState<Tab>("teams")
   const [selected, setSelected] = useState<TeamKnowledge | null>(null)
+  const [openDocument, setOpenDocument] = useState<string | null>(null)
   const totals = useMemo(() => data.teams.reduce((result, team) => ({
     verified: result.verified + team.verifiedCount,
     applied: result.applied + team.appliedCount,
@@ -112,6 +117,26 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh, selectedTeam
   )
   const unverifiedBuild = data.build.commit === "unrecorded" || data.build.commit.includes("-dirty")
   const selectedTeam = data.teams.find((team) => team.id === selectedTeamId)
+  const tabs: { id: Tab; label: string }[] = [
+    { id: "teams", label: `팀 ${data.teams.length}` },
+    { id: "instructions", label: "전역 지침" },
+    { id: "skills", label: "스킬 데크" },
+    { id: "mcp", label: "MCP" },
+    { id: "growth", label: "성장" },
+    { id: "knowledge", label: `검증 지식 ${validatedKnowledge} · 전체 기록 ${data.knowledge.length}` },
+    { id: "review", label: `검토 대기 ${data.reviewQueue.length}` },
+  ]
+  const moveTab = (event: KeyboardEvent<HTMLButtonElement>, current: Tab) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return
+    event.preventDefault()
+    const currentIndex = tabs.findIndex((item) => item.id === current)
+    const nextIndex = event.key === "Home" ? 0
+      : event.key === "End" ? tabs.length - 1
+        : (currentIndex + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length
+    const next = tabs[nextIndex].id
+    setTab(next)
+    document.getElementById(`ti-tab-${next}`)?.focus()
+  }
 
   if (selectedTeam) {
     return <TeamRoom key={selectedTeam.id} team={selectedTeam} knowledge={data.knowledge} source={data.source} onBack={() => onCloseTeam?.()} />
@@ -143,15 +168,39 @@ export function TeamIntelligenceView({ data, refreshing, onRefresh, selectedTeam
         <Card><CardContent><ShieldCheck /><div><span>관측된 재발 방지</span><strong>{totals.recurrence}</strong><small>결과 기록이 있는 건만</small></div></CardContent></Card>
         <Card><CardContent><Clock3 /><div><span>재검증 필요</span><strong>{totals.due}</strong><small>유효기간 경과</small></div></CardContent></Card>
       </div>
-      <div className="team-tabs" role="tablist">
-        <button className={tab === "teams" ? "active" : ""} onClick={() => setTab("teams")}>팀별 성장</button>
-        <button className={tab === "knowledge" ? "active" : ""} onClick={() => setTab("knowledge")}>검증 지식 {validatedKnowledge} · 전체 기록 {data.knowledge.length}</button>
-        <button className={tab === "review" ? "active" : ""} onClick={() => setTab("review")}>검토 대기 {data.reviewQueue.length}</button>
+      <nav className="team-tabs" role="tablist" aria-label="운영 지식 섹션">
+        {tabs.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            id={`ti-tab-${item.id}`}
+            role="tab"
+            aria-selected={tab === item.id}
+            aria-controls={`ti-panel-${item.id}`}
+            tabIndex={tab === item.id ? 0 : -1}
+            className={tab === item.id ? "active" : ""}
+            onClick={() => setTab(item.id)}
+            onKeyDown={(event) => moveTab(event, item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
+      <div role="tabpanel" id={`ti-panel-${tab}`} aria-labelledby={`ti-tab-${tab}`} className="ops-tabpanel">
+        {tab === "teams" ? (
+          <>
+            <div className="team-grid">{data.teams.map((team) => <TeamCard team={team} key={team.id} onOpen={() => onOpenTeam?.(team.id)} />)}</div>
+            <TeamRoster teams={data.teams} onOpenTeam={(teamId) => onOpenTeam?.(teamId)} onOpenDocument={setOpenDocument} />
+          </>
+        ) : tab === "instructions" ? <InstructionsPanel onOpen={setOpenDocument} />
+          : tab === "skills" ? <SkillDeckPanel onOpen={setOpenDocument} />
+            : tab === "mcp" ? <McpPanel onOpen={setOpenDocument} />
+              : tab === "growth" ? <GrowthLedger onOpen={setOpenDocument} />
+                : tab === "knowledge" ? <Card><CardContent className="team-list">{data.knowledge.length > 0 ? data.knowledge.map((item) => <KnowledgeRow key={item.id} item={item} onSelect={() => setSelected(item)} />) : <div className="team-list-empty"><FileCheck2 /><p>아직 등록된 지식 후보가 없습니다.</p></div>}</CardContent></Card>
+                  : <Card><CardContent className="team-list">{data.reviewQueue.length > 0 ? data.reviewQueue.map((item) => <div className="review-row" key={item.id}><AlertTriangle size={16} /><div><strong>{item.knowledgeId}</strong><span>{item.reason}</span></div><Badge variant="outline">{item.priority}</Badge></div>) : <div className="team-list-empty"><ShieldCheck /><p>현재 검토 대기 항목이 없습니다.</p></div>}</CardContent></Card>}
       </div>
-      {tab === "teams" ? <div className="team-grid">{data.teams.map((team) => <TeamCard team={team} key={team.id} onOpen={() => onOpenTeam?.(team.id)} />)}</div>
-        : tab === "knowledge" ? <Card><CardContent className="team-list">{data.knowledge.length > 0 ? data.knowledge.map((item) => <KnowledgeRow key={item.id} item={item} onSelect={() => setSelected(item)} />) : <div className="team-list-empty"><FileCheck2 /><p>아직 등록된 지식 후보가 없습니다.</p></div>}</CardContent></Card>
-          : <Card><CardContent className="team-list">{data.reviewQueue.length > 0 ? data.reviewQueue.map((item) => <div className="review-row" key={item.id}><AlertTriangle size={16} /><div><strong>{item.knowledgeId}</strong><span>{item.reason}</span></div><Badge variant="outline">{item.priority}</Badge></div>) : <div className="team-list-empty"><ShieldCheck /><p>현재 검토 대기 항목이 없습니다.</p></div>}</CardContent></Card>}
       {selected && <div className="team-detail-overlay" onClick={() => setSelected(null)}><aside className="team-detail" onClick={(event) => event.stopPropagation()}><header><div><span>KNOWLEDGE EVIDENCE</span><h2>{selected.title}</h2></div><Button variant="ghost" onClick={() => setSelected(null)}>닫기</Button></header><div className="team-detail-body"><Badge className={selected.evidenceValidated ? "source-live" : "source-offline"}>{selected.evidenceValidated ? "근거 검증됨" : "검증 제외"}</Badge><p>{selected.summary}</p><dl><div><dt>생산자</dt><dd>{selected.producerActor}</dd></div><div><dt>독립 검수자</dt><dd>{selected.reviewerActor ?? "없음"}</dd></div><div><dt>프로젝트</dt><dd>{selected.projectIds.join(", ") || "없음"}</dd></div><div><dt>근거 ID</dt><dd>{selected.evidenceIds.join(", ") || "없음"}</dd></div><div><dt>검증 시각</dt><dd>{formatMoment(selected.verifiedAt)}</dd></div><div><dt>관측 결과</dt><dd>{selected.observedOutcome ?? "기록 없음"}</dd></div></dl>{selected.validationIssues.length > 0 && <div className="validation-issues"><strong>집계 제외 사유</strong>{selected.validationIssues.map((issue) => <span key={issue}>{issue}</span>)}</div>}</div></aside></div>}
+      <DocumentDrawer path={openDocument} onClose={() => setOpenDocument(null)} />
     </section>
   )
 }

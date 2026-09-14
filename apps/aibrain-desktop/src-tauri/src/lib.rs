@@ -1,5 +1,6 @@
 mod agent_os_operations;
 mod frontend_atlas;
+mod http_serve;
 mod models;
 mod ollama;
 mod scanner;
@@ -544,6 +545,17 @@ fn runtime_info() -> Result<serde_json::Value, String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    let arguments: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(options) = http_serve::serve_options(&arguments) {
+        match options.and_then(http_serve::serve) {
+            Ok(()) => return,
+            Err(message) => {
+                http_serve::report(&format!("aibrain serve 실패: {message}"));
+                std::process::exit(1);
+            }
+        }
+    }
+
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![

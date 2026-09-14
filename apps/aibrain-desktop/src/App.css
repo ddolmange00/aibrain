@@ -257,3 +257,149 @@ button { -webkit-tap-highlight-color: transparent; }
 .team-work-list .canonical-ref,.team-lesson-list .canonical-ref { margin-top: 9px; }
 .team-evidence-list { display: grid; gap: 4px; margin-top: 8px; padding: 9px 10px; border: 1px solid #e3e9e8; border-radius: 8px; color: #677572; background: #f7f9f9; font-size: 8px; word-break: break-all; }
 .team-evidence-list .team-evidence-error { color: #a03434; }
+
+/* -- 운영 지식 계기판 (전역 지침 · 스킬 데크 · MCP · 성장 · 편성표) -- */
+.team-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
+.team-tabs button { white-space: nowrap; }
+.ops-tabpanel { display: grid; gap: 16px; }
+.ops-tabpanel:focus { outline: none; }
+.ops-panel { display: grid; gap: 12px; }
+.ops-panel-foot { display: flex; justify-content: flex-end; }
+.ops-subtle { display: block; margin-top: 3px; color: #64736f; font-size: 11px; }
+.ops-missing { color: #92621c; font-size: 11px; font-weight: 600; }
+.ops-failure { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border: 1px solid #f3c7c7; border-radius: 11px; color: #8b2b2b; background: #fff3f3; }
+.ops-failure > svg { width: 17px; flex: 0 0 auto; }
+.ops-failure > div { display: grid; min-width: 0; gap: 2px; }
+.ops-failure strong { font-size: 12px; }
+.ops-failure span { color: #8a5252; font-size: 11px; line-height: 1.5; word-break: break-word; }
+.ops-failure button { min-height: 30px; margin-left: auto; padding: 4px 10px; border: 1px solid #e3b3b3; border-radius: 7px; color: #8b2b2b; background: #fff; font-size: 11px; font-weight: 650; white-space: nowrap; }
+.ops-failure button:hover { background: #ffecec; }
+.ops-issue-list { display: grid; gap: 4px; margin-top: 10px; padding: 9px 11px; border: 1px solid #f0d8d8; border-radius: 8px; color: #8b3a3a; background: #fff6f6; font-size: 11px; line-height: 1.5; }
+.ops-issue-list strong { font-size: 11px; }
+
+.ops-open { display: inline-flex; width: auto; min-height: 30px; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid #cddbd8; border-radius: 8px; color: #196e5e; background: #fff; font-size: 11px; font-weight: 650; }
+.ops-open svg { width: 13px; flex: 0 0 auto; }
+.ops-open span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ops-open:hover { border-color: #8bc9bb; background: #edf7f4; }
+
+.ops-gauge { width: 100%; }
+.ops-gauge-track { height: 6px; overflow: hidden; border-radius: 99px; background: #e9efed; }
+.ops-gauge-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg,#2ba68f,#73e2cb); }
+.ops-gauge.over .ops-gauge-fill { background: linear-gradient(90deg,#c2410c,#f0904f); }
+.ops-size { display: block; margin-top: 5px; color: #56655f; font-size: 11px; font-variant-numeric: tabular-nums; }
+.ops-size-over { color: #9a3412; font-weight: 700; }
+
+.ops-table { width: 100%; overflow: hidden; border: 1px solid #dce6e3; border-radius: 13px; border-collapse: separate; border-spacing: 0; background: #fff; box-shadow: 0 8px 24px #183a330a; }
+.ops-table thead th { padding: 10px 14px; border-bottom: 1px solid #dfe8e6; color: #4d625c; background: #f5f8f7; text-align: left; font-size: 11px; font-weight: 700; }
+.ops-table tbody th, .ops-table tbody td { padding: 12px 14px; border-bottom: 1px solid #ecf1f0; color: #3b4b47; text-align: left; vertical-align: top; font-size: 12px; font-weight: 400; line-height: 1.5; }
+.ops-table tbody tr:last-child > th, .ops-table tbody tr:last-child > td { border-bottom: 0; }
+.ops-table tbody th strong { display: block; font-size: 13px; font-weight: 700; }
+.ops-table code { display: block; margin-top: 3px; color: #6b7d78; font-size: 11px; word-break: break-all; }
+.ops-table .ops-col-action { width: 1%; text-align: right; white-space: nowrap; }
+.ops-instruction-table td:nth-child(3) { min-width: 190px; }
+
+.ops-list { display: grid; margin: 0; padding: 0; overflow: hidden; border: 1px solid #dce6e3; border-radius: 13px; background: #fff; box-shadow: 0 8px 24px #183a330a; list-style: none; }
+.ops-row { border-bottom: 1px solid #ecf1f0; }
+.ops-list > .ops-row:last-child { border-bottom: 0; }
+.ops-row.expanded { background: #fbfdfc; }
+
+.ops-disclosure { display: grid; width: 100%; grid-template-columns: 16px minmax(0,1fr); align-items: start; gap: 4px 9px; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; }
+.ops-disclosure > svg { width: 15px; margin-top: 2px; color: #5d726d; transition: transform .18s cubic-bezier(.22,1,.36,1); }
+.ops-disclosure[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.ops-disclosure:hover strong { color: #16695a; }
+
+.ops-skill-grid { display: grid; grid-template-columns: minmax(0,1fr) 128px 116px 152px auto; align-items: center; gap: 14px; padding: 13px 15px; }
+.ops-skill-head { display: flex; min-width: 0; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.ops-skill-head strong { color: #1c4f45; font-size: 13px; font-weight: 750; }
+.ops-skill-head em { color: #5d6d69; font-size: 11px; font-style: normal; }
+.ops-skill-trigger { display: -webkit-box; overflow: hidden; grid-column: 2; margin-top: 4px; color: #56655f; font-size: 11px; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.ops-skill-refs, .ops-skill-date { color: #56655f; font-size: 11px; }
+.ops-skill-detail { padding: 0 15px 15px 40px; }
+.ops-skill-detail dl { display: grid; gap: 8px; margin: 0; }
+.ops-skill-detail dl > div { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 12px; padding: 9px 11px; border: 1px solid #e6ecea; border-radius: 9px; background: #f7faf9; }
+.ops-skill-detail dt { color: #4d625c; font-size: 11px; font-weight: 700; }
+.ops-skill-detail dd { margin: 0; color: #3b4b47; font-size: 12px; line-height: 1.6; }
+.ops-skill-detail dd code { color: #52655f; font-size: 11px; word-break: break-all; }
+
+.ops-mcp-group { display: grid; gap: 8px; }
+.ops-mcp-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.ops-mcp-group-head h3 { margin: 0; color: #22403a; font-size: 14px; }
+.ops-mcp-group-head code { color: #6b7d78; font-size: 11px; }
+.ops-mcp-group-head span { color: #64736f; font-size: 11px; }
+.ops-mcp-empty { margin: 0 0 4px; }
+.ops-mcp-row { display: grid; gap: 6px; padding: 12px 15px; }
+.ops-mcp-row > strong { color: #1c4f45; font-size: 13px; }
+.ops-mcp-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.ops-mcp-row p { margin: 0; color: #4f5f5b; font-size: 12px; line-height: 1.55; }
+
+.ops-roster-table tbody th { width: 27%; }
+.ops-roster-disclosure { grid-template-columns: 16px minmax(0,1fr); align-items: center; }
+.ops-roster-disclosure strong { display: block; font-size: 13px; }
+.ops-roster-detail-row > td { padding: 0 !important; border-bottom: 1px solid #ecf1f0 !important; background: #f8fbfa; }
+.ops-roster-detail { display: grid; gap: 16px; padding: 16px 18px 20px 44px; }
+.ops-roster-detail h4 { margin: 0 0 8px; color: #2c4a44; font-size: 12px; font-weight: 750; }
+.ops-principle-list { display: grid; gap: 6px; margin: 0; padding-left: 20px; color: #43544f; font-size: 12px; line-height: 1.55; }
+.ops-slot-list, .ops-equipment-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.ops-slot-list > li, .ops-equipment-list > li { padding: 12px 14px; border: 1px solid #e2eae8; border-radius: 10px; background: #fff; }
+.ops-slot-head, .ops-equipment-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.ops-slot-head strong, .ops-equipment-head strong { color: #22403a; font-size: 13px; }
+.ops-slot-head code { color: #6b7d78; font-size: 11px; }
+.ops-slot-list p, .ops-equipment-list p { margin: 6px 0 0; color: #4f5f5b; font-size: 12px; line-height: 1.55; }
+.ops-slot-instructions { display: grid; gap: 4px; margin: 7px 0 0; padding-left: 18px; color: #56655f; font-size: 11px; line-height: 1.55; }
+.ops-slot-refs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.ops-equipment-list .ops-open { max-width: 100%; margin-top: 9px; }
+
+.ops-timeline { display: grid; margin: 0; padding: 0; list-style: none; }
+.ops-event { display: grid; grid-template-columns: 136px minmax(0,1fr); gap: 18px; padding: 15px 0; border-bottom: 1px solid #e9efed; }
+.ops-timeline > .ops-event:last-child { border-bottom: 0; }
+.ops-event-rail { position: relative; padding-left: 17px; }
+.ops-event-rail::before { content: ""; position: absolute; top: 15px; bottom: -30px; left: 4px; width: 1px; background: #dfe7e5; }
+.ops-timeline > .ops-event:last-child .ops-event-rail::before { display: none; }
+.ops-event-dot { position: absolute; top: 4px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: #2ba68f; }
+.ops-event-feedback .ops-event-dot { background: #c2410c; }
+.ops-event-work .ops-event-dot { background: #8695a0; }
+.ops-event-date { color: #56655f; font-size: 11px; font-variant-numeric: tabular-nums; }
+.ops-event-body { display: grid; min-width: 0; gap: 7px; }
+.ops-event-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ops-event-meta strong { color: #22403a; font-size: 12px; }
+.ops-event-meta span { color: #64736f; font-size: 11px; }
+.ops-event-body > p { margin: 0; color: #36443f; font-size: 13px; line-height: 1.65; }
+.ops-event-rule { display: grid; gap: 3px; padding: 9px 11px; border: 1px solid #e3ebe9; border-radius: 9px; color: #23453e; background: #f6faf9; font-size: 12px; }
+.ops-event-rule > span { color: #2d7b6c; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+.ops-event-ref { color: #6b7d78; font-size: 11px; word-break: break-all; }
+.ops-event-body .ops-open { max-width: 100%; justify-self: start; }
+
+@media (max-width: 1180px) {
+  .ops-skill-grid { grid-template-columns: minmax(0,1fr) 120px auto; }
+  .ops-skill-date { display: none; }
+  .ops-event { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .ops-event-rail::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ops-disclosure > svg { transition: none; }
+}
+
+/* 계기판 안에서는 기존 8~10px 마이크로 타이포를 읽을 수 있는 크기로 올린다 */
+.ops-panel .team-room-section-heading span { font-size: 10px; }
+.ops-panel .team-room-boundary strong { font-size: 12px; }
+.ops-panel .team-room-boundary span { color: #4f6b65; font-size: 11px; line-height: 1.55; }
+.ops-panel .team-room-boundary.team-room-untrusted span { color: #8a5252; }
+.ops-panel .team-room-empty p { max-width: 620px; font-size: 12px; line-height: 1.6; }
+.ops-panel .team-overview-grid span { font-size: 11px; }
+.ops-panel .team-overview-grid small { color: #7c8784; font-size: 10px; word-break: break-all; }
+.ops-panel .inbox-chips { margin-bottom: 0; }
+.ops-panel .ops-table { max-width: 100%; }
+.ops-event-body > p.ops-event-rule { color: #23453e; font-size: 12px; line-height: 1.55; }
+.ops-event-quote { display: grid; gap: 3px; padding: 9px 11px; border: 1px solid #ecdcc0; border-radius: 9px; color: #6b4f18; background: #fdf8ee; }
+.ops-event-quote > span { color: #8a6a22; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+.ops-event-body > p.ops-event-quote { font-size: 12px; line-height: 1.55; }
+.ops-gauge.near .ops-gauge-fill { background: linear-gradient(90deg,#b45309,#f0b64f); }
+.ops-size-near { color: #92621c; font-weight: 700; }
+.ops-table tbody th, .ops-table tbody td, .ops-skill-trigger, .ops-mcp-row p, .ops-slot-list p, .ops-equipment-list p, .ops-principle-list, .ops-slot-instructions, .ops-event-body > p, .ops-panel .team-room-boundary span, .ops-panel .team-room-empty p { word-break: keep-all; overflow-wrap: anywhere; }
+.ops-event-body > p { max-width: 76ch; }
+.ops-mcp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 11px 15px; }
+.ops-mcp-row p { flex: 1 0 100%; max-width: 92ch; }
+.ops-principle-list { list-style: decimal; }
+.ops-slot-instructions { list-style: disc; }
+.ops-skill-detail dd ul { list-style: disc; }
+@media (max-width: 1180px) { .ops-skill-grid { grid-template-columns: minmax(0,1fr) 104px auto auto; gap: 10px; } }

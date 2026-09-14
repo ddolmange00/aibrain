@@ -46,6 +46,16 @@ describe("TeamIntelligenceView", () => {
     expect(html).not.toContain("샘플 데이터")
   })
 
+  it("exposes instructions, skills, MCP and growth as first-class tabs", () => {
+    const html = renderToStaticMarkup(
+      <TeamIntelligenceView data={baseline} refreshing={false} onRefresh={() => undefined} />,
+    )
+    for (const label of ["팀 1", "전역 지침", "스킬 데크", "MCP", "성장"]) expect(html).toContain(label)
+    expect(html).toContain('role="tab"')
+    expect(html).toContain('id="ti-panel-teams"')
+    expect(html).toContain('aria-controls="ti-panel-instructions"')
+  })
+
   it("explains that Agent OS is not connected when the snapshot is missing", () => {
     const html = renderToStaticMarkup(
       <TeamIntelligenceView data={{ ...baseline, generatedAt: null, source: { ...baseline.source, kind: "unavailable", label: "Agent OS 연결 대기", trustStatus: "unavailable" }, teams: [] }} refreshing={false} onRefresh={() => undefined} />,
