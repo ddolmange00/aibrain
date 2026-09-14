@@ -8,6 +8,9 @@ pub struct DocumentSummary {
     pub domain: String,
     pub kind: String,
     pub modified_at: String,
+    pub trust_class: String,
+    pub lifecycle_status: String,
+    pub rag_eligible: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -27,6 +30,8 @@ pub struct DashboardStats {
     pub root: String,
     pub total_documents: usize,
     pub total_chunks: usize,
+    pub trusted_chunks: usize,
+    pub excluded_chunks: usize,
     pub today_count: usize,
     pub inbox_count: usize,
     pub queue_count: usize,
@@ -36,6 +41,13 @@ pub struct DashboardStats {
     pub embedding_ready: bool,
     pub indexed_at: Option<String>,
     pub index_stale: bool,
+    pub index_issue_count: usize,
+    pub corpus_fingerprint: Option<String>,
+    pub retrieval_mode: String,
+    pub degraded_reason: Option<String>,
+    pub embedding_identity: Option<EmbeddingIdentity>,
+    pub ollama_reachable: bool,
+    pub ollama_version: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -58,6 +70,9 @@ pub struct RefreshResult {
     pub stats: DashboardStats,
     pub ai_search_updated: bool,
     pub message: String,
+    pub retrieval_mode: String,
+    pub degraded_reason: Option<String>,
+    pub index_issues: Vec<ScanIssue>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -71,6 +86,17 @@ pub struct SearchResult {
     pub score: f64,
     pub domain: String,
     pub kind: String,
+    pub trust_class: String,
+    pub lifecycle_status: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SearchResponse {
+    pub results: Vec<SearchResult>,
+    pub retrieval_mode: String,
+    pub degraded_reason: Option<String>,
+    pub embedding_identity: Option<EmbeddingIdentity>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -79,6 +105,9 @@ pub struct AnswerResponse {
     pub answer: String,
     pub sources: Vec<SearchResult>,
     pub model: String,
+    pub retrieval_mode: String,
+    pub degraded_reason: Option<String>,
+    pub embedding_identity: Option<EmbeddingIdentity>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -100,6 +129,40 @@ pub struct Chunk {
     pub domain: String,
     pub kind: String,
     pub modified_at: String,
+    pub trust_class: String,
+    pub lifecycle_status: String,
+    pub rag_eligible: bool,
+    pub source_revision: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScanIssue {
+    pub path: String,
+    pub stage: String,
+    pub message: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EmbeddingIdentity {
+    pub provider: String,
+    pub model: String,
+    pub model_digest: String,
+    pub dimension: usize,
+    pub pipeline_revision: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IndexManifest {
+    pub schema_version: u32,
+    pub scanner_revision: String,
+    pub corpus_fingerprint: String,
+    pub indexed_at: String,
+    pub document_count: usize,
+    pub chunk_count: usize,
+    pub scan_issues: Vec<ScanIssue>,
 }
 
 #[derive(Debug, Serialize)]

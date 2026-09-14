@@ -1,1 +1,2 @@
 {"schemaVersion":"aibrain-team-lessons/v1"}
+{"id": "coding-20260914-teamos-dashboard-wiring", "teamId": "coding", "roleSlotId": "implementation-worker", "workId": "aibrain-20260914-teamos-dashboard-wiring", "project": "aibrain", "date": "2026-09-14", "lesson": "데이터·커맨드가 있어도 프런트 호출자가 0건이면 화면엔 아무것도 없다 — 배선 작업은 생산자→소비자 경로를 api.ts 호출 유무로 먼저 확인하고, 스냅샷 파일은 '없을 때만 생성'이면 기준선 갱신이 영원히 안 반영된다", "evidenceRef": "c3ba073 · apps/aibrain-desktop/src/components/TeamRoom.tsx", "status": "approved"}

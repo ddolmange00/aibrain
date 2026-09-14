@@ -3,6 +3,7 @@ use crate::team_intelligence_signature::{
     reject_duplicate_json_keys, reject_json_string_limits,
     verify_envelope_with_pin_allow_expired_at, VerificationFailure,
 };
+use crate::team_rooms::TEAM_IDS;
 use chrono::{DateTime, Utc};
 use serde::{
     de::{Error as DeError, IgnoredAny, MapAccess, Visitor},
@@ -19,16 +20,6 @@ use std::{
 };
 
 pub const SCHEMA_VERSION: &str = "aibrain-team-intelligence/v1";
-const REQUIRED_TEAM_IDS: [&str; 8] = [
-    "pm-strategy",
-    "research",
-    "coding",
-    "independent-review",
-    "market-data-validation",
-    "uiux-production",
-    "visual-validation",
-    "operations-knowledge",
-];
 const BASELINE: &str = include_str!("../../contracts/team-intelligence-v1.example.json");
 const MAX_INPUT_BYTES: usize = 4 * 1024 * 1024;
 const MAX_TEAMS: usize = 64;
@@ -432,6 +423,67 @@ fn baseline_body(now: DateTime<Utc>) -> Result<String, String> {
         .map_err(|error| format!("Team Intelligence 기준선을 생성하지 못했습니다: {error}"))
 }
 
+/// 이미 설치된 `manual-baseline` 원장이 등록 팀 명부보다 적은 팀만 담고 있을 때에만
+/// 내장 기준선의 빠진 팀 정의를 덧붙인다. 신뢰 경로는 건드리지 않는다:
+/// 서명 원장(`agent-os-export`)이거나 지식·근거·검토 항목이 하나라도 있으면 `None`을 돌려준다.
+fn merged_manual_baseline_body(body: &str) -> Result<Option<String>, String> {
+    let Ok(mut current) = serde_json::from_str::<serde_json::Value>(body) else {
+        return Ok(None);
+    };
+    if current
+        .get("source")
+        .and_then(|source| source.get("kind"))
+        .and_then(|kind| kind.as_str())
+        != Some("manual-baseline")
+    {
+        return Ok(None);
+    }
+    for key in ["knowledge", "evidence", "reviewQueue"] {
+        match current.get(key).and_then(|value| value.as_array()) {
+            Some(items) if items.is_empty() => {}
+            _ => return Ok(None),
+        }
+    }
+    let Some(current_teams) = current
+        .get("teams")
+        .and_then(|value| value.as_array())
+        .cloned()
+    else {
+        return Ok(None);
+    };
+    let baseline: serde_json::Value = serde_json::from_str(BASELINE)
+        .map_err(|error| format!("내장 Team Intelligence 기준선이 잘못되었습니다: {error}"))?;
+    let baseline_teams = baseline
+        .get("teams")
+        .and_then(|value| value.as_array())
+        .ok_or_else(|| "내장 Team Intelligence 기준선에 팀 명부가 없습니다".to_string())?;
+    if current_teams.len() >= baseline_teams.len() {
+        return Ok(None);
+    }
+    let present: HashSet<&str> = current_teams
+        .iter()
+        .filter_map(|team| team.get("id").and_then(|id| id.as_str()))
+        .collect();
+    let missing: Vec<serde_json::Value> = baseline_teams
+        .iter()
+        .filter(|team| {
+            team.get("id")
+                .and_then(|id| id.as_str())
+                .is_some_and(|id| !present.contains(id))
+        })
+        .cloned()
+        .collect();
+    if missing.is_empty() {
+        return Ok(None);
+    }
+    let mut teams = current_teams;
+    teams.extend(missing);
+    current["teams"] = serde_json::Value::Array(teams);
+    serde_json::to_string_pretty(&current)
+        .map(Some)
+        .map_err(|error| format!("Team Intelligence 팀 명부를 병합하지 못했습니다: {error}"))
+}
+
 fn load_resilient_at(path: &Path, now: DateTime<Utc>) -> Result<TeamIntelligenceResponse, String> {
     let (registry, receipt_db, legacy_replay) = trust_paths(path)?;
     load_resilient_with_trust_at(
@@ -543,6 +595,19 @@ fn load_resilient_with_trust_at(
             "Agent OS receipt DB가 존재해 unsigned snapshot downgrade를 거부했습니다".into(),
         );
     }
+    let mut merge_warning = None;
+    let body = match merged_manual_baseline_body(&body)? {
+        Some(merged) => {
+            merge_warning = Some(match write_atomic_replacing(path, &merged) {
+                Ok(()) => "등록된 baseline 팀 명부를 기존 manual-baseline 원장에 병합했습니다".to_string(),
+                Err(error) => format!(
+                    "baseline 팀 명부를 병합했지만 원장 파일을 갱신하지 못했습니다: {error}"
+                ),
+            });
+            merged
+        }
+        None => body,
+    };
     match read_validated_body_with_pin_typed(
         &body,
         path,
@@ -558,6 +623,9 @@ fn load_resilient_with_trust_at(
                         .warnings
                         .insert(0, format!("마지막 정상본을 갱신하지 못했습니다: {error}"));
                 }
+            }
+            if let Some(warning) = merge_warning {
+                response.warnings.insert(0, warning);
             }
             Ok(response)
         }
@@ -668,13 +736,13 @@ fn read_validated_body_with_pin_typed(
         .iter()
         .map(|team| team.id.as_str())
         .collect();
-    if signed_team_ids.len() != REQUIRED_TEAM_IDS.len()
-        || REQUIRED_TEAM_IDS
+    if signed_team_ids.len() != TEAM_IDS.len()
+        || TEAM_IDS
             .iter()
             .any(|team_id| !signed_team_ids.contains(team_id))
     {
         return Err(VerificationFailure::integrity(
-            "Agent OS full export에는 등록된 8개 팀이 정확히 포함되어야 합니다",
+            "Agent OS full export에는 등록된 팀 명부가 정확히 포함되어야 합니다",
         ));
     }
     if expired {
@@ -1120,6 +1188,7 @@ mod tests {
         load_resilient_at, load_resilient_with_trust_at, load_snapshot_from_at,
         load_snapshot_with_trust_and_pin_at, temporary_path, BASELINE,
     };
+    use crate::team_rooms::TEAM_IDS;
     use chrono::{TimeZone, Utc};
     use std::{
         path::PathBuf,
@@ -1146,13 +1215,21 @@ mod tests {
     }
 
     #[test]
-    fn fresh_profile_initializes_eight_team_baseline() {
+    fn fresh_profile_initializes_registered_team_baseline() {
         let target = path("fresh");
         let response = load_resilient_at(&target, now()).unwrap();
         assert!(target.is_file());
         assert_eq!(response.source.kind, "manual-baseline");
         assert_eq!(response.source.trust_status, "baseline-only");
-        assert_eq!(response.teams.len(), 8);
+        assert_eq!(
+            response
+                .teams
+                .iter()
+                .map(|team| team.id.as_str())
+                .collect::<Vec<_>>(),
+            TEAM_IDS,
+            "기준선 계약은 등록된 팀 명부와 정확히 같아야 합니다"
+        );
         let expected_generated_at = now().to_rfc3339();
         assert_eq!(
             response.generated_at.as_deref(),
@@ -1160,6 +1237,58 @@ mod tests {
         );
         std::fs::remove_file(&target).unwrap();
         std::fs::remove_file(target.with_extension("last-good.json")).unwrap();
+    }
+
+    #[test]
+    fn stale_manual_baseline_absorbs_missing_registered_teams() {
+        let mut trimmed: serde_json::Value = serde_json::from_str(BASELINE).unwrap();
+        let kept = trimmed["teams"].as_array().unwrap()[..8].to_vec();
+        trimmed["teams"] = serde_json::Value::Array(kept);
+        let target = write(
+            "stale-baseline",
+            &serde_json::to_string_pretty(&trimmed).unwrap(),
+        );
+
+        let response = load_resilient_at(&target, now()).unwrap();
+
+        assert_eq!(
+            response
+                .teams
+                .iter()
+                .map(|team| team.id.as_str())
+                .collect::<Vec<_>>(),
+            TEAM_IDS,
+            "설치된 manual-baseline 원장은 등록 팀 명부 전체를 담아야 합니다"
+        );
+        assert!(response
+            .warnings
+            .iter()
+            .any(|warning| warning.contains("baseline 팀 명부")));
+        let persisted: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(&target).unwrap()).unwrap();
+        assert_eq!(
+            persisted["teams"].as_array().unwrap().len(),
+            TEAM_IDS.len(),
+            "병합 결과가 원장 파일에도 남아야 합니다"
+        );
+
+        let mut export = trimmed.clone();
+        export["source"]["kind"] = serde_json::Value::String("agent-os-export".into());
+        let export_target = write(
+            "stale-export",
+            &serde_json::to_string_pretty(&export).unwrap(),
+        );
+        let export_response = load_resilient_at(&export_target, now()).unwrap();
+        assert_eq!(
+            export_response.teams.len(),
+            8,
+            "manual-baseline이 아닌 원장은 병합 대상이 아닙니다"
+        );
+
+        std::fs::remove_file(&target).unwrap();
+        std::fs::remove_file(target.with_extension("last-good.json")).unwrap();
+        std::fs::remove_file(&export_target).unwrap();
+        std::fs::remove_file(export_target.with_extension("last-good.json")).unwrap();
     }
 
     #[test]
@@ -1433,7 +1562,7 @@ mod tests {
     }
 
     #[test]
-    fn trusted_full_baseline_requires_the_eight_registered_teams() {
+    fn trusted_full_baseline_requires_every_registered_team() {
         let payload = serde_json::json!({
             "schemaVersion":"aibrain-team-intelligence/v1","generatedAt":"2026-08-29T00:00:00Z",
             "source":{"kind":"agent-os-export","label":"Agent OS"},
@@ -1456,7 +1585,7 @@ mod tests {
         )
         .unwrap_err();
 
-        assert!(error.contains("8개 팀"));
+        assert!(error.contains("등록된 팀 명부"));
         assert!(!replay.exists());
         std::fs::remove_file(target).unwrap();
         std::fs::remove_file(registry).unwrap();

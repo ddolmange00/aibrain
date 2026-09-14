@@ -12,7 +12,7 @@ use std::{
 };
 
 use crate::team_rooms::{
-    catalog_archive_records_at, load_team_room_at, CatalogArchiveRecord, TeamResourceLink,
+    catalog_archive_records_at, load_team_room_at, CatalogArchiveRecord, TeamResourceLink, TEAM_IDS,
 };
 
 const PROFILE_REF: &str = "main/teams/archives/profiles.v1.json";
@@ -28,16 +28,6 @@ const ASSET_POINTER_BYTES: u64 = 64 * 1024;
 const ASSET_MANIFEST_BYTES: u64 = 2 * 1024 * 1024;
 const RIGHTS_EVIDENCE_BYTES: usize = 1024 * 1024;
 const MAX_ARCHIVE_ASSET_BYTES: usize = 4 * 1024 * 1024;
-const TEAM_IDS: [&str; 8] = [
-    "pm-strategy",
-    "research",
-    "coding",
-    "independent-review",
-    "market-data-validation",
-    "uiux-production",
-    "visual-validation",
-    "operations-knowledge",
-];
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -323,7 +313,9 @@ fn validate_profile(profile: &TeamArchiveProfile) -> Result<()> {
 fn load_profiles(root: &Path) -> Result<(Vec<TeamArchiveProfile>, String)> {
     let text = read_bounded(root, PROFILE_REF, MAX_PROFILE_BYTES)?;
     let parsed: ArchiveProfilesFile = serde_json::from_str(&text)?;
-    if parsed.schema_version != "aibrain-team-archive-profiles/v1" || parsed.teams.len() != 8 {
+    if parsed.schema_version != "aibrain-team-archive-profiles/v1"
+        || parsed.teams.len() != TEAM_IDS.len()
+    {
         bail!("팀 아카이브 profile schema/team 수 오류")
     }
     let mut ids = HashSet::new();
@@ -1235,6 +1227,7 @@ mod tests {
         load_archive_profiles_at, team_archive_at, team_archive_item_at, uiux_priority,
         MEDIA_POLICY_REF,
     };
+    use crate::team_rooms::TEAM_IDS;
     use std::path::Path;
     fn root() -> std::path::PathBuf {
         Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..")
@@ -1266,9 +1259,21 @@ mod tests {
         );
     }
     #[test]
-    fn profiles_define_eight_distinct_archives() {
+    fn profiles_define_one_archive_per_registered_team() {
         let p = load_archive_profiles_at(&root()).unwrap();
-        assert_eq!(p.len(), 8);
+        assert_eq!(p.len(), TEAM_IDS.len());
+        for team_id in TEAM_IDS {
+            let archive = team_archive_at(&root(), team_id)
+                .unwrap_or_else(|e| panic!("{team_id} 아카이브를 열 수 없습니다: {e}"));
+            assert_eq!(archive.profile.team_id, team_id);
+            assert!(archive
+                .profile
+                .nodes
+                .iter()
+                .any(|n| n.id == archive.profile.default_node));
+            browse_team_archive_at(&root(), team_id, &archive.profile.default_node, 5, None)
+                .unwrap_or_else(|e| panic!("{team_id} 기본 노드를 열 수 없습니다: {e}"));
+        }
         let ui = p.iter().find(|x| x.team_id == "uiux-production").unwrap();
         for id in [
             "dashboard",

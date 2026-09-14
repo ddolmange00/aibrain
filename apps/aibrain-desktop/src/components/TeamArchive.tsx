@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react"
+import { createPortal } from "react-dom"
 import { convertFileSrc } from "@tauri-apps/api/core"
-import { Archive, BookOpen, Database, FileStack, LoaderCircle, Search, ShieldCheck, X } from "lucide-react"
+import { openUrl } from "@tauri-apps/plugin-opener"
+import { Archive, BookOpen, Database, ExternalLink, FileStack, LoaderCircle, Search, ShieldCheck, X } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { api } from "@/lib/api"
-import type { TeamArchiveItem, TeamArchivePage, TeamArchiveResponse } from "@/lib/types"
+import type { TeamArchiveItem, TeamArchivePage, TeamArchiveResponse, TeamVisualReference } from "@/lib/types"
+import { useModalDialog } from "@/lib/useModalDialog"
 
 function depthFor(nodeId: string, archive: TeamArchiveResponse) {
   let depth = 0
@@ -60,26 +63,83 @@ export function TeamArchive({ teamId, onOpenDocument }: { teamId: string; onOpen
   const [page, setPage] = useState<TeamArchivePage | null>(null)
   const [selectedItem, setSelectedItem] = useState<TeamArchiveItem | null>(null)
   const [filter, setFilter] = useState("")
+  const [catalogQuery, setCatalogQuery] = useState("")
+  const [appliedCatalogQuery, setAppliedCatalogQuery] = useState("")
+  const [visuals, setVisuals] = useState<TeamVisualReference[]>([])
+  const [visualCursor, setVisualCursor] = useState<string | null>(null)
+  const [catalogRevision, setCatalogRevision] = useState("")
+  const [visualSearching, setVisualSearching] = useState(false)
+  const [visualError, setVisualError] = useState("")
+  const [atlasLaunching, setAtlasLaunching] = useState(false)
   const [busy, setBusy] = useState(true)
   const [error, setError] = useState("")
   const generation = useRef(0)
   const detailGeneration = useRef(0)
+  const visualGeneration = useRef(0)
+  const detailRef = useRef<HTMLElement | null>(null)
   const closeButton = useRef<HTMLButtonElement | null>(null)
   const returnFocus = useRef<HTMLElement | null>(null)
   const activeNodeState = useRef("")
   const pageState = useRef<TeamArchivePage | null>(null)
   const lastSyncedHash = useRef("")
-
   useEffect(() => {
     activeNodeState.current = activeNode
     pageState.current = page
   }, [activeNode, page])
+
+  function clearVisualSearch(clearInput = true) {
+    visualGeneration.current += 1
+    setVisualSearching(false); setVisualError(""); setAppliedCatalogQuery("")
+    setVisuals([]); setVisualCursor(null); setCatalogRevision("")
+    if (clearInput) setCatalogQuery("")
+  }
+
+  async function searchVisuals(query: string, cursor?: string) {
+    const value = query.trim()
+    if (!value) { clearVisualSearch(); return }
+    const request = ++visualGeneration.current
+    setVisualSearching(true); setVisualError("")
+    if (!cursor) {
+      setAppliedCatalogQuery(value); setVisuals([]); setVisualCursor(null); setCatalogRevision("")
+    }
+    try {
+      const result = await api.searchTeamVisuals(teamId, value, 20, cursor)
+      if (request !== visualGeneration.current) return
+      setVisuals((current) => cursor ? [...current, ...result.items] : result.items)
+      setVisualCursor(result.nextCursor); setCatalogRevision(result.catalogRevision)
+    } catch (reason) {
+      if (request === visualGeneration.current) {
+        if (!cursor) { setVisuals([]); setVisualCursor(null); setCatalogRevision("") }
+        setVisualError(String(reason))
+      }
+    } finally {
+      if (request === visualGeneration.current) setVisualSearching(false)
+    }
+  }
+
+  function submitVisualSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    void searchVisuals(catalogQuery)
+  }
+
+  async function openFrontendAtlas() {
+    setAtlasLaunching(true); setError("")
+    try {
+      const url = await api.launchFrontendAtlas()
+      await openUrl(url)
+    } catch (reason) {
+      setError(String(reason))
+    } finally {
+      setAtlasLaunching(false)
+    }
+  }
 
   async function browse(nodeId: string, cursor?: string, updateRoute = true): Promise<boolean> {
     const request = ++generation.current
     setBusy(true); setError("")
     if (!cursor) {
       detailGeneration.current += 1
+      clearVisualSearch()
       setActiveNode(nodeId); setPage(null); setFilter(""); setSelectedItem(null)
       if (updateRoute) {
         window.history.pushState({ aibrainArchive: true }, "", `#/teams/${teamId}/archive/${nodeId}`)
@@ -114,6 +174,7 @@ export function TeamArchive({ teamId, onOpenDocument }: { teamId: string; onOpen
 
   useEffect(() => {
     const request = ++generation.current
+    clearVisualSearch()
     setArchive(null); setPage(null); setSelectedItem(null); setActiveNode(""); setFilter(""); setError(""); setBusy(true)
     api.teamArchive(teamId).then(async (result) => {
       if (request !== generation.current || result.profile.teamId !== teamId) return
@@ -125,7 +186,7 @@ export function TeamArchive({ teamId, onOpenDocument }: { teamId: string; onOpen
       lastSyncedHash.current = window.location.hash
       await loadRoute(nodeId, validRoute?.itemId)
     }).catch((reason) => { if (request === generation.current) { setError(String(reason)); setBusy(false) } })
-    return () => { generation.current += 1; detailGeneration.current += 1 }
+    return () => { generation.current += 1; detailGeneration.current += 1; visualGeneration.current += 1 }
   }, [teamId])
 
   useEffect(() => {
@@ -183,20 +244,11 @@ export function TeamArchive({ teamId, onOpenDocument }: { teamId: string; onOpen
     }
   }
 
-  useEffect(() => {
-    if (!selectedItem) return
-    closeButton.current?.focus()
-    const onKeyDown = (event: globalThis.KeyboardEvent) => { if (event.key === "Escape") closeItem() }
-    document.addEventListener("keydown", onKeyDown)
-    return () => {
-      document.removeEventListener("keydown", onKeyDown)
-      const target = returnFocus.current
-      if (target?.isConnected) target.focus()
-    }
-  }, [selectedItem])
+  useModalDialog({ open: Boolean(selectedItem), dialogRef: detailRef, initialFocusRef: closeButton, onClose: closeItem, returnFocus: returnFocus.current })
 
   const active = archive?.profile.nodes.find((node) => node.id === activeNode)
   const localGallery = archive?.profile.nodes.find((node) => node.id === "offline-ready")
+  const visualMode = teamId === "uiux-production" && Boolean(appliedCatalogQuery || visualSearching || visualError)
   const visibleItems = useMemo(() => {
     const needle = filter.trim().toLocaleLowerCase()
     if (!needle) return page?.items ?? []
@@ -227,7 +279,7 @@ export function TeamArchive({ teamId, onOpenDocument }: { teamId: string; onOpen
 
   return <section className="team-archive" aria-label={archive.profile.title}>
     <header className="archive-header">
-      <div><span>TEAM-SPECIFIC ARCHIVE</span><h2>{archive.profile.title}</h2><p>{archive.profile.description}</p></div>
+      <div><span>{teamId === "uiux-production" ? "EXTERNAL DESIGN REFERENCE" : "TEAM-SPECIFIC ARCHIVE"}</span><h2>{archive.profile.title}</h2><p>{archive.profile.description}</p>{teamId === "uiux-production" && <Button type="button" variant="outline" disabled={atlasLaunching} onClick={() => void openFrontendAtlas()}>{atlasLaunching ? <LoaderCircle className="animate-spin" /> : <ExternalLink />}Frontend Atlas HTML 열기</Button>}</div>
       <div className="archive-truth"><ShieldCheck /><div><strong>로컬 우선·권리 게이트</strong><span>원격 링크 fallback 없음 · 정본 {archive.sourcePath}</span></div></div>
     </header>
     <div className="archive-shell">
@@ -238,33 +290,48 @@ export function TeamArchive({ teamId, onOpenDocument }: { teamId: string; onOpen
       <div className="archive-browser">
         <div className="archive-browser-head">
           <div><span>{archive.profile.title}</span><h3>{active?.label ?? activeNode}</h3><p>{active?.description}</p></div>
-          <label className="archive-filter"><Search /><input value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="현재 불러온 카드 안에서 필터" /></label>
+          {teamId === "uiux-production" ? <form className="archive-search" role="search" aria-label="UIUX 전체 카탈로그 검색" onSubmit={submitVisualSearch}>
+            <label htmlFor="archive-catalog-query">전체 카탈로그 검색<span>과업·상태·위젯을 함께 입력</span></label>
+            <div className="archive-search-control"><Search aria-hidden="true" /><input id="archive-catalog-query" aria-label="전체 카탈로그 검색" value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} placeholder="예: AI agent dashboard permission loading" maxLength={128} />
+              {catalogQuery && <button type="button" className="archive-search-clear" aria-label="전체 카탈로그 검색 지우기" onClick={() => clearVisualSearch()}><X /></button>}
+              <Button type="submit" size="sm" disabled={visualSearching || catalogQuery.trim().length < 2}>{visualSearching ? <LoaderCircle className="animate-spin" /> : "검색"}</Button>
+            </div>
+            <small>등록된 10,726건에서 과업 적합도와 출처 다양성으로 찾습니다.</small>
+          </form> : <label className="archive-filter"><Search aria-hidden="true" /><input value={filter} onChange={(event) => setFilter(event.target.value)} aria-label="현재 불러온 자료 필터" placeholder="현재 불러온 자료 필터" /></label>}
         </div>
-        <div className="archive-status-strip">
-          <span><Database />전체 {page?.totalCount ?? active?.itemCount ?? 0}개 · 로드 {page?.items.length ?? 0}개 · 현재 필터 표시 {visibleItems.length}개</span><span>이 분류의 검증된 로컬 자산 {page?.localAssetCount ?? active?.localReadyCount ?? 0}개</span>
-          {teamId === "uiux-production" && <span className="archive-rights-note">권리 미확인 자료는 메타데이터만 표시</span>}
-          {teamId === "uiux-production" && activeNode !== "offline-ready" && (page?.localAssetCount ?? active?.localReadyCount ?? 0) === 0 && (localGallery?.localReadyCount ?? 0) > 0 &&
-            <button type="button" className="archive-local-gallery-link" onClick={() => void browse("offline-ready")}>검증된 로컬 이미지 {localGallery!.localReadyCount.toLocaleString()}개 보기</button>}
-        </div>
+        {visualMode ? <div className="archive-status-strip" role="status" aria-live="polite"><span><Search />전체 카탈로그 · “{appliedCatalogQuery || catalogQuery.trim()}” · 표시 {visuals.length}개</span>{catalogRevision && <span>리비전 {catalogRevision.slice(-8)}</span>}<span className="archive-rights-note">원격 미디어 자동 로드 없음</span><button type="button" className="archive-local-gallery-link" onClick={() => clearVisualSearch()}>분류 탐색으로 돌아가기</button></div>
+          : <div className="archive-status-strip">
+            <span><Database />전체 {page?.totalCount ?? active?.itemCount ?? 0}개 · 로드 {page?.items.length ?? 0}개 · 현재 필터 표시 {visibleItems.length}개</span><span>이 분류의 검증된 로컬 자산 {page?.localAssetCount ?? active?.localReadyCount ?? 0}개</span>
+            {teamId === "uiux-production" && <span className="archive-rights-note">권리 미확인 자료는 메타데이터만 표시</span>}
+            {teamId === "uiux-production" && activeNode !== "offline-ready" && (page?.localAssetCount ?? active?.localReadyCount ?? 0) === 0 && (localGallery?.localReadyCount ?? 0) > 0 &&
+              <button type="button" className="archive-local-gallery-link" onClick={() => void browse("offline-ready")}>검증된 로컬 이미지 {localGallery!.localReadyCount.toLocaleString()}개 보기</button>}
+          </div>}
         {error && <div className="error-banner"><span>{error}</span></div>}
-        {busy && !page ? <div className="map-loading"><LoaderCircle className="animate-spin" />{active?.label ?? "분류"} 자료를 구성하는 중입니다</div>
-          : visibleItems.length === 0 ? <div className="archive-empty"><FileStack /><h3>이 분류에 연결된 로컬 자료가 없습니다</h3><p>빈 분류를 다른 팀의 디자인 자료로 채우지 않습니다. 해당 팀의 검증 자료가 연결될 때 여기에 누적됩니다.</p></div>
-          : <div className="archive-card-grid">{visibleItems.map((item) => <article className="archive-card" key={item.id}>
-              {item.localMediaUrl && <div className="archive-card-media"><ArchiveMedia item={item} /><Badge>{item.downloadStatus === "local-document" ? "로컬 문서" : item.downloadStatus}</Badge></div>}
-              <div className="archive-card-copy"><div className="archive-card-badges"><Badge variant="outline">{item.itemKind}</Badge><Badge variant="outline">{item.rightsStatus}</Badge><Badge variant="outline">{classificationLabel(item.classification)}</Badge><Badge variant="outline">{reviewLabel(item.reviewStatus)}</Badge>{reviewEvidenceLabel(item.reviewStatus) && <Badge variant="outline">{reviewEvidenceLabel(item.reviewStatus)}</Badge>}</div>{item.downloadStatus === "metadata-only" && <div className="archive-media-status">미디어 미보관 · 메타데이터만 제공</div>}<h4>{item.title}</h4><p>{item.summary}</p><div className="resource-tags">{item.tags.slice(0, 6).map((tag) => <span key={tag}>{tag}</span>)}</div><Button type="button" variant="outline" aria-label={`${item.title} 상세 보기`} onClick={(event) => openItem(item, event.currentTarget)}>상세 보기</Button></div>
-            </article>)}</div>}
-        {page?.nextCursor && <Button variant="outline" disabled={busy} onClick={() => void browse(activeNode, page.nextCursor!)}>{busy ? <LoaderCircle className="animate-spin" /> : null}더 보기</Button>}
+        {visualMode && visualError && <div className="error-banner archive-search-error"><span>{visualError}</span><button type="button" onClick={() => void searchVisuals(appliedCatalogQuery || catalogQuery, visualCursor ?? undefined)}>다시 검색</button></div>}
+        {visualMode ? visualSearching && visuals.length === 0 ? <div className="map-loading"><LoaderCircle className="animate-spin" />전체 디자인 카탈로그에서 관련 표본을 찾는 중입니다</div>
+          : visuals.length === 0 ? visualError ? null : <div className="archive-empty"><Search /><h3>일치하는 카탈로그 결과가 없습니다</h3><p>위젯 이름 하나보다 사용자 과업과 상태를 함께 입력해 보세요. 예: “booking date range mobile”.</p><Button type="button" variant="outline" onClick={() => clearVisualSearch()}>분류 탐색으로 돌아가기</Button></div>
+          : <><div className="archive-search-results" role="list" aria-label={`“${appliedCatalogQuery}” 카탈로그 검색 결과`}>{visuals.map((item) => <article className="archive-search-result" role="listitem" key={item.id}>
+              <div className="archive-search-result-main"><div className="archive-search-result-badges"><Badge variant="outline">{item.source}</Badge><Badge variant="outline">{item.screenType ?? "화면 유형 미기록"}</Badge>{item.evidenceTier && <Badge className="resource-validated">{item.evidenceTier}</Badge>}</div><h4>{item.title}</h4><p>{item.product ?? "제품 미기록"}</p><div className="archive-search-contracts"><strong>구현 계약</strong>{item.contractRefs.length > 0 ? item.contractRefs.map((reference) => <code key={reference}>{reference}</code>) : <span>미기록</span>}</div><div className="resource-tags">{[...item.categories, ...item.tags].slice(0, 8).map((tag) => <span key={tag}>{tag}</span>)}</div></div>
+              <div className="archive-search-result-action"><small>{item.claimStrength ?? "참고 표본 · 구현 규칙은 계약 문서 우선"}</small>{item.sourceUrl && <Button type="button" size="sm" variant="outline" onClick={() => void openUrl(item.sourceUrl!)}><ExternalLink />원본 출처</Button>}</div>
+            </article>)}</div>{visualCursor && <Button variant="outline" disabled={visualSearching} onClick={() => void searchVisuals(appliedCatalogQuery, visualCursor)}>{visualSearching ? <LoaderCircle className="animate-spin" /> : null}다음 결과 불러오기</Button>}</>
+          : busy && !page ? <div className="map-loading"><LoaderCircle className="animate-spin" />{active?.label ?? "분류"} 자료를 구성하는 중입니다</div>
+            : visibleItems.length === 0 ? <div className="archive-empty"><FileStack /><h3>이 분류에 연결된 로컬 자료가 없습니다</h3><p>빈 분류를 다른 팀의 디자인 자료로 채우지 않습니다. 해당 팀의 검증 자료가 연결될 때 여기에 누적됩니다.</p></div>
+            : <div className="archive-card-grid">{visibleItems.map((item) => <article className="archive-card" key={item.id}>
+                {item.localMediaUrl && <div className="archive-card-media"><ArchiveMedia item={item} /><Badge>{item.downloadStatus === "local-document" ? "로컬 문서" : item.downloadStatus}</Badge></div>}
+                <div className="archive-card-copy"><div className="archive-card-badges"><Badge variant="outline">{item.itemKind}</Badge><Badge variant="outline">{item.rightsStatus}</Badge><Badge variant="outline">{classificationLabel(item.classification)}</Badge><Badge variant="outline">{reviewLabel(item.reviewStatus)}</Badge>{reviewEvidenceLabel(item.reviewStatus) && <Badge variant="outline">{reviewEvidenceLabel(item.reviewStatus)}</Badge>}</div>{item.downloadStatus === "metadata-only" && <div className="archive-media-status">미디어 미보관 · 메타데이터만 제공</div>}<h4>{item.title}</h4><p>{item.summary}</p><div className="resource-tags">{item.tags.slice(0, 6).map((tag) => <span key={tag}>{tag}</span>)}</div><Button type="button" variant="outline" aria-label={`${item.title} 상세 보기`} onClick={(event) => openItem(item, event.currentTarget)}>상세 보기</Button></div>
+              </article>)}</div>}
+        {!visualMode && page?.nextCursor && <Button variant="outline" disabled={busy} onClick={() => void browse(activeNode, page.nextCursor!)}>{busy ? <LoaderCircle className="animate-spin" /> : null}더 보기</Button>}
       </div>
     </div>
-    {selectedItem && <aside className={`archive-detail${selectedItem.localMediaUrl ? "" : " archive-detail-metadata"}`} aria-label={`${selectedItem.title} 상세`}>
-      <button ref={closeButton} className="archive-detail-close" onClick={closeItem} aria-label="상세 닫기"><X /></button>
+    {selectedItem && createPortal(<div className="archive-detail-overlay" data-modal-layer><aside ref={detailRef} className={`archive-detail${selectedItem.localMediaUrl ? "" : " archive-detail-metadata"}`} role="dialog" aria-modal="true" aria-label={`${selectedItem.title} 상세`}>
+      <button ref={closeButton} className="archive-detail-close" onClick={closeItem} aria-label="상세 닫기"><X aria-hidden="true" /></button>
       <ArchiveMedia item={selectedItem} />
       <div className="archive-detail-copy"><span>{archive.profile.title} · {active?.label}</span><h3>{selectedItem.title}</h3><p>{selectedItem.summary}</p>
         {selectedItem.downloadStatus === "metadata-only" && <div className="archive-detail-media-status">이 자료는 분류와 설명만 보관되어 있으며, 표시할 로컬 미디어는 없습니다.</div>}
         <dl><div><dt>자료 유형</dt><dd>{selectedItem.itemKind}</dd></div><div><dt>분류 방식</dt><dd>{classificationLabel(selectedItem.classification)}</dd></div><div><dt>분류 검토</dt><dd>{reviewLabel(selectedItem.reviewStatus)}</dd></div>{reviewEvidenceLabel(selectedItem.reviewStatus) && <div><dt>검토 증거</dt><dd>{reviewEvidenceLabel(selectedItem.reviewStatus)}</dd></div>}<div><dt>권리 상태</dt><dd>{selectedItem.rightsStatus}</dd></div><div><dt>보관 상태</dt><dd>{selectedItem.downloadStatus}</dd></div><div><dt>출처</dt><dd>{selectedItem.source}</dd></div></dl>
         <div className="resource-tags">{selectedItem.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-        {selectedItem.canonicalRef && <button className="canonical-ref" onClick={() => onOpenDocument(selectedItem.canonicalRef!)}><BookOpen />로컬 정본 열기</button>}
+        {selectedItem.canonicalRef && <button className="canonical-ref" onClick={() => onOpenDocument(selectedItem.canonicalRef!)}><BookOpen aria-hidden="true" />로컬 정본 열기</button>}
       </div>
-    </aside>}
+    </aside></div>, document.body)}
   </section>
 }

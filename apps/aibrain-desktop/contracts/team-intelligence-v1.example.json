@@ -53,8 +53,25 @@
       "name": "운영·지식관리팀",
       "purpose": "24시간 작업 상태, 장애, 근거, 학습 후보의 검증·승격·재검증을 관리",
       "capabilities": ["job-orchestration", "observability", "knowledge-promotion", "revalidation"]
-    }
-  ],
+    },
+    {
+      "id": "reliability-operations",
+      "name": "신뢰성·관제팀",
+      "purpose": "24시간 자율 가동을 감시하고 장애를 탐지·격리·복구하며 증거를 남긴다",
+      "capabilities": ["incident-response", "monitoring-alerting", "runtime-operations", "backup-restore", "operations"]
+    },
+    {
+      "id": "content-editorial",
+      "name": "콘텐츠·에디토리얼팀",
+      "purpose": "정의된 독자와 톤으로 장문 콘텐츠를 쓰고 검색·현지화 품질을 보증한다",
+      "capabilities": ["editorial-writing", "seo-content", "localization", "conversion-content", "document-authoring"]
+    },
+    {
+      "id": "growth-monetization",
+      "name": "그로스·수익화팀",
+      "purpose": "수익 지표를 소유하고 가격·퍼널·광고·레퍼럴 실험을 설계·측정한다",
+      "capabilities": ["go-to-market", "campaign-strategy", "performance-measurement", "pricing-experiments", "funnel-analytics", "ad-revenue-operations", "referral-program", "marketplace-operations", "market-research", "competitive-analysis"]
+    }  ],
   "knowledge": [],
   "evidence": [],
   "reviewQueue": []

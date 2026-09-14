@@ -11,7 +11,9 @@ use std::{
 };
 use unicode_normalization::UnicodeNormalization;
 
-const TEAM_IDS: [&str; 8] = [
+/// 등록된 팀 명부의 정본. Agent OS `config/teams.json`과 짝을 이루며,
+/// 아카이브·운영 projection·Team Intelligence 소비자가 모두 이 한 벌을 참조한다.
+pub(crate) const TEAM_IDS: [&str; 11] = [
     "pm-strategy",
     "research",
     "coding",
@@ -20,6 +22,9 @@ const TEAM_IDS: [&str; 8] = [
     "uiux-production",
     "visual-validation",
     "operations-knowledge",
+    "reliability-operations",
+    "content-editorial",
+    "growth-monetization",
 ];
 const MAX_ROLE_LINKS_BYTES: u64 = 256 * 1024;
 const MAX_RESOURCE_LINE_BYTES: usize = 64 * 1024;
@@ -348,6 +353,7 @@ fn read_resources(root: &Path) -> Result<Vec<TeamResourceLink>> {
             "playbook",
             "dataset",
             "design-catalog",
+            "design-system",
             "reference",
         ]
         .contains(&resource.kind.as_str())
@@ -1146,6 +1152,18 @@ pub fn team_room(team_id: String) -> Result<TeamRoomResponse, String> {
     load_team_room_at(&root, &team_id).map_err(|error| error.to_string())
 }
 
+#[tauri::command]
+pub fn search_team_visuals(
+    team_id: String,
+    query: String,
+    limit: usize,
+    cursor: Option<String>,
+) -> Result<TeamVisualSearchResponse, String> {
+    let root = crate::scanner::repo_root().map_err(|error| error.to_string())?;
+    search_team_visuals_at(&root, &team_id, &query, limit, cursor.as_deref())
+        .map_err(|error| error.to_string())
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
@@ -1302,8 +1320,30 @@ mod tests {
         );
     }
 
+    /// 팀 명부는 Agent OS `config/teams.json`과 aibrain `TEAM_IDS` 두 저장소에 걸쳐 있어
+    /// 컴파일 타임에 묶을 수 없다. 형제 경로에 agent-os가 있으면 그 표류를 여기서 잡는다.
     #[test]
-    fn checked_in_links_load_for_all_eight_teams_and_real_catalog_searches() {
+    fn registered_roster_matches_the_agent_os_registry_when_present() {
+        let registry = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../../agent-os/config/teams.json");
+        let Ok(registry) = registry.canonicalize() else {
+            eprintln!("agent-os 저장소가 형제 경로에 없어 교차 대조를 건너뜁니다");
+            return;
+        };
+        let text = fs::read_to_string(&registry).unwrap();
+        let parsed: Vec<serde_json::Value> = serde_json::from_str(&text).unwrap();
+        let registry_ids: Vec<&str> = parsed
+            .iter()
+            .map(|team| team["id"].as_str().expect("team id"))
+            .collect();
+        assert_eq!(
+            registry_ids, TEAM_IDS,
+            "Agent OS 팀 명부와 aibrain TEAM_IDS가 어긋났습니다. 서명 export가 거부됩니다"
+        );
+    }
+
+    #[test]
+    fn checked_in_links_load_for_all_registered_teams_and_real_catalog_searches() {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("../../..")
             .canonicalize()
