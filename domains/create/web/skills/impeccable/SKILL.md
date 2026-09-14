@@ -47,7 +47,9 @@ Produce ready-to-ship, production-grade code, not prototypes or starting points.
 #### Layout
 
 - Vary spacing for rhythm.
-- Cards are the lazy answer. Use them only when they're truly the best affordance. Nested cards are always wrong.
+- Choose the information relationship before its container: comparison, time series, selection/detail, sequence, or independent object. For product surfaces, use the decision procedure in [product.md](reference/product.md#layout). An API, component, or section heading does not earn its own visible box.
+- Establish grouping with alignment, typography, and relative spacing first. Add a divider, surface, or enclosure where it makes grouping, interaction scope, or emphasis clearer. A smaller radius or a thinner border on every existing card is not a structural improvement. Avoid redundant nested enclosures; preserve boundaries that communicate a distinct control or interaction layer.
+- For the judgeable box gate and the measured numbers behind it (border 1pt, radius 12/8/4pt, card padding 12pt, spacing ladder 8/16/24pt, weight budget, density cost of a box), read [layout.md § Box gate](reference/layout.md#box-gate--measured-enclosure-grammar).
 - Flexbox for 1D, Grid for 2D. Don't default to Grid when `flex-wrap` would be simpler.
 - For responsive grids without breakpoints: `repeat(auto-fit, minmax(280px, 1fr))`.
 - Build a semantic z-index scale (dropdown → sticky → modal-backdrop → modal → toast → tooltip). Never arbitrary values like 999 or 9999.

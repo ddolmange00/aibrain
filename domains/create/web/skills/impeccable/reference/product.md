@@ -27,6 +27,51 @@ Product defaults to Restrained. A single surface can earn Committed (a dashboard
 
 - Responsive behavior is structural (collapse sidebar, responsive table, breakpoint-driven columns), not fluid typography.
 
+### Decide structure before enclosure
+
+For a new layout or a critique about boxes, empty space, or weak hierarchy, state the user's
+scan/compare/decide task and classify the information relationship before choosing components:
+
+| Relationship | Starting structure | Reason to choose something else |
+| --- | --- | --- |
+| Repeated records with the same comparable attributes | Aligned table or list | Independent rich objects need different content or actions |
+| Observations of one measure across time | Shared time series with current/previous/expected values | Different units or incomparable series need explicit separation |
+| Many items, one examined at a time | Bounded list + selected detail | Simultaneous comparison is central, so keep comparison fields visible |
+| Ordered events or steps | Timeline or sequence | No meaningful order exists; do not invent one |
+| Self-contained object, scoped action, or independently changing state | Card/surface candidate | A shared section and inline state convey the same scope more clearly |
+| Continuous explanation or briefing | Typographic sections | A warning, decision, or distinct interaction needs additional emphasis |
+
+Component/API boundaries are implementation details, not visual grouping decisions. Card count
+is not a quality score. For a substantial restructuring, compare the proposed structure with one
+plausible alternative using the same real content; record the deciding task benefit, not a style slogan.
+
+Use the lightest grouping treatment that remains clear in the actual layout:
+
+- **Alignment + type + spacing:** related values share a baseline; labels sit closer to their values
+  than to the next group. Section gaps differ from within-group gaps.
+- **Rule:** separate adjacent sections, rows, or split panes when their limits remain ambiguous.
+  Do not replace every box with four disconnected rules or a line under every label.
+- **Surface/enclosure:** make an independent object's action scope, a distinct state, or a priority
+  callout legible. Keep it when removing it creates uncertainty; do not flatten dialogs into the page.
+- **Depth:** reserve elevation for actual overlapping layers. Radius describes the product's shape
+  vocabulary; neither rounded nor square corners establish hierarchy by themselves.
+
+Density means useful comparisons per viewport, not filling every pixel. Remove duplicated
+headings, repeated card padding, oversized fixed heights, and orphaned columns before shrinking
+type or taking away breathing room. Keep necessary labels, units, hit areas, focus indicators, and
+readable contrast. For long prose, constrain the reading measure even in a full-width workspace.
+Type hierarchy can use size, weight, line height, and position within one family; more fonts,
+all-bold values, or increasingly faint captions are not substitutes for choosing priorities.
+
+Verify the decision with real long content and 0/1/many records. Can the user find a target,
+compare the relevant values, and open its evidence without avoidable scrolling or losing selection?
+Inspect the rendered grouping with decorative borders/backgrounds temporarily suppressed in a
+local preview, then restore any boundary needed for recognition. Preserve focus/selection/error
+affordances throughout. Overflow-free rendering alone does not prove hierarchy or usability;
+report inspection separately from measured user-test outcomes.
+
+Evidence and contrary cases: [2026-09-10 research](encyclopedia/sources.md#2026-09-10--정보-관계와-경계의-사용).
+
 ## Components
 
 Every interactive component has: default, hover, focus, active, disabled, loading, error. Don't ship with half of these.

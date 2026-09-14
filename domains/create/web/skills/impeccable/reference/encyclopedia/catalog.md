@@ -34,6 +34,14 @@
 않은 항목까지 존재하지 않는다고 주장하지 않습니다. `partial` 소스에는 blocker와 재개 조건을
 manifest에 함께 기록했습니다.
 
+## 스타일 근거로 쓰지 않는 데이터셋 (2026-09-15 전수 집계에서 확인)
+
+`ui-ux-pro-max` 안의 `ui-reasoning.csv`·`products.csv`·`colors.csv` 합계 576행은 업종을 스타일에 하드 매핑한다(`SaaS → Glassmorphism`, `Fintech → Navy+Gold`, `AI → 보라 #6366F1`). 이는 [anti-ai.md](anti-ai.md)가 금지하는 category reflex 그 자체다. **검색 결과로 뜨더라도 색·스타일 결정의 근거로 인용하지 않는다.** 업종은 제약 조건일 뿐 스타일을 정하지 않는다.
+
+같은 집계에서 확인한 다른 한계: `ui-playbook`(9행)·`x-design`(17행)·`inspora`(106행)은 `raw: null` 이라 제목·URL뿐이고 본문이 없어 **근거로 인용할 수 없다**. `abtest`(47행)는 정량 결과를 갖지만 컴포넌트 해부 필드가 비어 있어 위젯 구조 근거로는 쓰지 못한다.
+
+신호가 실제로 있는 데이터셋은 `ux-guidelines`(119행)·`charts`(25행)·`uxsnaps` lesson(943개)이다.
+
 ## 디자인 작업에서 반드시 쓰는 순서
 
 ### 1. 기존 제품 증거를 먼저 고정

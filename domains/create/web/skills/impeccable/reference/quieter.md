@@ -6,7 +6,7 @@ Quiet design is harder than bold design. Subtlety needs precision. Reduce visual
 
 Brand: "quieter" means more restrained palette, more whitespace, more typographic air. Drama is reduced, not eliminated; the POV stays intact.
 
-Product: "quieter" means reducing visual noise. Fewer background accents, flatter cards, less color, less motion. The tool should disappear more completely into the task.
+Product: "quieter" means reducing visual competition while preserving the user's working density. Reassess grouping using [product.md](product.md#layout) before flattening card styling. Typography, alignment, and spacing may replace unnecessary enclosures; keep meaningful state and action boundaries.
 
 ---
 
@@ -48,19 +48,19 @@ Create a strategy to reduce intensity while maintaining impact:
 Systematically reduce intensity across these dimensions:
 
 ### Color Refinement
-- **Reduce saturation**: Shift from fully saturated to 70-85% saturation
+- **Reduce competing accents**: Remove or narrow accents that do not communicate priority or state; tune saturation in context rather than applying a fixed percentage to every color
 - **Soften palette**: Replace bright colors with muted tones
 - **Reduce color variety**: Use fewer colors more thoughtfully
 - **Neutral dominance**: Let neutrals do more work, use color as accent (10% rule)
-- **Gentler contrasts**: High contrast only where it matters most
+- **Gentler surface contrast**: Reduce competition between background layers while preserving readable text and the required contrast of controls and states
 - **Tinted grays**: Use warm or cool tinted grays instead of pure gray. Adds depth without loudness
 - **Never gray on color**: If you have gray text on a colored background, use a darker shade of that color or transparency instead
 
 ### Visual Weight Reduction
 - **Typography**: Reduce font weights (900 → 600, 700 → 500), decrease sizes where appropriate
 - **Hierarchy through subtlety**: Use weight, size, and space instead of color and boldness
-- **White space**: Increase breathing room, reduce density
-- **Borders & lines**: Reduce thickness, decrease opacity, or remove entirely
+- **White space**: Separate unrelated groups while keeping related labels and values together. Remove wasted padding or forced empty columns; do not automatically reduce useful working density.
+- **Borders & lines**: Remove redundant enclosures before tuning opacity. Keep control recognition, focus, selection, and necessary row tracking clear; never lower their contrast merely for subtlety.
 
 ### Simplification
 - **Remove decorative elements**: Gradients, shadows, patterns, textures that don't serve purpose

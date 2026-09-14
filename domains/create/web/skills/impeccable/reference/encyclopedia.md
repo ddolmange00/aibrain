@@ -25,6 +25,7 @@
 | 결과가 generic·AI-looking, positive reference가 없음 | [anti-ai.md](encyclopedia/anti-ai.md) + [catalog.md](encyclopedia/catalog.md) + [specimens.md](encyclopedia/specimens.md) | 자동반사 제거뿐 아니라 여러 원천의 실제 topology·state·motion 기준 선택 |
 | 최신 디자인·트렌드·reference 확인 | [catalog.md](encyclopedia/catalog.md) | 등록 소스 live probe 2개+구현 근거 1개, `LIVE-*` 또는 catalog ID, 날짜/정렬 근거 |
 | 컴포넌트 이름·대안·선택 | [patterns.md](encyclopedia/patterns.md) | 정확한 패턴명, 쓸 때/피할 때, 구현 계약 |
+| 위젯·카드·타일 안의 구성, 카드로 나눌지 행으로 합칠지, 0·결측 표시, 배지·정렬 | [patterns.md](encyclopedia/patterns.md#위젯-구성-문법--한-위젯-안에서-지키는-규칙) + [anti-ai.md](encyclopedia/anti-ai.md#위젯-수준-ai티-체크리스트) | 슬롯 상한, 분리/병합 판정, 데이터 표현 임계값, 위젯 수준 AI티 W1~W18 |
 | 실제 HTML/CSS/React 구현 | [implementation.md](encyclopedia/implementation.md) | 의미구조, 상태 모델, 키보드·포커스, 반응형, 검증 |
 | UX 조사·IA·플로우·테스트 | [process.md](encyclopedia/process.md) | 질문에 맞는 방법, 표본, 증거와 종료 조건 |
 | 다국어·RTL·글로벌 form·포용성 | [internationalization.md](encyclopedia/internationalization.md) | locale·direction·사람 데이터·기능적 다양성 계약 |

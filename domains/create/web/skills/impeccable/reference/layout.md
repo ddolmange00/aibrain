@@ -103,6 +103,34 @@ Create a systematic plan:
 }
 ```
 
+### Box gate — measured enclosure grammar
+
+Canonical, with every coordinate and the reproduction procedure: [design-grammar.md](../../../design-grammar.md). Source: two reference screenshots (1284×2778, iOS @3x = 428×926 pt) measured pixel by pixel. `pt` below = CSS px.
+
+**Draw a box only when all four gates pass.** Fail any one and use the lighter treatment instead.
+
+| Gate | Test |
+|---|---|
+| G1 independent object | Can this one thing be deleted, shared, or moved on its own? |
+| G2 own action scope | Does it have its own tap target, menu, toggle, or link? |
+| G3 different from neighbours | **Three or more of the same kind is a list, not a set of boxes.** |
+| G4 boundary is load-bearing | Render it with the box removed. Still legible → no box. |
+
+Lighter treatments, in escalation order: alignment + type → whitespace rhythm → section header row (small icon + tracked caps label + count) → background step → 1pt rule → box. Do not skip a rung. For selection, use a **full-bleed background step plus a 2pt left accent bar** — never a border or radius.
+
+**Measured values** (dark, mobile, task product; see the canonical doc before porting to light themes, desktop widths, or marketing surfaces):
+
+- **Border: exactly one thickness, 1pt.** Contrast to its ground ≈ 1.5:1 (`#2A2A2A` on `#111111`). To strengthen a boundary, raise the fill one step (`#161616` → `#1A1A1A` → `#242424`), never the border.
+- **Radius: 12pt full-width cards · 8pt small tiles · 4pt inline control strips · pill only for chips, meters, and FABs.** Content boxes keep their radius as height grows, so a tall card reads *less* round. Keep radius ÷ shorter side ≤ 0.26. Never tune the 9–11pt range; go 12 → 8 → 0 + 1pt rule.
+- **Card padding 12pt on all sides.** Content ceiling per card: 2 lines (small tile), 3 lines + leading icon + trailing affordance (row card). A 4th line means it is a screen, not a card.
+- **Nesting depth 1.** Card → icon tile / control strip, and stop. The inner surface must be one fill step lighter; a bordered box inside a bordered box is banned.
+- **Spacing ladder 8 / 16 / 24 pt** on an 8pt grid (measured ink gaps 32/56/80px, zero deviation): label→content 8, group↔group 16, block↔block 24. **Lines inside one object get zero margin — line-height only.** The "48–96px between sections" guidance above is a desktop/marketing rule; on a ~428pt product screen the ceiling is 24pt.
+- **Weight budget: 700 twice per screen** (page title, metric values), 600 for object names and section caps, 500 for dense list titles, 400 for everything else. No 800/900.
+- **Ink layers, not pure white:** primary `#E0E0E0` (14.3:1), secondary `#A1A1A1` (7.4:1), tertiary `#8C8C8C` (5.6:1). Zero `#FFFFFF` in content. Lowering white to `#E0E0E0` is what makes dark-mode text read thinner — do that before dropping weight.
+- **Tracking +0.06em on caps section labels only.** Everything else 0, including the 22pt title. Do not apply the tracking to Hangul.
+
+**The density argument, measured.** The same object rendered boxed vs unboxed: **36pt per line inside a card, 14.9pt per line as a plain list row** — a box costs 2.4× (24pt padding + 2pt borders + a 46pt icon tile forcing the row height). Removing boxes fit 26 lines where the card layout fit 20 in the same 1,900px. So: **density comes from typography, spacing, and surface steps — never from adding borders.** Shrinking type or compressing the spacing ladder are the two cheats; strip enclosure and icon tiles first.
+
 ### Break Card Grid Monotony
 
 - Don't default to card grids for everything; spacing and alignment create visual grouping naturally

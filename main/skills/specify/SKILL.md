@@ -51,6 +51,7 @@ description: "앱·서비스를 새로 만들 때 '무엇을 만들지' 확정: 
 - **기획팀**: `market-researcher ∥ user-researcher ∥ reverse-planner` → [lead: Sharp Problem·Go/No-Go·우선순위 확정] → `spec-writer` → `spec-reviewer` → [lead 승인] → writing-plans.
 - **서비스개발팀**: AGENTS §3 코딩 편성 + `ux-builder`·`data-analyst`·스펙 추적성 계약. 모델 배정은 Team OS 라우팅.
 - 양식 실물 = [references/templates.md](references/templates.md)(T1~T10) · 지식 SSOT = [domains/create/product](../../../domains/create/product/README.md).
+- 범위 확정·DoD·모호성 스캔·게이트 설계·중단 판정·의존성/임계경로·추정 보정·가정리스크 원장 = [references/scope-risk.md](references/scope-risk.md).
 
 ## 5. 누적 규칙
 [references/lessons.md](references/lessons.md) — 스펙 무게≠문제 크기 · 미정을 지어내지 않는다 · 60/20/20 아님 · 40% PMF 비대칭 · RAT/cupcake 국면 분리 · 콘텐츠팜 재인용 금지.

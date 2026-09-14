@@ -1,7 +1,7 @@
 ---
 type: guide
 status: active
-updated: 2026-07-05
+updated: 2026-08-18
 tags: [aibrain, guide, commanding, cheatsheet]
 ---
 # 작업 지시 치트시트 — 대표님이 뭘 얹으면 결과가 좋아지나
@@ -45,5 +45,11 @@ tags: [aibrain, guide, commanding, cheatsheet]
 3. **건드리면 안 되는 것을 말한다** — 경계를 주면 엉뚱한 리팩터를 막는다.
 4. **모르면 물어보라고 해도 된다** — "애매하면 묻고 진행" 한 줄이면 잘못된 가정 위 삽질을 줄인다.
 5. **비판을 원하면 명시한다** — "비판적으로"라고 하면 예스맨 대신 반론을 받는다(이 파일도 그 요청에서 나옴).
+
+## 4. 크립토·주식 봇 — 최종 형태 지도
+
+두 봇이 **끝나면 어떤 층이 무엇을 주고받는지**, 지금 어떤 파일이 그 자리를 맡는지는
+[domains/invest/atlas/index.html](../domains/invest/atlas/index.html)에 있다.
+명령 전에 층을 열어 최종 형태·파일·연결을 보고, 그 층 밖으로 새 일을 붙이지 않는다.
 
 > 이 치트시트가 틀리거나 낡으면 고쳐 쓴다. 무브 자체가 바뀌면 [main/skills/README.md](../main/skills/README.md)가 SSOT — 여기는 "언급 팁"만.

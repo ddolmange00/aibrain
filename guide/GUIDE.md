@@ -1,13 +1,13 @@
 ---
 type: instruction
 status: active
-updated: 2026-08-16
+updated: 2026-08-31
 tags: [aibrain, guide, category, contribution, flow, intake]
 ---
 # GUIDE — aibrain 운영 규칙 (카테고리 생성·환류·산출물·자료수집)
 
 > 📖 이 파일 = **운영규칙(how to)**. aibrain **표지·수동 정본 색인 = [../README.md](../README.md)**(§1.5). 이건 표지가 아니다.
-> aibrain을 **쓰고 관리하는 방법** 전부를 담은 한 파일. Obsidian 동적 허브 = [INDEX.md](INDEX.md), 자산 원장 = [LEDGER.md](LEDGER.md), 작업 지시 치트시트(대표님용) = [COMMANDING.md](COMMANDING.md).
+> aibrain을 **쓰고 관리하는 방법** 전부를 담은 한 파일. Obsidian 동적 허브 = [INDEX.md](INDEX.md), 자산 원장 = [LEDGER.md](LEDGER.md), 작업 지시 치트시트(대표님용) = [COMMANDING.md](COMMANDING.md), 팀 운영·검수·아카이브 = [TEAM_OS.md](TEAM_OS.md).
 
 ## 1. 새 카테고리 만들기 (CATEGORY_STANDARD)
 
@@ -21,7 +21,7 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 
 **1. 부모로 묶는 기준**: 같은 상위주제를 공유하는 잎이 2개 이상이면 부모 폴더로 묶는다(예: stocks+crypto→`invest/`). 공통 지식은 부모 `COMMON.md`, 고유 지식은 잎.
 
-**2. 표준 슬롯**(양식 = `domains/_TEMPLATE/`): `README.md ⭐핵심`(필수·백과사전) + 내용 생길 때만 `ideas/`(미적용 아이디어)·`projects/`(적용사례)·`material/`(참고 카드). **확장 슬롯(2026-08-16 실물 인정 — 남발 금지, 신설 전 이 목록에 등재)**: `references/`·`research/`(대형 환류 지식 묶음 — 예: invest/crypto) · `auto-trading/`(프로젝트 코드-근거 문서 — 예: invest/stocks) · `skills/`(도메인 스킬 클러스터 SSOT — 예: create/web, 아래 3 참조) · 부모 `COMMON.md`. 신규 원천 유입은 [sources/](../sources/README.md)(§4). **빈 폴더 금지**.
+**2. 표준 슬롯**(양식 = `domains/_TEMPLATE/`): `README.md ⭐핵심`(필수·백과사전) + 내용 생길 때만 `ideas/`(미적용 아이디어)·`projects/`(적용사례)·`material/`(참고 카드). **확장 슬롯(2026-08-16 실물 인정 — 남발 금지, 신설 전 이 목록에 등재)**: `references/`·`research/`(대형 환류 지식 묶음 — 예: invest/crypto) · `auto-trading/`(프로젝트 코드-근거 문서 — 예: invest/stocks) · `atlas/`(두 실전봇 닫힌 뼈대 HTML 지도 — 예: invest/atlas, 명령·검수 진입) · `skills/`(도메인 스킬 클러스터 SSOT — 예: create/web, 아래 3 참조) · 부모 `COMMON.md`. 신규 원천 유입은 [sources/](../sources/README.md)(§4). **빈 폴더 금지**.
 
 **3. 스킬 단일 집**: 작업형 스킬은 `main/skills/<c>/SKILL.md`로 수렴. 도메인 `skills/`는 **주제 고유 앱 + 도메인 특화 스킬 클러스터**(해당 도메인이 SSOT이고 전역엔 링크만 두는 세트 — 예: create/web 디자인 9종, 2026-07-19 vetting)만. 범용 작업형을 도메인에 두지 않는다.
 
@@ -37,7 +37,7 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 
 **4단계**:
 1. **일반화** — 하드코딩 경로·심볼·키·도메인 용어를 placeholder/일반어로. 원본은 프로젝트에 남긴다(SSOT 분리).
-2. **배치** — 도메인 무관 → `main/instructions/`(방법론)·`guide/`(운영규칙)·`main/skills/`(스킬)·`main/installed.yaml`(도구). 도메인 특화하나 재사용 → `domains/<domain>/`. frontmatter 필수: `type·status·updated·tags·origin: project:<name>·maturity`.
+2. **배치** — 도메인 무관 → `main/skills/`(스킬)·`main/installed.yaml`(도구)·`domains/ai/`(방법론 지식). **지침 파일(`main/instructions/`·`main/agents/AGENTS.md`·`guide/`)은 환류 대상이 아니다 — 대표님 명시 지시로만 수정**(PRINCIPLES §7). 도메인 특화하나 재사용 → `domains/<domain>/`. frontmatter 필수: `type·status·updated·tags·origin: project:<name>·maturity`.
 3. **등재** — [LEDGER.md](LEDGER.md) §1-c에 행 추가(origin=project:X, adopted_by=[원본프로젝트]).
 4. **허브 반영** — INDEX.md의 Dataview 뷰가 frontmatter origin 키 기반으로 자동 표시.
 
@@ -57,7 +57,7 @@ tags: [aibrain, guide, category, contribution, flow, intake]
     ├ plan.md           [2 설계, placeholder/TBD 금지]
     └ impl-complete.md  [3~5 구현·검수·보완]
 ```
-대규모 엔진은 `research/`·`plan/` 폴더로 확장 가능, 소규모는 파일. 규칙: ①새 분산 계획파일 생성 금지(스펙·조사·완료 기록은 이 트리에만) ②단계=파일 채우기 ③plan.md는 승인/스펙 SSOT(placeholder 금지) ④impl-complete=완료 증거(구현 요지+검수 결과+잔여위험, "선언 아닌 증거") ⑤엔진 경계=하나의 목적(비대하면 분해). 프로젝트 CLAUDE.md/AGENTS에서 이 규약 링크. **aibrain 자체 작업 산출은 `메모/`가 아니라 이 GUIDE.md/PRINCIPLES.md에 직접 fold**(2026-07-03부터 — 별도 설계노트 폴더 폐지).
+대규모 엔진은 `research/`·`plan/` 폴더로 확장 가능, 소규모는 파일. 규칙: ①새 분산 계획파일 생성 금지(스펙·조사·완료 기록은 이 트리에만) ②단계=파일 채우기 ③plan.md는 승인/스펙 SSOT(placeholder 금지) ④impl-complete=완료 증거(구현 요지+검수 결과+잔여위험, "선언 아닌 증거") ⑤엔진 경계=하나의 목적(비대하면 분해). 프로젝트 CLAUDE.md/AGENTS에서 이 규약 링크. aibrain 자체 작업 산출은 별도 설계노트 폴더를 만들지 않는다. 지침 파일(GUIDE.md·PRINCIPLES.md)에 넣는 것은 대표님 명시 지시가 있을 때만(PRINCIPLES §7).
 
 ## 4. 자료 유입 파이프 (INTAKE — sources/ 2단계, 2026-07-04 단순화)
 
@@ -116,6 +116,58 @@ private GraphQL 실패를 정상 빈 결과로 숨기거나 공식 유료 API로
 **case(`projects/`) 항목 양식**: 적용처(파일:라인/커밋) · 핵심사항(이 프로젝트에서 무엇을 어떻게) · 원 아이디어 요지(압축) · 잔여/후속. 전문 SSOT는 `projects/` 유일.
 
 **가드**: `ideas/`에 `status: applied` 전문이 남으면 병존(idea/case 중복) — `projects/`로 옮긴다. 지금은 수동 확인, 확정 없이 파일 삭제 금지.
+
+## 6. 문서 위생 게이트 (수명주기·중복·링크·색인·은퇴)
+
+> §1은 "어디에 넣나", §4·§5는 "어떻게 들어오고 전이하나", 이 절은 **넣은 뒤 무엇을 지키나**. 대상 = 정본 문서(`domains/`·`guide/`·`main/`). 수집물 `status` 계약은 §4·[KNOWLEDGE_FORMAT](../main/instructions/KNOWLEDGE_FORMAT.md).
+
+**6-1. 문서 종류 판정(쓰기 전 1회)** — 4종: 절차 학습(tutorial) · 과업 수행(how-to) · 사실 조회(reference) · 이해(explanation). **한 문서가 2종 이상을 섞으면 분리 대상**. aibrain 대응: how-to → `main/skills/<c>/SKILL.md` · reference/explanation → `domains/<주제>/README ⭐핵심` · 운영규칙 → `guide/`. **빈 4분할 골격을 먼저 만들지 않는다**(§4 placeholder 금지와 동일). 근거: diataxis.fr(2026-09-15 확인) — "It certainly does not mean that you should create empty structures for tutorials/howto guides/reference/explanation with nothing in them."
+
+**6-2. 수명주기 5상태**
+
+| 상태 | 조건 | 위치 | 다음 |
+|---|---|---|---|
+| 후보 | 근거 1개, 1차출처 대조 전 | `sources/inbox` | 검증 / rejected |
+| 검증 | 1차출처 대조 완료 | — | 정본 병합(§4 머지 게이트) |
+| 정본 | 병합 완료 | `domains ⭐핵심`·`guide/`·`main/` | 재검증 / 은퇴 |
+| stale | 재검증 기한 경과 | 같은 위치 + 항목 아래 `stale: <날짜·사유>` 1줄 | 재검증 |
+| 은퇴 | 대체물 가동 확인 | stub 1줄 | — |
+
+재검증 기한(운영 기본값, 외부 근거 없음 — 내부 규약): 설치 도구·버전·CLI 플래그 90일 · 외부 모델·가격·API 30일 · 방법론·원리 365일. 기한 경과 항목은 지우지 않고 `stale` 표기만 한다(표기 없는 구식 = §4 "표기 ≠ 상태" 오염원).
+
+**6-3. 중복 병합 판정** — 아래 3조건 중 **2개 이상**이면 중복 → 기존 항목 in-place 업그레이드(새 항목·새 파일 금지, §4 머지 게이트): ①같은 대상(도구·개념·repo)을 다룬다 ②주장이 같은 결정을 바꾼다 ③근거 출처가 겹친다. 2개 미만이면 신규 항목. 판정 **전** 필수: `rg -i "<핵심어>" domains guide main -l` + 해당 README ⭐핵심 정독.
+
+**6-4. 링크 무결성** — 내부 참조는 **상대경로만**(절대경로·`file://`·GitHub URL 금지 — 이동 시 전수 갱신이 불가능하다). 파일 이동·구조 변경 커밋에서 아래를 실행해 `BROKEN` 0을 확인한다.
+
+```bash
+find guide main domains -name '*.md' -not -path '*_vendor*' -print0 |
+while IFS= read -r -d '' f; do d=$(dirname "$f")
+  grep -o '](\.\{0,2\}/[^)#]*)' "$f" | sed 's/^..//;s/.$//' |
+  while read -r l; do [ -e "$d/$l" ] || echo "BROKEN $f -> $l"; done
+done
+```
+실측 2026-09-15: 파일 231개·상대링크 237건 검사, BROKEN 0건.
+
+첫 치환을 앞 두 글자 제거(`s/^..//`)로 쓴 이유: 링크 여는 기호를 sed 문자열 안에 그대로 넣으면 **이 검사기가 자기 문서를 깨진 링크로 신고**한다(2026-09-15 실측 1건). 자기 신고하는 게이트는 출력을 무시하게 만든다. 같은 이유로 **문서 본문에 링크 여는 기호 + 상대경로 문자열을 예시로 쓰지 않는다**.
+
+**외부 URL은 URL만 남기지 않는다** — 인용 시 **수집 시각 + 인용 원문 1줄**을 함께 적는다. 근거: Klein et al. 2014 PLOS ONE — STM 논문의 20%가 reference rot, 웹 참조를 포함한 논문만 보면 70%; 1997년 발표분의 rotten 비율 72~77%(arXiv·Elsevier·PMC).
+
+**6-5. 크기 상한 운용** — 지침 파일 상한은 [PRINCIPLES §7-3](../main/instructions/PRINCIPLES.md). 나머지: `domains/<주제>/README.md`는 파일 상한 없음, 대신 **⭐핵심 항목 1개 ≤ 15줄**(ITEM 4필드 기준). 넘으면 본문을 `references/`로 옮기고 README엔 정의·핵심 3줄 + 링크만 남긴다. 상한을 넘기려면 **먼저 같은 양을 지운다**(PRINCIPLES §7-3 동일 규칙).
+
+**6-6. 색인 갱신 시점(같은 커밋에서)**
+
+| 변경 | 갱신 대상 |
+|---|---|
+| `domains/` 파일 추가·삭제·이동 | 루트 [README §1.5](../README.md) 표 |
+| 자산 신규 등재·타프로젝트 채택 | [LEDGER](LEDGER.md) §1 / §1-c `adopted_by` |
+| 스킬 추가·이름 변경 | [main/skills/README.md](../main/skills/README.md) + `skills.index.json` |
+
+[INDEX.md](INDEX.md)는 Dataview 자동 — 수동 갱신 대상이 아니다.
+
+**6-7. 은퇴 판정 — 무엇을 지우고 무엇을 남기나**
+- **지운다**: ①하류로 졸업한 상류 사본(§4 전단계 은퇴) ②대체물 **가동 확인**된 구본 ③placeholder·TBD 골격.
+- **stub 1줄로 남긴다**: ①idea→case 전이 흔적(§5) ②은퇴한 시스템 — **은퇴일·아카이브 위치(또는 "git 복구 가능")·대체물 3개**를 적는다. 셋 중 하나라도 없으면 몇 달 뒤 같은 것을 다시 만든다(양식 = [repo-file-organization §G](../main/instructions/repo-file-organization.md)).
+- 판정이 안 서면 지우지 않는다. 삭제는 존재 확인 출력을 읽은 뒤 **별도 호출**로(PRINCIPLES §5).
 
 ## 원칙 (모든 절 공통)
 빈 폴더·중복 카탈로그 금지. 탐색은 [INDEX.md](INDEX.md)로 수렴(sprawl 억제). 구조 변경은 전 카테고리 일괄(반쪽짜리 금지 — 사례·규칙 = [main/instructions/PRINCIPLES.md](../main/instructions/PRINCIPLES.md) §6).

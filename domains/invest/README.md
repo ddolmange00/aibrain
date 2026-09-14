@@ -1,7 +1,7 @@
 ---
 type: domain
 status: active
-updated: 2026-08-16
+updated: 2026-08-18
 tags: [aibrain, domain, invest]
 ---
 # invest — 투자 (부모 도메인)
@@ -15,6 +15,7 @@ tags: [aibrain, domain, invest]
 
 ## 구성
 - 공통 원칙(하위 전부 상속) — [COMMON.md](COMMON.md)
+- **두 봇 최종 형태·파일 지도** — [atlas/index.html](atlas/index.html) (11층 목표형 · 구현 · 파일 역할 · 연결)
 - `stocks/` — 주식(재무·실적·공시) — [README](stocks/README.md) · [PIPELINE](stocks/ideas/PIPELINE.md)
 - `crypto/` — 코인(온체인·펀딩·토크노믹스) — [README](crypto/README.md)
 - `options/`·`prediction/` — 미래(폴리마켓 등). 미생성(생기면 `_TEMPLATE`로 추가).

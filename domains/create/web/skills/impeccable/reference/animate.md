@@ -2,6 +2,8 @@
 
 Add motion that conveys state, gives feedback, and clarifies hierarchy. Cut motion that exists only for decoration. Animation fatigue is a real cost; spend the budget on the moments that need it.
 
+> **Exact values live in [animate.motion-grammar.md](animate.motion-grammar.md)** — measured from 756 motion episodes across 138 shipped product recordings. Read it before picking any duration, easing curve, stagger interval, glass blur/radius, or reduced-motion rule. This file decides *whether and where*; that file decides *how many ms and which curve*.
+
 ---
 
 ## Register
@@ -170,18 +172,11 @@ Nobody cares how fast your site *is*, only how fast it feels. The 80ms threshold
 - **Caution**: Too-fast responses can decrease perceived value for complex operations (search, analysis). Sometimes a brief delay signals "real work" is happening.
 
 ### Accessibility
-```css
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-```
+
+Reduced motion means **no travel or parallax**, not "no animation". Killing every duration to `0.01ms` also kills the opacity and colour transitions that tell the user what just changed, and it stops the spinner that proves the system is alive. Use the per-category rules and the working snippet in [animate.motion-grammar.md §8](animate.motion-grammar.md#8-접근성--prefers-reduced-motion): drop `transform`/parallax/auto-loops, keep opacity at 120–150ms, keep spinners running, zero out stagger delays.
 
 **NEVER**:
-- Use bounce or elastic easing curves; they feel dated and draw attention to the animation itself
+- Use elastic cubic-bezier curves such as `(0.68,-0.6,0.32,1.6)`; they feel dated and draw attention to the animation itself. For physical feel use a spring with `bounce 0.1–0.25` instead — measured at 46.7% of shipped motion (see `animate.motion-grammar.md` §3); components that display a value read as unstable and take `bounce 0`.
 - Animate layout properties casually (`width`, `height`, `top`, `left`, margins) when transform, FLIP, or grid-based techniques would work
 - Use durations over 500ms for feedback (it feels laggy)
 - Animate without purpose (every animation needs a reason)

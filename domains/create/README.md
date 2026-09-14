@@ -18,6 +18,7 @@ tags: [aibrain, domain, create]
 - `web/` — 웹 디자인·프론트엔드 (shadcn·Tailwind·v0·Next.js/Astro) — [README](web/README.md)
 - `app/` — 앱 개발 네이티브·크로스플랫폼 (Expo·Flutter·Tauri·SwiftUI·Supabase) — [README](app/README.md)
 - `game/` — 게임 제작 (Godot·Phaser·PICO-8·Kenney 에셋) — [README](game/README.md)
+- `product/` — 제품 기획·기능명세·MVP (PRD·기능명세서·범위산정·spec-driven OSS: OpenSpec·spec-kit) — [README](product/README.md) · 실행 기계 = [specify 스킬](../../main/skills/specify/SKILL.md)
 - `slides/` — PPT·슬라이드 (Marp·python-pptx·Presenton) — [README](slides/README.md) · present 스킬 상속
 - `automation/` — 자동화 (n8n·Playwright·Hammerspoon) — [README](automation/README.md)
 

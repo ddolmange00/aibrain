@@ -16,7 +16,7 @@ tags: [aibrain, template, item, encyclopedia]
 ### <항목명>
 - **정의**: 한 문장 — 이게 무엇인가.
 - **핵심**: 2~4 bullet — 왜 중요 / 어떻게 씀 / 함정·base-rate.
-- **근거**: 출처 링크 or @핸들. 인용·티저·미검증 수익주장은 백과사전에 안 남긴다(raw는 원천 archive).
+- **근거**: 출처 링크 or @핸들 + **수집 일자 + 등급 `P1~P4`**(등급 정의 = [investigate procedure.md §6-1](../../main/skills/investigate/references/procedure.md)). 인용·티저·미검증 수익주장은 백과사전에 안 남긴다(raw는 원천 archive). 재검증 기한 경과분은 삭제 말고 `stale: <날짜·사유>` 1줄([guide/GUIDE.md](../../guide/GUIDE.md) §6-2).
 - **적용**: `[프로젝트:파일]` 실적용 위치 or `미적용`. 적용되면 → projects/ 케이스로 압축 이동(idea축엔 stub 1줄).
 ```
 

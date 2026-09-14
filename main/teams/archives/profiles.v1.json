@@ -220,6 +220,62 @@
         {"id":"security-access","parentId":null,"label":"Security·Access","description":"권한, 키, 자격증명 경계"},
         {"id":"project-ops","parentId":null,"label":"Project Ops","description":"프로젝트별 운영 상태"}
       ]
+    },
+    {
+      "teamId": "reliability-operations",
+      "title": "신뢰성·관제 아카이브",
+      "description": "24시간 가동 감시, 장애 대응 실행과 복구 실증 증거를 축적합니다.",
+      "defaultNode": "health-signals",
+      "nodes": [
+        {"id":"health-signals","parentId":null,"label":"헬스 신호·임계","description":"가동 판정 신호와 알림 임계"},
+        {"id":"kill-switch","parentId":null,"label":"Kill Switch","description":"차단 스위치 상태와 발동 이력"},
+        {"id":"detection-triage","parentId":null,"label":"탐지·트리아지","description":"이상 탐지와 대응 우선순위 판정"},
+        {"id":"containment","parentId":null,"label":"격리·차단","description":"피해 확산을 끊은 조치"},
+        {"id":"incident-root-cause","parentId":null,"label":"장애 근본원인","description":"증상에서 발원지까지의 역추적 기록"},
+        {"id":"recurrence-guards","parentId":null,"label":"재발 방지 가드","description":"장애 클래스별 재발 신호와 사후 감사"},
+        {"id":"recovery-drills","parentId":null,"label":"복구 훈련","description":"백업·재기동·복구 경로의 실제 재연"},
+        {"id":"escalation-paths","parentId":null,"label":"에스컬레이션 경로","description":"당직, 통보 대상, 판단 권한"},
+        {"id":"postmortems","parentId":null,"label":"사후 보고","description":"타임라인, 영향 범위, 교정 조치"},
+        {"id":"uptime-history","parentId":null,"label":"가동 이력","description":"프로젝트별 가동·중단 기록"}
+      ]
+    },
+    {
+      "teamId": "content-editorial",
+      "title": "콘텐츠·에디토리얼 아카이브",
+      "description": "독자·톤 계약과 발행 초안, 현지화 판단을 축적합니다.",
+      "defaultNode": "tone-contracts",
+      "nodes": [
+        {"id":"tone-contracts","parentId":null,"label":"톤 계약","description":"플랫폼별 대중·전문·영문 톤 프로파일"},
+        {"id":"audience-profiles","parentId":null,"label":"독자 프로파일","description":"대상 독자, 문제, 읽는 맥락"},
+        {"id":"editorial-calendar","parentId":null,"label":"콘텐츠 캘린더","description":"주제, 채널, 발행 일정"},
+        {"id":"source-data","parentId":null,"label":"고유 데이터·근거","description":"본문에 주입한 실측과 실전 경험"},
+        {"id":"drafts","parentId":null,"label":"초안","description":"구조가 잡힌 미발행 원고"},
+        {"id":"rewrites","parentId":null,"label":"리라이트·AI티 제거","description":"구조·리듬·어휘 계층 교정 기록"},
+        {"id":"seo-structure","parentId":null,"label":"SEO 구조화","description":"키워드 구조와 수익성 실측"},
+        {"id":"localization","parentId":null,"label":"한·영 현지화","description":"번역이 아니라 현지 독자 기준 재작성"},
+        {"id":"channel-variants","parentId":null,"label":"채널별 분기","description":"한 소재의 채널별 톤 변주"},
+        {"id":"publishing-queue","parentId":null,"label":"발행 큐","description":"품질 게이트를 통과한 발행 대기"},
+        {"id":"content-performance","parentId":null,"label":"발행 성과","description":"채널별 반응과 재사용 판정"}
+      ]
+    },
+    {
+      "teamId": "growth-monetization",
+      "title": "그로스·수익화 아카이브",
+      "description": "수익 지표, 실험 판정과 마켓플레이스 운영 근거를 축적합니다.",
+      "defaultNode": "revenue-metrics",
+      "nodes": [
+        {"id":"revenue-metrics","parentId":null,"label":"수익 지표","description":"입금된 실측을 기준으로 한 성과"},
+        {"id":"experiments","parentId":null,"label":"실험 포트폴리오","description":"가설, 설계, 관측 기간"},
+        {"id":"kill-criteria","parentId":null,"label":"킬 기준·판정","description":"시작 전에 정한 KILL·SCALE 조건"},
+        {"id":"funnels","parentId":null,"label":"퍼널 계측","description":"획득, 전환, 유지 단계 측정"},
+        {"id":"bottlenecks","parentId":null,"label":"병목 진단","description":"실물 대조를 마친 단계별 손실"},
+        {"id":"pricing","parentId":null,"label":"가격·오퍼","description":"가격 실험과 오퍼 구조"},
+        {"id":"ads-campaigns","parentId":null,"label":"광고·캠페인","description":"광고 계정 운영과 비용 대비 성과"},
+        {"id":"referral","parentId":null,"label":"레퍼럴","description":"추천 경로와 보상 구조"},
+        {"id":"marketplace","parentId":null,"label":"마켓플레이스 운영","description":"리스팅, 재고, 고객 응대"},
+        {"id":"settlement","parentId":null,"label":"정산","description":"정산 주기와 입금 대사"},
+        {"id":"policy-risk","parentId":null,"label":"플랫폼 정책 위험","description":"계정 정지 위험과 사전 검수"}
+      ]
     }
   ]
 }

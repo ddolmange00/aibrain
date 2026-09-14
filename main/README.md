@@ -6,8 +6,8 @@
 ## 구성
 | 폴더 | 무엇 |
 |---|---|
-| [instructions/PRINCIPLES.md](instructions/PRINCIPLES.md) | **lead 행동 원칙** — 핵심5·15원칙·엔지니어링 A~O·목표계약·자가발전·품질하네스 §7. 전 프로젝트 공용 CLAUDE.md의 본체(전역 `~/.claude/CLAUDE.md`가 @import) |
-| [instructions/PIPELINE.md](instructions/PIPELINE.md) | 5단계 작업 파이프라인(자료조사→설계→구현→검수→보완) — **coding의 정석** |
+| [instructions/PRINCIPLES.md](instructions/PRINCIPLES.md) | **전 프로젝트 공통 작업 지침** — 기본 규칙·7단계 흐름·11개 팀 편성·금지·지침 개정 규칙. 전역 `~/.claude/CLAUDE.md`가 @import. Codex판 = [instructions/CODEX.md](instructions/CODEX.md) |
+| [instructions/PIPELINE.md](instructions/PIPELINE.md) | 폐기(2026-09-14) — 흐름은 PRINCIPLES §2 |
 | [instructions/repo-file-organization.md](instructions/repo-file-organization.md) | 환류 패턴(origin=project:crypto, maturity A) — 레포 파일조직·문서 거버넌스 |
 | [instructions/KNOWLEDGE_FORMAT.md](instructions/KNOWLEDGE_FORMAT.md) | 지식 문서 저장 형식 — 수집물 원문 보존·status 계약·승격 항목 구조·한국어 번역 원칙(데스크앱 RAG 대상) |
 | [instructions/CODEX.md](instructions/CODEX.md) | Codex 채널용 지침(모델독립 검수·구현 위임 시) |
@@ -36,7 +36,7 @@
 
 ### Windows 11 자동 설치 (Claude + Codex)
 
-새 Windows 노트북에서는 저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. Git·Node.js LTS·uv·PowerShell 7·Claude Code·Agent Reach·OpenCLI·mcporter·Serena·Wigolo와 MCP를 설치하고, 현재 저장소를 `~/aibrain` canonical junction으로 연결한 뒤 Claude/Codex 전역 지침·스킬·에이전트를 배선하고 검증한다. Wigolo는 엔진과 MCP만 설치하며 벤더 전역 지침·중복 스킬은 제거한다.
+새 Windows 노트북에서는 저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. Git·Node.js LTS·uv·PowerShell 7·Claude Code·Agent Reach·OpenCLI·mcporter·Serena·Wigolo와 MCP를 설치하고, 현재 저장소를 `~/aibrain` canonical junction으로 연결한 뒤 Claude/Codex 전역 지침·스킬·에이전트와 Agent Skills 공용 디자인 클러스터를 배선하고 검증한다. Wigolo는 엔진과 MCP만 설치하며 벤더 전역 지침·중복 스킬은 제거한다.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -InstallTools
@@ -66,8 +66,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyO
 
 1. `git clone github.com/ddolmange00/aibrain ~/aibrain`
 2. **전역 지침**: `~/.claude/CLAUDE.md`에 `@~/aibrain/main/instructions/PRINCIPLES.md` @import 한 줄.
-3. **스킬 배포(표준 세트 14 — 원본 링크, 사본 아님)**: `main/skills/`의 14종(`_vendor`·README·`*.json` 제외)을 `~/.claude/skills/`에 **링크**로 건다 → 원본 갱신이 즉시 반영(drift 0).
-   - macOS/Linux: `for d in ~/aibrain/main/skills/*/; do [ "$(basename $d)" = "_vendor" ] || ln -s "$d" ~/.claude/skills/; done`
+3. **스킬 배포(원본 링크, 사본 아님)**: `main/skills/`의 표준 세트(`_vendor`·README·`*.json` 제외)를 `~/.claude/skills/`에 링크하고, `domains/create/web/skills/` 디자인 클러스터는 Claude용 `~/.claude/skills/`와 범용 Agent Skills 경로 `~/.agents/skills/`에 링크한다. 단 Claude explicit-only 계약인 `review-animations`는 공용 경로에서 제외한다. 원본 갱신은 모든 링크에 즉시 반영되어 drift가 없다.
+   - macOS/Linux: `for d in ~/aibrain/main/skills/*/; do [ "$(basename $d)" = "_vendor" ] || ln -s "$d" ~/.claude/skills/; done`; 디자인은 `~/.claude/skills/`에도 링크하고, `review-animations`를 제외한 나머지는 `~/.agents/skills/`에도 링크한다.
    - Windows: **디렉터리 junction**(관리자 권한 불요) — `New-Item -ItemType Junction -Path $env:USERPROFILE\.claude\skills\<name> -Target $env:USERPROFILE\aibrain\main\skills\<name>`
    - 이 밖의 전역 스킬 추가는 트리거 과밀 — 정석에 절로 흡수가 기본. `_vendor`는 참고창고(배포 대상 아님).
 4. **에이전트 배포**: `cp main/agents/{researcher,code-reviewer,test-auditor}.md ~/.claude/agents/`

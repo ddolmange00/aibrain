@@ -7,6 +7,8 @@ description: "돌고 있는 봇·서비스·운영 DB·broker·state store·kill
 
 > **완료 정의**: probe가 read-only·temp dir·persist-off 중 하나로 격리됐음을 확인한 뒤 실행하고, 라이브 상태 파일 변경 0을 확인했을 때.
 
+> 장애 대응 중의 증거 보존(로그·상태 파일 스냅샷)도 이 격리로 한다 — 순서·등급·역할은 [domains/ai/agents/README.md "장애 관제 규율"](../../../domains/ai/agents/README.md).
+
 ## 언제
 코드 동작을 확인하려 컴포넌트를 직접 인스턴스화·호출하는 일회성 probe를 짤 때. 특히 **디스크/공유 상태에 영속**하는 컴포넌트(broker·state store·logger·kill-switch·DB).
 

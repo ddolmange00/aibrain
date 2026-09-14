@@ -39,6 +39,7 @@ AI 기본값(설명문+불릿+중립 톤)은 이 계약을 무시하는 것 자�
 | 절 | 무엇 | 파일 |
 |---|---|---|
 | **2 AI-티 제거** | 구조 층(템플릿 뼈대·문단 우선·의의 부풀리기·hedge·입장 커밋) → 리듬 층(문장 길이·종결어미 변주) → 어휘 층(초과빈도 어휘·구두점·번역투 4구조) · 과교정 경계 · 커피 테스트 | [anti-ai](references/anti-ai.md) |
+| **2b 구조·근거** | 골격·nut graf · 근거 등급 · 교정 체크 · 한국어 표기 | [structure-evidence](references/structure-evidence.md) |
 | **3 가독성** | 레이어케이크·정보 단어 앞·1문단 1아이디어·볼드 30%↓ | [readability-visuals](references/readability-visuals.md) |
 | **4 시각 요소 판정** | "독자의 질문"으로 산문/리스트/표/차트/다이어그램 선택 · 차트 실산출 경로·종류 · 해석형 캡션 필수 · Markdown 표 한계 · mermaid 전용 범위 | [readability-visuals](references/readability-visuals.md) |
 | **5 포맷별** | blog · report(개조식·원페이지) · proposal(뼈대·독자 우려 순서) · 회고 | [formats](references/formats.md) |
