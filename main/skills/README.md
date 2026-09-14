@@ -55,7 +55,7 @@
 ```
 python main/skills/skill-creator/scripts/run_outcome_eval.py --out-dir <산출디렉터리> [--dry-run]
 ```
-**측정 현황(2026-09-13)**: 조립 검증만 통과(15종·45과업·75 check, `--dry-run`). **실측은 미완** — `claude -p` 가 주간 한도 소진으로 `api_error(rate_limit)` 반환. 한도 리셋 후 15종 순위표 산출이 B3 완료 조건. **월 1회 자동 실행은 [control 오케스트레이터](../../../control/registry/jobs.json) jobs 등록 후보**(등록하지 않음 — 타 프로젝트 스코프). 등록하려면 `registry/projects.json` 에 aibrain 항목이 먼저 필요하다(2026-09-13 실측: 등록 프로젝트 10종에 aibrain 없음).
+**측정 현황(2026-09-13)**: 조립 검증만 통과(15종·45과업·75 check, `--dry-run`). **실측은 미완** — `claude -p` 가 주간 한도 소진으로 `api_error(rate_limit)` 반환. 한도 리셋 후 15종 순위표 산출이 B3 완료 조건. **규칙(2026-09-14)**: outcome-evals는 월 1회 실측(한도 여유 확인 후)해 최하위 스킬부터 `references/` 수리 — 스킬은 구식으로 남기지 않고 측정→수리로 발전시킨다. **월 1회 자동 실행은 [control 오케스트레이터](../../../control/registry/jobs.json) jobs 등록 후보**(등록하지 않음 — 타 프로젝트 스코프). 등록하려면 `registry/projects.json` 에 aibrain 항목이 먼저 필요하다(2026-09-13 실측: 등록 프로젝트 10종에 aibrain 없음).
 > ⚠️ 러너 공유 결함 1건 수리(2026-09-13): `run_deck_eval.clean_env()` 가 Windows 필수 `SystemRoot` 를 떨궈 `claude` 가 **모델 호출 전에** rc=1·stdout 0바이트로 죽었다 — 프로브 전량이 조용히 `none`(무발동)으로 기록돼 측정이 거짓 정상이 되는 경로였다(구 "Windows 소켓 오류로 재측정 무효"와 같은 계열). keep 목록에 Windows 필수 변수를 추가해 수리, stdout 11,791바이트 수신 확인. **trigger-evals 재측정도 이 수리 뒤에 해야 유효하다.**
 
 ## 🚧 무브 신설 게이트 (2026-07-05 리서치 근거 — 함부로 늘리지 않는다)
@@ -89,7 +89,7 @@ python main/skills/skill-creator/scripts/run_outcome_eval.py --out-dir <산출�
 > 구 등재 5팩(mattpocock-skills 35·yao-meta-skill 11·sovereign-skills 12·most-capable-agent-system-prompt·구 agent-skills 24)은 **2026-07 정리로 실물 부재** — 2026-08-16 표에서 제거(재필요 시 LEDGER §1 행의 repo 에서 재클론).
 
 ## 원칙
-- **정석 표준 절** = 언제 → 절차 → 서브에이전트(누구+지침) → **장비 4분류(명령어·스킬·MCP·CLI)** → 누적 규칙. 장비는 **호출 계약만 인라인**(트리거 조건+호출 1줄+폴백 순서), 도구 전문 복사 금지(드리프트·컨텍스트 rot). MCP 현황 = [../installed.yaml](../installed.yaml) `mcp:` 절.
+- **정석 표준 절** = 언제 → 절차 → 서브에이전트(누구+지침) → **장비 4분류(명령어·스킬·MCP·CLI)** → 누적 규칙. 장비는 **호출 계약만 인라인**(트리거 조건+호출 1줄+폴백 순서), 도구 전문 복사 금지(드리프트·컨텍스트 rot). MCP 현황 = [../installed.yaml](../installed.yaml) `mcp:` 절 — **분기 1회** 트랜스크립트 tool_use 실사용 수로 `in_use`/`standby`를 재분류한다(사용 0 = standby 강등, 새 후보는 AGENTS §5 게이트).
 - **핵심 무브는 표면 first-class** — `_vendor`에 묻지 않는다("있다≠보인다").
 - **작업형 스킬은 여기로 수렴** — 도메인 `skills/`는 주제 고유 앱만. 도입은 9범주 Vetting([../agents/AGENTS.md](../agents/AGENTS.md) §4).
 - **전역 배포 = 표준 세트만**(2026-07-04 감사 29→11 · 2026-07-11 재편: +승격 5종 +agent-reach 복권 = 17): 은퇴 17(superpowers 워크플로 8·sovereign 잔재 7·verification-before-completion·trade-note)은 지침·정석이 커버, 원본은 `_vendor` 보존. **agent-reach 복권(2026-07-11 대표님 결정)** — 13플랫폼 외부 fetch 게이트웨이로 실사용 관측, DISCOVER 계열 장비로 정식 등재(investigate 하니스의 1단 도구). 전역 스킬을 늘리는 건 트리거 과밀 — 새 방법론은 정석 파일에 절로 흡수가 기본.

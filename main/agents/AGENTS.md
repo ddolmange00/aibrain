@@ -30,7 +30,7 @@ tags: [aibrain, agents, doctrine, dispatch, review]
 - 편성은 PRINCIPLES §3 표(11개 팀)에서 고르고, lead의 ① 브리핑에서 승인받은 만큼만 호출한다.
 - 역할 슬롯별 지시 = `~/aibrain/main/teams/role-links.v1.json` 해당 팀의 `roleSlots[].instructions` → 호출 프롬프트에 그대로 넣는다.
 - 호출 프롬프트 4요소: **목표 · 범위(파일·디렉터리) · 금지 사항 · 산출 형식**.
-- 동시 실행 최대 3 · 같은 파일 동시 수정 금지 · 서브 결과는 후보이며 lead가 실코드와 대조한 뒤 채택한다.
+- 작업 전에 배정 팀·역할 슬롯을 정한다. 인원 상한 없음 — 역할별로 필요한 만큼 호출하되 각 호출에 슬롯 id를 적는다 · 같은 파일 동시 수정 금지 · 서브 결과는 후보이며 lead가 실코드와 대조한 뒤 채택한다.
 
 **Agent OS 원장**(팀을 부른 작업만): PowerShell, cwd = `C:\Users\ddolm\orca\agent-os`, 런타임 = `C:\Users\ddolm\orca\data\agent-os\agent-os.json`(백슬래시 절대경로 — 슬래시 경로는 거부됨).
 ```
@@ -39,15 +39,17 @@ node src\cli.mjs work evidence --config <runtime> --work <id> --producer produce
 node src\cli.mjs work review   --config <runtime> --work <id> --reviewer reviewer-a --verdict accepted                     # ⑦ 무결 판정 (반려면 --verdict rejected --reason "<1줄>")
 node src\cli.mjs work complete --config <runtime> --work <id> --producer producer-a                                        # 대표님 OK 후
 ```
+대표님 OK 후 교훈 1줄을 `~/aibrain/main/teams/lessons.v1.jsonl`에 append한다(양식 = [../teams/README.md](../teams/README.md) — Team OS 대시보드 교훈 탭의 소스).
 패킷·증거 양식 = [ledger/work-packet.template.json](ledger/work-packet.template.json)·[ledger/evidence.template.json](ledger/evidence.template.json). 원장 호출은 lead가 직접 한다. 시크릿·키는 패킷에 넣지 않는다.
 
 ## 4. 검수
-**③ 외부 검수·토론 (구현 직후)**
+**③ 검수·토론 (구현 직후)**
+- 검수 등급(PRINCIPLES §2③): 기본은 lead가 diff를 직접 읽고 판정. 아래 외부 채널·검수팀은 **고위험만**(실거래·자금·킬스위치·매매 로직·전역 지침·의존성·300줄 초과 diff), 왕복 1회.
 - 모델 독립 채널: `codex exec -m <모델> - < brief.md`(stdin 입력, 끝나면 stdin을 닫는다) · `grok` CLI. 같은 diff와 같은 기준을 준다. 브리핑 파일은 자기완결로 쓴다(외부 모델은 우리 맥락을 모른다).
 - 코드 → 결함 검수. 전략·매매 로직 → 가정·반례·대안을 토론한다.
 - finding마다 실코드와 대조해 채택/기각/미확인 + 근거 1줄. 이 결과를 lead가 대표님께 브리핑한다.
 
-**⑦ 최종 검수 (검수팀: `code-reviewer`·`test-auditor` opus + 필요 시 외부 모델)**
+**⑦ 최종 검수 (고위험 = 검수팀 `code-reviewer`·`test-auditor` opus + 필요 시 외부 모델 · 그 외 = lead 직접)**
 - 전체 회귀 1회 결과 확인
 - 변경된 함수·데이터의 호출자·생산자·소비자 라인 전수 대조: 빠진 배선, 죽은 참조, 아무도 안 읽는 새 데이터
 - 데드코드 · 중복 구현 · 요청과 무관한 변경 · 더 단순하거나 나은 방법 · 오류 처리 누락·조용한 폴백
