@@ -654,8 +654,11 @@ fn parse_projection(bytes: &[u8]) -> Result<OperationsProjection, String> {
     serde_json::from_value(value.0).map_err(|error| error.to_string())
 }
 
+/// 길이는 생산자(Agent OS Node CLI `requiredText`)와 같은 단위로 센다 —
+/// JavaScript `String.prototype.length` = UTF-16 코드 유닛.
+/// 바이트로 세면 한글 제목(1자 = 3바이트)이 생산자를 통과하고 소비자에서만 거부된다.
 fn bounded_text(value: &str, label: &str, maximum: usize) -> Result<(), String> {
-    if value.trim().is_empty() || value.len() > maximum || value.contains('\0') {
+    if value.trim().is_empty() || value.encode_utf16().count() > maximum || value.contains('\0') {
         Err(format!("{label} must be a bounded non-empty string"))
     } else {
         Ok(())
@@ -3036,6 +3039,21 @@ pub fn agent_os_archive_items(
 mod tests {
     use super::*;
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn bounded_text_counts_utf16_units_like_the_node_producer() {
+        // 생산자(Node `requiredText`)가 통과시키는 한글 300자는 소비자도 통과해야 한다.
+        // 바이트로 세던 구현에서는 900바이트라 거부돼 운영 화면 전체가 실패했다.
+        let korean = "가".repeat(300);
+        assert_eq!(korean.encode_utf16().count(), 300);
+        assert!(korean.len() > 300, "한글 300자는 바이트로는 300을 넘는다");
+        assert!(bounded_text(&korean, "work title", 300).is_ok());
+
+        let too_long = "가".repeat(301);
+        assert!(bounded_text(&too_long, "work title", 300).is_err());
+        assert!(bounded_text("   ", "work title", 300).is_err());
+        assert!(bounded_text("제목\0", "work title", 300).is_err());
+    }
 
     fn golden_path() -> PathBuf {
         PathBuf::from(env!("CARGO_MANIFEST_DIR"))
