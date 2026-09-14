@@ -4,7 +4,7 @@ description: >-
   웹/앱 UI·화면·프론트엔드를 더 고급스럽고 세련되게 만들거나 다듬는 작업의 정석. 'UI 다듬어줘/촌스러운데 개선해줘/폴리시해줘/고급스럽게/세련되게/예쁘게 만들어줘/디자인 손봐줘/출시 전 마감', 그리고 design·redesign·critique·audit·polish·bolder·quieter·typeset·layout·colorize·animate·delight·overdrive·distill·harden·onboard·clarify·adapt 요청이면 이 스킬. 다국어·localization·RTL·글로벌 form·포용적 UI 설계도 포함. Covers websites, landing pages, dashboards, product UI, app shells, components, forms, settings, onboarding, empty states — UX 리뷰·시각 위계·접근성·성능·반응형·테마·anti-pattern·타이포·색·spacing·모션·마이크로인터랙션·UX 카피·디자인시스템/토큰. 밋밋→과감(bolder)·과함→절제(quieter)·브라우저 실시간 변형(live)도 포함. **경계**: 럭셔리·에디토리얼·잡지·하이엔드 브랜드 심미는 premium-design으로, 차트/그래프 색·팔레트는 dataviz로 라우팅. 백엔드·비UI 작업엔 쓰지 않음.
 license: Apache 2.0
 metadata:
-  version: "3.11.0"
+  version: "3.12.0"
   user-invocable: true
   argument-hint: "[craft|shape · audit|critique · animate|bolder|colorize|delight|layout|overdrive|quieter|typeset · adapt|clarify|distill · harden|onboard|optimize|polish · init|document|extract|live] [target]"
 allowed-tools:
@@ -61,6 +61,7 @@ Produce ready-to-ship, production-grade code, not prototypes or starting points.
 - Staggering the items within one list is legitimate. The tell is the uniform reflex (one identical entrance applied to every section), not motion itself; each reveal should fit what it reveals. Suppressing the reflex is never a reason to ship a page with no motion at all.
 - Reveal animations must enhance an already-visible default. Don't gate content visibility on a class-triggered transition; transitions pause on hidden tabs and headless renderers, so the reveal never fires and the section ships blank.
 - Premium motion materials are not just transform/opacity. Blur, backdrop-filter, clip-path, mask, and shadow/glow are part of the palette when they materially improve the effect and stay smooth.
+- Translucent / glass surfaces: follow the material contract in [reference/materials.md](reference/materials.md) — functional layer only, never the content layer.
 
 #### Interaction
 
@@ -86,7 +87,7 @@ Match-and-refuse. If you're about to write any of these, rewrite the element wit
 
 - **Side-stripe borders.** `border-left` or `border-right` greater than 1px as a colored accent on cards, list items, callouts, or alerts. Never intentional. Rewrite with full borders, background tints, leading numbers/icons, or nothing.
 - **Gradient text.** `background-clip: text` combined with a gradient background. Decorative, never meaningful. Use a single solid color. Emphasis via weight or size.
-- **Glassmorphism as default.** Blurs and glass cards used decoratively. Rare and purposeful, or nothing.
+- **Glassmorphism as default.** Blurs and glass cards used decoratively. Rare and purposeful, or nothing. 허용되는 형태와 CSS 계약은 [reference/materials.md](reference/materials.md).
 - **The hero-metric template.** Big number, small label, supporting stats, gradient accent. SaaS cliché.
 - **Identical card grids.** Same-sized cards with icon + heading + text, repeated endlessly.
 - **Tiny uppercase tracked eyebrow above every section.** The 2023-era kicker (small all-caps text with wide tracking, "ABOUT" "PROCESS" "PRICING" above each heading) is now the saturated AI scaffold; it appears on 55-95% of generations regardless of brief, which is the definition of a tell. One named kicker as a deliberate brand system is voice; an eyebrow on every section is AI grammar. Choose a different cadence.

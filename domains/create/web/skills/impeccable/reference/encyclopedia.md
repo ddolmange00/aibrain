@@ -29,6 +29,7 @@
 | UX 조사·IA·플로우·테스트 | [process.md](encyclopedia/process.md) | 질문에 맞는 방법, 표본, 증거와 종료 조건 |
 | 다국어·RTL·글로벌 form·포용성 | [internationalization.md](encyclopedia/internationalization.md) | locale·direction·사람 데이터·기능적 다양성 계약 |
 | 근거·좋아요 원천·추가 사례 | [sources.md](encyclopedia/sources.md) | 출처 등급, 주장 상태, 탐색용 링크 |
+| 반투명·글라스·재질·블러·플로팅 바·툴바 요청, 애플/토스/카카오뱅크 참조 요청 | [materials.md](materials.md) | 글라스를 쓸 층과 금지 층, 웹 CSS 계약과 폴백, 한국 핀테크 위계 |
 
 조건에 맞는 문서만 읽습니다. 전부 읽는 것이 품질을 보장하지 않으며, 현재 작업과
 무관한 카탈로그를 한꺼번에 로드하면 오히려 평균적인 조합을 만들게 됩니다.
