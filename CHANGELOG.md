@@ -11,7 +11,7 @@
 - 2026-09-15 — operating-knowledge 표면 + HTML 런처 + 즉답·코드지도 규칙 (`fdd177b`)
 - 2026-09-15 — 문서 위생 게이트 `guide/GUIDE.md` §6 신설, 링크 무결성 실측(231파일·237링크·BROKEN 0)
 - 2026-09-15 — 디자인 문법 실측판 `domains/create/web/design-grammar.md` 신설(레퍼런스 2장 픽셀 전수 계측)
-- 2026-09-15 — **계획 3파일 신설: `PLAN.md`·`aibrain/state/STATUS.md`·`CHANGELOG.md` + 계획 화면 `docs/plan.html`**
+- 2026-09-15 — **계획 3파일 신설: `PLAN.md`·`aibrain/state/STATUS.md`·`CHANGELOG.md` + 계획 화면 `docs/aibrainplan.html`**
 - 2026-09-14 — PRINCIPLES 전면 재작성: 7단계 승인 흐름·11팀 편성·검수 등급·테스트 상한·지침 개정 규칙 (`cfed4e6`·`c3ba073`)
 - 2026-09-14 — 데스크톱 Team OS 룸: 완료 작업·자료·교훈·11팀 baseline 표시 (`1568ddb`) + 작업 텍스트 UTF-16 계수 정합 (`2d5206e`)
 - 2026-09-13 — Agent OS 인제스천 CLI(`work submit/evidence/review/complete/status`) + 8787 대시보드 재설계

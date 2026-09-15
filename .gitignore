@@ -33,3 +33,6 @@ sources/twitter/loop.log
 
 # 자동 수집 원문은 개인 로컬 자료. 검증·승격된 지식만 Git으로 공유한다.
 sources/inbox/items/
+
+# plan.html 생성 중간 산출물 — plan_extract.py 가 매번 다시 만든다
+scripts/plan_data.json

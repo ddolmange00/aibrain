@@ -1,7 +1,7 @@
 # PLAN — aibrain (열린 작업만)
 
 > 규격 = [main/instructions/PROJECT_LAYOUT.md](main/instructions/PROJECT_LAYOUT.md) §2. **열린 것만 적는다.** 닫히면 줄을 지우고 [CHANGELOG.md](CHANGELOG.md)에 한 줄.
-> 커서(지금·다음) = [aibrain/state/STATUS.md](aibrain/state/STATUS.md) · 완료 = [CHANGELOG.md](CHANGELOG.md) · 화면 = [docs/plan.html](docs/plan.html).
+> 커서(지금·다음) = [aibrain/state/STATUS.md](aibrain/state/STATUS.md) · 완료 = [CHANGELOG.md](CHANGELOG.md) · 화면 = [docs/aibrainplan.html](docs/aibrainplan.html).
 > 신설 2026-09-15. 이 파일 이전의 계획은 `flow/team-os/plan.md`(13 Task, 전량 닫힘)와 `.goal-lock-progress.md`가 나눠 갖고 있었다.
 
 ## 0. 큰 그림 — 무엇을 만들면 끝인가
