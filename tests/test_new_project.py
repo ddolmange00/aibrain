@@ -52,21 +52,30 @@ class NewProjectTest(unittest.TestCase):
         r = self.run_script()
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
-        for rel in ("PLAN.md", "CHANGELOG.md", "aibrain/state/STATUS.md",
+        for rel in ("STRATEGY.md", "PLAN.md", "CHANGELOG.md", "aibrain/state/STATUS.md",
                     ".gitignore", "docs/research/README.md"):
             self.assertTrue((self.root / rel).is_file(), f"미생성: {rel}")
         self.assertTrue((self.tasks / "demoproj.jsonl").is_file(), "tasks jsonl 미생성")
         self.assertEqual((self.tasks / "demoproj.jsonl").read_bytes(), b"",
                          "tasks 는 빈 파일이어야 doctor WARN 이 안 난다")
 
-        # 계획 3파일이 등록의 panels section 과 같은 제목을 갖는가(죽은 참조 0)
+        # 계획 4파일이 등록의 panels section 과 같은 제목을 갖는가(죽은 참조 0)
         plan = (self.root / "PLAN.md").read_text(encoding="utf-8")
         status = (self.root / "aibrain" / "state" / "STATUS.md").read_text(encoding="utf-8")
         self.assertIn("## 1. 슬라이스 순서", plan)
         self.assertIn("## 0. 큰 그림 — 무엇을 만들면 끝인가", plan)
         self.assertIn("## 커서", status)
 
+        # 목표 정답지 뼈대 — PROJECT_LAYOUT §2·§7. 절이 빠지면 화면이 읽을 것이 없다.
+        strategy = (self.root / "STRATEGY.md").read_text(encoding="utf-8")
+        for head in ("## 0. 완성 형태", "## 1. 파이프라인 — 단계별 목표", "## 2. 계약 규약"):
+            self.assertIn(head, strategy, f"STRATEGY.md 에 {head} 가 없다")
+        self.assertIn("무엇을 해야 하는가", strategy,
+                      "STRATEGY.md 는 목표를 적는 파일임을 스스로 밝혀야 한다")
+
         after = self.reg.read_bytes().decode("utf-8")
+        self.assertIn(f"{self.root.name}/STRATEGY.md", after,
+                      "등록 docs 에 STRATEGY.md 가 앞세워져야 한다")
         doc = json.loads(after)
         entry = next(p for p in doc["projects"] if p["id"] == "demoproj")
         self.assertEqual(entry["label"], "데모 프로젝트")

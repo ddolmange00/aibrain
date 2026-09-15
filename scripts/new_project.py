@@ -81,6 +81,32 @@ def plan_md(label: str, today: str) -> str:
 """
 
 
+def strategy_md(label: str, today: str) -> str:
+    """목표 정답지 뼈대 — 사람이 채운다. 여기 적힌 것이 코드 오류를 판정하는 기준이 된다."""
+    return f"""# STRATEGY — {label} 목표 정답지
+
+> 규격 = `~/aibrain/main/instructions/PROJECT_LAYOUT.md` §2·§7. 신설 {today} (`scripts/new_project.py`).
+> **여기는 목표를 적는다.** 지금 코드가 무엇을 하는지가 아니라 **무엇을 해야 하는가**다.
+> 그래야 코드의 오류를 이 기준으로 판정할 수 있다. 계획·진행은 `PLAN.md`·`STATUS.md` 몫이다.
+> 본문은 도메인 언어로 쓴다 — 함수명·파일명은 본문이 아니라 근거 칸에.
+
+## 0. 완성 형태
+
+<!-- "무엇이 되면 끝인가" 한 문단 + 판정식(명령·기대 수치 2~3축) + 근거 `file:line`.
+     근거 없는 대목은 `가정` 이라고 적어 대표님 결정으로 올린다. -->
+
+## 1. 파이프라인 — 단계별 목표
+
+<!-- 단계마다: 이 단이 책임지는 것 / 무슨 자료를 어떻게 모으나 / 무엇을 어떻게 계산하나 /
+     어떤 조건이면 어떻게 판정하나 / 왜 이렇게 정했나 / 아직 정하지 않은 것.
+     정하지 않은 것은 지어내지 말고 그대로 남긴다 — 그 자리가 결정 대기다. -->
+
+## 2. 계약 규약
+
+<!-- 깨지면 안 되는 불변식과 그 이유. -->
+"""
+
+
 def status_md(label: str, today: str) -> str:
     return f"""# STATUS — {label} 커서
 
@@ -208,7 +234,7 @@ def build_entry(pid: str, label: str, root: Path, orca: Path, runtime: str, toda
             {"kind": "md", "label": "슬라이스 순서 (PLAN §1)",
              "path": f"{rel}/PLAN.md", "section": "## 1. 슬라이스 순서"},
         ]
-        docs = [f"{rel}/PLAN.md", f"{rel}/CHANGELOG.md"]
+        docs = [f"{rel}/STRATEGY.md", f"{rel}/PLAN.md", f"{rel}/CHANGELOG.md"]
         if (root / "README.md").is_file():
             docs.insert(0, f"{rel}/README.md")
         else:
@@ -270,6 +296,7 @@ def main() -> int:
     tasks_file = tasks_dir / f"{a.id}.jsonl"
 
     files: list[tuple[Path, str]] = [
+        (root / "STRATEGY.md", strategy_md(a.label, today)),
         (root / "PLAN.md", plan_md(a.label, today)),
         (root / "aibrain" / "state" / "STATUS.md", status_md(a.label, today)),
         (root / "CHANGELOG.md", changelog_md(a.label, today)),
@@ -306,7 +333,7 @@ def main() -> int:
 
     # HOOK: docs/<프로젝트명>plan.html (PROJECT_LAYOUT §6-3 · 규격 §7) — 계획 화면.
     # 프로젝트명은 사람이 정하고(§7) 생성기는 아직 scripts/ 밖에 있어 여기서 만들지 않는다.
-    print(f"다음(사람): ① PLAN.md §0 최종 완성 형태·판정식 작성 "
+    print(f"다음(사람): ① STRATEGY.md 목표 정답지 + PLAN.md §0 완성 형태·판정식 작성 "
           f"② docs/<프로젝트명>plan.html 생성(미배선, 규격 §7) ③ {tasks_file.name} 에 첫 작업 append")
 
     if a.no_doctor:
