@@ -15,7 +15,9 @@ HERE = Path(__file__).parent
 ORCA = Path("C:/Users/ddolm/orca")
 
 PLAN_FILE = {
-    "crypto": "crypto/docs/cryptoplan.html",
+    # crypto 는 이 범용 렌더러가 만들지 않는다 — 정답지·다이어그램·코드 연결이 붙은
+    # `plan_crypto_page.py` 가 같은 파일을 만든다. 여기서 만들면 그것을 덮어쓴다.
+    # "crypto": "crypto/docs/cryptoplan.html",
     "coupangwings-ai": "coupangwings-ai/docs/coupangwingsplan.html",
     "aibrain": "aibrain/docs/aibrainplan.html",
     "sosanggongin": "sosanggongin/docs/sosanggonginplan.html",
