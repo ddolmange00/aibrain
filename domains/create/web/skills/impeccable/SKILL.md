@@ -25,6 +25,27 @@ You MUST do these steps before proceeding:
 6. **If PRODUCT.md's `## Platform` is `ios` or `android`**, also read `reference/<platform>.md` (HIG / Material 3 conventions). `adaptive` (cross-platform, ships both) reads both files. `web`, absent, or unrecognized: nothing extra to read. `context.mjs` prints the directive when one applies.
 7. **If the project is brand-new (no existing CSS tokens / theme / committed brand colors found in step 3)**, run `node .claude/skills/impeccable/scripts/palette.mjs` to receive a brand seed color and composition guidance. This is the anchor for your primary brand color. Compose the rest of the palette (bg, surface, ink, accent, muted) around it per the script's instructions. Use OKLCH throughout. **Skip this step only if step 3 found committed brand colors in existing tokens; in that case identity-preservation wins.**
 
+## Screen spec first (화면을 만들기 전에 반드시)
+
+대표님 지시(2026-09-15): *"각 페이지에 어떤 기능이 들어갈지 기능명세서를 작성하는 습관이 중요한거같아. 그런 규격을 미리 세팅하고 들어가야 겹치는 페이지라던가 기능이라던가 그런게 발생하지 않거든."*
+
+화면·페이지·탭을 새로 만들거나 크게 고치기 전에 **화면 명세 표 1장**을 먼저 쓰고 승인받는다. 픽셀을 만지기 전에 쓴다.
+
+| 필드 | 무엇을 적나 |
+|---|---|
+| 화면 id·이름 | 라우트·탭 id와 사람이 부르는 이름 |
+| 이 화면의 질문 | 사용자가 이 화면에 와서 답을 얻으려는 질문 1개 |
+| 들어가는 기능 | 조작 가능한 것 전부. 각각 읽기/쓰기 표시 |
+| 안 들어가는 기능 | 여기 없고 어디에 있는지(화면 id로) |
+| 데이터 출처 | 필드별 API·파일 경로. 없으면 "없음"과 사유 |
+| 겹침 검사 | 기존 화면과 겹치는 기능 목록 + 어디로 몰지 판정 |
+| 빈 상태·오류 | 데이터 0건일 때, 조회 실패일 때 무엇을 보여주나 |
+| 완료 조건 | 이 화면이 끝났다고 말할 수 있는 확인 가능한 사실 |
+
+**겹침 검사가 핵심이다.** 새 화면을 쓰기 전에 기존 화면 명세를 전부 훑어 같은 기능이 두 곳에 생기지 않게 한다. 겹치면 한쪽으로 몰고 다른 쪽에서는 링크만 건다. 명세 없이 만든 화면은 반드시 기능이 중복되거나 어디에도 없는 칸이 생긴다.
+
+명세는 코드 옆에 남긴다(`design.md`·`SCREENS.md` 같은 프로젝트 정본). 화면을 고치면 명세를 같이 고친다.
+
 ## Design guidance
 
 Produce ready-to-ship, production-grade code, not prototypes or starting points. Take no shortcuts unless the user asks for them (when in doubt, ask). Don't stop until arriving at a complete implementation (beautiful, responsive, fast, precise, bug-free, on brand). You take attention to detail seriously: every page, section or component crafted is battle tested using the tools available to you (browser screenshotting, computer use, etc). Claude is capable of extraordinary work. Don't hold back.
