@@ -36,7 +36,7 @@
 
 ### Windows 11 자동 설치 (Claude + Codex)
 
-새 Windows 노트북에서는 저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. Git·Node.js LTS·uv·PowerShell 7·Claude Code·Agent Reach·OpenCLI·mcporter·Serena·Wigolo와 MCP를 설치하고, 현재 저장소를 `~/aibrain` canonical junction으로 연결한 뒤 Claude/Codex 전역 지침·스킬·에이전트와 Agent Skills 공용 디자인 클러스터를 배선하고 검증한다. Wigolo는 엔진과 MCP만 설치하며 벤더 전역 지침·중복 스킬은 제거한다.
+새 Windows 노트북에서는 저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. Git·Node.js LTS·uv·PowerShell 7·Claude Code·Agent Reach·OpenCLI·mcporter·Wigolo와 MCP를 설치하고, 현재 저장소를 `~/aibrain` canonical junction으로 연결한 뒤 Claude/Codex 전역 지침·스킬·에이전트와 Agent Skills 공용 디자인 클러스터를 배선하고 검증한다. Wigolo는 엔진과 MCP만 설치하며 벤더 전역 지침·중복 스킬은 제거한다.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -InstallTools

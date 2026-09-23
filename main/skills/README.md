@@ -70,7 +70,7 @@ python main/skills/skill-creator/scripts/run_outcome_eval.py --out-dir <산출�
 | 후보 | 생태계 빈도 | 비채택 사유 |
 |---|---|---|
 | git `ship`(commit/PR/issue) | 최다(6+팩·네이티브) | `pre-push` 스킬 이미 존재 + aibrain=md창고 커밋 경량 + 자동커밋은 승인 원칙 위반. 코드 프로젝트는 pre-push로 충분 |
-| `map`(codebase 이해) | 4팩 | 신설 대신 **investigate 코드베이스 모드로 흡수**(2026-07-05) + serena 연계 |
+| `map`(codebase 이해) | 4팩 | 신설 대신 **investigate 코드베이스 모드로 흡수**(2026-07-05) |
 | context/session handoff | 3팩 | MEMORY.md + 완료게이트 증거기록(§7-5)이 절반 커버 — 신설 이득 낮음 |
 | deps/보안 감사 | 3팩 | `safe-probe` 인접 + 도메인 특수 → 범용 데크 아닌 프로젝트 QA 에이전트에 |
 | refactor 전용 | 3팩 | §7-6 via-negativa + 원칙3·6이 커버 |

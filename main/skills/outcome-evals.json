@@ -159,7 +159,7 @@
         }
       ],
       "rubric": [
-        {"id": "step0_tools", "check": "스텝 0 — 도구 가용성을 먼저 실측하고(agent-reach doctor / mcporter list / serena) 없는 도구는 없다고 인정하고 폴백했다", "source": "SKILL.md §2-0"},
+        {"id": "step0_tools", "check": "스텝 0 — 도구 가용성을 먼저 실측하고(agent-reach doctor / mcporter list) 없는 도구는 없다고 인정하고 폴백했다", "source": "SKILL.md §2-0"},
         {"id": "step15_internal", "check": "외부로 나가기 전 aibrain 자체 지식을 먼저 팠다(domains·LEDGER rg → 해당 도메인 README ⭐핵심)", "source": "SKILL.md §2-1.5"},
         {"id": "read_primary", "check": "1차 출처를 실제 fetch/Read 해 정독했다(검색 스니펫 요약으로 대체하지 않음)", "source": "SKILL.md §2-3"},
         {"id": "cross_check", "check": "주장별로 CONFIRMED(≥2 독립출처)/단일출처/반증됨/미확인을 분류하고 증거 1줄을 붙였다", "source": "SKILL.md §2-4"},

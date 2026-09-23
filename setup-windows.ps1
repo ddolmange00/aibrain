@@ -167,9 +167,6 @@ function Install-WindowsTools {
     if (-not $SkipCodex -and -not (Get-Command codex -ErrorAction SilentlyContinue)) {
         Invoke-NativeChecked 'npm' @('install', '--global', '@openai/codex@0.147.0')
     }
-    if (-not (Get-Command serena -ErrorAction SilentlyContinue)) {
-        Invoke-NativeChecked 'uv' @('tool', 'install', 'serena-agent==1.6.1')
-    }
     Refresh-ProcessPath
 
     Write-Step 'Agent Reach·OpenCLI 채널 설치'
@@ -601,7 +598,7 @@ function Verify-Setup {
 
     if ($InstallTools) {
         Refresh-ProcessPath
-        foreach ($command in @('git', 'gh', 'node', 'npm', 'npx', 'python', 'uv', 'pwsh', 'rg', 'agent-reach', 'opencli', 'mcporter', 'yt-dlp', 'serena')) {
+        foreach ($command in @('git', 'gh', 'node', 'npm', 'npx', 'python', 'uv', 'pwsh', 'rg', 'agent-reach', 'opencli', 'mcporter', 'yt-dlp')) {
             if (-not (Get-Command $command -ErrorAction SilentlyContinue)) { Add-Failure "필수 명령 없음: $command" }
         }
         if (-not $SkipClaude -and -not (Get-Command claude -ErrorAction SilentlyContinue)) {

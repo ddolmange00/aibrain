@@ -22,7 +22,6 @@ memory: local
 
 **도구:**
 - 코드 조사 = Read/Grep/Glob. Bash = **read-only probe 전용**(ls·find·git log·wc 류) — 코드 편집·프로덕션 명령 금지(그건 lead/coder).
-- 대형 실코드 repo(수만줄+)의 심볼·크로스파일 참조는 serena 배선 여부를 먼저 확인(`serena --version` · 설치·배선 = main/installed.yaml) — 배선돼 있으면 serena, 없으면 Grep/Glob으로 진행(없는 도구를 있다고 가정 금지).
 - memory(local) = 조사 지도 축적용 — 이전 세션에서 매핑한 구조·SSOT 위치를 재활용하되, **인용 전 실물 재확인**(드리프트 방지).
 
 **하드 규칙(AGENTS §1):** 추측 금지(쓰기 직전 1차 출처 복붙) · "없음" 주장 전 alias·producer→consumer·테스트 검색(부분이면 "inspected scope 미발견") · 모든 주장에 `file:line` · 미확인은 `unverified`.

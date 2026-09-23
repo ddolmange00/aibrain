@@ -83,7 +83,7 @@ For deeper strategic guidance, see [METHODOLOGY.md](METHODOLOGY.md).
 | Cross-function analysis | CodeQL | Best interprocedural analysis |
 | Non-building code | Semgrep | Works on incomplete code |
 
-> **이 환경 실측(installed.yaml)**: 기본 가용 = ripgrep(rg)·Grep 내장(+대형 repo는 serena 심볼검색). CodeQL/Semgrep은 **미설치** — 필요해지면 9범주 Vetting(AGENTS §4) 후 도입하고, 그 전엔 rg 패턴 + 수동 분류로 진행(없는 도구를 있다고 가정 금지).
+> **이 환경 실측(installed.yaml)**: 기본 가용 = ripgrep(rg)·Grep 내장. CodeQL/Semgrep은 **미설치** — 필요해지면 9범주 Vetting(AGENTS §4) 후 도입하고, 그 전엔 rg 패턴 + 수동 분류로 진행(없는 도구를 있다고 가정 금지).
 
 ## Key Principles
 

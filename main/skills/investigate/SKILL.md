@@ -14,10 +14,10 @@ description: "웹·논문·GitHub·X/유튜브/레딧을 훑어 근거를 모으
 ## 1. 언제 — 두 모드
 조사는 **어디를 파느냐**로 두 모드다(같은 무브, 절차 공유):
 - **① 외부 모드**(기본) — "X가 뭐지/최신 상태/근거 자료" · 경쟁·도구 조사 · 팩트체크. 웹·소셜·논문·repo를 fan-out. 예: `invest/crypto × investigate`(코인 자료수집), `ai/models × investigate`(무료 API 조사).
-- **② 코드베이스 모드** — "이 프로젝트가 어떻게 돌아가나 / 이 동작이 이미 있나 / 이 심볼 어디서 쓰나". 낯선/대형 repo 진입·리팩터 전 구조 파악(PRINCIPLES 원칙4 "수정 전 전체 구조 분석"의 실행 무브). 도구 = 로컬 코드검색(Read/Grep/Glob·Explore 에이전트) + **serena**(설치·검증완료, 심볼·크로스파일 참조 — installed.yaml). 외부 웹이 아니라 **자기 코드**가 대상. 결과는 sources 파이프 아님(그 프로젝트 이해로 소비).
+- **② 코드베이스 모드** — "이 프로젝트가 어떻게 돌아가나 / 이 동작이 이미 있나 / 이 심볼 어디서 쓰나". 낯선/대형 repo 진입·리팩터 전 구조 파악(PRINCIPLES 원칙4 "수정 전 전체 구조 분석"의 실행 무브). 도구 = 로컬 코드검색(Read/Grep/Glob·Explore 에이전트). 외부 웹이 아니라 **자기 코드**가 대상. 결과는 sources 파이프 아님(그 프로젝트 이해로 소비).
 
 ## 2. 절차 골격 (상세 = [references/procedure.md](references/procedure.md))
-0. **도구 가용성 먼저** — `agent-reach doctor --json`·`mcporter list`(외부) / `serena --version`(코드베이스). 없는 도구는 없다고 인정하고 폴백. Windows는 `$env:TEMP`·`python`·PowerShell 파이프.
+0. **도구 가용성 먼저** — `agent-reach doctor --json`·`mcporter list`(외부). 없는 도구는 없다고 인정하고 폴백. Windows는 `$env:TEMP`·`python`·PowerShell 파이프.
 1. **질문 구체화** — 범위·판정기준, 넓으면 하위 질문 분해.
 1.5. **aibrain 자체 지식 먼저** — `rg -i "<핵심어>" ~/aibrain/domains ~/aibrain/guide/LEDGER.md -l` → 도메인 README ⭐핵심 정독. 있으면 1차 근거, 외부는 빈 곳·최신성만.
 2. **다모달 스윕(병렬)** — 웹 시맨틱·repo·논문·소셜·**영상(1급 채널)**·blocked 폴백. 한 각도 0건 ≠ 부재. 창의적 소싱 3채널(인접 분야·1차 목소리·아무도 안 보는 곳).
