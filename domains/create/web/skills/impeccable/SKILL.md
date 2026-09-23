@@ -46,6 +46,8 @@ You MUST do these steps before proceeding:
 
 명세는 코드 옆에 남긴다(`design.md`·`SCREENS.md` 같은 프로젝트 정본). 화면을 고치면 명세를 같이 고친다.
 
+명세의 시각·모션·상호작용 칸과 워커에게 넘기는 구현 브리프는 [reference/encyclopedia/brief-grammar.md](reference/encyclopedia/brief-grammar.md)의 12칸 문법으로 쓰고, 같은 문서 §6 대표님 취향 프로필을 기본값으로 둔다.
+
 ## Design guidance
 
 Produce ready-to-ship, production-grade code, not prototypes or starting points. Take no shortcuts unless the user asks for them (when in doubt, ask). Don't stop until arriving at a complete implementation (beautiful, responsive, fast, precise, bug-free, on brand). You take attention to detail seriously: every page, section or component crafted is battle tested using the tools available to you (browser screenshotting, computer use, etc). Claude is capable of extraordinary work. Don't hold back.

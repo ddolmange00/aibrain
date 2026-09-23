@@ -7,8 +7,11 @@
 
 ## 수집 상태와 사용 경계
 
-- 마지막 실검수: **2026-08-25 KST**
-- 현재 검증 표본: **10건**, 모두 Inspora 게시물과 연결된 원본 X 영상을 프레임으로 확인
+- 마지막 실검수: **2026-09-23 KST** (miaai-lab 7건) · 2026-08-25 KST (Inspora 10건)
+- 현재 검증 표본: **17건** — Inspora 게시물과 연결된 원본 X 영상 프레임 검수 10건 +
+  [miaai-lab Opus 5.5 100선](https://miaai-lab.github.io/Claude-Opus-5.5-100-HTML-Files/) 원본 페이지를 헤드리스
+  Chrome으로 실렌더해 시간대별 프레임을 검수한 7건. miaai-lab 나머지 참조와 원본 프롬프트 문법은
+  [brief-grammar.md](brief-grammar.md)
 - 상태: **부분 수집**. Inspora 운영 API는 Vercel Security Checkpoint(HTTP 429)로 전체
   페이지네이션이 차단됐으므로 “사이트 전수 수집”으로 표기하지 않습니다.
 - 원본 서비스의 category·title·creator·media 모델은 공개
@@ -42,6 +45,13 @@
 | `SP-DATA-LIFE-WEEKS` | data/widget | 범위 변화가 전체 분포를 바꾸는 탐색 | grid·legend·summary·slider를 한 단위로 결합 |
 | `SP-LAYOUT-SHARED-VIEW` | layout/navigation | list/card/pack view 전환 | 같은 객체의 identity를 유지한 layout morph |
 | `SP-TOOL-HTML-CANVAS` | tool/workspace | 시각 편집·생성 도구 | content-first stage와 contextual controls |
+| `SP-TOOL-TRADING-TERMINAL` | tool/workspace | 실시간 고밀도 작업면·운영 대시보드 | 역할이 다른 6패널 격자, 폰에서는 탭 바 1패널 |
+| `SP-STATUS-ANNUNCIATOR` | overlay/feedback | 시스템 상태·경보·확인 | 레이아웃 일부인 고정 주의 띠와 확인 상태기계 |
+| `SP-DATA-RADAR-LOCK` | data | 다수 대상 감시·선택·상세 판독 | 스코프·트랙 표·잠금 판독의 3중 동기 |
+| `SP-MOTION-SPRING-TITLE` | gesture/motion | 앱 시작·브랜드 순간 | 흩어진 입자가 스프링으로 글자에 안착 |
+| `SP-MOTION-CURTAIN-INTRO` | gesture/motion | 스플래시 → 본 화면 진입 | 모노그램이 먼저 들리는 2겹 시차 와이프 |
+| `SP-STATUS-BOOT-SEQUENCE` | overlay/feedback | 기동 점검·연결 확인 | 순차 점등과 계기 수치가 실제 점검 단계를 말함 |
+| `SP-FEEDBACK-LOADER-SET` | overlay/feedback | 로딩·진행·완료 | 스켈레톤 한 번 쓸기와 그려지는 완료 체크 |
 
 ## Form·navigation·widget
 
@@ -210,6 +220,99 @@
   exact-value editing의 이중 경로.
 - **복제하지 말 것**: 편집 기능이 없는 marketing page에 가짜 tool chrome을 그리는 것,
   canvas-only semantic structure, 원본 collage와 타이포의 복사.
+
+## Product UI·motion — miaai-lab Opus 5.5 100선
+
+원본은 모두 허구 데이터의 쇼케이스다. **구조·상태·모션만** 빌리고 데이터 의미·색·카피는 빌리지 않는다.
+원본 프롬프트·기법 문서에서 뽑은 수치 계약은 [brief-grammar.md](brief-grammar.md) §3.
+
+### `SP-TOOL-TRADING-TERMINAL` — 역할이 다른 패널로 짠 고밀도 작업면
+
+- **분류**: tool/workspace · 검증 V1
+- **원천**: [miaai-lab 060 QUANTA Terminal](https://miaai-lab.github.io/Claude-Opus-5.5-100-HTML-Files/060-trading-terminal.html)
+- **검증**: 1440×900에서 0.8초·3초 프레임(시세 플래시·호가 갱신), 390×844에서 1.5초 프레임(탭 바 재구성) 실렌더 검수
+- **구조**: 얇은 헤더(마크·"Simulated market" 맥박 배지·평가액·UTC 시계) → 가장자리가 흐려지는 티커 테이프 → 6패널 격자
+  (좌 호가, 중앙 캔들, 우 관심목록 스파크라인, 하단 배분 도넛·주문표·체결 피드).
+- **상태·행동**: 관심 종목 클릭이 차트·호가·체결·주문표를 한꺼번에 전환한다. 호가 가격 클릭은 주문표 가격으로 들어간다.
+  폰에서는 Chart/Book/Trades/Trade/Markets/Wallet 탭 바로 한 번에 한 패널만 보인다.
+- **시각 문법**: near-black 바탕 + 한 단 밝은 패널 면 + hairline 경계. 모든 가격·수량·시각은 tabular mono.
+- **차용할 것**: 한 선택이 전 패널을 구동하는 결합, 패널마다 다른 질문, 폰의 탭 재구성.
+- **복제하지 말 것**: 원본 팔레트(초록 상승/빨강 하락 — 한국 관례와 반대), 장식용 주문 버튼, 허구 시세 모델.
+
+### `SP-STATUS-ANNUNCIATOR` — 레이아웃 일부인 고정 주의 띠
+
+- **분류**: overlay/feedback · 검증 V1
+- **원천**: [miaai-lab 076 ARES VII Mission Control](https://miaai-lab.github.io/Claude-Opus-5.5-100-HTML-Files/076-mission-control.html)
+- **검증**: 1440×900·390×844 1.5초 프레임 실렌더 검수, 기법 문서의 경보 상태기계 대조
+- **구조**: 헤더(경과 시각·카운트다운·지구/화성 시각 토글·MASTER CAUTION 램프) 바로 아래 전폭 주의 띠 → 번호 붙은 패널
+  (궤적·스트립 차트 4채널·기체 도식·12램프 부계통 행렬·승무원 카드·통신 로그).
+- **상태·행동**: 평상 = 청록 램프 "All systems nominal". 이상 = 호박색 + 깜빡 삼각형 + Acknowledge, 마스터 램프·해당 타일·도식
+  부위가 함께 깜빡이고 확인 뒤 고정 호박, 해소 시 평상 복귀. 타일 클릭은 Esc로 닫히는 상세 드로어.
+- **시각 문법**: 띠가 흐름 안에 있어 패널을 절대 덮지 않는다. 패널 번호는 음성·문서로 지칭하는 주소 역할이다.
+- **차용할 것**: 경보의 3상태(평상·미확인·확인)와 위치 고정, 경보가 관련 부품까지 함께 표시되는 연결.
+- **복제하지 말 것**: 관제 장식(모서리 브래킷·주황), 모든 섹션에 번호 붙이기(주소가 필요한 운영 패널에만).
+
+### `SP-DATA-RADAR-LOCK` — 스코프·트랙 표·잠금 판독의 3중 동기
+
+- **분류**: data · 검증 V1
+- **원천**: [miaai-lab 089 SENTINEL Radar](https://miaai-lab.github.io/Claude-Opus-5.5-100-HTML-Files/089-radar-console.html)
+- **검증**: 1440×900 1.5초·3.5초 프레임에서 스윕 회전·잔광 감쇠·트랙 이동 확인
+- **구조**: 좌 트랙 표, 중앙 원형 스코프(거리 링·방위 눈금·스윕), 우 잠금 판독(방위·거리·속도·최근접 시점)·신호 폭포·방위 테이프·
+  이벤트 로그.
+- **상태·행동**: 스코프의 점이나 표의 행(Enter/Space)을 고르면 같은 잠금 상태가 된다. 거리 범위 전환은 점·궤적을 부드럽게
+  재축척한다. Esc/RELEASE로 해제.
+- **시각 문법**: 휘도 감쇠가 "얼마나 최근 관측인가"를 말한다. 알 수 없는 대상만 경고색.
+- **차용할 것**: 공간 뷰와 표 뷰의 선택 동기, 관측 나이를 밝기로 표현, 폭포에 과거 이력을 채워 여는 것.
+- **복제하지 말 것**: 인광 녹색 CRT 연출 전체, 의미 없는 스윕 장식(정보 화면에서는 갱신 주기와 연결될 때만).
+
+### `SP-MOTION-SPRING-TITLE` — 입자가 스프링으로 글자에 안착하는 타이틀
+
+- **분류**: gesture/motion · 검증 V1
+- **원천**: [miaai-lab 054 ELASTIC](https://miaai-lab.github.io/Claude-Opus-5.5-100-HTML-Files/054-elastic-letters.html)
+- **검증**: 1440×900 로드 후 250ms(흩어진 청록 입자) · 900ms(글자로 수렴, 청록·마젠타 혼재) · 2200ms(마젠타 점묘 글자 안착,
+  캡하이트·베이스라인 가이드와 글리프별 점 개수) 프레임 검수
+- **구조**: 거대한 한 단어 + 타이포 가이드선 + 하단 단일 조작 독.
+- **상태·행동**: 흩어진 고리에서 날아와 안착 → 유령 포인터가 한 번 훑어 스프링 반응 시연 → 사용자 조작. 움직이는 점은 청록,
+  정지 점은 마젠타(속도 → 색).
+- **시각 문법**: 색이 곧 속도라서 연출이 물리를 설명한다. 유휴 시 느린 호흡파로 살아 있음.
+- **차용할 것**: 스플래시 문구의 수렴 연출, 속도-색 대응, 안착 뒤 정지(무한 반복 금지).
+- **복제하지 말 것**: 조작 독·폭발 버튼(시작 화면은 도구가 아니다), 2초를 넘는 대기.
+
+### `SP-MOTION-CURTAIN-INTRO` — 모노그램이 먼저 들리는 커튼 진입
+
+- **분류**: gesture/motion · 검증 V1
+- **원천**: [miaai-lab 043 Atelier Noire](https://miaai-lab.github.io/Claude-Opus-5.5-100-HTML-Files/043-fashion-lookbook.html)
+- **검증**: 1440×900 로드 후 150ms(옥스블러드 막 + 흐린 모노그램) · 700ms(모노그램 사라짐) · 1600ms(본문 공개) 프레임 검수
+- **구조**: 전면 단색 막 위 모노그램 → 막 2겹이 시차를 두고 clip-path inset으로 걷힘 → 본문.
+- **상태·행동**: 1회성 진입. reduced-motion에서는 단축.
+- **시각 문법**: 브랜드 색 한 겹이 콘텐츠 전에 한 번만 등장해 무대를 연다.
+- **차용할 것**: 스플래시 → 본 화면 전환(1.5초 이내), 2겹 시차.
+- **복제하지 말 것**: 매 페이지 전환마다 커튼 반복, 콘텐츠 로딩을 커튼 뒤에 숨기는 것.
+
+### `SP-STATUS-BOOT-SEQUENCE` — 실제 점검 단계를 말하는 기동 시퀀스
+
+- **분류**: overlay/feedback · 검증 V1
+- **원천**: [miaai-lab 073 Silicon](https://miaai-lab.github.io/Claude-Opus-5.5-100-HTML-Files/073-circuit-board.html) ·
+  [miaai-lab 019 HELIOS/OS](https://miaai-lab.github.io/Claude-Opus-5.5-100-HTML-Files/019-phosphor-terminal.html)
+- **검증**: 073 600ms·2200ms·5000ms(OLED 부팅 로그 → 계기 전류 0.08→0.42A·온도 24→37°C·패킷 0→144 상승),
+  019 700ms·2500ms·6000ms(BIOS 헤더 → 장치 검출·커널 진행 막대 91% → 로그인 배너) 프레임 검수
+- **구조**: 전원 → 순차 점등 → 로그 타이핑 → 계기 수치 → 준비 완료.
+- **상태·행동**: 단계마다 실제 점검 결과가 한 줄씩 추가된다. reduced-motion은 즉시 부팅.
+- **시각 문법**: 연출이 곧 상태 보고다 — 늘어나는 수치와 줄이 "무엇이 준비됐는가"를 말한다.
+- **차용할 것**: 기동 시 실제 연결 점검(데이터 피드·런타임·스냅샷)을 한 줄씩 보여주고, 실패 줄은 그 자리에서 사유 표시.
+- **복제하지 말 것**: 가짜 로그(실제 점검이 아닌 문장), 점검이 끝났는데 연출 때문에 기다리게 하는 것.
+
+### `SP-FEEDBACK-LOADER-SET` — 로딩·진행·완료 피드백 세트
+
+- **분류**: overlay/feedback · 검증 V1
+- **원천**: [miaai-lab 050 Loading, Beautifully](https://miaai-lab.github.io/Claude-Opus-5.5-100-HTML-Files/050-loader-atelier.html)
+- **검증**: 1440×900 1.2초 프레임 검수 + 기법 문서 16종 대조
+- **구조**: 4×4 무대(폰 2열), 무대마다 이름·기법·replay·copy CSS.
+- **상태·행동**: Skeleton Shimmer는 블록별 위치 지연으로 한 번의 쓸기처럼 보인다. Ink Check는 원 → 체크를 스트로크로 그린다.
+  Download → Done은 버튼이 원으로 접히고 진행 링(현실적 정체 구간 포함) → 초록 체크. 화면 밖 무대는 IntersectionObserver로 정지.
+- **시각 문법**: 로딩 표현이 결과의 모양을 미리 보여준다(스켈레톤 = 최종 배치).
+- **차용할 것**: 패널별 스켈레톤, 명령 접수 → 진행 → 완료의 3상태 버튼, 화면 밖 애니메이션 정지.
+- **복제하지 말 것**: 16종을 한 제품에 섞는 것 — 제품당 로딩 1종·완료 1종으로 통일.
 
 ## 다음 수집 규칙
 
