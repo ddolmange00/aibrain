@@ -162,6 +162,36 @@ motion·material 중 하나)만 빌리고, brief에 `ML-NNN → 빌린 역할 �
 | ML-081 | 081-glitch-portfolio.html | T | 모든 효과를 한 번에 가라앉히는 "stabilize" 스위치 | 모션 줄이기 토글 |
 | ML-077 | 077-noir-story.html | T | 전부 무채색, 핵심 단서 하나만 색 | 강조 색 절제 원칙 |
 
+## 8-b. 참조 색인 — RewampUI (코드 원본 보관)
+
+복붙용 React + framer-motion 컴포넌트 75종([rewampui.com](https://www.rewampui.com), 배포 CLI MIT · README "you own the code").
+원본 코드·프롬프트·등록 파일 전체 = `domains/create/web/material/rewamp-ui/`(커밋 `45e2460e`, 출처·라이선스 = 그 폴더 `SOURCE.md`).
+옮길 때는 대상 스택으로 다시 쓰고 파일 머리에 출처 한 줄. 검증 `F` = 실렌더 클릭·hover 프레임 확인(specimens.md 표본), `T` = 원본 코드·프롬프트 확인.
+
+| ID | 원본 | 검증 | 빌릴 역할 | 쓸 곳 |
+| --- | --- | --- | --- | --- |
+| RW-SCRAMBLE | character-scramble-text | F | 무작위 글리프가 왼쪽부터 확정되는 1회 해독 | 시작 화면 부제·섹션 제목(값에는 금지) |
+| RW-CONFIRM | slide-to-confirm-button | F | 확인 → 진행 → 결과를 한 컨트롤에서, 진행 중 재클릭 무시 | 되돌릴 수 없는 명령의 마지막 단계 |
+| RW-MORPH-TAB | morphing-tab-navbar | F | 공유 선택 알약(`layoutId`, spring 420/30) | 서브탭·세그먼트 |
+| RW-MORPH-SEARCH | morph-search-capsule | F | 캡슐이 입력창으로 펼쳐지는 모핑 | 전역 검색 → 명령 팔레트 |
+| RW-VELOCITY-MARQUEE | velocity-marquee-text | F | 드래그·스크롤 속도에 결합된 무한 띠(spring 400/50) | 티커 테이프(정지 정본 병행) |
+| RW-KINETIC-REEL | kinetic-reel-text | F | 이전·다음이 흐린 세로 단어 릴 | 한 자리 상태 문구 교대 |
+| RW-LIQUID-UNDERLINE | liquid-underline-navbar | F | hover 에 그려지는 밑줄 | 브랜드 표면 가로 메뉴 |
+| RW-SPOTLIGHT-GRID | spotlight-grid | F | 커서 근처 격자만 밝아짐 | 대형 캔버스·빈 화면 배경 |
+| RW-SKELETON | skeleton | T | 브랜드색 그라디언트 쉬머 스윕(CSS, 약 1.5s) + 컴포넌트별 자리 고정 스켈레톤(레이아웃 이동 0) | 패널 로딩 |
+| RW-SPLIT-REVEAL | split-text-reveal · word-by-word-text | T | 글자(간격 0.06s·0.8s·흐림 해제)·단어(간격 0.12s·0.6s) 단위 순차 등장 | 온보딩·큰 제목 |
+| RW-THEME | theme-toggle · day-night-sky-toggle | T | 두 상태 사이 연속 모핑(하늘 장면 900~1200ms, 누름 0.94, 동작 줄이기 설정 존중) | 테마 스위치 |
+| RW-FOLDER-TAB | folder-tab-card | T | 비대칭 폴더 탭 모양으로 잘린 카드(SVG 윤곽) + 원형 화살표 버튼 | 분류·지표 묶음 카드 |
+| RW-ELASTIC-GRID | elastic-line-grid | T | 커서에 늘어났다 돌아오는 격자(spring 0.05), Canvas 2D + rAF · 애니메이션 중 React 상태 갱신 0 | 배경 연출·성능 기법 참고 |
+| RW-ASCII-MATRIX | ascii-matrix-hover | T | 흐린 문자 격자 위에 커서 원형 마스크 층만 발광, 반경 3칸 문자 교체 · 주의: mousemove 마다 격자 전체 재렌더 | 배경 연출(옮길 때 Canvas 로) |
+| RW-ORBS | fluid-morph-orb · marbled-fluid-orb · particle-dot-orb · particle-morph-orb · wireframe-ring-orb | T | three.js 3D 오브(분류 ai-ui) | AI·시스템 상태 표시 |
+
+두 가지 운영 방식도 배운다. ① **컴포넌트마다 자기 브리프를 동봉**한다(`promptContent` · `componentPrompts.js`):
+`Visual Identity(hex) → Baseline State → Interaction(스프링 수치·반경 px·주기) → Responsive → Performance → Tech Stack → Dependencies`
+라벨 목록형 — §1 12칸 문단형과 같은 정보를 표로 쪼갠 형태라, 워커에게 컴포넌트 한 개를 맡길 때 쓴다.
+② **에이전트 규칙 파일**(`src/Agent.md`): 서체·색 토큰을 모든 에이전트가 따르게 강제(색은 CSS 변수로만, 브랜드색은 포인트로만,
+컴포넌트별 font-family 금지, 대체 서체로 조용히 바꾸지 말고 표시) — 여러 워커가 같은 표면을 만들 때 프로젝트마다 한 장 둔다.
+
 ## 9. 브리프 템플릿 (한국어)
 
 ```text

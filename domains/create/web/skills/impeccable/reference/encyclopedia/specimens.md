@@ -7,11 +7,12 @@
 
 ## 수집 상태와 사용 경계
 
-- 마지막 실검수: **2026-09-23 KST** (miaai-lab 7건) · 2026-08-25 KST (Inspora 10건)
-- 현재 검증 표본: **17건** — Inspora 게시물과 연결된 원본 X 영상 프레임 검수 10건 +
+- 마지막 실검수: **2026-09-23 KST** (miaai-lab 7건 · RewampUI 5건) · 2026-08-25 KST (Inspora 10건)
+- 현재 검증 표본: **22건** — Inspora 게시물과 연결된 원본 X 영상 프레임 검수 10건 +
   [miaai-lab Opus 5.5 100선](https://miaai-lab.github.io/Claude-Opus-5.5-100-HTML-Files/) 원본 페이지를 헤드리스
-  Chrome으로 실렌더해 시간대별 프레임을 검수한 7건. miaai-lab 나머지 참조와 원본 프롬프트 문법은
-  [brief-grammar.md](brief-grammar.md)
+  Chrome으로 실렌더해 시간대별 프레임을 검수한 7건 + [RewampUI](https://www.rewampui.com) 쇼케이스를 실렌더해
+  클릭·hover 후 프레임을 검수한 5건(코드 원본 보관 = `domains/create/web/material/rewamp-ui/`). 나머지 참조와
+  원본 프롬프트 문법은 [brief-grammar.md](brief-grammar.md)
 - 상태: **부분 수집**. Inspora 운영 API는 Vercel Security Checkpoint(HTTP 429)로 전체
   페이지네이션이 차단됐으므로 “사이트 전수 수집”으로 표기하지 않습니다.
 - 원본 서비스의 category·title·creator·media 모델은 공개
@@ -52,6 +53,11 @@
 | `SP-MOTION-CURTAIN-INTRO` | gesture/motion | 스플래시 → 본 화면 진입 | 모노그램이 먼저 들리는 2겹 시차 와이프 |
 | `SP-STATUS-BOOT-SEQUENCE` | overlay/feedback | 기동 점검·연결 확인 | 순차 점등과 계기 수치가 실제 점검 단계를 말함 |
 | `SP-FEEDBACK-LOADER-SET` | overlay/feedback | 로딩·진행·완료 | 스켈레톤 한 번 쓸기와 그려지는 완료 체크 |
+| `SP-TEXT-SCRAMBLE-DECODE` | gesture/motion | 제목·문구의 해독형 등장 | 무작위 글리프가 왼쪽부터 확정되는 해독 |
+| `SP-FEEDBACK-CONFIRM-SEQUENCE` | overlay/feedback | 되돌릴 수 없는 한 번의 확인 | 버튼 자체가 진행 → 완료로 변하는 4단 상태기계 |
+| `SP-TEXT-KINETIC-REEL` | gesture/motion | 한 자리에서 바뀌는 단어·값 | 이전·다음이 흐리게 보이는 세로 릴 |
+| `SP-TEXT-VELOCITY-MARQUEE` | gesture/motion | 흐르는 띠 문구·티커 | 스크롤·드래그 속도에 결합된 흐름 속도 |
+| `SP-NAV-LIQUID-UNDERLINE` | navigation | 가로 메뉴 hover | 손글씨형 밑줄이 그려지는 hover 상태 |
 
 ## Form·navigation·widget
 
@@ -76,8 +82,10 @@
 
 - **분류**: navigation/control · 검증 V1
 - **원천**: [Inspora 9-6](https://www.inspora.design/posts/9-6) ·
-  [원본 X](https://x.com/marcelkargul/status/2089632076370763821)
-- **검증**: dark segmented control의 Emails/Attachments 전환 영상을 프레임 검수
+  [원본 X](https://x.com/marcelkargul/status/2089632076370763821) ·
+  [RewampUI morphing-tab-navbar](https://www.rewampui.com/components/morphing-tab-navbar)(원본 보관 `domains/create/web/material/rewamp-ui/`)
+- **검증**: dark segmented control의 Emails/Attachments 전환 영상을 프레임 검수 · RewampUI 판은 2026-09-23
+  실렌더 클릭 후 40·160·420ms 프레임(알약이 늘어났다 새 탭에 안착, `layoutId` + spring stiffness 420/damping 30)
 - **구조**: icon+label tab 두 개와 하나의 shared active indicator. 각 tab을 별도 pill로
   칠하지 않고 선택 상태 하나가 두 항목 사이를 이동합니다.
 - **상태·행동**: inactive, hover/intent, active 전환. indicator는 끊겨 사라졌다 나타나지 않고
@@ -313,6 +321,64 @@
 - **시각 문법**: 로딩 표현이 결과의 모양을 미리 보여준다(스켈레톤 = 최종 배치).
 - **차용할 것**: 패널별 스켈레톤, 명령 접수 → 진행 → 완료의 3상태 버튼, 화면 밖 애니메이션 정지.
 - **복제하지 말 것**: 16종을 한 제품에 섞는 것 — 제품당 로딩 1종·완료 1종으로 통일.
+
+## Text·navigation·feedback motion — RewampUI
+
+원본은 React + framer-motion 이고 MIT CLI·"you own the code" 로 공개된 복붙 라이브러리다. 코드 원본은
+`domains/create/web/material/rewamp-ui/`(커밋 `45e2460e`), 옮길 때는 대상 스택으로 다시 쓰고 출처 한 줄을 남긴다.
+
+### `SP-TEXT-SCRAMBLE-DECODE` — 무작위 글리프가 왼쪽부터 확정되는 해독
+
+- **분류**: gesture/motion · 검증 V1
+- **원천**: [RewampUI character-scramble-text](https://www.rewampui.com/components/character-scramble-text)
+- **검증**: 클릭 뒤 60ms "PUPWKQ$R #H9JH8" → 250ms "PURRFOXO GX&MNQ" → 600ms "PURRFORM DESIKM" → 1400ms "PURRFORM DESIGN" 프레임
+- **구조**: 고정폭 굵은 글자 한 줄. 문자 집합(대소문자·숫자·`@#$%&`)에서 매 프레임 무작위로 채우고, 공백은 유지.
+- **상태·행동**: rAF 루프, 총 프레임 = 글자 수 × 3, 반복 i 에서 `index < i/3` 인 글자만 원문 확정(60fps 에서 초당 약 20자).
+  재발화 시 이전 루프 취소.
+- **시각 문법**: 고정폭이라 폭이 흔들리지 않고, 확정 경계가 왼쪽에서 오른쪽으로 읽힌다.
+- **차용할 것**: 시작 화면 부제·섹션 제목의 1회 등장, 스크린리더에는 최종 문구만(`aria-label`), reduced-motion 은 즉시 최종 문구.
+- **복제하지 말 것**: 숫자·가격·손익 같은 값에 쓰는 것(값이 잠깐 가짜로 보인다), 무한 반복, 가변폭 서체 적용.
+
+### `SP-FEEDBACK-CONFIRM-SEQUENCE` — 버튼 자체가 진행 → 완료로 변하는 확인
+
+- **분류**: overlay/feedback · 검증 V1
+- **원천**: [RewampUI slide-to-confirm-button](https://www.rewampui.com/components/slide-to-confirm-button)
+- **검증**: 클릭 뒤 120ms(아이콘 등장) · 500ms(점선 궤적을 남기며 이동) · 1100ms(빈 알약) · 2200ms("✓ Order Placed") 프레임
+- **구조**: 알약 하나가 버튼 → 진행 트랙 → 결과 표시를 모두 소유. 별도 토스트나 모달 없음.
+- **상태·행동**: `idle | sliding | trailing | done` 상태기계, 약 1s 이동(ease-in-out, 끝에서 가속), `idle` 이 아니면 재클릭 무시.
+- **시각 문법**: 진행이 공간 이동으로 보이고 결과 문구가 같은 자리에서 교차 페이드된다.
+- **차용할 것**: 되돌릴 수 없는 명령의 마지막 단계 — 확인 → 진행 → 영수증을 한 컨트롤 안에서, 중복 제출 차단.
+- **복제하지 말 것**: 트럭·택배 같은 장식 아이콘, 진행을 시간 연출로만 보여 주는 것(실제 서버 접수·실패 상태와 결속해야 한다).
+
+### `SP-TEXT-KINETIC-REEL` — 이전·다음이 흐리게 보이는 세로 단어 릴
+
+- **분류**: gesture/motion · 검증 V1
+- **원천**: [RewampUI kinetic-reel-text](https://www.rewampui.com/components/kinetic-reel-text)
+- **검증**: 1440×900 시간대별 프레임에서 "we make [cursors→buttons→sidebars→shaders]" 교대, 위아래 단어가 흐리게 보임
+- **구조**: 고정 문구 + 한 칸의 세로 릴. 현재 단어만 진하고 이전·다음은 낮은 대비로 위아래에 걸친다.
+- **상태·행동**: 자동 교대 + 스크롤·스와이프로 수동 진행.
+- **차용할 것**: 한 자리에서 바뀌는 상태 문구(세션 단계 등)의 방향성 있는 교대.
+- **복제하지 말 것**: 숫자 값의 교대(값 비교가 어려워진다), 쉬지 않는 자동 교대.
+
+### `SP-TEXT-VELOCITY-MARQUEE` — 속도에 결합된 흐르는 띠
+
+- **분류**: gesture/motion · 검증 V1
+- **원천**: [RewampUI velocity-marquee-text](https://www.rewampui.com/components/velocity-marquee-text)
+- **검증**: 두 줄이 서로 반대 방향으로 흐르는 프레임 4장, 드래그 가속 안내 문구 확인
+- **구조**: 두 줄 이상 무한 띠, 줄마다 방향이 다르다.
+- **상태·행동**: 기본 속도 + 스크롤·드래그 속도를 더해 흐름 가속, 입력이 멈추면 기본 속도로 감쇠.
+- **차용할 것**: 티커·테이프의 끊김 없는 무한 띠, hover 시 정지, 입력 속도 결합(선택).
+- **복제하지 말 것**: 읽어야 하는 정보를 빠른 띠에만 두는 것(같은 값의 정지 화면 정본이 있어야 한다), 초대형 장식 글자.
+
+### `SP-NAV-LIQUID-UNDERLINE` — 손글씨형 밑줄이 그려지는 hover
+
+- **분류**: navigation · 검증 V1
+- **원천**: [RewampUI liquid-underline-navbar](https://www.rewampui.com/components/liquid-underline-navbar)
+- **검증**: hover 뒤 60ms(부분) → 220ms(완성된 물결 밑줄) 프레임
+- **구조**: 대문자 메뉴 라벨 + 라벨 아래 SVG 경로 밑줄.
+- **상태·행동**: hover 에서 경로가 그려지고(stroke-dashoffset) 벗어나면 되돌아간다.
+- **차용할 것**: 브랜드 표면의 가로 메뉴 hover. 선택 상태는 별도 지속 표시(밑줄은 의도 표시일 뿐).
+- **복제하지 말 것**: 운영 도구의 밀집 탭(빠른 전환에는 `SP-NAV-SHARED-TABS` 가 맞다), 키보드 포커스를 hover 연출로 대체.
 
 ## 다음 수집 규칙
 

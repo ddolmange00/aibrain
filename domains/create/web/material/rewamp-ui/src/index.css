@@ -1,0 +1,346 @@
+/* Fonts: loaded via a single combined <link> + preconnect in index.html
+   (see comment there) instead of 5 serial render-blocking @import calls. */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-white: #FFFFFF;
+  --color-cherry: #810100;
+  --color-maroon: #630000;
+  --color-noir: #1B1717;
+  --color-cotton: #EDEBDD;
+
+  /* Dashboard neutral palette */
+  --color-app-bg: #F5F5F5;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #FAFAFA;
+  --color-ink: #2C2C2C;
+  --color-ink-2: #6E6E6E;
+  --color-ink-3: #8E8E8E;
+  --color-ink-4: #B3B3B3;
+  --color-line: #E1E1E1;
+  --color-line-subtle: #EAEAEA;
+
+  /* Rewamp UI brand tokens */
+  --color-orange: #EC5E27;
+  --color-milk: #FFFDF2;
+  --color-burnt-orange: #D2471A;
+  --color-peach: #FBA27A;
+  --color-sand: #F1E6D7;
+  --color-charcoal: #1F1F1F;
+  --color-stone: #6B6B6B;
+  --color-mist: #D9D9D6;
+  --color-cream: #FAF6ED;
+  --color-success: #16A34A;
+  --color-warning: #FBBF24;
+  --color-error: #EF4444;
+
+  /* Orange ramp - darkest to lightest */
+  --color-orange-900: #7A2D12;
+  --color-orange-800: #A63E1B;
+  --color-orange-700: #D2471A;
+  --color-orange-600: #EC5E27;
+  --color-orange-500: #F17648;
+  --color-orange-400: #F58F6A;
+  --color-orange-300: #F9B494;
+  --color-orange-200: #FCD5C2;
+  --color-orange-100: #FEEBE1;
+}
+
+@layer base {
+  :root {
+    --lilac-600: #C1B4D8;
+    --lilac-500: #D4CBE5; /* primary */
+    --lilac-400: #E4DDF0;
+    --lilac-300: #EEEAF7;
+    --lilac-200: #F6F4FB;
+    --lilac-100: #FBFAFE;
+
+    --neutral-900: #171717;
+    --neutral-800: #262626;
+    --neutral-700: #404040;
+    --neutral-600: #525252;
+    --neutral-400: #A8A8A8;
+    --neutral-300: #D4D4D4;
+    --neutral-200: #E5E5E5;
+    --neutral-100: #F5F5F5;
+    --neutral-50:  #FAFAFA;
+
+    --bg: var(--neutral-50);
+    --surface: #ffffff;
+    --elevated: var(--neutral-100);
+    --border: var(--neutral-200);
+    --text-primary: var(--neutral-900);
+    --text-secondary: var(--neutral-700);
+    --text-subtle: var(--neutral-600);
+    --brand: var(--lilac-500);
+    --brand-strong: var(--lilac-600);
+    --brand-soft: var(--lilac-300);
+
+    --text: var(--text-primary);
+    --text-2: var(--text-secondary);
+    --text-3: var(--text-subtle);
+
+    /* Brand typeface: SF Pro (src/Agent.md). SF Pro is an Apple system font
+       and cannot be webfont-loaded via CDN/@font-face in this environment  - 
+       it resolves via -apple-system on Mac/iOS/Safari. Per Agent.md, no other
+       typeface (Inter, Geist, etc.) is mixed into the fallback stack. */
+    --font-display: 'SF Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'SF Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'SF Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Geist Mono', monospace;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.03);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.04);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.08), 0 4px 14px rgba(0,0,0,0.05);
+    --shadow-xl: 0 20px 60px rgba(0,0,0,0.1), 0 8px 24px rgba(0,0,0,0.06);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0d0c10;
+    --surface: #17151c;
+    --elevated: #1e1b24;
+    --border: #2b2732;
+    --text-primary: #f5f3fa;
+    --text-secondary: #b8b3c4;
+    --text-subtle: #8a8494;
+    --brand: var(--lilac-400);
+    --brand-strong: var(--lilac-300);
+    --brand-soft: rgba(212, 203, 229, 0.12);
+
+    --text: var(--text-primary);
+    --text-2: var(--text-secondary);
+    --text-3: var(--text-subtle);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+    line-height: 1.7;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-mist);
+    border-radius: 5px;
+    border: 2px solid var(--bg);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-mist) transparent;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+}
+
+@layer utilities {
+  /* Dashboard showcase embeds: each ui/*Showcase.jsx renders its own inline
+     "prompt" footer (label + <code> + copy button). The dashboard shows the
+     prompt in the card's Prompt tab instead, so hide the component's own
+     footer wherever it's embedded there. */
+  .prompt-embed div:has(> div > code):has(> button),
+  .prompt-embed p:has(> code),
+  .prompt-embed p.select-none {
+    display: none !important;
+  }
+
+  /* Every showcase sets its own root background/shadow (dark canvases,
+     device-mockup chrome, etc). Force just the outermost wrapper to a plain
+     white canvas so the docs shell reads as one consistent surface - inner
+     decorative elements (glows, gradients that are the actual demo) are
+     nested deeper and stay untouched. Animated Backgrounds are exempt
+     (.preserve-bg) since their own background IS the component being shown. */
+  .prompt-embed:not(.preserve-bg) > div:first-child {
+    background: #fff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  /* Fully hidden scrollbar - still scrollable, just no visible track/thumb */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  /* Glassmorphism with 3D depth */
+  .glass {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-top-color: rgba(255, 255, 255, 0.8);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.07),
+      0 2px 8px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+    border-radius: 6px;
+    position: relative;
+  }
+  
+  .glass-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.7), rgba(255,255,255,0.3));
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-top-color: rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.07),
+      0 4px 14px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+  }
+
+  /* Showcase preview frames now share the canvas background - no per-component box */
+  .inner-card-bg {
+    background: transparent;
+  }
+
+  /* Liquid metal rotating border */
+  .liquid-metal {
+    position: relative;
+    border-radius: 6px;
+    z-index: 1;
+    overflow: hidden;
+  }
+  
+  .liquid-metal::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    z-index: -1;
+    background: conic-gradient(
+      from var(--angle, 0deg),
+      #C0C0C0,
+      var(--accent),
+      #D4D4D4,
+      rgba(129, 1, 0, 0.6),
+      #E8E8E8,
+      var(--accent),
+      #C0C0C0
+    );
+    animation: rotate-border 4s linear infinite;
+  }
+
+  .liquid-metal::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: calc(6px - 1px);
+    background: var(--bg);
+    z-index: -1;
+  }
+
+  /* Noise overlay */
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.15;
+    mix-blend-mode: multiply;
+  }
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-border {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-text-shimmer {
+  background-size: 200% auto;
+  animation: text-shimmer 3s linear infinite;
+}
+
+/* On-Brand Lilac Shimmer Sweep for Skeletons (Prompt spec: ~1.5s loop, ease-in-out, infinite) */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer-sweep 1.5s ease-in-out infinite;
+}
+
+/* Fast 200ms smooth fade-in for resolved components */
+@keyframes fadeInComponent {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-component-fade-in {
+  animation: fadeInComponent 200ms ease-out forwards;
+}
