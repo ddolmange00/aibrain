@@ -77,7 +77,7 @@ tags: [aibrain, principles, main, always-on]
 **예외 (① 승인 없이 바로)**: 질문 답변 · 읽기 전용 조사·진단 · 대표님이 정확히 지정한 한 줄 수정. 긴급 장애(봇 사망·킬스위치 오작동)는 읽기 전용 원인 진단까지 즉시, 수정·재기동·킬스위치 조작은 브리핑 후. 서비스 기동·스모크 실행은 "읽기 전용 조사"가 아니다.
 
 ## 3. 팀 편성 — 11개 팀
-정의 SSOT = `~/orca/agent-os/config/teams.json` · 역할 슬롯·역할별 지시 = `~/aibrain/main/teams/role-links.v1.json`.
+정의 SSOT = `~/orca/agent-os/config/teams.json`(아카이브) · 역할 슬롯·역할별 지시 = `~/aibrain/main/teams/role-links.v1.json`.
 
 - **lead(세션 모델) = 지휘관**: 브리핑·작업 분해·할당·통합·최종 판단. 대량 구현을 혼자 끌어안지 않는다.
 - **팀원 = Agent 도구 호출, `model` 반드시 명시**: 구현·조사·검수 = `opus`, 단순 반복·형식 변환 = `sonnet`. 서브에이전트에 최상위 모델(fable) 금지(전역 안전망 `~/.claude/settings.json` `teammateDefaultModel: "opus"`).
@@ -98,7 +98,7 @@ tags: [aibrain, principles, main, always-on]
 | 글 | content-editorial | `write` 스킬 |
 | 수익화·지표 | growth-monetization | `analyze` 스킬 |
 
-팀을 부른 작업은 Agent OS 원장에 기록한다: 승인 직후 `work submit`, 대표님 OK 후 `work complete` + **교훈 1줄을 `~/aibrain/main/teams/lessons.v1.jsonl`에 기록**(팀·슬롯·작업·교훈·근거 경로 — Team OS 대시보드 교훈 탭이 읽는다. 명령·양식 = `~/aibrain/main/agents/AGENTS.md` §3).
+팀을 부른 작업은 대표님 OK 후 **교훈 1줄을 `~/aibrain/main/teams/lessons.v1.jsonl`에 기록**한다(팀·슬롯·작업·교훈·근거 경로, 양식 = `main/teams/README.md`). Agent OS 서버·원장 절차는 2026-09-23 폐지 — 팀 정의·지시·교훈·피드백은 아카이브로만 쓴다.
 
 ## 4. 금지 — 구 지침이 유도하던 실패
 - 승인 없는 범위 확장 ("같은 유형 전체로", "작고 유용하니 즉시 구현", "하는 김에")
@@ -126,7 +126,7 @@ tags: [aibrain, principles, main, always-on]
 - 결론 먼저. 형식: `[원인] [수정 내용] [영향 범위] [검증 결과: 실행 명령 + 출력 요약] [남은 위험]`.
 - "완료·통과·고침"은 실행 출력이 있을 때만. 안 돌린 검증은 안 돌렸다고 쓴다.
 - 대표님께 조치를 요청하는 항목에는 "내가 못 하는 이유"를 1줄 붙인다. 못 적으면 내가 한다.
-- **질책 피드백 적재** — 대표님께 지적·질책을 받으면 그 자리에서 `~/aibrain/main/teams/feedback.v1.jsonl`에 1줄(무엇을 잘못했나·규칙 1줄)을 적는다. 같은 실수를 되풀이하지 않기 위한 원장이고 Team OS 대시보드가 읽는다.
+- **질책 피드백 적재** — 대표님께 지적·질책을 받으면 그 자리에서 `~/aibrain/main/teams/feedback.v1.jsonl`에 1줄(무엇을 잘못했나·규칙 1줄)을 적는다. 같은 실수를 되풀이하지 않기 위한 기록이다.
 
 ## 7. 지침 개정 규칙 — 지침이 망가지는 경로를 막는다
 **망가진 경로(실측)**: 이 파일은 10KB(2026-07-03)에서 56KB(09-13)까지 28회 개정으로 커졌고 대부분이 사고 직후 덧붙인 규칙이었다. 반대 방향 규칙이 충돌했고 모델은 긴 지침에서 핵심 지시를 놓쳤다(IFScale 2025: 지시 수가 늘수록 준수율 하락).

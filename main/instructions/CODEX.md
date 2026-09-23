@@ -36,10 +36,10 @@
 외부 검수자로 호출된 경우(`codex exec` 검수·토론)는 위 흐름 대신 요청 기준만 따른다: 읽기 전용, finding마다 `file:line` + 재현 근거, 근거 없는 추정은 `미확인`으로 표기.
 
 ## 3. 편성
-- 역할 정의 = `~/orca/agent-os/config/teams.json`(11개 팀) · 역할별 지시 = `~/aibrain/main/teams/role-links.v1.json` · 작업→팀 매핑표 = `~/aibrain/main/instructions/PRINCIPLES.md` §3(Claude 에이전트 이름은 Codex 서브에이전트 역할명으로 읽는다).
+- 역할 정의 = `~/orca/agent-os/config/teams.json`(11개 팀, 아카이브) · 역할별 지시 = `~/aibrain/main/teams/role-links.v1.json` · 작업→팀 매핑표 = `~/aibrain/main/instructions/PRINCIPLES.md` §3(Claude 에이전트 이름은 Codex 서브에이전트 역할명으로 읽는다).
 - Codex lead일 때 서브에이전트가 없으면 lead가 직접 하되, 역할 슬롯의 `instructions`를 그 단계의 체크리스트로 쓴다.
 - 작업 전에 배정 팀과 역할 슬롯을 정해 브리핑에 적고 승인받은 만큼만 호출한다. 인원 상한 없음 — 역할별로 필요한 만큼 배치하되 각 호출에 슬롯 id를 적는다. 같은 파일 동시 수정 금지. 호출 시 목표·범위·금지·산출 형식을 준다.
-- 팀을 부른 작업은 Agent OS 원장에 `work submit`(승인 직후)·`work complete`(대표님 OK 후) + 교훈 1줄을 `~/aibrain/main/teams/lessons.v1.jsonl`에 기록(양식 = `main/teams/README.md`).
+- 팀을 부른 작업은 대표님 OK 후 교훈 1줄을 `~/aibrain/main/teams/lessons.v1.jsonl`에 기록(양식 = `main/teams/README.md`). Agent OS 서버·원장 절차는 2026-09-23 폐지(아카이브만).
 
 ## 4. 금지
 승인 없는 범위 확장 · 지시 없는 자가 작업·지침 자기 수정 · 목적 치환(수익·정확도 목표를 인프라·테스트·문서로 바꿔치기) · 워커·검수 남발 · 같은 결함 무한 재작업 · 테스트 양산·중간 전체 회귀 · 문서 전용 커밋 · 소비자 없는 데이터·기능을 "완료" 처리 · 오류를 숨기는 폴백·라벨 · 옵션 나열 후 정지(권장안 1개 제시).

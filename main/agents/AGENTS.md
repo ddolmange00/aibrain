@@ -26,21 +26,14 @@ tags: [aibrain, agents, doctrine, dispatch, review]
 - 전역(`~/.claude/agents/`) vs 프로젝트(`.claude/agents/`): 이름이 겹치면 프로젝트가 우선.
 - 코드화 에이전트는 반복 호출이 실제로 관측될 때만 새로 만든다. 나머지 역할은 general-purpose + 역할 슬롯 지시로 호출한다.
 
-## 3. 호출 · 원장
+## 3. 호출 · 교훈
 - 편성은 PRINCIPLES §3 표(11개 팀)에서 고르고, lead의 ① 브리핑에서 승인받은 만큼만 호출한다.
 - 역할 슬롯별 지시 = `~/aibrain/main/teams/role-links.v1.json` 해당 팀의 `roleSlots[].instructions` → 호출 프롬프트에 그대로 넣는다.
 - 호출 프롬프트 4요소: **목표 · 범위(파일·디렉터리) · 금지 사항 · 산출 형식**.
 - 작업 전에 배정 팀·역할 슬롯을 정한다. 인원 상한 없음 — 역할별로 필요한 만큼 호출하되 각 호출에 슬롯 id를 적는다 · 같은 파일 동시 수정 금지 · 서브 결과는 후보이며 lead가 실코드와 대조한 뒤 채택한다.
 
-**Agent OS 원장**(팀을 부른 작업만): PowerShell, cwd = `C:\Users\ddolm\orca\agent-os`, 런타임 = `C:\Users\ddolm\orca\data\agent-os\agent-os.json`(백슬래시 절대경로 — 슬래시 경로는 거부됨).
-```
-node src\cli.mjs work submit   --config <runtime> --packet <abs packet.json> --producer producer-a --reviewer reviewer-a   # ① 승인 직후
-node src\cli.mjs work evidence --config <runtime> --work <id> --producer producer-a --evidence <abs evidence.json>         # ⑥ 커밋 후
-node src\cli.mjs work review   --config <runtime> --work <id> --reviewer reviewer-a --verdict accepted                     # ⑦ 무결 판정 (반려면 --verdict rejected --reason "<1줄>")
-node src\cli.mjs work complete --config <runtime> --work <id> --producer producer-a                                        # 대표님 OK 후
-```
 대표님 OK 후 교훈 1줄을 `~/aibrain/main/teams/lessons.v1.jsonl`에 append한다(양식 = [../teams/README.md](../teams/README.md) — Team OS 대시보드 교훈 탭의 소스).
-패킷·증거 양식 = [ledger/work-packet.template.json](ledger/work-packet.template.json)·[ledger/evidence.template.json](ledger/evidence.template.json). 원장 호출은 lead가 직접 한다. 시크릿·키는 패킷에 넣지 않는다.
+Agent OS 서버·원장 절차(`work submit` 등)는 2026-09-23 대표님 지시로 폐지했다 — 팀 정의·역할 지시·교훈·피드백은 아카이브로만 쓴다.
 
 ## 4. 검수
 **③ 검수·토론 (구현 직후)**
