@@ -192,6 +192,31 @@ motion·material 중 하나)만 빌리고, brief에 `ML-NNN → 빌린 역할 �
 ② **에이전트 규칙 파일**(`src/Agent.md`): 서체·색 토큰을 모든 에이전트가 따르게 강제(색은 CSS 변수로만, 브랜드색은 포인트로만,
 컴포넌트별 font-family 금지, 대체 서체로 조용히 바꾸지 말고 표시) — 여러 워커가 같은 표면을 만들 때 프로젝트마다 한 장 둔다.
 
+## 8-c. 참조 색인 — 영감 갤러리 4곳 + 전환 라이브러리 (2026-09-23 수집)
+
+출처 목록: X @Manixh02 "Useful websites for Vibe coders"(2026-09-23, 대표님 전달). 다섯 곳을 헤드리스 Chrome(1440×900)으로 열어 본 것만 적는다. 작품은 각 작성자의 것이다 — 원리만 빌리고 복제하지 않는다.
+
+| 곳 | 무엇 | 언제 여나 | 라이선스·주의 |
+|---|---|---|---|
+| [godly.design](https://godly.design) | 웹·앱·UI 작품 갤러리. 왼쪽 레일이 부위별 분류(Websites·Tools·Apps·App Icons·Logos·OG Images·**Hero·CTA·Footer**·Posts), 카드는 영상 미리보기 + 종류 칩(Post·Website·Logo·OG Image) + 작성자 | 히어로·CTA·푸터·OG 이미지·앱 아이콘 같은 **특정 부위를 설계하기 직전** — 그 분류부터 연다 | 작품별 저작권은 각 작성자 |
+| [deck.gallery](https://deck.gallery) | 기업 덱 갤러리 — 브랜드 가이드라인·리포트·피치·세일즈·포트폴리오·전략(Linear·Zapier·Strava·Discord·Nike·IKEA·OpenAI 등). Decks/Slides 전환, 검색·필터 | 덱·리포트·브랜드 가이드·온보딩의 **표지와 데이터 리포트 레이아웃** | 각 사 자료 — 참고만 |
+| [animos.app](https://animos.app) | 디자인 쇼케이스용 모션 템플릿 편집기(베타). 3D·원근 템플릿(Showcase Stream·Card Totem·Film Strip·Orbit Carousel)에 이미지·영상을 넣고 브라우저에서 MP4 로 내보냄 | 완성한 화면을 소개 영상·SNS 용으로 보여줄 때 | 가입형 서비스. 제품 UI 안에 쓰는 도구가 아니다 |
+| [backgrounds.supply](https://backgrounds.supply) | 배경 1,273장·29 컬렉션(그라디언트·오로라·ASCII·포털·애니메이션 등), 49달러 1회 구매. Freebies·Gradient Lab 페이지 있음 | 브랜드 표면(스플래시·마케팅·발표 표지)의 배경 | 유료. 상업 사용 가능, **단독 재배포 금지**. 사기 전엔 무료 목록만 |
+| [transitions.dev](https://transitions.dev) | 웹앱 필수 전환 32종(스킬 문서 기준) + 에이전트 스킬(`npx skills add Jakubantalik/transitions.dev` — 명령 reveal·review·apply·refine) + 모션 토큰 척도 | 드롭다운·모달·툴팁·토스트·탭·스켈레톤·숫자 교체 등 **제품 크롬의 전환 값**을 정할 때 | 전환은 개인·상업 무제한 사용·수정 가능, **라이브러리 자체 재배포 금지**(terms). CLI·Refine 도구는 MIT. 토큰·규칙은 [animate.motion-grammar.md](../animate.motion-grammar.md) §2·§4 에 옮겨 적었다(값은 저장소 CSS 로 확인 — 데모 프레임 캡처는 실패) |
+
+화면에서 직접 보고 배운 감각:
+
+1. **표지는 한 문장** (deck.gallery) — 덱 표지 수십 장의 공통점: 큰 활자 문장 하나 + 모서리의 아주 작은 메타(제작·날짜·버전) + 2색과 중성 하나 + 제목과 메타의 극단적 크기 대비. OpenAI 가이드라인 표지는 검은 면에 작은 세리프 제목·로고·버전 표기가 전부다. 편집용 규칙선, 오른쪽 가장자리의 색 탭 구분자(바인더처럼)도 반복된다.
+2. **산세리프 제목 속 한 단어만 이탤릭 세리프** (backgrounds.supply "Jaw-dropping *backgrounds* for your projects") — 강조를 굵기·색이 아니라 서체 전환으로 준다. 제목 하나에 한 단어만.
+3. **어두운 엔터프라이즈 = 세리프 제목 + 촘촘한 데이터 표** (godly 의 Paradigm) — 진지한 데이터 제품이라는 인상을 장식 그래픽이 아니라 실제 표의 밀도로 만든다.
+4. **단어 단위 흐림 걷힘** (animos 스크롤 문단 · transitions.dev streaming text) — 큰 문단의 끝 단어들이 흐림 속에서 선명해지며 들어온다. 값·표에는 쓰지 않는다.
+5. **부위별로 찾는다** (godly 분류) — "좋은 사이트"를 통째로 보지 말고 지금 만드는 부위(히어로·CTA·푸터·OG)만 모아 본다.
+6. **떠 있는 알약 내비** (backgrounds.supply · deck.gallery) — 어두운 반투명 알약 안에 메뉴, 오른쪽 끝에 흰 주 CTA 알약 + 반투명 보조 알약. 주 CTA 는 화면에 하나.
+7. **알약 안 마키** (deck.gallery 가입 버튼) — 버튼 안에서 같은 문구가 흐른다. 한 화면 한 곳, 가입·구매처럼 주목이 필요한 버튼에만.
+8. **스크롤 위치 눈금** (backgrounds.supply) — 왼쪽 가장자리의 짧은 가로 눈금 + 상단의 가는 진행선. 긴 랜딩에서 위치를 조용히 알린다.
+9. **데모 카드 문법** (transitions.dev) — 회색 무대 + 가운데 대상 + 무대 하단 "Animate" 알약 + 아래 제목·한 줄 설명 + 복사 버튼, 위쪽 필터 칩(All·Essential·AI Agents·Effects·Texts·Pro). 컴포넌트 카탈로그·스타일가이드 페이지의 기본형.
+10. **에이전트 상태 표시** (godly 의 "Agent thinking…" 변형 4종 · transitions.dev thinking states) — 작은 움직이는 글리프 + 상태 문구 + 보조 줄. 문구가 쉬머하다 다음 문구로 교체(유지 2,000ms · 교체 150ms).
+
 ## 9. 브리프 템플릿 (한국어)
 
 ```text

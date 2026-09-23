@@ -17,6 +17,12 @@ parent: create
 - **밀도 판정**: 같은 객체가 박스 안 **36pt/줄**, 박스 없이 **14.9pt/줄** — 박스는 같은 내용을 **2.4배** 비싸게 만든다(ref1 y1021–1236 vs ref2 y784–918). "테두리로 밀도 높이기"가 꼼수인 이유의 실측 근거.
 - **근거/한계**: 다크·모바일·작업형 2화면 표본. 서체는 `추정: SF Pro`(글리프·메트릭·타입램프 일치), 대안은 `system-ui` 또는 Pretendard. X 좋아요 317건 중 디자인 53건은 **로컬 이미지 0건**(전부 원격 URL)이라 이미지 판독 불가, 수치 제시 파일 1건은 "그림자로 구분"이라는 **반례**로 기록했다. 사용성 효과는 미측정.
 
+### 영감 갤러리 4곳 + transitions.dev 모션 토큰 — 2026-09-23
+- **정의**: godly.design(부위별 작품 갤러리) · deck.gallery(기업 덱·리포트 표지) · animos.app(쇼케이스 모션 영상 편집기) · backgrounds.supply(유료 배경 모음) · transitions.dev(웹앱 전환 32종 + 에이전트 스킬 + 모션 토큰 척도)를 직접 열어 보고 배운 것(대표님 지시 "다른 프로젝트에서도 디자인 감각적이고 세련되게").
+- **핵심**: 모션은 용도로 고른 토큰 — 열림 250ms / 닫힘 150ms / 툴팁 지연 80ms·사라짐 50ms / 곡선 `cubic-bezier(0.22,1,0.36,1)` / 배율 0.96–0.99 / 교체 흐림 2–3px · `mask-position` 애니메이션 대신 같은 색 커튼을 `transform` 으로 · 표지는 큰 문장 하나 + 모서리 마이크로 메타 · 산세리프 제목 속 한 단어만 이탤릭 세리프 · 부위(히어로·CTA·푸터)별로 레퍼런스를 모은다.
+- **근거**: 각 사이트 1440×900 헤드리스 렌더(2026-09-23) · transitions.dev 저장소 `skills/transitions-dev/_root.css`·`build/templates/skill.md.tmpl` · terms(전환 사용·수정 자유, 라이브러리 재배포 금지; CLI MIT) · backgrounds.supply FAQ(상업 사용 가능, 재배포 금지).
+- **적용**: 색인·감각 10가지 = [brief-grammar §8-c](skills/impeccable/reference/encyclopedia/brief-grammar.md) · 토큰·재생 규칙 = [animate.motion-grammar §2·§4](skills/impeccable/reference/animate.motion-grammar.md) · 제품 적용은 `미적용`.
+
 ### RewampUI 컴포넌트 원본 보관 — 2026-09-23 (`material/rewamp-ui/`)
 - **정의**: 복붙용 React + framer-motion 인터랙티브 컴포넌트 75종(텍스트 효과 10·버튼 8·내비 12·배경 20·카드 8 등) 코드 전체를 커밋 `45e2460e` 로 고정해 원본 그대로 보관한 것(대표님 지시 "아예 그냥 그대로 저장").
 - **핵심**: 컴포넌트마다 생성 프롬프트가 동봉돼 있고(`componentPrompts.js`), 에이전트 규칙 파일(`src/Agent.md`)로 서체·색 토큰을 강제한다 · 우리 제품엔 대상 스택(Svelte 5 등)으로 다시 쓰고 출처 한 줄을 남긴다 · 미디어(`public/`·`src/assets/`)는 복제하지 않았다.
