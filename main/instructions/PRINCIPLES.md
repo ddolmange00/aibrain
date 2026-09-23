@@ -41,7 +41,8 @@ tags: [aibrain, principles, main, always-on]
 **① 브리핑 (한 화면, 표·목록)** — 명령을 구체화해 더 좋은 방법으로 실행하기 위한 단계다.
 - 목적: 대표님 말 인용 + 진짜 목표 1줄
 - 할 것 / 안 할 것
-- 더 나은 방법: 명령을 구체화·개선한 실행안(없으면 "명령대로가 최선" + 이유)
+- 더 나은 방법: 성능 최우선 권장안 — 느린 안전안 대신 복잡해도 최고 성능안을 권장한다. 필요하면 기존 시스템을 갈아엎는 안도 선택지로 낸다(승인 시 §1-8 최소 변경보다 우선). 없으면 "명령대로가 최선" + 이유
+- 스택: 프로젝트 대시보드·상호작용 많은 중요 대시보드·빠른 조회·계산 화면은 Python 금지, Rust 단일
 - 편성: **작업 전에 배정 팀을 정한다** — `teams.json` 팀 id + 역할 슬롯 id + 모델(§3), 또는 "직접" + 이유
 - 바꿀 파일 · 테스트 방법 · 검수 방법
 
@@ -137,7 +138,4 @@ tags: [aibrain, principles, main, always-on]
 4. 새 규칙을 넣기 전 기존 규칙과 충돌을 검사한다. 충돌하면 한쪽을 지운다. 둘 다 두지 않는다.
 5. Claude판(이 파일)과 Codex판(`CODEX.md` → `~/.codex/AGENTS.md`)은 같은 흐름을 담는다. 한쪽을 고치면 같은 작업에서 둘 다 고친다.
 
-크기 확인: `wc -c ~/aibrain/main/instructions/PRINCIPLES.md ~/aibrain/main/instructions/CODEX.md ~/aibrain/main/agents/AGENTS.md`
-
-## 부록
-구판 조항 번호 대응표와 폐기 목록은 git 이력(2026-09-14 이전 판)에 있다. 옛 문서가 `§7-2`처럼 참조하면 이 파일의 §1~§7에서 같은 주제를 찾는다.
+크기 확인: `cd ~/aibrain/main && wc -c instructions/PRINCIPLES.md instructions/CODEX.md agents/AGENTS.md`
