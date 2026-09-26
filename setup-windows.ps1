@@ -22,6 +22,8 @@ $Utf8NoBom = [Text.UTF8Encoding]::new($false)
 $Timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $BackupRoot = Join-Path $ProfileRoot ".aibrain\backups\$Timestamp"
 $Failures = [Collections.Generic.List[string]]::new()
+# 모델은 작업별로 선택한다. 이전 설치판의 서브에이전트 일괄 강제만 제거한다.
+$RetiredSubagentModelEnv = @('CLAUDE_CODE_SUBAGENT_MODEL', 'CLAUDE_CODE_SUBAGENT_MODEL_FORCE')
 $WigoloSkillNames = @(
     'wigolo', 'wigolo-agent', 'wigolo-cache', 'wigolo-crawl', 'wigolo-diff',
     'wigolo-extract', 'wigolo-fetch', 'wigolo-find-similar', 'wigolo-research',
@@ -48,9 +50,13 @@ $DesignSkillNames = @(
         Select-Object -ExpandProperty Name
 )
 
+# Agent Skills 공용 경로에는 harness-neutral 스킬만 노출한다. review-animations는
+# Claude의 explicit-only frontmatter 계약을 사용하므로 공용 배포에서 제외한다.
+$SharedDesignSkillNames = @($DesignSkillNames | Where-Object { $_ -ne 'review-animations' })
+
 # Codex already ships first-party equivalents for these two. Installing the
 # Claude-oriented copies would create duplicate triggers or invalid tool refs.
-$CodexExcludedSkills = @('present', 'skill-creator')
+$CodexExcludedSkills = @('present')
 $CodexSkillNames = @($ClaudeSkillNames | Where-Object { $_ -notin $CodexExcludedSkills })
 
 function Write-Step([string]$Message) {
@@ -60,7 +66,14 @@ function Write-Step([string]$Message) {
 function Refresh-ProcessPath {
     $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
     $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
-    $env:PATH = @($userPath, $machinePath) -join ';'
+    $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $parts = [Collections.Generic.List[string]]::new()
+    foreach ($entry in @($userPath, $machinePath, $env:PATH) -split ';') {
+        if ([string]::IsNullOrWhiteSpace($entry)) { continue }
+        $expanded = [Environment]::ExpandEnvironmentVariables($entry).Trim()
+        if ($seen.Add($expanded)) { $parts.Add($entry.Trim()) }
+    }
+    $env:PATH = $parts -join ';'
 }
 
 function Set-UserEnvironment([string]$Name, [string]$Value) {
@@ -163,7 +176,7 @@ function Install-WindowsTools {
     Refresh-ProcessPath
 
     Write-Step '공용 CLI 설치/갱신'
-    Invoke-NativeChecked 'npm' @('install', '--global', '--allow-scripts=@jackwener/opencli', 'mcporter@0.13.0', '@jackwener/opencli@1.8.6')
+    Invoke-NativeChecked 'npm' @('install', '--global', '--allow-scripts=@jackwener/opencli', '@jackwener/opencli@1.8.6')
     if (-not $SkipCodex -and -not (Get-Command codex -ErrorAction SilentlyContinue)) {
         Invoke-NativeChecked 'npm' @('install', '--global', '@openai/codex@0.147.0')
     }
@@ -175,54 +188,27 @@ function Install-WindowsTools {
     }
     Refresh-ProcessPath
     Invoke-NativeChecked 'agent-reach' @('install', '--env=auto', '--system', '--channels=all')
-
-    Write-Step 'Wigolo 로컬 검색 엔진 설치(벤더 지침·스킬 주입 없음)'
-    Invoke-NativeChecked 'npx' @('-y', 'wigolo@0.2.1', 'init', '--no-warmup', '--plain')
     Set-UserEnvironment 'CLAUDE_CODE_USE_POWERSHELL_TOOL' '1'
-    if (Get-Command ollama -ErrorAction SilentlyContinue) {
-        Set-UserEnvironment 'WIGOLO_LLM_PROVIDER' 'ollama'
-        Set-UserEnvironment 'WIGOLO_LOCAL_LLM' 'auto'
-        $ollamaModels = (& ollama list 2>$null) -join "`n"
-        if ($ollamaModels -match '(?m)^qwen3\.5:9b\s') {
-            Set-UserEnvironment 'WIGOLO_LLM_MODEL' 'qwen3.5:9b'
-        }
-    }
 
     Write-Step 'Codex/Claude 보조 스킬 설치'
     $skillRoots = @()
     if (-not $SkipClaude) { $skillRoots += (Join-Path $ClaudeRoot 'skills') }
     if (-not $SkipCodex) { $skillRoots += (Join-Path $CodexRoot 'skills') }
     Install-GitHubSkill 'jackwener/opencli' 'skills/opencli-browser' $skillRoots
-    Install-GitHubSkill 'jackwener/opencli' 'skills/opencli-usage' $skillRoots
 
-    if (Get-Command mcporter -ErrorAction SilentlyContinue) {
-        Write-Step 'LinkedIn MCP 등록'
-        Invoke-NativeChecked 'mcporter' @('config', 'add', 'linkedin', '--command', 'uvx', '--arg', 'mcp-server-linkedin@latest', '--env', 'UV_HTTP_TIMEOUT=300', '--scope', 'home')
-    }
-
+    # 웹 검색·가져오기는 moli 스킬로 고정한다 — 검색용 MCP 서버(exa·wigolo·linkedin)는 두지 않는다.
     if (-not $SkipClaude -and (Get-Command claude -ErrorAction SilentlyContinue)) {
-        Write-Step 'Claude Exa·Wigolo MCP 등록'
-        & claude mcp get exa *> $null
-        if ($LASTEXITCODE -ne 0) {
-            Invoke-NativeChecked 'claude' @('mcp', 'add', '--scope', 'user', '--transport', 'http', 'exa', 'https://mcp.exa.ai/mcp')
+        Write-Step 'Claude 검색용 MCP 해제'
+        foreach ($server in @('exa', 'wigolo')) {
+            & claude mcp get $server *> $null
+            if ($LASTEXITCODE -eq 0) { Invoke-NativeChecked 'claude' @('mcp', 'remove', '--scope', 'user', $server) }
         }
-        & claude mcp get wigolo *> $null
-        if ($LASTEXITCODE -eq 0) { Invoke-NativeChecked 'claude' @('mcp', 'remove', '--scope', 'user', 'wigolo') }
-        Invoke-NativeChecked 'claude' @('mcp', 'add', '--scope', 'user', 'wigolo', '--', 'npx', '-y', 'wigolo@0.2.1')
     }
-
     if (-not $SkipCodex -and (Get-Command codex -ErrorAction SilentlyContinue)) {
-        Write-Step 'Codex Exa·Wigolo·LinkedIn MCP 등록'
-        & codex mcp get exa *> $null
-        if ($LASTEXITCODE -ne 0) {
-            Invoke-NativeChecked 'codex' @('mcp', 'add', 'exa', '--url', 'https://mcp.exa.ai/mcp')
-        }
-        & codex mcp get wigolo *> $null
-        if ($LASTEXITCODE -eq 0) { Invoke-NativeChecked 'codex' @('mcp', 'remove', 'wigolo') }
-        Invoke-NativeChecked 'codex' @('mcp', 'add', 'wigolo', '--', 'npx', '-y', 'wigolo@0.2.1')
-        & codex mcp get linkedin *> $null
-        if ($LASTEXITCODE -ne 0) {
-            Invoke-NativeChecked 'codex' @('mcp', 'add', 'linkedin', '--env', 'UV_HTTP_TIMEOUT=300', '--', 'uvx', 'mcp-server-linkedin@latest')
+        Write-Step 'Codex 검색용 MCP 해제'
+        foreach ($server in @('exa', 'wigolo', 'linkedin')) {
+            & codex mcp get $server *> $null
+            if ($LASTEXITCODE -eq 0) { Invoke-NativeChecked 'codex' @('mcp', 'remove', $server) }
         }
     }
 }
@@ -230,6 +216,18 @@ function Install-WindowsTools {
 function Normalize-Path([string]$Path) {
     if ([string]::IsNullOrWhiteSpace($Path)) { return '' }
     return [IO.Path]::GetFullPath($Path).TrimEnd('\').ToLowerInvariant()
+}
+
+function Normalize-JunctionTarget([string]$Path) {
+    $normalized = Normalize-Path $Path
+    $canonical = Normalize-Path $CanonicalRoot
+    $repository = Normalize-Path $RepoRoot
+    if ($normalized -eq $canonical) { return $repository }
+    $canonicalPrefix = $canonical + '\'
+    if ($normalized.StartsWith($canonicalPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+        return $repository + $normalized.Substring($canonical.Length)
+    }
+    return $normalized
 }
 
 function Get-ItemEvenIfBroken([string]$Path) {
@@ -259,9 +257,9 @@ function Ensure-Junction([string]$Path, [string]$Target) {
     if ($null -ne $item) {
         # 저장소가 이미 canonical 경로(~/aibrain)에 직접 clone된 경우에는
         # 실제 디렉터리 자체가 target이므로 junction으로 교체할 필요가 없다.
-        if ((Normalize-Path $Path) -eq (Normalize-Path $Target)) { return }
+        if ((Normalize-JunctionTarget $Path) -eq (Normalize-JunctionTarget $Target)) { return }
         $actual = Get-LinkTarget $item
-        if ((Normalize-Path $actual) -eq (Normalize-Path $Target)) { return }
+        if ((Normalize-JunctionTarget $actual) -eq (Normalize-JunctionTarget $Target)) { return }
         Remove-JunctionOnly $Path
     }
     $parent = Split-Path -Parent $Path
@@ -408,27 +406,24 @@ function Set-ClaudeConfig {
         }
     }
 
-    $workflowSource = Join-Path $RepoRoot 'main\agents\deep-review.js'
-    $workflowDestination = Join-Path $ClaudeRoot 'workflows\deep-review.js'
-    $needsWorkflowCopy = -not (Test-Path $workflowDestination) -or (Get-FileHash $workflowSource).Hash -ne (Get-FileHash $workflowDestination).Hash
-    if ($needsWorkflowCopy) {
-        Backup-File $workflowDestination 'claude-workflow-deep-review.js'
-        Copy-Item -LiteralPath $workflowSource -Destination $workflowDestination -Force
-    }
-
     $settingsPath = Join-Path $ClaudeRoot 'settings.json'
     $settings = if (Test-Path $settingsPath) {
         Get-Content -Raw -Encoding UTF8 $settingsPath | ConvertFrom-Json
     } else { [pscustomobject]@{} }
     $settingsChanged = $false
     if ($settings.PSObject.Properties.Name -contains 'teammateDefaultModel') {
-        if ($settings.teammateDefaultModel -ne 'opus') {
-            $settings.teammateDefaultModel = 'opus'
+        $settings.PSObject.Properties.Remove('teammateDefaultModel')
+        $settingsChanged = $true
+    }
+    if (-not ($settings.PSObject.Properties.Name -contains 'env')) {
+        $settings | Add-Member -NotePropertyName env -NotePropertyValue ([pscustomobject]@{})
+        $settingsChanged = $true
+    }
+    foreach ($name in $RetiredSubagentModelEnv) {
+        if ($settings.env.PSObject.Properties.Name -contains $name) {
+            $settings.env.PSObject.Properties.Remove($name)
             $settingsChanged = $true
         }
-    } else {
-        $settings | Add-Member -NotePropertyName teammateDefaultModel -NotePropertyValue 'opus'
-        $settingsChanged = $true
     }
     if ($settingsChanged -or -not (Test-Path $settingsPath)) {
         Backup-File $settingsPath 'claude-settings.json'
@@ -464,7 +459,7 @@ function Set-CodexConfig {
         [IO.Directory]::CreateDirectory($path) | Out-Null
     }
 
-    $codexPrinciples = [IO.File]::ReadAllText((Join-Path $RepoRoot 'main\instructions\CODEX.md'), [Text.Encoding]::UTF8)
+    $codexPrinciples = [IO.File]::ReadAllText((Join-Path $RepoRoot 'main\instructions\PRINCIPLES.md'), [Text.Encoding]::UTF8)
     Set-ManagedBlock (Join-Path $CodexRoot 'AGENTS.md') '<!-- aibrain:begin -->' '<!-- aibrain:end -->' $codexPrinciples 'codex-AGENTS.md'
 
     foreach ($name in $CodexSkillNames) {
@@ -491,6 +486,13 @@ function Set-CodexConfig {
     }
 }
 
+function Set-SharedDesignSkills {
+    [IO.Directory]::CreateDirectory($SharedAgentSkillRoot) | Out-Null
+    foreach ($name in $SharedDesignSkillNames) {
+        Ensure-Junction (Join-Path $SharedAgentSkillRoot $name) (Join-Path $CanonicalRoot "domains\create\web\skills\$name")
+    }
+}
+
 function Add-Failure([string]$Message) {
     $Failures.Add($Message)
     Write-Host "[FAIL] $Message" -ForegroundColor Red
@@ -500,12 +502,12 @@ function Assert-Junction([string]$Path, [string]$Target) {
     $item = Get-ItemEvenIfBroken $Path
     if ($null -eq $item) { Add-Failure "junction 없음: $Path"; return }
     if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0) {
-        if ((Normalize-Path $Path) -eq (Normalize-Path $Target)) { return }
+        if ((Normalize-JunctionTarget $Path) -eq (Normalize-JunctionTarget $Target)) { return }
         Add-Failure "junction이 아님: $Path"
         return
     }
     $actual = Get-LinkTarget $item
-    if ((Normalize-Path $actual) -ne (Normalize-Path $Target)) {
+    if ((Normalize-JunctionTarget $actual) -ne (Normalize-JunctionTarget $Target)) {
         Add-Failure "junction target 불일치: $Path -> $actual"
     }
 }
@@ -548,14 +550,14 @@ function Verify-Setup {
                 Add-Failure "Claude agent 불일치: $name"
             }
         }
-        $source = Join-Path $RepoRoot 'main\agents\deep-review.js'
-        $destination = Join-Path $ClaudeRoot 'workflows\deep-review.js'
-        if (-not (Test-Path $destination) -or (Get-FileHash $source).Hash -ne (Get-FileHash $destination).Hash) {
-            Add-Failure 'Claude deep-review.js 불일치'
-        }
         try {
             $settings = Get-Content -Raw -Encoding UTF8 (Join-Path $ClaudeRoot 'settings.json') | ConvertFrom-Json
-            if ($settings.teammateDefaultModel -ne 'opus') { Add-Failure 'Claude teammateDefaultModel이 opus가 아닙니다.' }
+            $envNames = if ($settings.PSObject.Properties.Name -contains 'env') { @($settings.env.PSObject.Properties.Name) } else { @() }
+            foreach ($name in $RetiredSubagentModelEnv) {
+                if ($envNames -contains $name) {
+                    Add-Failure "폐기된 일괄 모델 강제가 남아 있습니다: $name"
+                }
+            }
         } catch { Add-Failure "Claude settings.json 파싱 실패: $($_.Exception.Message)" }
         foreach ($name in $WigoloSkillNames) {
             if (Test-Path -LiteralPath (Join-Path $ClaudeRoot "skills\$name")) {
@@ -566,9 +568,9 @@ function Verify-Setup {
 
     if (-not $SkipCodex) {
         $codexAgents = Join-Path $CodexRoot 'AGENTS.md'
-        $expected = [IO.File]::ReadAllText((Join-Path $RepoRoot 'main\instructions\CODEX.md'), [Text.Encoding]::UTF8).Trim()
+        $expected = [IO.File]::ReadAllText((Join-Path $RepoRoot 'main\instructions\PRINCIPLES.md'), [Text.Encoding]::UTF8).Trim()
         if (-not (Test-Path $codexAgents) -or -not ([IO.File]::ReadAllText($codexAgents, [Text.Encoding]::UTF8).Contains($expected))) {
-            Add-Failure 'Codex 전역 AGENTS.md가 현재 CODEX.md와 동기화되지 않았습니다.'
+            Add-Failure 'Codex 전역 AGENTS.md가 현재 PRINCIPLES.md와 동기화되지 않았습니다.'
         }
         foreach ($name in $CodexSkillNames) {
             $path = Join-Path $CodexRoot "skills\$name"
@@ -595,10 +597,18 @@ function Verify-Setup {
             Add-Failure "공유 비채택 Wigolo skill이 노출됨: $name"
         }
     }
+    foreach ($name in $SharedDesignSkillNames) {
+        $path = Join-Path $SharedAgentSkillRoot $name
+        Assert-Junction $path (Join-Path $CanonicalRoot "domains\create\web\skills\$name")
+        if (-not (Test-Path (Join-Path $path 'SKILL.md'))) { Add-Failure "공유 design skill 읽기 실패: $name" }
+    }
+    if (Test-Path -LiteralPath (Join-Path $SharedAgentSkillRoot 'review-animations')) {
+        Add-Failure 'Claude explicit-only review-animations가 공용 skill 경로에 노출됨'
+    }
 
     if ($InstallTools) {
         Refresh-ProcessPath
-        foreach ($command in @('git', 'gh', 'node', 'npm', 'npx', 'python', 'uv', 'pwsh', 'rg', 'agent-reach', 'opencli', 'mcporter', 'yt-dlp')) {
+        foreach ($command in @('git', 'gh', 'node', 'npm', 'npx', 'python', 'uv', 'pwsh', 'rg', 'agent-reach', 'opencli', 'moli', 'yt-dlp')) {
             if (-not (Get-Command $command -ErrorAction SilentlyContinue)) { Add-Failure "필수 명령 없음: $command" }
         }
         if (-not $SkipClaude -and -not (Get-Command claude -ErrorAction SilentlyContinue)) {
@@ -612,7 +622,7 @@ function Verify-Setup {
     if ($Failures.Count -gt 0) {
         throw "aibrain 검증 실패 $($Failures.Count)건"
     }
-    Write-Step "검증 통과: canonical root 1, Claude skills $($ClaudeSkillNames.Count)+design $($DesignSkillNames.Count), Codex skills $($CodexSkillNames.Count), agents 3+3"
+    Write-Step "검증 통과: canonical root 1, Claude skills $($ClaudeSkillNames.Count)+design $($DesignSkillNames.Count), shared design $($SharedDesignSkillNames.Count), Codex skills $($CodexSkillNames.Count), agents 3+3"
 }
 
 Write-Step "repo=$RepoRoot"
@@ -627,6 +637,8 @@ if (-not $VerifyOnly) {
     Ensure-Junction $CanonicalRoot $RepoRoot
     Write-Step 'aibrain 명령·AIBRAIN_HOME 구성'
     Install-AibrainCommand
+    Write-Step 'Agent Skills 공용 디자인 스킬 구성'
+    Set-SharedDesignSkills
     if (-not $SkipClaude) { Write-Step 'Claude 전역 지침·스킬·에이전트 구성'; Set-ClaudeConfig }
     if (-not $SkipCodex) { Write-Step 'Codex 전역 지침·스킬·에이전트 구성'; Set-CodexConfig }
     if (Test-Path $BackupRoot) { Write-Step "기존 파일 백업=$BackupRoot" }
