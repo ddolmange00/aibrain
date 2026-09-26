@@ -1,6 +1,18 @@
-# aibrain Desktop
+# DATABASE · aibrain Web
 
 aibrain Markdown 폴더를 정본 데이터베이스로 사용하는 Windows 로컬 대시보드와 지식 질의 앱입니다.
+
+## 현재 화면과 배포 경로 — DATABASE
+
+사용자 승인 디자인(2026-09-25)의 DATABASE 이름·레이어 로고·이미지형 문서집·상단 검색을 적용했습니다. 책장 효과의 과한 표지 회전과 홍보 헤더는 제거하고 문서집 열기·문서 읽기·분야 필터·목록 보기를 유지합니다. 표지 이미지는 사용자가 제공한 화면의 장식 영역을 추출한 것이며 문서의 내용·검증 상태를 의미하지 않습니다. 문서 수는 기존 API의 실데이터입니다.
+
+`새 문서 추가`는 기존 수집 대기열 등록 화면으로 이동합니다. 상단 검색 및 본문 검색 연결, Ctrl/Cmd+K 초점 이동, 최근 수정순/제목순/문서수 정렬을 제공합니다. 미측정 저장공간 할당량, 미구현 휴지통·즐겨찾기는 장식용 작동 버튼으로 만들지 않습니다. 지식 지도와 팀 인텔리전스는 복원하지 않습니다.
+
+현재 사용하는 화면은 `http://127.0.0.1:9110/#/library`의 웹 화면입니다. 같은 이름의 `src-tauri/target/release/aibrain-desktop.exe`가 `--serve --dist .../dist`로 실행되는 것은 Rust HTTP 서버이며 설치형 창과 다릅니다. 프런트엔드 변경은 실제 저장소 경로에서 `npm run build`로 dist를 갱신한 뒤 브라우저를 새로고침하면 반영됩니다. 설치형 패키지 교체는 이 경로에 필요하지 않습니다.
+
+확인한 `aibrain.bat`은 실행 때 프런트엔드를 빌드합니다. 이 저장소의 core.hooksPath는 미설정이고 기본 훅 디렉터리에는 sample만 있으며 GitHub Actions 실행 기록도 0건입니다. 따라서 commit/push만으로 자동 배포된다고 안내하지 않습니다. GitHub 저장과 웹 빌드를 구분합니다. 과거 설치본 0.2.0은 이 호스트 설치 목록/디스크에 남아 있지만 현재 9110 서버와는 다른 파일입니다. 데이터베이스가 같은 디렉터리에 있으므로 폴더째 삭제하지 않습니다.
+
+아래 설치·Tauri 패키징 설명은 이전 배포 경로의 참고이며 현재 웹 UI 업데이트에 필수 절차가 아닙니다.
 
 ## 구성
 
@@ -9,7 +21,6 @@ aibrain Markdown 폴더를 정본 데이터베이스로 사용하는 Windows 로
 - Rust Markdown 스캐너와 재생성 가능한 SQLite 검색 색인
 - Ollama `aibrain`(`qwen3.5:9b`) 로컬 답변 모델
 - Ollama `qwen3-embedding:0.6b` 선택적 의미 검색
-- 팀 인텔리전스와 팀별 아카이브, Frontend Atlas 진입점
 
 원본 Markdown은 앱이 수정하지 않습니다. 앱 상태와 검색 색인은
 `%LOCALAPPDATA%\aibrain\desktop.sqlite3`에 저장합니다.
@@ -58,11 +69,9 @@ npm run tauri build -- --bundles nsis
 문서를 로컬 임베딩하며 첫 실행에 수분이 걸릴 수 있습니다. 같은 내용의 임베딩은
 다음 색인 갱신에서 재사용합니다.
 
-## Team OS 현재 경계
+## 서재와 관리실의 경계
 
-첫 화면은 기존 지식 대시보드인 `한눈에 보기`입니다. Agent OS operations projection의 읽기 전용 소비 코드는 남아 있지만 현재 앱 메인 화면에는 노출하지 않습니다. 로컬 8787 runtime, 설정 파일, runtime DB, scheduler와 provider 실행기가 provision되기 전에는 Agent OS가 연결됐거나 팀이 실행 중이라고 표시하지 않습니다.
-
-UIUX 팀의 외부 디자인 탐색은 `Frontend Atlas HTML 열기`로 분리합니다. Atlas 외부 10,726건과 대표님 승인 컬렉션을 구분하며, 승인 컬렉션은 자동 생성하지 않습니다. 전체 운영 계약은 [Team OS 가이드](../../guide/TEAM_OS.md)를 봅니다.
+팀 인텔리전스·지식 지도 화면은 2026-09-25 사용자 요청으로 제거했습니다. 지침·스킬·연결 도구 조회는 관리실이 소유합니다. 팀의 과거 기록·원본 자산과 서재가 사용하는 문서 목록 API는 삭제하지 않았습니다.
 
 ## 수집함 검토 화면
 
@@ -75,7 +84,6 @@ UIUX 팀의 외부 디자인 탐색은 `Frontend Atlas HTML 열기`로 분리합
 ## 읽기와 저장 형식
 
 - 자료 탐색 결과와 답변 근거를 누르면 저장된 Markdown 원문 전체를 앱 안에서 읽을 수 있습니다.
-- 지식 지도는 개별 문서를 전부 원으로 펼치지 않고 폴더 계층을 드래그·확대축소 가능한 노드로 표시합니다.
 - 새 자료의 원문 보존·한글 번역·백과사전형 문서 구조는 `main/instructions/KNOWLEDGE_FORMAT.md`를 따릅니다.
 
 ## 수집기 연결 경계
@@ -83,3 +91,28 @@ UIUX 팀의 외부 디자인 탐색은 `Frontend Atlas HTML 열기`로 분리합
 현재 앱 대기열은 `queue(source_kind, value, status, created_at)` 계약으로 분리되어
 있습니다. X 좋아요 CLI 작업이 완료되면 원본 수집기를 고치지 않고 이 계약을 읽는
 어댑터를 추가합니다. 앱의 `sources/twitter/` 직접 의존은 의도적으로 없습니다.
+
+## 책장형 서재 — 1차 구현 (2026-09-25)
+
+기본 화면은 `#/library`입니다. 기존 `knowledge_map`의 실물 문서 목록을 분야별 문서집으로 표현하며 원본 파일을 이동·복제·수정하지 않습니다. 폴더 기반 분류이지 새 의미 분류·내용 검증·2차 해석의 완료를 뜻하지 않습니다.
+
+- 책장/목록 전환, 분야·제목 필터, 파일집 hover/focus 효과와 펼침, 문서집 내 검색·분할 표시를 제공합니다.
+- 문서를 선택하면 넓은 읽기 드로어로 전환됩니다. 읽기용 본문과 파일 원문을 전환할 수 있습니다.
+- `#/manage`는 공통 지침·스킬·연결 도구의 등록 기록을 읽습니다. 외부 배포본·현재 세션 적용·MCP 실연결은 미실측입니다.
+- 문서 새로 읽기는 목록/검색 색인을 갱신합니다. 자동 임베딩 생성이나 LLM 답변을 시작하지 않습니다.
+- Commander Center 공통 셸 통합, 원문 교차해석·지식 합성, 분류 편집·승격/보류 작업, 읽기 위치 지속 저장은 후속 구현입니다. 질문 화면만 유지하며 팀/지도 화면은 관리실과 서재로 대체했습니다.
+
+### 이 호스트의 웹 미리보기
+
+빌드는 junction 별칭이 아니라 실제 경로에서 실행합니다. 기존 Rust 서버의 루트 경로 비교 문제를 피하려면 `AIBRAIN_HOME`을 명시합니다. 이 값은 비밀값이 아닌 문서 루트입니다.
+
+```powershell
+$env:AIBRAIN_HOME = 'C:\Users\ddolm\orca\database'
+Set-Location "$env:AIBRAIN_HOME\apps\aibrain-desktop"
+npm.cmd run build
+.\src-tauri\target\release\aibrain-desktop.exe --serve --port 9110 --dist .\dist
+```
+
+접속 = `http://127.0.0.1:9110/#/library`. 로컬 PC 전용이며 외부 공개·tailnet 프록시는 설정하지 않았습니다. 현재 웹 UI는 dist 빌드로 갱신합니다.
+
+브라우저 동작 점검은 `node scripts/library-ui-smoke.mjs <증거 디렉터리>`로 실행합니다. 실제 API를 사용하는 화면 검사이며 자료 승격·삭제·모델 추론을 실행하지 않습니다.

@@ -102,9 +102,9 @@ export function documentIndex(): Promise<Map<string, DocumentSummary>> {
 export type InstructionTarget = { path: string; role: string; capKey: string; detail: string }
 
 export const INSTRUCTION_TARGETS: InstructionTarget[] = [
-  { path: "main/instructions/PRINCIPLES.md", role: "Claude 정본", capKey: "이 파일", detail: "~/.claude/CLAUDE.md가 전 프로젝트에 주입" },
-  { path: "main/instructions/CODEX.md", role: "Codex판", capKey: "CODEX.md", detail: "~/.codex/AGENTS.md로 배포" },
-  { path: "main/agents/AGENTS.md", role: "서브에이전트 규율", capKey: "main/agents/AGENTS.md", detail: "팀원 호출·원장 기록·검수 계약" },
+  { path: "main/instructions/PRINCIPLES.md", role: "공통 원칙 정본", capKey: "이 파일", detail: "공통 작업 방식·모델 선택·검수 금지사항" },
+  { path: "main/instructions/CODEX.md", role: "Codex 배포 안내", capKey: "CODEX.md", detail: "별도 규칙이 아닌 공통 정본의 배포 안내" },
+  { path: "main/agents/AGENTS.md", role: "역할 연결 안내", capKey: "main/agents/AGENTS.md", detail: "전문 관점과 권한을 연결하는 참조 문서" },
 ]
 
 export type SizeCaps = { caps: Record<string, number>; issue: string }
@@ -151,11 +151,11 @@ export function InstructionsView({ rows, capIssue, indexIssue, onOpen, onRetry }
       <OpsHeading
         icon={<ScrollText aria-hidden="true" />}
         kicker="GLOBAL INSTRUCTIONS"
-        title="전역 지침 정본 3종"
-        badge={<Badge variant="outline">상한 출처 · PRINCIPLES.md §7-3</Badge>}
+        title="공통 원칙과 연결부"
+        badge={<Badge variant="outline">공통 정본 · PRINCIPLES.md</Badge>}
       />
-      <OpsNote title="지침이 커지면 모델이 지시를 놓친다 — 크기가 규칙이다">
-        상한은 앱이 아니라 PRINCIPLES.md §7-3 줄에서 읽습니다. 1KB = 1024B 기준.
+      <OpsNote title="원본과 실제 적용 상태를 구분합니다">
+        앱이 읽은 정본 파일의 정보입니다. 현재 세션 로딩과 외부 배포본의 일치는 이 화면에서 실측하지 않습니다.
       </OpsNote>
       {capIssue && <OpsFailure title="상한 파싱 실패" detail={capIssue} onRetry={onRetry} />}
       {indexIssue && <OpsFailure title="최종 수정 시각을 읽지 못했습니다" detail={indexIssue} onRetry={onRetry} />}
@@ -164,7 +164,7 @@ export function InstructionsView({ rows, capIssue, indexIssue, onOpen, onRetry }
           <tr>
             <th scope="col">정본</th>
             <th scope="col">역할</th>
-            <th scope="col">크기 / §7-3 상한</th>
+            <th scope="col">파일 크기</th>
             <th scope="col">최종 수정</th>
             <th scope="col" className="ops-col-action">원문</th>
           </tr>
@@ -184,7 +184,7 @@ export function InstructionsView({ rows, capIssue, indexIssue, onOpen, onRetry }
                 <td>
                   {row.error ? <span className="ops-missing">{row.error}</span>
                     : row.bytes === null ? <span className="ops-missing">크기 미확인</span>
-                      : row.capBytes === null ? <span className="ops-missing">{formatBytes(row.bytes)} · 상한 미확인</span>
+                      : row.capBytes === null ? <span className="ops-missing">{formatBytes(row.bytes)}</span>
                         : <>
                           <SizeGauge bytes={row.bytes} limit={row.capBytes} tone={over ? "over" : near ? "near" : ""} />
                           <span className={over ? "ops-size ops-size-over" : near ? "ops-size ops-size-near" : "ops-size"}>
@@ -223,7 +223,7 @@ export function InstructionsPanel({ onOpen }: { onOpen: (path: string) => void }
       if (generation.current !== request) return
       const principles = loaded.find((item) => item.target.capKey === "이 파일")
       const parsed = principles && !principles.error
-        ? parseSizeCaps(principles.body)
+        ? (principles.body.includes("크기 상한") ? parseSizeCaps(principles.body) : { caps: {}, issue: "" })
         : { caps: {}, issue: "PRINCIPLES.md를 읽지 못해 §7-3 상한을 확인할 수 없습니다" }
       setCapIssue(parsed.issue)
       setIndexIssue(indexed.issue ? `aibrain 문서 색인을 읽지 못했습니다: ${indexed.issue}` : "")
@@ -451,7 +451,7 @@ export type McpGroup = { id: string; label: string; comment: string; entries: Mc
 export type McpCatalog = { groups: McpGroup[]; issue: string; unknownLines: number }
 
 const MCP_GROUP_LABEL: Record<string, string> = {
-  in_use: "실사용",
+  in_use: "실사용으로 기록됨",
   standby: "대기 — 해당 작업에서만",
   project_ready: "프로젝트 배선 대기",
   unused_candidates: "연결 해제 후보",
@@ -516,11 +516,11 @@ export function McpView({ catalog, onOpen, onRetry }: { catalog: McpCatalog; onO
       <OpsHeading
         icon={<Plug aria-hidden="true" />}
         kicker="MCP SERVERS"
-        title={`MCP 서버 ${total}개`}
+        title={`연결 도구 기록 ${total}개`}
         badge={<Badge variant="outline">{MCP_SOURCE_PATH} · mcp 절</Badge>}
       />
-      <OpsNote title="MCP 도구정의는 컨텍스트 비용 — 적을수록 좋다">
-        그룹·비고 문구는 {MCP_SOURCE_PATH}가 스스로 달아둔 주석을 그대로 옮깁니다.
+      <OpsNote title="실시간 연결 상태가 아닌 등록 문서입니다">
+        {MCP_SOURCE_PATH}의 저장된 분류를 표시합니다. 현재 연결·실행·사용량은 별도 실측이 필요합니다.
       </OpsNote>
       {catalog.issue && <OpsFailure title="MCP 목록을 읽지 못했습니다" detail={catalog.issue} onRetry={onRetry} />}
       {catalog.unknownLines > 0 && <OpsFailure title={`해석하지 못한 줄 ${catalog.unknownLines}개`} detail={`${MCP_SOURCE_PATH}의 mcp 절에 앱이 아는 형식(- {name: …})이 아닌 줄이 있습니다. 화면에서 빠졌습니다.`} />}
@@ -542,7 +542,7 @@ export function McpView({ catalog, onOpen, onRetry }: { catalog: McpCatalog; onO
                     <div className="ops-mcp-tags">
                       {entry.move ? <Badge variant="outline">무브 {entry.move}</Badge> : <Badge className="source-offline">무브 매핑 없음</Badge>}
                       {entry.via && <Badge variant="outline">경유 {entry.via}</Badge>}
-                      {entry.status && <Badge className="source-live">{entry.status}</Badge>}
+                      {entry.status && <Badge variant="outline">기록: {entry.status}</Badge>}
                     </div>
                     <p>{entry.note || <span className="ops-missing">비고가 기록되지 않았습니다</span>}</p>
                   </div>

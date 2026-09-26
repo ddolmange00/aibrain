@@ -8,55 +8,38 @@ import App, { routeFromHash } from "./App"
 vi.mock("@/lib/api", () => ({ api: {
   dashboard: vi.fn().mockResolvedValue({ root: "C:/aibrain", totalDocuments: 0, totalChunks: 0, todayCount: 0, inboxCount: 0, queueCount: 0, domainCounts: [], recent: [], llmReady: false, embeddingReady: false, indexStale: false }),
   queue: vi.fn().mockResolvedValue([]),
+  map: vi.fn().mockResolvedValue([]),
+  readSource: vi.fn().mockResolvedValue("# Test source\nSaved instruction content."),
   search: vi.fn(),
   ask: vi.fn(),
   refreshAll: vi.fn(),
   enqueue: vi.fn(),
   inbox: vi.fn(),
 } }))
-vi.mock("@/components/TeamIntelligence", () => ({ TeamIntelligence: ({ selectedTeamId, onOpenTeam, onCloseTeam }: { selectedTeamId: string; onOpenTeam: (id: string) => void; onCloseTeam: () => void }) => <div data-testid="team-route"><span>{selectedTeamId || "team-list"}</span><button onClick={() => onOpenTeam("coding")}>open coding</button><button onClick={onCloseTeam}>close team</button></div> }))
 afterEach(() => { cleanup(); window.history.replaceState({}, "", "/") })
 
-describe("Team Room app routing", () => {
+describe("Library and management routing", () => {
   it("keeps the knowledge overview as the primary view", async () => {
     render(<App />)
-    expect(await screen.findByRole("heading", { name: /쌓인 자료를.*읽을 수 있는 지식/ })).toBeTruthy()
-    expect(screen.getByRole("button", { name: "한눈에 보기" }).getAttribute("aria-current")).toBe("page")
+    expect(await screen.findByRole("heading", { name: "나의 서재" }, { timeout: 5000 })).toBeTruthy()
+    expect(screen.getByRole("button", { name: "나의 서재" }).getAttribute("aria-current")).toBe("page")
     expect(screen.queryByRole("button", { name: "트레이딩 UI Forge" })).toBeNull()
+    expect(screen.queryByRole("button", { name: "팀 인텔리전스" })).toBeNull()
+    expect(screen.queryByRole("button", { name: "지식 지도" })).toBeNull()
   })
 
-  it("restores the teams view and team id from a deep link", () => {
-    expect(routeFromHash("#/trading-ui")).toBeNull()
-    expect(routeFromHash("#/teams/coding")).toEqual({ view: "teams", teamId: "coding" })
-    expect(routeFromHash("#/teams")).toEqual({ view: "teams", teamId: "" })
-    expect(routeFromHash("#/teams/uiux-production/archive/calendar/projects-by-if%3Acalendar"))
-      .toEqual({ view: "teams", teamId: "uiux-production", archiveNodeId: "calendar", archiveItemId: "projects-by-if:calendar" })
+  it("redirects retired screens to their surviving owners", () => {
+    expect(routeFromHash("#/map")).toEqual({ view: "home", redirectTo: "#/library" })
+    expect(routeFromHash("#/teams/coding")).toEqual({ view: "manage", redirectTo: "#/manage" })
+    expect(routeFromHash("#/teams")).toEqual({ view: "manage", redirectTo: "#/manage" })
+    expect(routeFromHash("#/unknown")).toBeNull()
   })
 
-  it("rejects malformed team routes", () => {
-    expect(routeFromHash("#team/coding")).toBeNull()
-    expect(routeFromHash("#/teams/../coding")).toBeNull()
-    expect(routeFromHash("#/teams/uiux-production/archive/../../secrets")).toBeNull()
-    expect(routeFromHash("#/teams/uiux-production/archive/calendar/%E0%A4%A")).toBeNull()
-  })
-
-  it("restores a deep link in the mounted app", async () => {
+  it("keeps management available from old team bookmarks", async () => {
     window.history.replaceState({}, "", "#/teams/coding")
     render(<App />)
-    expect(await screen.findByText("coding")).toBeTruthy()
-    expect(screen.getByTestId("team-route")).toBeTruthy()
-  })
-
-  it("pushes a team route and returns with browser history", async () => {
-    window.history.replaceState({}, "", "#/teams")
-    render(<App />)
-    expect(await screen.findByText("team-list")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "open coding" }))
-    expect(window.location.hash).toBe("#/teams/coding")
-    expect(screen.getByText("coding")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "close team" }))
-    await waitFor(() => expect(window.location.hash).toBe("#/teams"))
-    expect(screen.getByText("team-list")).toBeTruthy()
+    await waitFor(() => expect(window.location.hash).toBe("#/manage"))
+    expect(await screen.findByRole("heading", { name: "내 AI의 작업 도구." })).toBeTruthy()
   })
 
   it("keeps degraded retrieval, trust provenance and index coverage visible", async () => {

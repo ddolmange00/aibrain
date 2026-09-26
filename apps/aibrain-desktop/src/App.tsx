@@ -1,9 +1,9 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react"
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 import {
-  Archive, ArrowUpRight, BookOpen, Bot, BrainCircuit, CheckCircle2, ChevronRight,
-  Clock3, Database, ExternalLink, FileSearch, FolderTree, Inbox, Layers3, Link2,
+  ArrowUpRight, BookOpen, Bell, CheckCircle2, ChevronRight,
+  Database, ExternalLink, FileSearch, Inbox, Layers3, Link2,
   AlertTriangle, LoaderCircle, MessageSquareText, Plus, RefreshCw, Search, Send,
-  ShieldCheck, Sparkles, UsersRound,
+  ShieldCheck, Sparkles,
 } from "lucide-react"
 import { openUrl } from "@tauri-apps/plugin-opener"
 import { Badge } from "@/components/ui/badge"
@@ -11,26 +11,27 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { api } from "@/lib/api"
 import type { AnswerResponse, DashboardStats, InboxItem, QueueItem, SearchResponse, SearchResult } from "@/lib/types"
 import "./App.css"
+import "./library.css"
+import { resetDocumentIndex } from "@/components/OperatingManual"
 
 const DocumentDrawer = lazy(() => import("@/components/DocumentDrawer").then((module) => ({ default: module.DocumentDrawer })))
-const KnowledgeMap = lazy(() => import("@/components/KnowledgeMap").then((module) => ({ default: module.KnowledgeMap })))
-const TeamIntelligence = lazy(() => import("@/components/TeamIntelligence").then((module) => ({ default: module.TeamIntelligence })))
+const Bookshelf = lazy(() => import("@/components/Bookshelf").then((m) => ({ default: m.Bookshelf })))
+const ManagementRoom = lazy(() => import("@/components/ManagementRoom").then((m) => ({ default: m.ManagementRoom })))
 
-type View = "home" | "teams" | "ask" | "explore" | "map" | "inbox" | "queue"
+type View = "home" | "manage" | "ask" | "explore" | "inbox" | "queue"
 
-export function routeFromHash(hash: string): { view: View; teamId: string; archiveNodeId?: string; archiveItemId?: string } | null {
-  if (hash === "#/teams") return { view: "teams", teamId: "" }
-  const match = /^#\/teams\/([a-z0-9-]+)(?:\/archive\/([a-z0-9-]+)(?:\/([^/?#]+))?)?$/.exec(hash)
-  if (!match) return null
-  try { return { view: "teams", teamId: match[1], archiveNodeId: match[2], archiveItemId: match[3] ? decodeURIComponent(match[3]) : undefined } }
-  catch { return null }
+export function routeFromHash(hash: string): { view: View; redirectTo?: string } | null {
+  const direct: Record<string, View> = { "#/library": "home", "#/manage": "manage", "#/inbox": "inbox", "#/explore": "explore", "#/ask": "ask", "#/queue": "queue" }
+  if (direct[hash]) return { view: direct[hash] }
+  if (hash === "#/map") return { view: "home", redirectTo: "#/library" }
+  if (hash === "#/teams" || hash.startsWith("#/teams/")) return { view: "manage", redirectTo: "#/manage" }
+  return null
 }
 
 function currentRoute() {
@@ -39,12 +40,11 @@ function currentRoute() {
 }
 
 const nav = [
-  { id: "home" as const, label: "한눈에 보기", icon: Layers3 },
-  { id: "teams" as const, label: "팀 인텔리전스", icon: UsersRound },
-  { id: "ask" as const, label: "aibrain에게 질문", icon: MessageSquareText },
+  { id: "home" as const, label: "나의 서재", icon: BookOpen },
+  { id: "manage" as const, label: "관리실", icon: Layers3 },
+  { id: "ask" as const, label: "AI에게 질문", icon: MessageSquareText },
   { id: "explore" as const, label: "자료 탐색", icon: FileSearch },
-  { id: "map" as const, label: "지식 지도", icon: FolderTree },
-  { id: "inbox" as const, label: "수집함 검토", icon: Inbox },
+  { id: "inbox" as const, label: "수집함", icon: Inbox },
   { id: "queue" as const, label: "처리 대기열", icon: Database },
 ]
 
@@ -77,18 +77,6 @@ function SourceCard({ result, index, onOpen }: { result: SearchResult; index?: n
   )
 }
 
-function StatCard({ label, value, detail, icon: Icon, accent = false, onClick }: { label: string; value: number; detail: string; icon: typeof Archive; accent?: boolean; onClick?: () => void }) {
-  return (
-    <Card className={`${accent ? "stat-card stat-card-accent" : "stat-card"}${onClick ? " stat-card-link" : ""}`} onClick={onClick} role={onClick ? "button" : undefined} tabIndex={onClick ? 0 : undefined} onKeyDown={onClick ? (event) => { if (event.key === "Enter" || event.key === " ") onClick() } : undefined}>
-      <CardHeader className="flex-row items-start justify-between space-y-0 pb-3">
-        <div><CardDescription>{label}</CardDescription><CardTitle className="mt-2 text-3xl tabular-nums">{value.toLocaleString()}</CardTitle></div>
-        <div className="icon-box"><Icon size={18} aria-hidden="true" /></div>
-      </CardHeader>
-      <CardContent><p className="text-xs text-muted-foreground">{detail}</p></CardContent>
-    </Card>
-  )
-}
-
 function retrievalLabel(mode: DashboardStats["retrievalMode"] | SearchResponse["retrievalMode"]) {
   if (mode === "hybrid") return "검증된 혼합 검색"
   if (mode === "hybrid-partial") return "부분 혼합 검색"
@@ -112,14 +100,17 @@ function RetrievalHealth({ value, compact = false }: {
 function App() {
   const initialRoute = currentRoute()
   const [view, setView] = useState<View>(initialRoute?.view ?? "home")
-  const [selectedTeamId, setSelectedTeamId] = useState(initialRoute?.teamId ?? "")
   const [stats, setStats] = useState<DashboardStats | null>(null)
   const [queue, setQueue] = useState<QueueItem[]>([])
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [notice, setNotice] = useState("")
+  const [libraryRevision, setLibraryRevision] = useState(0)
   const [query, setQuery] = useState("")
+  const [globalQuery, setGlobalQuery] = useState("")
+  const globalSearchRef = useRef<HTMLInputElement>(null)
+  const searchSequence = useRef(0)
   const [searchResponse, setSearchResponse] = useState<SearchResponse | null>(null)
   const [question, setQuestion] = useState("")
   const [answer, setAnswer] = useState<AnswerResponse | null>(null)
@@ -137,56 +128,54 @@ function App() {
   }
 
   useEffect(() => { void load() }, [])
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); globalSearchRef.current?.focus() } }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [])
 
   useEffect(() => {
     const syncRoute = () => {
       const route = currentRoute()
-      if (route) { setView(route.view); setSelectedTeamId(route.teamId) }
-      else { setView("home"); setSelectedTeamId("") }
+      setView(route?.view ?? "home")
+      if (route?.redirectTo) window.history.replaceState({ aibrainView: route.view }, "", route.redirectTo)
     }
+    syncRoute()
     window.addEventListener("popstate", syncRoute)
     window.addEventListener("hashchange", syncRoute)
     return () => { window.removeEventListener("popstate", syncRoute); window.removeEventListener("hashchange", syncRoute) }
   }, [])
 
   function navigateView(next: View) {
-    setView(next); setSelectedTeamId("")
-    if (next === "teams") window.history.pushState({ aibrainView: "teams" }, "", "#/teams")
-    else if (window.location.hash.startsWith("#/teams")) window.history.pushState({ aibrainView: next }, "", `${window.location.pathname}${window.location.search}`)
-  }
-
-  function openTeam(teamId: string) {
-    window.history.pushState({ aibrainTeamOrigin: true }, "", `#/teams/${teamId}`)
-    setView("teams"); setSelectedTeamId(teamId)
-  }
-
-  function closeTeam() {
-    if (window.history.state?.aibrainTeamOrigin) window.history.back()
-    else {
-      window.history.replaceState({ aibrainView: "teams" }, "", "#/teams")
-      setView("teams"); setSelectedTeamId("")
-    }
+    setView(next)
+    const target = next === "home" ? "library" : next
+    window.history.pushState({ aibrainView: next }, "", `#/${target}`)
   }
 
   async function refreshAll() {
     setBusy(true); setError(""); setNotice("")
     try {
-      const result = await api.refreshAll()
-      setStats(result.stats)
-      setNotice(result.message)
+      const result = await api.dashboard()
+      resetDocumentIndex()
+      setStats(result)
+      setLibraryRevision((value) => value + 1)
+      setNotice("문서 목록을 다시 읽었습니다. 의미 색인 생성이나 모델 답변은 실행하지 않았습니다.")
       setInbox(null)
     }
     catch (reason) { setError(String(reason)) }
     finally { setBusy(false) }
   }
 
-  async function search() {
-    if (!query.trim()) return
-    setBusy(true); setError("")
-    try { setSearchResponse(await api.search(query)) }
-    catch (reason) { setError(String(reason)) }
-    finally { setBusy(false) }
+  async function runFullSearch(value: string) {
+    const cleaned = value.trim()
+    if (!cleaned) return
+    const sequence = ++searchSequence.current
+    setQuery(cleaned); setGlobalQuery(cleaned); navigateView("explore"); setBusy(true); setError("")
+    try { const result = await api.search(cleaned); if (sequence === searchSequence.current) setSearchResponse(result) }
+    catch (reason) { if (sequence === searchSequence.current) setError(String(reason)) }
+    finally { if (sequence === searchSequence.current) setBusy(false) }
   }
+  async function search() { await runFullSearch(query) }
 
   async function ask(value = question) {
     if (!value.trim()) return
@@ -209,7 +198,6 @@ function App() {
     api.inbox().then(setInbox).catch((reason) => setError(String(reason)))
   }, [view, inbox])
 
-  const maxDomain = useMemo(() => Math.max(1, ...(stats?.domainCounts.map(([, count]) => count) ?? [1])), [stats])
   const results = searchResponse?.results ?? []
   const inboxCategories = useMemo(() => {
     const counts = new Map<string, number>()
@@ -226,48 +214,27 @@ function App() {
       <a className="skip-link" href="#main-content">본문 바로가기</a>
       <div className="app-shell">
         <aside className="sidebar">
-          <div className="brand"><div className="brand-mark"><BrainCircuit size={21} aria-hidden="true" /></div><div><strong>aibrain</strong><span>local knowledge OS</span></div></div>
-          <nav aria-label="주요 화면">{nav.map(({ id, label, icon: Icon }) => <button key={id} className={view === id ? "nav-item active" : "nav-item"} aria-current={view === id ? "page" : undefined} onClick={() => navigateView(id)}><Icon size={18} aria-hidden="true" /><span>{label}</span>{view === id && <ChevronRight className="ml-auto nav-current-marker" size={15} aria-hidden="true" />}</button>)}</nav>
+          <button className="brand" onClick={() => navigateView("home")} aria-label="DATABASE 서재 홈"><Layers3 className="database-mark" size={32} strokeWidth={1.7} aria-hidden="true" /><strong>DATABASE</strong></button>
+          <nav aria-label="주요 화면">{nav.map(({ id, label, icon: Icon }) => <button key={id} aria-label={label} title={label} className={view === id ? "nav-item active" : "nav-item"} aria-current={view === id ? "page" : undefined} onClick={() => navigateView(id)}><Icon size={18} aria-hidden="true" /><span>{label}</span>{view === id && <ChevronRight className="ml-auto nav-current-marker" size={15} aria-hidden="true" />}</button>)}</nav>
           <div className="sidebar-spacer" />
-          <div className="system-panel">
-            <div className="system-row"><span className={stats?.llmReady ? "status-dot online" : "status-dot"} /><span>로컬 LLM</span><small>{stats?.llmReady ? "준비됨" : "확인 필요"}</small></div>
-            <div className="system-row" title={stats?.degradedReason ?? undefined}><span className={stats?.embeddingReady ? "status-dot online" : "status-dot warm"} /><span>의미 색인</span><small>{stats?.embeddingReady ? "준비됨" : stats ? "저하됨" : "확인 중"}</small></div>
-            <Separator className="my-3 bg-white/10" />
-            <div className="truncate text-[11px] text-white/45" title={stats?.root}>{stats?.root ?? "aibrain 경로 확인 중"}</div>
-          </div>
+          <div className="sidebar-catalog"><span>로컬 자료</span><strong>{stats ? stats.totalDocuments.toLocaleString("ko-KR") + "개 문서" : "목록 확인 중"}</strong><small>원본 파일은 그대로 보관됩니다.</small></div>
         </aside>
 
         <main className="main-area" id="main-content" tabIndex={-1}>
           <header className="topbar">
-            <div><span className="eyebrow">LOCAL · PRIVATE · SOURCE-GROUNDED</span><h1>{nav.find((item) => item.id === view)?.label}</h1></div>
-            <div className="flex items-center gap-2">
-              {view !== "teams" && stats?.indexStale && <span className="stale-badge" title="파일이 변경된 뒤 검색 색인이 갱신되지 않았습니다">색인 갱신 필요</span>}
-              {view !== "teams" && <Button size="sm" aria-label="문서와 검색 색인 최신화" onClick={() => void refreshAll()} disabled={busy}><RefreshCw className={busy ? "animate-spin" : ""} aria-hidden="true" /><span className="refresh-label">문서·검색 최신화</span></Button>}
-            </div>
+            <form className="topbar-search" onSubmit={(event) => { event.preventDefault(); void runFullSearch(globalQuery) }}><Search size={18} aria-hidden="true" /><input ref={globalSearchRef} aria-label="전체 문서 검색" placeholder="문서, 주제, 키워드를 검색하세요…" value={globalQuery} onChange={(event) => setGlobalQuery(event.target.value)} /><kbd>Ctrl</kbd><kbd>K</kbd></form>
+            <details className="database-status"><summary aria-label="검색 상태 알림" title={stats?.degradedReason || "문서 및 검색 상태"}><Bell size={20} />{stats?.degradedReason && <span className="database-status-dot" />}</summary><div className="database-status-body"><strong>문서 및 검색 상태</strong><p>{stats?.degradedReason || (stats ? "현재 보고된 검색 경고가 없습니다." : "상태를 확인하고 있습니다.")}</p><dl><div><dt>신뢰</dt><dd>{stats?.trustedChunks ?? "—"}</dd></div><div><dt>제외</dt><dd>{stats?.excludedChunks ?? "—"}</dd></div><div><dt>색인 오류</dt><dd>{stats?.indexIssueCount ?? "—"}</dd></div></dl><button onClick={() => void refreshAll()} disabled={busy} aria-label="문서 목록 다시 읽기"><RefreshCw size={15} className={busy ? "animate-spin" : ""} />문서 다시 읽기</button></div></details>
+            <div className="database-profile"><span className="profile-stone" aria-hidden="true" /><span>DDOL X</span></div>
           </header>
 
           <ScrollArea className="content-scroll">
             <div className="content">
               {error && <div className="error-banner" role="alert"><span>{error}</span><button onClick={() => setError("")} aria-label="오류 알림 닫기">닫기</button></div>}
               {notice && <div className="notice-banner" role="status" aria-live="polite"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="완료 알림 닫기">닫기</button></div>}
-              {stats?.degradedReason && <div className="index-health-strip" role="status" aria-live="polite"><AlertTriangle aria-hidden="true" /><div><strong>{retrievalLabel(stats.retrievalMode)}</strong><span>{stats.degradedReason}</span></div><dl><div><dt>신뢰</dt><dd>{stats.trustedChunks}</dd></div><div><dt>제외</dt><dd>{stats.excludedChunks}</dd></div><div><dt>오류</dt><dd>{stats.indexIssueCount}</dd></div></dl></div>}
               {loading ? <Loading /> : view === "home" ? (
-                <>
-                  <section className="hero-panel"><div><Badge className="mb-4" variant="secondary">폴더가 곧 데이터베이스입니다</Badge><h2>쌓인 자료를<br /><span>읽을 수 있는 지식</span>으로.</h2><p>Markdown 정본은 그대로 두고, aibrain이 구조·출처·최근 변경을 한 화면에 정리합니다.</p></div><div className="hero-orbit"><BrainCircuit aria-hidden="true" /><div className="orbit-ring" /></div></section>
-                  <section className="stats-grid">
-                    <StatCard label="읽을 수 있는 문서" value={stats?.totalDocuments ?? 0} detail={`${stats?.totalChunks ?? 0}개 검색 조각`} icon={BookOpen} accent />
-                    <StatCard label="오늘 변경" value={stats?.todayCount ?? 0} detail="Asia/Seoul 파일 수정일 기준" icon={Clock3} />
-                    <StatCard label="자동 수집함" value={stats?.inboxCount ?? 0} detail="눌러서 수집함 검토로 이동" icon={Inbox} onClick={() => navigateView("inbox")} />
-                    <StatCard label="처리 대기" value={stats?.queueCount ?? 0} detail="외부 AI 연결 전 안전 보관" icon={Database} />
-                  </section>
-                  <section className="two-column">
-                    <Card><CardHeader><CardTitle>어떤 지식이 있나요?</CardTitle><CardDescription>상위 폴더 기준 문서 분포</CardDescription></CardHeader><CardContent className="space-y-4">{stats?.domainCounts.map(([domain, count]) => <div key={domain} className="domain-row"><div><span>{domain}</span><strong>{count}</strong></div><div className="bar-track"><div className="bar-fill" style={{ width: `${Math.max(6, (count / maxDomain) * 100)}%` }} /></div></div>)}</CardContent></Card>
-                    <Card><CardHeader><CardTitle>최근 들어온 지식</CardTitle><CardDescription>오늘 수집과 편집을 가장 먼저 확인합니다</CardDescription></CardHeader><CardContent className="divide-y">{stats?.recent.map((doc) => <button className="recent-row" key={doc.path} onClick={() => setOpenDocument(doc.path)}><div className="file-icon"><Archive size={16} aria-hidden="true" /></div><div className="min-w-0"><strong className="truncate">{doc.title}</strong><span className="truncate">{doc.path}</span></div><time>{formatDate(doc.modifiedAt)}</time></button>)}</CardContent></Card>
-                  </section>
-                  <section className="question-strip"><div><Bot size={22} aria-hidden="true" /><div><strong>저장된 지식에 바로 질문해보세요</strong><span>답변에는 실제 파일 근거가 함께 표시됩니다.</span></div></div><Button onClick={() => navigateView("ask")}>질문하기 <ArrowUpRight aria-hidden="true" /></Button></section>
-                </>
-              ) : view === "teams" ? (
-                <Suspense fallback={<div className="map-loading" role="status"><LoaderCircle className="animate-spin" aria-hidden="true" />팀 인텔리전스를 준비하는 중…</div>}><TeamIntelligence selectedTeamId={selectedTeamId} onOpenTeam={openTeam} onCloseTeam={closeTeam} /></Suspense>
+                <Suspense fallback={<Loading />}><Bookshelf refreshKey={libraryRevision} onAdd={() => navigateView("queue")} onInbox={() => navigateView("inbox")} onFullSearch={(value) => void runFullSearch(value)} /></Suspense>
+              ) : view === "manage" ? (
+                <Suspense fallback={<Loading />}><ManagementRoom onOpen={setOpenDocument} /></Suspense>
               ) : view === "ask" ? (
                 <section className="ask-layout">
                   <div className="ask-main">
@@ -280,8 +247,6 @@ function App() {
                 </section>
               ) : view === "explore" ? (
                 <section><Card><CardHeader><CardTitle>지식 탐색</CardTitle><CardDescription>검색 결과를 누르면 요약 카드가 아니라 저장된 Markdown 원문 전체를 읽을 수 있습니다.</CardDescription></CardHeader><CardContent><form className="search-form" onSubmit={(e) => { e.preventDefault(); void search() }}><Search aria-hidden="true" /><Input aria-label="aibrain 지식 검색" name="knowledge-search" autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="기획서, 전역 지침, 디자인 스킬…" /><Button type="submit" disabled={busy}>{busy ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : "검색"}</Button></form>{searchResponse && <RetrievalHealth value={searchResponse} compact />}</CardContent></Card><div className="results-grid">{results.map((result) => <SourceCard key={result.id} result={result} onOpen={setOpenDocument} />)}{results.length === 0 && <div className="empty-large"><FileSearch aria-hidden="true" /><h3>찾고 싶은 지식을 입력하세요</h3><p>검색 결과는 원본 Markdown 경로와 섹션을 유지합니다.</p></div>}</div></section>
-              ) : view === "map" ? (
-                <Suspense fallback={<div className="map-loading" role="status"><LoaderCircle className="animate-spin" aria-hidden="true" />지식 지도를 준비하는 중…</div>}><KnowledgeMap onOpen={setOpenDocument} /></Suspense>
               ) : view === "inbox" ? (
                 <section>
                   <Card>
@@ -319,7 +284,7 @@ function App() {
                   </Card>
                 </section>
               ) : (
-                <section className="queue-layout"><Card><CardHeader><CardTitle>새 자료 등록</CardTitle><CardDescription>EXE는 자료를 해석하지 않고 안전하게 대기열에 등록합니다.</CardDescription></CardHeader><CardContent className="space-y-4"><div className="kind-tabs">{[["url","링크"],["youtube","YouTube"],["pdf","PDF 경로"],["file","파일 경로"]].map(([id,label]) => <button key={id} className={queueKind === id ? "active" : ""} onClick={() => setQueueKind(id)}>{label}</button>)}</div><div className="flex gap-2"><Input aria-label="새 자료 URL 또는 파일 경로" name="queue-source" autoComplete="off" value={queueValue} onChange={(e) => setQueueValue(e.target.value)} placeholder={queueKind === "url" || queueKind === "youtube" ? "https://…" : "C:\\자료\\문서.pdf…"} /><Button onClick={() => void enqueue()} disabled={busy || !queueValue.trim()}><Plus aria-hidden="true" />등록</Button></div><p className="text-xs leading-5 text-muted-foreground">현재 대기열은 앱 로컬 DB에 저장됩니다. 다른 세션의 좋아요 수집 CLI가 완료되면 같은 상태 계약으로 연결할 수 있습니다.</p></CardContent></Card><Card><CardHeader><CardTitle>처리 대기 자료</CardTitle><CardDescription>{queue.length}건 · 중복 등록은 자동 무시</CardDescription></CardHeader><CardContent className="space-y-2">{queue.map((item) => <div className="queue-row" key={item.id}><div className="file-icon"><Link2 size={16} aria-hidden="true" /></div><div className="min-w-0"><strong className="truncate">{item.value}</strong><span>{item.sourceKind} · {formatDate(item.createdAt)}</span></div><Badge variant="outline">{item.status}</Badge></div>)}{queue.length === 0 && <div className="empty-state py-12"><Inbox aria-hidden="true" /><p>아직 등록된 대기 자료가 없습니다.</p></div>}</CardContent></Card></section>
+                <section className="queue-layout"><Card><CardHeader><CardTitle>새 자료 등록</CardTitle><CardDescription>링크와 파일 경로를 수집 대기열에 등록합니다. 원문을 자동 수정하거나 지침에 반영하지 않습니다.</CardDescription></CardHeader><CardContent className="space-y-4"><div className="kind-tabs">{[["url","링크"],["youtube","YouTube"],["pdf","PDF 경로"],["file","파일 경로"]].map(([id,label]) => <button key={id} className={queueKind === id ? "active" : ""} onClick={() => setQueueKind(id)}>{label}</button>)}</div><div className="flex gap-2"><Input aria-label="새 자료 URL 또는 파일 경로" name="queue-source" autoComplete="off" value={queueValue} onChange={(e) => setQueueValue(e.target.value)} placeholder={queueKind === "url" || queueKind === "youtube" ? "https://…" : "C:\\자료\\문서.pdf…"} /><Button onClick={() => void enqueue()} disabled={busy || !queueValue.trim()}><Plus aria-hidden="true" />등록</Button></div><p className="text-xs leading-5 text-muted-foreground">현재 대기열은 앱 로컬 DB에 저장됩니다. 다른 세션의 좋아요 수집 CLI가 완료되면 같은 상태 계약으로 연결할 수 있습니다.</p></CardContent></Card><Card><CardHeader><CardTitle>처리 대기 자료</CardTitle><CardDescription>{queue.length}건 · 중복 등록은 자동 무시</CardDescription></CardHeader><CardContent className="space-y-2">{queue.map((item) => <div className="queue-row" key={item.id}><div className="file-icon"><Link2 size={16} aria-hidden="true" /></div><div className="min-w-0"><strong className="truncate">{item.value}</strong><span>{item.sourceKind} · {formatDate(item.createdAt)}</span></div><Badge variant="outline">{item.status}</Badge></div>)}{queue.length === 0 && <div className="empty-state py-12"><Inbox aria-hidden="true" /><p>아직 등록된 대기 자료가 없습니다.</p></div>}</CardContent></Card></section>
               )}
             </div>
           </ScrollArea>
