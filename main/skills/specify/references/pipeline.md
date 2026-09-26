@@ -1,6 +1,6 @@
 # specify — L급 5단계 파이프라인 상세 (§1 ①~⑤)
 
-> [`../SKILL.md`](../SKILL.md) 의 참조 파일 — 2026-09-13 루트 라우터화로 **원문 그대로 이동**(내용 삭제 0). 새 팁은 이 파일의 해당 절에 머지(중복이면 기존 절 업그레이드·출처 접붙이기). 루트는 판정·절차 골격·포인터만.
+> [`../SKILL.md`](../SKILL.md) 의 참조 파일. 루트는 판정·절차 골격·포인터만.
 
 ## 1. 파이프라인 (L급 — 5단계, 부트캠프 3종 통합 골격)
 
@@ -22,11 +22,11 @@
 - **게이트② (Go/No-Go)**: customer·market·technical 리스크 3종이 leap-of-faith가 아닌 상태(실험 통과 or fact)여야 Go. No-Go면 §1로 회귀 또는 폐기 — 여기서 죽는 게 가장 싸다.
 
 ### ③ 명세 — PRD → 기능명세서 → AC → UX (문서 계층을 국면으로 선택)
-- **PRD**(T1): 무엇을·왜. 1~2p, 4p 상한. **Non-goals 문장 필수**(AI 에이전트는 생략에서 스코프를 추론 못 한다) · 성공지표 baseline→target · 미정은 `[NEEDS CLARIFICATION]` 마커(지어내지 않는다 — §3-A 동형, 최대 3개).
+- **PRD**(T1): 무엇을·왜. 1~2p, 4p 상한. **Non-goals 문장 필수**(AI 에이전트는 생략에서 스코프를 추론 못 한다) · 성공지표 baseline→target · 미정은 `[NEEDS CLARIFICATION]` 마커(지어내지 않는다 — PRINCIPLES 환각 금지 동형, 최대 3개).
 - **기능명세서**(T3): 어떻게 동작. **이벤트 단위 10항목**(기능ID·트리거·사전조건·입력·처리·출력·예외 3~5·API·우선순위 P0~P2) + 권한 매트릭스 + 상태 전이. 한국 실무 문서 계층(요구사항정의서→기능명세서→화면정의서+IA)은 **외주·다인 팀 국면에서만** 전개 — 1인+AI 국면은 PRD+기능명세+AC로 족하다(부트캠프 현행도 PRD·유저플로우·와이어프레임으로 통합).
 - **AC**: 기능마다 Given/When/Then 4종 세트(happy/failure/boundary/**non-goal guard**) — 전부 machine-checkable("빠르게"✗ → "p95 400ms"○). AI 기능이면 EARS 문법 + 평가(Eval) 시작 시점 명시.
 - **UX 핸드오프**: PRD의 유저플로우 → 와이어프레임. **화면 실물·목업·폴리시는 impeccable(웹)·premium-design 스킬로 라우팅**(이 스킬은 화면마다 canonical name + 이벤트·예외 명세까지만). 정책 미결 영역은 감으로 채우지 말고 `정책 결정 후 작성` 태그로 명시적으로 비운다.
-- **게이트③ (스펙 검수 — §6 spec-reviewer)**: 모호어 0(테스트 불가 문장) · 화면요소↔기능ID 100% 매핑 · 예외 커버(정상 1: 예외 3~5) · Non-goals 존재 · Open 항목 전부 담당+마감. AI 시대 PRD는 곧 **에이전트의 System Instruction**이다 — 사람이 읽고 좋은 문서가 아니라 기계가 실행해 맞는 문서인지로 검수.
+- **게이트③ (스펙 검수 — [teams.md](teams.md) spec-reviewer)**: 모호어 0(테스트 불가 문장) · 화면요소↔기능ID 100% 매핑 · 예외 커버(정상 1: 예외 3~5) · Non-goals 존재 · Open 항목 전부 담당+마감. AI 시대 PRD는 곧 **에이전트의 System Instruction**이다 — 사람이 읽고 좋은 문서가 아니라 기계가 실행해 맞는 문서인지로 검수.
 
 ### ④ MVP 컷 — 검증 국면과 출시 국면을 섞지 않는다
 - **스토리맵 절단**(T6): Backbone(시간순·우선순위 없음) → Body(blue sky) → 가로 슬라이스. Release 1 = backbone 전체를 **end-to-end 관통**하는 smallest successful release.
@@ -36,6 +36,6 @@
 - **게이트④**: P0 목록 = Release 1 = MoSCoW Must가 서로 일치(3장부가 어긋나면 미완). 여기서 확정된 스펙이 **writing-plans의 입력**.
 
 ### ⑤ 핸드오프·런칭 계기판
-- 구현 핸드오프: 스펙 + 3-tier boundary(Always/Ask first/Never) + **end-to-end 검증 스텝**(스펙의 마지막 줄 — "체크가 없으면 'looks done'이 유일한 신호"). → [writing-plans](../../writing-plans/SKILL.md)(설계문서 RFC·구현계획) → PIPELINE.
+- 구현 핸드오프: 스펙 + 3-tier boundary(Always/Ask first/Never) + **end-to-end 검증 스텝**(스펙의 마지막 줄 — "체크가 없으면 'looks done'이 유일한 신호"). → [writing-plans](../../writing-plans/SKILL.md)(설계문서 RFC·구현계획) → 구현(프로젝트 `PLAN.md` + `plan/<주제>.md`).
 - 런칭 전 계기판 확정(T9): Activation 조작화·지표 5개·이벤트 택소노미(어떤 행동을 어떤 이름으로 로깅하나 — 출시 후 소급 불가). 순서 = **제품 먼저(Activation·Retention) → 마케팅 → 수익화**.
 - 출시 후: cohort retention + PMF 서베이(n 병기·40%는 경고 비대칭) → very-disappointed 세그먼트에서 개선 루프. AI 기능은 Eval·Trace + 드리프트 감시 추가.

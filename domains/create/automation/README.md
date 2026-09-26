@@ -55,7 +55,7 @@ parent: create
 ### 2026-09-13 좋아요 관찰 (비등재·게이트)
 - **네이버 블로그 Playwright 세션 저장 우회 글쓰기**(@BBBang9900) — 공식 API 부재를 로그인 세션 우회로 푸는 것 = 약관 위반 → 미등재.
 - **"Jack Dorsey 1인 기업 OS"**(셀프호스트 채널·검색·git·자동화 + 채널에 에이전트 팀원) — 리포명·링크 부재 `미확인`, 미등재.
-- **"Exa/Tavily 대체 무료 검색"**(@shengkunye) — 제품명 부재 마케팅, agent-reach·wigolo가 커버.
+- **"Exa/Tavily 대체 무료 검색"**(@shengkunye) — 제품명 부재 마케팅, agent-reach·moli가 커버.
 - **Atlas 3D 워크플로 캔버스** — 광고.
 - **Hermes Studio**(에이전트 워크벤치 10k★) — [ai/agents](../../ai/agents/README.md) 관찰절.
 

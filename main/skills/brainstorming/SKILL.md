@@ -10,8 +10,7 @@ description: "새 제품·기능·해커톤 아이디어를 낼 때, 리팩터·
 > 코드 건드리기 전에 러프한 아이디어를 검증된 설계로. 포터블: 스펙 위치 `<spec-dir>`(프로젝트 SSOT, 분산 계획파일 금지), 호칭 `<honorific>`, 독립검증 `<indep-model>`.
 >
 > **`<indep-model>`** = lead와 맹점이 안 겹치는 다른 모델 채널(`grok`·`codex` CLI; 없으면 인라인 렌즈만) — 정의·근거는 [references/principles.md](references/principles.md) 서두.
-> **⚠️ 설계·접지 채널(기존 코드 읽음)과 독립 검증 채널(blind)은 정보 식단이 반대 — 섞으면 검증 무효.** 검증 채널엔 앵커·제약만, 기존 해답·repo 접근 차단. 전문·실증 = [references/principles.md](references/principles.md) 서두.
-> **누적 규칙(2026-09-13 개정)**: 새 렌즈·실증·팁은 [references/procedure.md](references/procedure.md)·[references/principles.md](references/principles.md)의 해당 절에 머지. 루트는 판정·골격·포인터만(6KB 상한).
+> **⚠️ 설계·접지 채널(기존 코드 읽음)과 독립 검증 채널(blind)은 정보 식단이 반대 — 섞으면 검증 무효.** 검증 채널엔 앵커·제약만, 기존 해답·repo 접근 차단. 전문 = [references/principles.md](references/principles.md) 서두.
 
 ## 언제 / 건너뛸 때
 - **사용**: 새 컴포넌트·경계가 불분명한 리팩터·아키텍처/마이그레이션 결정·새 데이터소스/도구·새 제품/기능 아이디어.
@@ -31,7 +30,7 @@ description: "새 제품·기능·해커톤 아이디어를 낼 때, 리팩터·
 | **③ 경험·불확실형** (성과·확률·돈) | "어떤 전략이 돈 버나", "이거 오르나", 수익률·승률 | **base-rate+실측 트랙**(아래) — 발산 금지 | 독 ☠️ |
 
 - **②로 라우팅**: `investigate`(다출처 fan-out→정독→적대 교차검증→인용). "지어내기" 금지 — 이미 아는 사람한테서 캔다. 근거 약한 영역(예: 상당수 TA)이면 **base-rate 회의**를 결론에 명시.
-- **③ base-rate+실측 트랙**(가장 위험): base-rate 먼저(`thinking-models`→bayesian: "대부분 아웃오브샘플서 실패"를 깔고 회의) → 검증된 팩터만 `investigate` → **이론 prior + 소표본 실측 표본가중 혼합**(PRINCIPLES §7-8② shrinkage; 직관 하드코딩 금지) → **아웃오브샘플 검증 전엔 어떤 전략도 안 믿는다**(AI가 자신 있게 내놓는 전략일수록 과최적화 의심).
+- **③ base-rate+실측 트랙**(가장 위험): base-rate 먼저(`thinking-models`→bayesian: "대부분 아웃오브샘플서 실패"를 깔고 회의) → 검증된 팩터만 `investigate` → **이론 prior + 소표본 실측 표본가중 혼합**(shrinkage; 직관 하드코딩 금지) → **아웃오브샘플 검증 전엔 어떤 전략도 안 믿는다**(AI가 자신 있게 내놓는 전략일수록 과최적화 의심).
 - **혼합 질문은 쪼갠다**: "돈 버는 매매앱 아이디어"(=①) ≠ "그 앱 전략이 돈 버나"(=③).
 
 ### A-2. 갈래 판정 — ①생성형이면, 무엇을 위한 아이디어인가
@@ -52,5 +51,5 @@ description: "새 제품·기능·해커톤 아이디어를 낼 때, 리팩터·
 3. **충돌·교배** — 하이브리드 강제 1~2개 → dedup/클러스터.
 4. **한계 극복 루프** — 상위 2~4개만 pre-mortem → 극복판 v2.
 5. **등급화 수렴 + 추천** — 목적함수 정합이 지배 가중 · 목적-드리프트 체크 · S/A/B/C + "저는 A 추천" · 생성·선택 분리.
-6. **설계 제시** → 7. **스펙 기록**(`<spec-dir>`, placeholder 금지) → 8. **전이**(구현 → 적대 검수).
+6. **설계 제시** → 7. **스펙 기록**(`<spec-dir>`, placeholder 금지) → 8. **전이**(구현 → lead diff 확인, 고위험만 독립 검수).
 > 값싼 발상은 A→1→2→5로 줄여 과설계 회피. 갈래별(a 제품 / b 설계) 앵커·발산·pre-mortem·게이트·검증 차이 = procedure.md §C. 원칙(분류 최우선·앵커 먼저·objective fidelity·발산/수렴 분리·참신성 함정·YAGNI·학습) = [references/principles.md](references/principles.md).

@@ -1,6 +1,6 @@
 # present — 스토리라인·슬라이드 구조·비주얼 (§1~§3)
 
-> [`../SKILL.md`](../SKILL.md) 의 참조 파일 — 2026-09-13 루트 라우터화로 **원문 그대로 이동**(내용 삭제 0). 새 팁은 이 파일의 해당 절에 머지(중복이면 기존 절 업그레이드·출처 접붙이기). 루트는 판정·절차 골격·포인터만.
+> [`../SKILL.md`](../SKILL.md) 의 참조 파일. 루트는 판정·절차 골격·포인터만.
 
 ## 1. 스토리라인 (슬라이드 도구 열기 전에 끝낸다)
 1. **청중 역설계 먼저** — "듣고/읽고 나서 무엇을 결정·기억해야 하나" + 청중이 지금 믿는 것(What is) vs 채택시킬 비전(What could be). **Big Idea 1문장 앵커**(Duarte, 슬라이드 열기 전): `[나의 관점] + [청중에게 걸린 이해관계(채택 이득/미채택 손실)]` — 기억·재전파되게 압축. 청중을 hero·발표자/자사는 mentor로 프레이밍(자기자랑 아닌 "당신이 무엇을 얻나"). **결정 스타일별 먹히는 근거가 다름**(HBR 5유형 — Thinker=정량·비교, Skeptic=출처 신뢰성, Controller=사실·분석, Follower=선례, Charismatic=결과).
@@ -25,13 +25,12 @@
 - **데이터 슬라이드 = 차트 1개 = 1메시지**. 제목을 증명하는 데이터 포인트 1개를 못 놓치게(오버사이즈 숫자·단일 강조색·직접 라벨·콜아웃). 메시지가 2개면 차트 2개.
 - **차트 타입 = 비교 목적으로 선택**(Zelazny): 범주 비교=막대 · 시간 추세=선 · 변화 분해(revenue walk)=워터폴 · 시장 규모=Mekko · 포지셔닝=2x2 · 파이는 부분-전체 1회·슬라이스 2~3개·차이 명확할 때만. 색·팔레트·마크 상세 = `/dataviz` 선참조(내장).
 - **색은 절제 + 정보로만**: 지배색 1(60~70%) + 보조 1~2 + 액센트 1. 주제에 맞는 팔레트(generic 파랑 default 금지).
-- **AI-티 금지 목록**(anthropic-skills:pptx §Avoid 핵심 발췌 — 전체 13항은 해당 스킬 참조): 제목 밑 액센트 라인 금지 · 장식용 컬러 바/스트라이프 금지 · 전 슬라이드 동일 레이아웃 금지 · 텍스트만 있는 슬라이드 금지(읽기용 덱의 Executive Summary·목차는 예외) · 본문 가운데 정렬 금지 · 오버플로 방치 금지. **추가(2025~26 실무)**: 콘텐츠 무관 3D 구체/글래시 그라디언트 · generic 스톡 · 매 슬라이드 동일 3불릿 · 왁스질 생성이미지(광원/그림자 불일치·왜곡 글자) · "맞는말 같은데 알맹이 없는" 카피 금지. **해독제**: 추상어를 구체 수치로("많은"→"3,400명") · 2~3장마다 레이아웃 변주 · 프레임워크 먼저 짜고 채우기.
-- **디자인 시스템 레퍼런스**(비주얼 토큰의 출처 — 2026-07-22 트위터 큐레이션 접붙임): **Apple 휴먼 인터페이스 가이드라인**(`apple-design` 스킬로 이미 내장 · 원문 developer.apple.com/design/human-interface-guidelines) · **Awesome-design-md**(Cursor·Vercel·Stripe·Spotify 등 50+ 사이트의 디자인 시스템을 typography/spacing/elevation 9절 `DESIGN.md`로 정리한 오픈소스 — 특정 브랜드 룩이 필요하면 여기서 토큰(폰트·간격·색·elevation)을 빌려 §4b 디자인 시스템에 주입). 코딩 에이전트에 `DESIGN.md` 드롭인 방식. **토큰 수치 1차 출처(검증됨)**: `carbon-design-system/carbon`(타입스케일·2·4·8 spacing 토큰) · `primer/design`(GitHub 토큰·DTCG JSON 포맷) · `uswds/uswds`(미 연방 웹디자인 — 공공기관 톤의 보수적 크기·간격 세트, K-water류 덱에 적합).
+- **AI-티 금지 목록**(anthropic-skills:pptx §Avoid 핵심 발췌 — 전체 13항은 해당 스킬 참조): 제목 밑 액센트 라인 금지 · 장식용 컬러 바/스트라이프 금지(표지의 좌측 액센트 바 1개는 예외) · 전 슬라이드 동일 레이아웃 금지 · 텍스트만 있는 슬라이드 금지(읽기용 덱의 Executive Summary·목차는 예외) · 본문 가운데 정렬 금지 · 오버플로 방치 금지. **추가(2025~26 실무)**: 콘텐츠 무관 3D 구체/글래시 그라디언트 · generic 스톡 · 매 슬라이드 동일 3불릿 · 왁스질 생성이미지(광원/그림자 불일치·왜곡 글자) · "맞는말 같은데 알맹이 없는" 카피 금지. **해독제**: 추상어를 구체 수치로("많은"→"3,400명") · 2~3장마다 레이아웃 변주 · 프레임워크 먼저 짜고 채우기.
+- **디자인 시스템 레퍼런스**(비주얼 토큰의 출처): **Apple 휴먼 인터페이스 가이드라인**(`apple-design` 스킬로 이미 내장 · 원문 developer.apple.com/design/human-interface-guidelines) · **Awesome-design-md**(Cursor·Vercel·Stripe·Spotify 등 50+ 사이트의 디자인 시스템을 typography/spacing/elevation 9절 `DESIGN.md`로 정리한 오픈소스 — 특정 브랜드 룩이 필요하면 여기서 토큰(폰트·간격·색·elevation)을 빌려 §4b 디자인 시스템에 주입). 코딩 에이전트에 `DESIGN.md` 드롭인 방식. **토큰 수치 1차 출처(검증됨)**: `carbon-design-system/carbon`(타입스케일·2·4·8 spacing 토큰) · `primer/design`(GitHub 토큰·DTCG JSON 포맷) · `uswds/uswds`(미 연방 웹디자인 — 공공기관 톤의 보수적 크기·간격 세트, 공공기관 제출 덱에 적합).
 
-### 양식/템플릿 (누적)
-- **근거집약 기획서 덱 디자인 시스템**(K-water v17 계보 · 2026-07-20) = [assets/deck-template.js](../assets/deck-template.js) — 복사해 쓰는 **검증된 pptxgenjs 스캐폴드**(빌드·validate·렌더 확인 완료). 이 팔레트+헬퍼가 "전문 회사 템플릿" 룩과 AI티 제거의 핵심:
+### 양식/템플릿
+- **근거집약 기획서 덱 디자인 시스템**= [assets/deck-template.js](../assets/deck-template.js) — 복사해 쓰는 **검증된 pptxgenjs 스캐폴드**(빌드·validate·렌더 확인 완료). 이 팔레트+헬퍼가 "전문 회사 템플릿" 룩과 AI티 제거의 핵심:
   - **토큰**: 잉크 NAVY `16324B`·INK `1E2A36`·BODY `46525C`·MUTE `8A949C` / 지배 TEAL `127C86`·TEALD `0D5A62`·연 TEALSOFT `EAF2F3` / 액센트 AMBER `B5730C`·연 AMBERSOFT `F7EFDF` / 보조 ALGAE `1F9D6B` / 면 BG `FFFFFF`·PANEL `F5F7F9`·PANEL2 `EDF1F4`·선 LINE `E4E9ED`. 폰트 = 본문 Calibri·수식/코드 Courier New(역할당 1개).
   - **헬퍼**(컴포넌트를 코드가 보장): `head(kicker,주장제목)` · `foot(n)` · `card` · `pic`(테두리+캡션) · `num`(뱃지) · `hair`(구분선) · `icoC`(색 원+흰 글리프 아이콘) · `ico`. 반복요소 좌표 고정 → 전 슬라이드 1px 정렬(§3 CRAP).
   - **컴포넌트 패턴**: 좌측 액센트바 표지 · 카드 그리드 · 기존vs제안 비교+amber 콜아웃 · monospace 산출식 블록(축약 금지) · 실물 2장+캡션(연도). (원 덱엔 계수표 하이라이트 컬럼·타임라인 카드·kanban·2트랙·다이어그램 좌+설명 우도 있었음 — 필요 패턴은 같은 헬퍼로 복제.)
   - **아이콘 굽기**: react-icons → react-dom/server → sharp 로 `ic_<name>_<color>.png` 를 `./img/` 에 미리 렌더(색상 변형 포함). 차트·다이어그램도 이미지로 임베드(네이티브 차트 함정).
-- 새 양식은 이 절에 머지.

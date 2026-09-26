@@ -42,4 +42,4 @@ parent: create
 - **적용**: 프로젝트 성격에 매핑.
 
 ## 기존 aibrain 매핑
-- coding PIPELINE=절차 상속 · vercel 스킬=웹앱 배포 · [create/web](../web/README.md)=브라우저 UI. 이 문서=네이티브/크로스플랫폼 큐레이트.
+- PRINCIPLES §2 작업 흐름=절차 상속 · vercel 스킬=웹앱 배포 · [create/web](../web/README.md)=브라우저 UI. 이 문서=네이티브/크로스플랫폼 큐레이트.

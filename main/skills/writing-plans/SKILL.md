@@ -5,19 +5,17 @@ description: "스펙·요구사항이 확정된 뒤, 다른 세션이 그대로 
 
 # Writing Plans
 
-> **완료 정의**: zero-context 작업자가 그대로 실행할 수 있는 태스크 단위 계획서(각 태스크에 검증 스텝 포함)를 냈을 때. 할 일 목록 수준이면 미완.
+> **완료 정의**: zero-context 작업자가 그대로 실행할 수 있는 태스크 단위 계획서(계획 끝 Verification 절 포함)를 냈을 때. 할 일 목록 수준이면 미완.
 
 ## Overview
 
-Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, code, testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, code, testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI.
 
 Assume they are a skilled developer, but know almost nothing about our toolset or problem domain. Assume they don't know good test design very well.
 
-**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
-
 **Context:** 격리 작업이 필요하면 Claude Code 내장 worktree 격리(EnterWorktree 또는 Agent `isolation: worktree`)를 실행 시점에 사용한다 — 별도 스킬 불요.
 
-**Save plans to:** 프로젝트 계획 SSOT `<spec-dir>`(프로젝트 규약이 있으면 그것이 우선) — 없으면 `flow/<engine>/plan.md`([PIPELINE](../../instructions/PIPELINE.md) 규약). 분산 계획파일 생성 금지.
+**Save plans to:** 프로젝트 루트 `PLAN.md`(큰 그림·색인) + `plan/<주제>.md`(태스크 세부). 분산 계획파일 생성 금지.
 
 ## 설계문서(RFC) vs 구현계획 — 먼저 어느 쪽인지 판정
 
@@ -36,7 +34,7 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 구현계획은 설계문서가 확정한 결정을 **전제로** 태스크 핸드오프만 담는다(아래 절들). 설계 논쟁이 계획 안에서 벌어지고 있으면 아직 설계문서 단계다.
 
-*근거*: origin = project:가계부 `docs/design.md`(위 골격 전량 실적용 — Key Decisions 번호가 API 절에서 역참조됨) · project:coupangwings-ai `flow/codex/plan.md`(구현계획 측).
+*근거*: origin = project:가계부 `docs/design.md`(위 골격 전량 실적용 — Key Decisions 번호가 API 절에서 역참조됨) · project:coupangwings-ai 구현계획(구현계획 측).
 
 ## Global Constraints 절 (계획 상단 — 태스크마다 다시 쓰지 않는 불변식)
 
@@ -44,12 +42,12 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 여기 들어가는 것 — 버전 하한·의존성 제한·네이밍/문구 규칙·플랫폼 요구에 더해, **실행자가 편의상 어길 유혹을 받는 안전 불변식**:
 - 라이브·운영 자원 미접촉 (예: "현재 설치 앱의 운영 DB와 외부 API를 개발 probe에서 호출·변경하지 않는다")
-- **실패를 0건·빈값으로 치환 금지** (예: "공급 실패를 공급 0건으로 치환하지 않고 에러와 실행 사유에 남긴다") — §3-O② silent fallback을 계획 단계에서 미리 봉함
+- **실패를 0건·빈값으로 치환 금지** (예: "공급 실패를 공급 0건으로 치환하지 않고 에러와 실행 사유에 남긴다") — PRINCIPLES 조용한 폴백 금지를 계획 단계에서 미리 봉함
 - 유니버스·범위 **축소 금지** (예: "전체 시드는 사용자 추가분과 합치되 축소하지 않는다")
 - 중간 등급도 **버리지 말고 저장** (예: "matched만 성공으로 쓰되 ambiguous·no_match도 저장한다")
 - 사용자 작업물 보호 (예: "무관한 dirty worktree 변경을 되돌리거나 커밋하지 않는다")
 
-*근거*: origin = project:coupangwings-ai `flow/codex/plan.md` §Global Constraints — 위 5줄이 실제 계획 상단에 고정돼 태스크 전체에 걸렸다.
+*근거*: origin = project:coupangwings-ai 구현계획 Global Constraints 절 — 위 5줄이 실제 계획 상단에 고정돼 태스크 전체에 걸렸다.
 
 ## Scope Check
 
@@ -68,21 +66,18 @@ This structure informs the task decomposition. Each task should produce self-con
 
 ## Task Right-Sizing
 
-A task is the smallest unit that carries its own test cycle and is worth a
-fresh reviewer's gate. When drawing task boundaries: fold setup,
-configuration, scaffolding, and documentation steps into the task whose
-deliverable needs them; split only where a reviewer could meaningfully
-reject one task while approving its neighbor. Each task ends with an
-independently testable deliverable.
+A task is the smallest unit with its own checkable deliverable. When drawing
+task boundaries: fold setup, configuration, scaffolding, and documentation
+steps into the task whose deliverable needs them; split only where one task
+could meaningfully be rejected while its neighbor is accepted.
 
 ## Bite-Sized Task Granularity
 
 **Each step is one action (2-5 minutes):**
-- "Write the failing test" - step
-- "Run it to make sure it fails" - step
-- "Implement the minimal code to make the test pass" - step
-- "Run the tests and make sure they pass" - step
-- "Commit" - step
+- "Write the test for this behavior" - step
+- "Implement the minimal code for it" - step
+
+태스크마다 테스트 실행·커밋 스텝을 넣지 않는다. 테스트는 **구현 끝에 영향 범위 1회**(계획 끝 Verification 절), 커밋은 대표님 요청 시에만.
 
 ## Plan Document Header
 
@@ -91,7 +86,7 @@ independently testable deliverable.
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** 이 계획은 `/executing-plans`(이 데크)로 태스크 단위 실행한다. Steps use checkbox (`- [ ]`) syntax for tracking. 구현 주체는 lead — 기계적 반복 작업만 `coder` 위임(AGENTS §3·PIPELINE 구현행), 서브에이전트는 탐색·검증·병렬 기계작업만.
+> **For agentic workers:** Steps use checkbox (`- [ ]`) syntax for tracking. 테스트는 구현 끝에 영향 범위 1회, 커밋은 대표님 요청 시에만.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -125,7 +120,7 @@ include this section.]
   and return types. A task's implementer sees only their own task; this
   block is how they learn the names and types neighboring tasks use.]
 
-- [ ] **Step 1: Write the failing test**
+- [ ] **Step 1: Write the test**
 
 ```python
 def test_specific_behavior():
@@ -133,29 +128,21 @@ def test_specific_behavior():
     assert result == expected
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
-
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: FAIL with "function not defined"
-
-- [ ] **Step 3: Write minimal implementation**
+- [ ] **Step 2: Write minimal implementation**
 
 ```python
 def function(input):
     return expected
 ```
+````
 
-- [ ] **Step 4: Run test to verify it passes**
+계획 맨 끝에 **Verification 절 1개**를 둔다 — 전 태스크 구현 뒤 영향 테스트를 한 번 돌리는 명령과 기대 출력:
 
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: PASS
+````markdown
+## Verification (구현 끝 1회)
 
-- [ ] **Step 5: Commit**
-
-```bash
-git add tests/path/test.py src/path/file.py
-git commit -m "feat: add specific feature"
-```
+Run: `pytest tests/path/test_a.py tests/path/test_b.py -q`
+Expected: all PASS
 ````
 
 ## No Placeholders
@@ -171,8 +158,8 @@ Every step must contain the actual content an engineer needs. These are **plan f
 ## Remember
 - Exact file paths always
 - Complete code in every step — if a step changes code, show the code
-- Exact commands with expected output
-- DRY, YAGNI, TDD, frequent commits
+- Exact commands with expected output (Verification 절)
+- DRY, YAGNI
 
 ## Self-Review
 
@@ -188,9 +175,13 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 ## Execution Handoff
 
-계획 저장 후 실행 경로(이 데크 규약 — 구현은 lead·기계적 반복만 coder, 서브는 탐색·검증·병렬 기계작업만, AGENTS §3):
-
-1. **같은 세션 실행(기본)** — `/executing-plans`로 체크포인트 배치 실행. 검수는 PRINCIPLES §2③(구현 직후 외부 검수)·⑦(최종 검수) 두 지점에서만 한다.
+1. **같은 세션 실행(기본)** — 구현 주체는 general-purpose 또는 프로젝트 coder. 검증 방식은 변경 영향과 불확실성에 따라 선택하며 공통 PRINCIPLES의 검수 금지사항을 따른다.
 2. **새 세션 핸드오프** — 계획 파일 경로만 전달하면 새 세션이 zero-context로 실행 가능해야 한다. 이 기준이 계획 완성도의 정의다(No Placeholders 절이 그래서 있다).
 
-계획은 대표님 승인(PRINCIPLES §2①) 뒤에만 실행한다. 승인 전에는 계획 문서 작성·읽기 조사까지만.
+계획은 대표님 승인 뒤에만 실행한다. 승인 전에는 계획 문서 작성·읽기 조사까지만.
+
+## 실행 인계
+
+- 실행자는 계획을 먼저 비판적으로 읽고, 의문은 시작 전에 묻는다.
+- 스텝을 그대로 따르되 막히면(의존성 누락·지시 불명확·검증 반복 실패) 추측하지 말고 멈춰 묻는다.
+- main/master 브랜치에서는 명시 동의 없이 구현을 시작하지 않는다.

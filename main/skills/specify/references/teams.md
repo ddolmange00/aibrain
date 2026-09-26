@@ -1,10 +1,10 @@
 # specify — 기획팀·서비스개발팀 편성(§3) · 장비(§4)
 
-> [`../SKILL.md`](../SKILL.md) 의 참조 파일 — 2026-09-13 루트 라우터화로 **원문 그대로 이동**(내용 삭제 0). 새 팁은 이 파일의 해당 절에 머지(중복이면 기존 절 업그레이드·출처 접붙이기). 루트는 판정·절차 골격·포인터만.
+> [`../SKILL.md`](../SKILL.md) 의 참조 파일. 루트는 판정·절차 골격·포인터만.
 
 ## 3. 서브에이전트 — 기획팀·서비스개발팀 편성 지침
 
-> **원칙**(AGENTS §9 과설계 회피): 역할마다 벤더·모델 호출문을 하드코딩하지 않는다. 아래 역할을 WorkPacket의 `requiredCapabilityIds`와 역할 계약(책임·출력·도구/출처·경계)으로 선언하고, 현재 실행 환경의 Team OS 라우터가 데이터 정책·가용성·위험·독립검수 조건에 맞는 클라우드/로컬 프로파일을 결정한다. Team OS를 사용할 수 없는 환경에서는 현재 세션의 동등한 서브에이전트 기능으로 즉석 편성한다. 병렬 3~5 제한·렌즈 orthogonal·위임 4요소(목표·출력형식·도구/출처·경계) 필수. 모든 위임 프롬프트에 한 줄 임베드: `이 작업: main/agents/AGENTS.md §1 규율 + §2 역할을 따른다(먼저 읽어라).` 검수역은 read-only이며 생산자와 다른 principal·delegation lineage를 사용한다.
+> **원칙**: 아래 역할은 PRINCIPLES 팀 편성 표의 팀 + 역할 슬롯(`main/teams/role-links.v1.json`)과 역할 계약(책임·출력·도구/출처·경계)으로 선언하고 Agent 도구로 편성한다. 병렬 3~5 제한·렌즈 orthogonal·위임 4요소(목표·출력형식·도구/출처·경계) 필수. 모든 위임 프롬프트에 한 줄 임베드: `이 작업: main/agents/AGENTS.md §1 규율을 따른다(먼저 읽어라).` 검수역은 read-only·fresh-context.
 
 ### 3-a. 기획팀 (Product Discovery Team — §1 ①②③④ 담당)
 
@@ -21,23 +21,23 @@
   ```
   목표: 아래 확정 입력(문제 정의문·기능 목록·우선순위)을 T1 PRD + T3 기능명세서로 형식화.
   출력: main/skills/specify/references/templates.md의 T1·T3 형식 그대로(섹션 추가·생략 금지). 미정 사항은 [NEEDS CLARIFICATION: …]로 남기고 절대 지어내지 말 것.
-  도구/출처: 확정 입력 + <프로젝트 경로>의 기존 코드·문서만. 외부 조사 금지(그건 researcher 몫).
+  도구/출처: 확정 입력 + <프로젝트 경로>의 기존 코드·문서만. 외부 조사 금지(그건 조사역 몫).
   경계: 문제 정의·우선순위 변경 금지(lead 소관). 파일 생성은 <spec-dir>/ 안에만.
-  이 작업: main/agents/AGENTS.md §1 규율 + §2 역할을 따른다(먼저 읽어라).
+  이 작업: main/agents/AGENTS.md §1 규율을 따른다(먼저 읽어라).
   ```
 
 ### 3-b. 서비스개발팀 (Service Delivery Team — §1 ⑤ 이후 담당)
 
-기존 AGENTS §3 코딩 편성(researcher→coder→qa∥test-auditor→code-reviewer→deep-review)을 그대로 쓰되, **스펙 국면 전용 3가지를 추가**한다:
+PRINCIPLES 팀 편성 표의 coding 팀(`researcher` → general-purpose 또는 프로젝트 coder → `test-auditor`·`code-reviewer`)을 그대로 쓰되, **스펙 국면 전용 3가지를 추가**한다:
 
 | 추가 요소 | 내용 |
 |---|---|
 | `ux-builder` (CREATE) | 와이어프레임→화면 실물. **소환 시 impeccable(웹 UI)·premium-design(하이엔드) 스킬을 로드**시켜 T3 화면 명세(컴포넌트ID·이벤트·예외)를 준수한 목업/실화면 산출. 화면 canonical name 유지(명세 역추적용) |
-| `data-analyst` (ANALYZE) | 런칭 후 담당: 이벤트 택소노미 구현 검증·퍼널/코호트 집계·A/B 결과+재측정 계획·PMF 서베이 집계(n 병기). **인과 단정 금지**(§3-N — 측정 전 가설 라벨) |
-| **스펙 추적성 계약** | coder·qa에 위임할 때 프롬프트에 명시: "모든 diff는 기능ID/AC 번호로 역추적 가능해야 하며, AC-4(non-goal guard — 범위 밖 파일·스키마·의존성 변경 없음)를 커밋 전 자가 확인". code-reviewer 검수 기준에 **AC 대비 검증**을 추가(스펙이 있는데 코드만 보는 검수 금지) |
+| `data-analyst` (ANALYZE) | 런칭 후 담당: 이벤트 택소노미 구현 검증·퍼널/코호트 집계·A/B 결과+재측정 계획·PMF 서베이 집계(n 병기). **인과 단정 금지**(측정 전에는 가설 라벨) |
+| **스펙 추적성 계약** | 구현자에 위임할 때 프롬프트에 명시: "모든 diff는 기능ID/AC 번호로 역추적 가능해야 하며, AC-4(non-goal guard — 범위 밖 파일·스키마·의존성 변경 없음)를 완료 보고 전 자가 확인". code-reviewer 검수 기준에 **AC 대비 검증**을 추가(스펙이 있는데 코드만 보는 검수 금지) |
 
-- **팀 흐름**: `researcher`(내부 지형) → [lead: writing-plans로 계획] → `coder`(스펙 추적성 계약) ∥ `ux-builder` → `qa`·`test-auditor`(AC 전수 대비) → `code-reviewer`·deep-review(고위험) → 배포 → `data-analyst`(계기판). 안전 경계는 AGENTS §3을 상속하고, 모델 배정은 특정 모델명을 문서에 고정하지 않고 Team OS의 registry revision + inventory digest가 결속된 라우팅 결과를 따른다.
-- **경계**: 구현 최종 책임은 lead(AGENTS §3 "구현 위임 금지" — coder 산출은 초안·병렬 기계작업). 실사용자 배포·과금·외부 발행은 대표님 승인 게이트(red line).
+- **팀 흐름**: `researcher`(내부 지형) → [lead: writing-plans로 계획] → 구현(general-purpose 또는 프로젝트 coder, 스펙 추적성 계약) ∥ `ux-builder` → 구현 끝 영향 테스트 1회 + lead diff 확인(AC 전수 대비) → 고위험만 `code-reviewer` 독립 검수 1회 → 배포 → `data-analyst`(계기판). 안전 경계는 PRINCIPLES 안전·경계를 상속한다.
+- **경계**: 통합·최종 판단은 lead. 실사용자 배포·과금·외부 발행은 대표님 승인 게이트(red line).
 
 ## 4. 장비 (4분류 — 호출 계약만 인라인, 상세는 도메인 README)
 
@@ -45,5 +45,5 @@
 |---|---|---|---|
 | 스킬 | brainstorming / investigate / writing-plans / write / impeccable·premium-design / dataviz / present | 데크 표준 호출 | 발산=① 전 · 조사=①·리서치역 · 계획=⑤ · 문체·화면·차트·제출문서=각 담당 |
 | 템플릿 | [references/templates.md](templates.md) T1~T10 | 복붙 후 채움 — 섹션 임의 추가·생략 금지 | 전 단계 |
-| OSS(미설치·등록만) | **OpenSpec**(`npx @fission-ai/openspec@latest init` — brownfield·Claude Code 스킬 자동생성) · **spec-kit**(`uv tool install specify-cli` — 템플릿·lean preset) | 도입은 대표님 승인 + 9범주 Vetting 후. 그 전엔 T10 자체 골격이 등가물 | 스펙을 repo 상주 SSOT로 관리하고 싶은 프로젝트 |
+| OSS(미설치·등록만) | **OpenSpec**(`npx @fission-ai/openspec@latest init` — brownfield·Claude Code 스킬 자동생성) · **spec-kit**(`uv tool install specify-cli` — 템플릿·lean preset) | 도입은 대표님 승인 + AGENTS.md §5 외부 도구 도입 게이트 통과 후. 그 전엔 T10 자체 골격이 등가물 | 스펙을 repo 상주 SSOT로 관리하고 싶은 프로젝트 |
 | 검증 근거 | [domains/create/product](../../../../domains/create/product/README.md) ⭐핵심 | 방법론 출처·함정·냉정 단서 전량 | 판정 근거가 필요할 때 |

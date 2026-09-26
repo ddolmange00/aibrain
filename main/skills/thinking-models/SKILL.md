@@ -16,15 +16,11 @@ Single entry point for 38 mental models. Don't memorize them — identify your *
 2. `Read` the file `references/thinking-<kebab-name>.md` (full method + template).
 3. Apply it; for high-stakes calls combine 2–3 (see "When to Combine").
 
-## Domain fit — 예시: 자동매매 프로젝트 (일반화판 — 원 출처 STOCKBOT V3, 경로·심볼은 프로젝트별 치환)
-Adversarial design review 문화(다렌즈 토론, `deep-review` harness, 모델독립 cross-check, 주문경로 안전 감사)를 반복 가능하게 만드는 매핑 예시:
-- **Order-path / risk changes** (`<risk-module>`, `<runtime>`, `<execution>`, kill_switch): `thinking-pre-mortem` (assume the bot lost money — why?), `thinking-red-team` (attack your own stop/naked-order logic), `thinking-inversion` (enumerate paths to failure, avoid them), `thinking-margin-of-safety`, `thinking-via-negativa`.
-- **Scanner / quant signal design** (원칙 G measure-then-weight): `thinking-bayesian` (update on forward IC, not priors), `thinking-first-principles` (strip a factor to its edge), `thinking-second-order` (what does adding this weight do downstream), `thinking-steel-manning` (argue the strongest case the signal is noise).
-- **Root-cause debugging** (원칙 I 4요소): `thinking-five-whys-plus`, `thinking-scientific-method`, `thinking-systems`.
-- **Architecture / migration decisions**: `thinking-reversibility` (Type-1 vs Type-2), `thinking-theory-of-constraints`, `thinking-opportunity-cost`.
-- **Design-review panels**: run `thinking-red-team` + `thinking-steel-manning` + `thinking-second-order` in parallel (mirrors the deep-review lens diversity rule).
+## Domain fit — 예시
+- **위험한 실행 경로 변경**(주문·결제·삭제): pre-mortem("이미 사고가 났다면 왜?") + red-team + margin-of-safety.
+- **신호·지표 설계**: bayesian(prior보다 전방 실측으로 갱신) + steel-manning("이 신호가 노이즈라는 가장 강한 논거").
 
-Guardrail: a framework is a lens, not authority. Findings still pass 맹신 금지 — verify against real code (원칙 A/E).
+Guardrail: a framework is a lens, not authority. Findings still get verified against real code and data.
 
 ## Quick router
 
@@ -64,4 +60,4 @@ Guardrail: a framework is a lens, not authority. Findings still pass 맹신 금�
 ## Full inventory (read references/thinking-<name>.md)
 archetypes · bayesian · bounded-rationality · circle-of-competence · cynefin · debiasing · dual-process · effectuation · feedback-loops · fermi-estimation · first-principles · five-whys-plus · inversion · jobs-to-be-done · kepner-tregoe · leverage-points · lindy-effect · map-territory · margin-of-safety · model-combination · model-selection · occams-razor · ooda · opportunity-cost · pre-mortem · probabilistic · red-team · regret-minimization · reversibility · scientific-method · second-order · socratic · steel-manning · systems · theory-of-constraints · thought-experiment · triz · via-negativa
 
-> Source: tjboudreaux/cc-thinking-skills (curated in ~/database library). Router trimmed + V3 design-review/order-path mapping added.
+> Source: tjboudreaux/cc-thinking-skills (curated in ~/database library). Router trimmed.

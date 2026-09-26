@@ -96,7 +96,7 @@ plans           : {복합키 → ShadowPlan}        진행 중 2-leg 사다리
 ### 2.1 반사실 체결 모델 (fill model) — 핵심
 
 **북극성 = live 충실도**다. 시뮬 broker/호가창을 만들지 않고 "실제 관측가로 체결됐다면"을 모델링한다.
-DD(deep-review): 더 낮은 관측 틱가로 체결하면 look-back 낙관이 되므로 canonical 체결가를 쓴다.
+DD(검수): 더 낮은 관측 틱가로 체결하면 look-back 낙관이 되므로 canonical 체결가를 쓴다.
 
 | 진입/청산 종류 | 반사실 체결가 | 근거 |
 |---|---|---|
@@ -105,7 +105,7 @@ DD(deep-review): 더 낮은 관측 틱가로 체결하면 look-back 낙관이 �
 | **사다리 leg 체결** | leg trigger_price(canonical resting·slippage 0) | `shadow_lifecycle.py:1684-1691` |
 | **청산** (MARKET SELL) | 관측가 × (1 − slippage) = **불리하게 아래** | `shadow_lifecycle.py:2484`,`:2914` |
 
-**resting LIMIT 규약 — fill-before-stop, price-기반 취소 금지**(deep-review MAJOR, `shadow_lifecycle.py:1216-1224`):
+**resting LIMIT 규약 — fill-before-stop, price-기반 취소 금지**(검수 MAJOR, `shadow_lifecycle.py:1216-1224`):
 buy LIMIT은 가격이 stop(<limit)까지 가려면 **반드시 limit을 먼저 통과**한다 → 이미 앵커에서 체결됐다. 따라서
 `price<=stop`을 '취소'로 처리하면 fast-drop/gap-through **손실 trade를 cohort에서 삭제**해 expectancy를 상방
 편향(invariant ④). gap-through(`price<=stop<limit`)도 앵커에서 체결하고, 그 손실은 **다음 틱 `consider_manage`의
@@ -227,7 +227,7 @@ OSM register (CREATED) → OSM submit (PENDING_SUBMIT) → sidecar register_inte
   stop이 durable에 남아, fill 전 크래시 시 boot이 held 주식을 이 stop으로 재입양(HALT 대신).
 - **submit-failure 계약(MAJOR-2)**: `KisApiError`는 주문 거부를 증명하지 않는다(KIS가 수락했을 수 있음) → OSM을 **UNKNOWN**
   (BLOCKING)으로 마크하고 reconcile 스윕이 broker 진리로 해소. "still flat" 가정 금지(naked 위험, `:3304-3307`).
-- **`KisAuthError`도 여기서 catch**(deep-review #5): `KisApiError` 서브클래스가 아니므로 놓치면 live loop CRASH. 같은 계약으로
+- **`KisAuthError`도 여기서 catch**(검수 #5): `KisApiError` 서브클래스가 아니므로 놓치면 live loop CRASH. 같은 계약으로
   접어 fails-safe(토큰만료 거부 = gateway pre-acceptance auth 거부·중복체결 없음, `:3309-3317`,`:3374`).
 - fill은 **나중에 reconcile로** 착지 → `_build_position_on_fill`(`:2043`)이 filled BUY를 managed Position으로 전환. cum에서
   매 틱 재계산하는 **멱등**(`entry_applied_cum` · 누적 아님, `:986`,`:2063`).

@@ -1,7 +1,6 @@
 ---
 name: fp-check
 description: "검수·스캐너가 지목한 특정 취약점·버그가 진짜인지 판정할 때('이거 진짜 취약점이야?/오탐 아니야?/이 finding 검증해줘') — 증거 붙은 TRUE/FALSE POSITIVE verdict. 새 버그를 찾는 용도는 아님."
-allowed-tools: Read Grep Glob LSP Bash Task Write Edit AskUserQuestion TaskCreate TaskUpdate TaskList TaskGet
 ---
 
 # False Positive Check
@@ -81,7 +80,7 @@ Use when ANY of these hold:
 - Standard verification was inconclusive or escalated
 - User explicitly requests full verification
 
-Follow [deep-verification.md]({baseDir}/references/deep-verification.md). Track each phase as a task with explicit dependencies, and execute the phases using this deck's verify stack (deep-review harness or 2-lens REFUTE subagents) — the upstream plugin's bundled agents are not installed here.
+Follow [deep-verification.md]({baseDir}/references/deep-verification.md). Track each phase as a task with explicit dependencies, and execute the phases using this deck's verify stack (2-lens REFUTE subagents) — the upstream plugin's bundled agents are not installed here.
 
 ### Default
 

@@ -1,6 +1,6 @@
 # Stock/Crypto Desk Public-Data Briefing Implementation Plan
 
-> **For agentic workers:** 이 계획은 `/executing-plans`(이 데크)로 태스크 단위 실행한다. Steps use checkbox (`- [ ]`) syntax for tracking. 구현 주체는 lead — 기계적 반복 작업만 `coder` 위임(AGENTS §3·PIPELINE 구현행), 서브에이전트는 탐색·검증·병렬 기계작업만.
+> **For agentic workers:** 이 계획은 태스크 단위로 실행한다. Steps use checkbox (`- [ ]`) syntax for tracking. 구현 주체는 lead — 기계적 반복 작업만 `coder` 위임(AGENTS §3), 서브에이전트는 탐색·검증·병렬 기계작업만.
 
 **Goal:** 나박AI에서 확인한 정보 밀도와 탐색 흐름을 참고하되, 무료 또는 무료 등록형 공식 데이터를 수집·해석해 데스크 표시뿐 아니라 LLM 판단, 스캔, 종목분석, 점수화, 관심목록·포트폴리오 편입, 진입·관리 판단까지 같은 PIT 근거로 연결한다.
 
@@ -1595,4 +1595,4 @@ PIT leakage 0, source coverage guard 충족, OOS calibration/비용후 expectanc
 
 ## 10. 실행 핸드오프
 
-이 문서는 구현을 시작할 때 `/executing-plans`로 P0부터 태스크 단위 실행한다. 목표는 표시 전용이 아니라 live 판단까지의 전체 연결이지만, authority 단계를 건너뛰지 않는다. 각 태스크의 테스트가 독립적으로 통과하기 전 다음 태스크와 한 커밋으로 묶지 않는다. 외부 소스 약관이나 API 계약이 2026-08-21 조사 상태와 달라졌다면 해당 source만 `BLOCKED_LICENSE` 또는 `UNAVAILABLE`로 내리고, 다른 공식 축의 구현을 중단하지 않는다.
+이 문서는 구현을 시작할 때 P0부터 태스크 단위로 실행한다. 목표는 표시 전용이 아니라 live 판단까지의 전체 연결이지만, authority 단계를 건너뛰지 않는다. 각 태스크의 테스트가 독립적으로 통과하기 전 다음 태스크와 한 커밋으로 묶지 않는다. 외부 소스 약관이나 API 계약이 2026-08-21 조사 상태와 달라졌다면 해당 source만 `BLOCKED_LICENSE` 또는 `UNAVAILABLE`로 내리고, 다른 공식 축의 구현을 중단하지 않는다.

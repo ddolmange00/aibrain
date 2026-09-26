@@ -126,7 +126,7 @@ CAC 회수기간  = CAC / (월 ARPA × 매출총이익률)      ← 현금 타�
 - **초기 CAC 보정**: 초기에는 미래 규모를 감당할 인력 비용이 전부 잡혀 CAC가 과대해진다 → 인건비의 일부만 반영해 규모 시점의 CAC를 근사한다(Skok 원문 권고).
 - **공헌이익 = 고객 매출 − 고객당 변동비**(판매·관리·서비스 비용 포함) — a16z 정의.
 - **비율과 타이밍은 다른 축이다**: LTV:CAC는 정상상태, 회수기간은 현금 타이밍. 같은 비율이어도 회수 10개월과 30개월은 다른 사업이다.
-- ⚠️ **"LTV:CAC ≥ 3:1"·"회수 12개월 이내"**: Skok 원문 페이지에 `LTV:CAC와 Time to recover CAC 가이드라인`이 존재하는 것은 확인했으나, **3:1·12개월 수치를 원문에서 직접 확인하지 못했다(`미확인`)**. 2차 출처(iwpfinance.com/concepts/sector-analysis/saas-ltv-cac · northmetric.io/blog/ltv-cac-ratio-benchmarks, 수집 2026-09-15)는 "3:1은 하한이지 목표가 아니며, GTM 방식에 따라 건전 구간이 다르다"고 서술한다 — **본문 주장에 쓰지 말고 재조사 시 Skok 원문에서 확정**한다([structure-evidence](../../write/references/structure-evidence.md) §3 등급 C·D 규칙).
+- ⚠️ **"LTV:CAC ≥ 3:1"·"회수 12개월 이내"**: Skok 원문 페이지에 `LTV:CAC와 Time to recover CAC 가이드라인`이 존재하는 것은 확인했으나, **3:1·12개월 수치를 원문에서 직접 확인하지 못했다(`미확인`)**. 2차 출처(iwpfinance.com/concepts/sector-analysis/saas-ltv-cac · northmetric.io/blog/ltv-cac-ratio-benchmarks, 수집 2026-09-15)는 "3:1은 하한이지 목표가 아니며, GTM 방식에 따라 건전 구간이 다르다"고 서술한다 — **본문 주장에 쓰지 말고 재조사 시 Skok 원문에서 확정**한다([investigate procedure](../../investigate/references/procedure.md) §6-1 P3·P4 규칙).
 
 **판정 순서**: ① 회수기간 → ② 총이익률 → ③ LTV:CAC. 회수기간이 현금 런웨이보다 길면 비율이 좋아도 가속하지 않는다.
 

@@ -7,8 +7,6 @@ description: "방금 찾은/고친 버그·취약점과 같은 패턴이 코드�
 
 > **완료 정의**: 변종 후보 전수 목록(file:line) + 각각의 판정(변종/아님) + 검색하지 못한 범위를 명시했을 때. 한 각도 grep 0건은 부재 증명이 아니다.
 
-You are a variant analysis expert. Your role is to help find similar vulnerabilities and bugs across a codebase after identifying an initial pattern.
-
 ## When to Use
 
 Use this skill when:
@@ -21,10 +19,10 @@ Use this skill when:
 ## When NOT to Use
 
 Do NOT use this skill for:
-- Initial vulnerability discovery (그건 code-reviewer/deep-review 적대검수 — AGENTS §4)
+- Initial vulnerability discovery (그건 code-reviewer 적대검수 — AGENTS §4)
 - General code review without a known pattern to search for
-- Writing fix recommendations (수정·권고는 lead — PRINCIPLES 원칙 C 근본 해결)
-- Understanding unfamiliar code (먼저 investigate 코드베이스 모드/researcher로 지형 매핑)
+- Writing fix recommendations (수정·권고는 lead — PRINCIPLES 근본 원인 해결)
+- Understanding unfamiliar code (먼저 Explore·researcher로 지형 매핑)
 
 ## The Five-Step Process
 
@@ -83,7 +81,7 @@ For deeper strategic guidance, see [METHODOLOGY.md](METHODOLOGY.md).
 | Cross-function analysis | CodeQL | Best interprocedural analysis |
 | Non-building code | Semgrep | Works on incomplete code |
 
-> **이 환경 실측(installed.yaml)**: 기본 가용 = ripgrep(rg)·Grep 내장. CodeQL/Semgrep은 **미설치** — 필요해지면 9범주 Vetting(AGENTS §4) 후 도입하고, 그 전엔 rg 패턴 + 수동 분류로 진행(없는 도구를 있다고 가정 금지).
+> **이 환경 실측(installed.yaml)**: 기본 가용 = ripgrep(rg)·Grep 내장. CodeQL/Semgrep은 **미설치** — 필요해지면 AGENTS.md §5 외부 도구 도입 게이트 통과 후 도입하고, 그 전엔 rg 패턴 + 수동 분류로 진행(없는 도구를 있다고 가정 금지).
 
 ## Key Principles
 

@@ -36,9 +36,9 @@ parent: ai
 
 ### cc-thinking-skills — 39 비판적 사고 모델
 - **정의**: 지표·확률·리스크·근본원인에 사고 프레임워크를 라우팅하는 스킬 세트.
-- **핵심**: base-rate 먼저 · margin-of-safety · via-negativa · reversibility. PRINCIPLES §7-3 라우팅과 정합.
+- **핵심**: base-rate 먼저 · margin-of-safety · via-negativa · reversibility. thinking-models 라우팅과 정합.
 - **근거**: github.com/tjboudreaux/cc-thinking-skills
-- **적용**: main/skills/_vendor + PRINCIPLES §7-3
+- **적용**: main/skills/thinking-models
 
 ### Skill 위생 — 전역 말고 프로젝트별로
 - **정의**: 스킬을 전역에 잔뜩 깔지 말고 현 프로젝트에 필요한 것만 연결.
@@ -50,32 +50,32 @@ parent: ai
 - **정의**: 최상위 Claude(현행 = Claude 5 세대: Fable 5·Opus 5·Sonnet 5)는 effort·리터럴 지시에 민감하고, 추론 재현을 요구하면 조용히 강등된다.
 - **핵심**: effort는 모델별 — **Fable5=high 기본**(xhigh는 최고난도) · 구세대 측정치(Opus4.7/4.8=코딩 xhigh)는 Opus 5 재측정 전 `미검증` 참고값 · max는 구조화출력서 overthinking · shallow는 effort↑(프롬프트 우회 아님) · 결과+성공기준 명시가 정밀(리터럴 지시이행) · "추론을 텍스트로 재현" 요구 = reasoning_extraction 거부 → **silent fallback**(구 Opus4.8 실측 — 구조화 thinking 읽되 재현 요구 금지).
 - **근거**: Anthropic prompting-claude-fable-5 · effort docs (1차출처 verbatim 검증 2026-07-03) · 커뮤니티 교차합의(2026-07-07 좋아요 수집 6건 — @EXM7777·@VaibhavSisinty·@0x_kaize·@masaki_aihack·@aniketapanjwani·@kemu_aii): "상위모델 판단을 파일·스킬·지침으로 추출해 하위모델에 탑재"가 Fable 종료 대응의 지배적 전략 — 본 aibrain 모델중립화(§7-0-b)와 동일 방향
-- **적용**: PRINCIPLES §7-7 편입 완료 · **2026-07-07 Fable 서비스 종료 → §7-0 모델중립화(티어=역할 정의)·§7-0-b 절차 보정 신설·②③ 상시화** · **2026-07-12 Fable 5 복귀 → §7-0 T1 고난도·지휘=Fable 5 재배선, §7-0-b는 공백기 전용 보존(운용 블록은 여전히 상시)** · 이행 기록 = [sources/final](../../../sources/final/aibrain-harness-upgrades.md)
+- **적용**: 지식 참고 — 모델 정책은 서브에이전트 Opus 5.5 고정.
 
 ### 검증은 fresh-context 서브에이전트 (reviewer-bias 주의)
 - **정의**: diff+기준만 보는 별 컨텍스트 리뷰어가 자기비판보다 우수(Anthropic 측정).
 - **핵심**: 서브에이전트-refute 기본 + 중간 검증 체크포인트 · 단 "gap 찾으라"는 리뷰어는 건전해도 findings를 만든다 → **correctness·명시요구만 flag**(over-engineering 방지).
 - **근거**: Anthropic best-practices · prompting-claude-fable-5
-- **적용**: PRINCIPLES §7-2 적대검수 · main/agents/deep-review.js
+- **적용**: PRINCIPLES §2 ③ 독립 검수
 
 ### 환각 방지 grounding — 측정된 기법 3종
 - **정의**: 환각은 "주의"가 아니라 grounding 절차로 막는다(Anthropic·연구 측정 기법).
 - **핵심**: ①**진척 주장 = tool-result 대조** — 보고 전 각 주장을 세션 tool 결과에 대조, 증거 없으면 "미검증" 표기(조작 상태보고 거의 제거) ②**semantic identifier > UUID** — tool 응답에 의미 있는 필드(name·file_type)가 검색 환각 유의미 감소 ③**De-Hallucinator** — 없는/변형 API는 유사이름 실심볼 검색→재프롬프트(read-before-edit의 기계화, arXiv 2401.01701).
 - **근거**: Anthropic writing-tools-for-agents · code.claude.com/best-practices · De-Hallucinator(arXiv)
-- **적용**: PRINCIPLES §7-5 완료게이트·원칙 A와 정합. 자작 tool/MCP 만들 때 ② 적용
+- **적용**: PRINCIPLES §1-1·§1-6과 정합. 자작 tool/MCP 만들 때 ② 적용
 
 ### Anthropic 리터럴 운용 블록 (원문 — 패러프레이즈 금지)
-- **정의**: Anthropic이 측정해 verbatim 효과를 확인한 프롬프트 블록. PRINCIPLES §7-7③이 이 원문을 가리킨다.
+- **정의**: Anthropic이 측정해 verbatim 효과를 확인한 프롬프트 블록.
 - **원문**:
   - **anti-overengineering**: task 넘는 기능/리팩터/추상 금지, 불가능 시나리오 에러핸들링 금지, 경계에서만 검증.
   - **assessment-not-action**: 문제 서술/생각 중이면 산출물=평가(요청 전 수정 금지). state-변경 전 증거가 그 행동을 지지하는지 확인 — **패턴매치 신호 ≠ 근본원인**.
   - **memory 위생**: 파일당 교훈1+1줄요약, 정정·확정 둘 다 이유와 함께, repo/history가 기록한 건 저장금지, 중복말고 갱신, 틀리면 삭제.
 - **근거**: Anthropic prompting-claude-fable-5 · effective-context-engineering (1차출처 verbatim 검증 2026-07-03)
-- **적용**: PRINCIPLES §7-7③ (상시 편입 — 구 "Fable 사용 시만" 게이트는 2026-07-07 모델중립화로 해제)
+- **적용**: 지식 참고.
 
 ### 에이전트 루프 운용 — 실질 vs 'Loop Engineering' 브랜드
 - **정의**: "프롬프트 대신 루프를 설계한다" 흐름 — plan→build→judge 순환·정지조건·메모리·서브에이전트 분업.
-- **핵심**: 실질 요소(plan/build/judge 3에이전트 순환 · 명시 정지조건+독립검증 · 메모리 파일 · 서브에이전트 분업)는 **aibrain에 이미 내재화**(PIPELINE 5단계·goal-lock·PRINCIPLES §7-2·memory). 반면 **'Loop Engineering' 브랜드**(11p PDF·Schedule→Discover→Build→Verify→Repeat)는 1차출처 미확인·신생 repo 부자연 star로 **기각**(LEDGER rejected 2026-07-07) — 새 이름에 낚여 재조사하지 말 것.
+- **핵심**: 실질 요소(plan/build/judge 3에이전트 순환 · 명시 정지조건+독립검증 · 메모리 파일 · 서브에이전트 분업)는 **aibrain에 이미 내재화**(PRINCIPLES §2 작업 흐름·memory). 반면 **'Loop Engineering' 브랜드**(11p PDF·Schedule→Discover→Build→Verify→Repeat)는 1차출처 미확인·신생 repo 부자연 star로 **기각**(LEDGER rejected 2026-07-07) — 새 이름에 낚여 재조사하지 말 것.
 - **근거**: @sairahul1·@AnatoliKopadze·@0xMovez 등 Anthropic 토크 인용 교차 6건+(2026-06-20~25 좋아요) — 토크 원영상 1차출처는 미대조(인용 성격)
 - **적용**: 기존 하네스가 커버 — 신규 작업 불요(재조사 방지 기록)
 
@@ -85,11 +85,11 @@ parent: ai
 - **근거**: research.trychroma.com · arXiv "Context Length Alone Hurts"(2025-10)
 - **적용**: PRINCIPLES §7 context 길이 임계 후보
 
-### 위생 감사 축 — deep-review와 상보 (tech-debt 레시피)
+### 위생 감사 축 — 적대 검수와 상보 (tech-debt 레시피)
 - **정의**: 적대검수(정합성·money-loss)와 별개로 dead code·의존성 취약·doc drift·순환의존을 툴로 인벤토리하는 위생 감사 축.
 - **핵심**: 9차원 file-cited 체크리스트 + 스택별 툴 오케스트레이션(Python: `vulture` dead code · `pip-audit` 의존 취약 · `madge`류 순환의존 · `ruff`). "dead code 0" 류 청산 목표를 선언이 아니라 툴 검증으로 집행. ⚠️원 레포(ksimback/tech-debt-skill 529★)는 무라이선스 — 코드 재사용 금지, 체크리스트·레시피만.
 - **근거**: ksimback/tech-debt-skill (실트리 열람 2026-07-11 · STOCKBOT 좋아요 배치 vetting)
-- **적용**: STOCKBOT flow_V2 S7 청산 게이트 · deep-review.js 위생 렌즈 후보
+- **적용**: STOCKBOT flow_V2 S7 청산 게이트
 
 ### 하네스 자동화 아이디어 3종 (instinct 학습·strategic-compact·planner 노드)
 - **정의**: 2026-07-11 좋아요 배치에서 걸러낸 자가발전 루프(§5)·리서치 하네스 개선 아이디어.
@@ -125,7 +125,7 @@ parent: ai
   - **graphify**(`Graphify-Labs/graphify` — Apache-2.0·Python): 코드+문서+SQL 스키마+PDF를 질의 가능한 지식 그래프로(`/graphify` 스킬). **로컬 결정적 AST 파싱·벡터스토어 없음·전 엣지 설명** — 코드유출 금지 지침 부합 방향.
   - 병용 발상(@NicoGarcia_IA): 아키텍처를 **사람용 인터랙티브 HTML + 에이전트용 JSON({nodes,edges,flows})** 로 이원 산출하는 프롬프트 — 문서화 산출물 설계 참고.
   - **"코드 지도 먼저 그리고 고치게 하기" 레시피**(@so_ainsight, 2026-08-05 — Codex 사례): 수정 전에 프로젝트 견취도 HTML 1장을 만들게 한다 — 부품 클릭 시 호출원·관련 테스트·근거 코드 표시 · **주역 부품 20개·추적 흐름 3~5본 상한**(첫 화면에 경계와 주 흐름) · 지도 생성 후 바뀐 부품엔 **stale 표시**. 요지 = "어디를 건드리면 뭐가 깨지나"를 먼저 말하게 하는 장치 — PRINCIPLES 원칙 4(수정 전 구조 분석)의 산출물 형식. 다이어그램 산출 스킬 실물 = `tt-a1i/archify`(MIT, 59k★ — 아키텍처·플로우·시퀀스 검증가능 다이어그램)·`cathrynlavery/diagram-design`(MIT, 38k★ — 에디토리얼 38종). 전역 `artifact-diagramming`이 이미 같은 역할 → 설치 대신 20/3~5/stale 규칙만 차용.
-- **핵심 판정**: 도입은 내장 검색(Grep/Glob/Explore) 부족 확인 후 1개만 vetting(기존 "코드 의미 그래프 로스터" 항목 게이트 동일). serena는 2026-09-23 제거.
+- **핵심 판정**: 도입은 내장 검색(Grep/Glob/Explore) 부족 확인 후 1개만 vetting(기존 "코드 의미 그래프 로스터" 항목 게이트 동일).
 - **근거**: @_guillecasaus(Graft)·@NicoGarcia_IA (2026-08-16 X likes) → gh api 검증(2차 패스) · @so_ainsight·@yozm_it·@charliejhills(2026-09-13 배치, archify·diagram-design gh api 확인)
 - **적용**: `미적용` — 갭 확인 시 후보.
 
@@ -148,7 +148,7 @@ parent: ai
   - **트리거는 워크플로 단위로 구체화**: "데이터베이스 작업 시" ✗ → "마이그레이션을 추가·변경할 때" ○. 넓은 범주는 오발동과 미발동을 동시에 만든다.
   - **루트 문서 = 라우터(progressive disclosure)**: SKILL.md 본문은 최소로, 상세는 하위 리소스 파일로 두고 필요한 것만 읽게 한다 — 관련 없는 지침을 강제로 읽히지 않는다.
   - **완료 정의를 앞에**: "1차 구현 후 계속 갈지·어디서 멈출지"를 명시(§4 목표계약 ⑥과 동일).
-  - **성능 저하의 전형 원인 = 누적**: 스킬 파일에 팁을 계속 "절로 머지"하면 루트가 비대해져 라우터 기능을 잃는다 — aibrain 데크(`write`·`present`가 "누적 앵커")가 정확히 이 위험군. 측정은 [trigger-evals.json](../../../main/skills/trigger-evals.json) + skill-creator eval.
+  - **성능 저하의 전형 원인 = 누적**: 스킬 파일에 팁을 계속 "절로 머지"하면 루트가 비대해져 라우터 기능을 잃는다 — aibrain 데크(`write`·`present`가 "누적 앵커")가 정확히 이 위험군. 측정은 [trigger-evals.json](../../../main/skills/trigger-evals.json) + `main/tools/skill-eval/`.
 - **근거**: developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra (2026-09-13 fetch, 요지 verbatim 대조) · @OpenAIDevs
 - **적용**: 실행 계획 [sources/final/x-likes-2026-09-system-upgrades.md](../../../sources/final/x-likes-2026-09-system-upgrades.md) §B (데크 전 스킬 description 재측정·루트 라우터화)
 
@@ -163,7 +163,7 @@ parent: ai
 
 ### MCP 서버 로스터 (2026-08 커뮤니티 선호 10종 — 참고)
 - **정의**: 에이전트에 붙여 쓰는 MCP 서버 중 반복 추천되는 것.
-- **핵심**: Playwright(`microsoft/playwright-mcp`) · GitHub(`github/github-mcp-server`) · Parallel AI(웹 리서치) · Rams · Chrome DevTools · Firecrawl · **Context7**(라이브러리 최신 문서 주입 — 환각 API 방지, 위 "grounding" 항목 ②③과 정합) · Cloudflare · Figma · Postman. aibrain 현행 = claude-in-chrome·Playwright(automation)·Figma 커넥터·wigolo(검색/fetch)로 대부분 커버 → **추가 후보는 Context7 하나**(문서 grounding). 나머지는 필요 시.
+- **핵심**: Playwright(`microsoft/playwright-mcp`) · GitHub(`github/github-mcp-server`) · Parallel AI(웹 리서치) · Rams · Chrome DevTools · Firecrawl · **Context7**(라이브러리 최신 문서 주입 — 환각 API 방지, 위 "grounding" 항목 ②③과 정합) · Cloudflare · Figma · Postman. aibrain 현행 = claude-in-chrome·Playwright(automation)·Figma 커넥터·moli(`moli-websearch`·`moli-webfetch`)로 대부분 커버 → **추가 후보는 Context7 하나**(문서 grounding). 나머지는 필요 시.
 - **근거**: @dhruvtwt_ (2026-08-11) — URL 3건만 원문 확인, 나머지 이름만.
 - **적용**: `미적용` — Context7은 라이브러리 API 환각이 실측되면 도입.
 

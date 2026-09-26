@@ -14,7 +14,7 @@ parent: ai
 ### Loop / Graph Engineering — 프롬프트가 아니라 루프·그래프를 짜라
 - **정의**: agentic 시스템을 단일 프롬프트가 아니라 **상태 있는 루프/그래프**(스케줄·발견·빌드·검증·분기·병렬)로 설계하는 사고방식.
 - **핵심**:
-  - 루프 요소: 자동 스케줄 · discover → build → verify · 정지조건 · 독립 검증 — aibrain PIPELINE·goal-lock·§7과 정합.
+  - 루프 요소: 자동 스케줄 · discover → build → verify · 정지조건 · 독립 검증 — aibrain PRINCIPLES §2 작업 흐름과 정합.
   - **2026-07-26 "Graph Engineering" 재유행**(@0xCodila·@cnemalek·@steipete): 에이전트를 그래프에 넣고 오류 자가발견·병렬 실행. 요지 = LangGraph식 상태머신과 동일 계열.
   - ⚠️ **브랜드 PDF/star 수사**는 [../coding](../coding/README.md) "Loop Engineering 브랜드 기각"과 동일 게이트 — 1차출처 불명이면 이름 말고 패턴만.
 - **근거**: @oragnes·@mikenevermiss·@AYi_AInotes·@svpino·@sairahul1·@AnatoliKopadze·@0xMovez · @0xCodila·@cnemalek·@steipete(2026-07-26)
@@ -24,16 +24,16 @@ parent: ai
 - **정의**: MemPalace·Memanto 등 Memory Palace 구조로 에이전트 기억을 로컬 정리하는 도구.
 - **핵심**:
   - 로컬 실행·데이터 미송출·비용 0 · 무작정 검색보다 구조화 저장이 우위(56k★) · aibrain 파일기반 memory 설계와 동형.
-  - **2026-09-13 배치 — 메모리 3계열 추가**: ①**OpenViking**(`volcengine/OpenViking`, AGPL-3.0, 36.8k★ — "자가진화 컨텍스트 DB": 메모리·지식·리소스를 한 저장소로) — 트윗 주장 "대화 기억 정확도 57→80%·입력 토큰 −91%"는 벤더 벤치, **미검증**. AGPL이라 제품 내장 시 라이선스 주의. ②**scope-recall-hermes**(`410979729/scope-recall-hermes`, MIT) — **SQLite 진실 + LanceDB 의미검색 + 하이브리드 재순위 + 스코프 경계**(프로젝트 밖 기억을 끌어오지 않음). aibrain memory(파일)·intake.sqlite(색인)의 2층 구조와 동형 — "스코프 경계"가 우리에 없는 부분. ③**지식그래프 메모리 5단계**(@nicos_ai — "Anthropic 시니어 엔지니어 12p PDF" 출처 `미확인`): Extract(소형 모델이 문서당 1회 S-P-O 트리플 추출, Pydantic 스키마가 유일한 스펙) → Resolve(중형 모델이 설명 문맥으로 동일 개체 병합) → Assemble(정규 노드·타입 엣지·**트리플마다 provenance**) → Query(부분그래프 직렬화, 답마다 엣지 인용) → Repeat(새 문서는 같은 파이프로 **기존 그래프에 병합, 재구축 아님**). 같은 결론을 @antpalkin(kimi 에이전트 스웜 — 300 에이전트 산출을 "문서 더미"가 아니라 자산·지갑을 노드로 한 **하나의 그래프**로 남기고 다음 실행이 같은 그래프에 누적)이 독립 서술 → 교차 수렴. 우리 적용점 = Team OS 아카이브가 "보고서 파일"로 끝나는 지점(실행 계획 §E).
+  - **2026-09-13 배치 — 메모리 3계열 추가**: ①**OpenViking**(`volcengine/OpenViking`, AGPL-3.0, 36.8k★ — "자가진화 컨텍스트 DB": 메모리·지식·리소스를 한 저장소로) — 트윗 주장 "대화 기억 정확도 57→80%·입력 토큰 −91%"는 벤더 벤치, **미검증**. AGPL이라 제품 내장 시 라이선스 주의. ②**scope-recall-hermes**(`410979729/scope-recall-hermes`, MIT) — **SQLite 진실 + LanceDB 의미검색 + 하이브리드 재순위 + 스코프 경계**(프로젝트 밖 기억을 끌어오지 않음). aibrain memory(파일)·intake.sqlite(색인)의 2층 구조와 동형 — "스코프 경계"가 우리에 없는 부분. ③**지식그래프 메모리 5단계**(@nicos_ai — "Anthropic 시니어 엔지니어 12p PDF" 출처 `미확인`): Extract(소형 모델이 문서당 1회 S-P-O 트리플 추출, Pydantic 스키마가 유일한 스펙) → Resolve(중형 모델이 설명 문맥으로 동일 개체 병합) → Assemble(정규 노드·타입 엣지·**트리플마다 provenance**) → Query(부분그래프 직렬화, 답마다 엣지 인용) → Repeat(새 문서는 같은 파이프로 **기존 그래프에 병합, 재구축 아님**). 같은 결론을 @antpalkin(kimi 에이전트 스웜 — 300 에이전트 산출을 "문서 더미"가 아니라 자산·지갑을 노드로 한 **하나의 그래프**로 남기고 다음 실행이 같은 그래프에 누적)이 독립 서술 → 교차 수렴.
   - **Obsidian Mind**(@Huahuazo, 2026-08-16): 자기조직화 Obsidian 볼트를 코딩 에이전트(Claude Code·Codex CLI·Gemini CLI) 장기 기억으로 — 세션 시작 시 목표/프로젝트/결정 컨텍스트 자동 로드, 종료 시 노트·인덱스 자가 갱신(standup·dump·wrap-up 명령), 크로스 리포 참조. **aibrain(Obsidian 볼트+memory) 운영과 동형 — 설계 대조 참고 1순위.**
 - **근거**: @Krongggggg·@thisguyknowsai·@0xJokker(Memanto)·@aialecs·@AI_Caffeine · @Huahuazo(2026-08-16) · @moneynena·@GitTrend0x·@nicos_ai·@antpalkin(2026-09-13 배치, 리포는 gh api 확인)
 - **적용**: `미적용` (aibrain memory 설계 참고 후보)
 
 ### Mixture of Agents (MoA) — 서로의 맹점 보완
 - **정의**: 여러 에이전트가 각자 단일 모델에 커밋, 서로의 맹점을 교차 포착(Claude Council = 5두뇌 토론 변형).
-- **핵심**: 모델마다 맹점 상이 → 다관점이 잡는다 · aibrain 적대검수 ≥2렌즈(PRINCIPLES §7-2)와 같은 원리.
+- **핵심**: 모델마다 맹점 상이 → 다관점이 잡는다 · aibrain 적대검수 ≥2렌즈(PRINCIPLES §2 ③ 독립 검수)와 같은 원리.
 - **근거**: @akshay_pachaar(Hermes MoA)·@leopardracer·@wancoro_xx(Council)
-- **적용**: PRINCIPLES §7-2 적대 검수
+- **적용**: PRINCIPLES §2 ③ 독립 검수
 
 ### MCP 생태계 + skill 안전
 - **정의**: Claude/Codex/Cursor의 skill/MCP 생태계 급성장.
@@ -55,21 +55,21 @@ parent: ai
 
 ### 검증가능 목표 설계 (/goal 규율)
 - **정의**: `/goal`류에 "무엇을 어떻게 검증·몇 번 재시도·언제 정지"를 담아야 에이전트가 밤새 자주(自走)해도 안 망가진다.
-- **핵심**: "앱 만들어줘"식 모호 목표=야근(烂尾)의 원인 · 검증·재시도·정지조건이 목표계약의 핵심 · aibrain goal-lock / PRINCIPLES §4 목표계약과 동일 · 2026-07-26 @so_ainsight Codex `/goal` 2단 루프 재확인.
+- **핵심**: "앱 만들어줘"식 모호 목표=야근(烂尾)의 원인 · 검증·재시도·정지조건이 목표계약의 핵심 · 2026-07-26 @so_ainsight Codex `/goal` 2단 루프 재확인.
 - **근거**: @so_ainsight(/goal 2단계 루프)·@gkxspace(goal 문서→skill)
-- **적용**: `/goal-lock` 스킬 · PRINCIPLES §4 목표 실행 계약
+- **적용**: PRINCIPLES §2① 브리핑(할 것·안 할 것·테스트 방법·검수 방법)
 
 ### Premortem — 실패를 먼저 쓰게 하는 적대 렌즈
 - **정의**: 프로젝트가 **이미 실패했다고 가정**하고 원인·리스크·약점을 강제 서술하게 하는 기법(스킬/프롬프트 형태 유통).
-- **핵심**: 낙관 바이어스 차단 · aibrain 적대검수(§7-2)·thinking-models Pre-Mortem과 동형 · "6개월 뒤 실패 이유" 프레임(@_guillecasaus, 2026-07-26) = 신규 도구 불요, 검수 렌즈로 명시 호출.
+- **핵심**: 낙관 바이어스 차단 · aibrain 독립 검수(PRINCIPLES §2 ③)·thinking-models Pre-Mortem과 동형 · "6개월 뒤 실패 이유" 프레임(@_guillecasaus, 2026-07-26) = 신규 도구 불요, 검수 렌즈로 명시 호출.
 - **근거**: @_guillecasaus · 기존 cc-thinking / thinking-models
-- **적용**: deep-review·strategy-reviewer 렌즈 · 설계 리뷰 시 1회
+- **적용**: strategy-reviewer 렌즈 · 설계 리뷰 시 1회
 
 ### 트레이딩 에이전트 규율 — 자가치유 5원칙 + intelligence tax (2026-08-16)
 - **정의**: LLM 트레이딩 에이전트를 안전·경제적으로 굴리는 설계 규율 2건.
 - **핵심**:
   - **자가치유 루프 5원칙**(@antpalkin): ①시도당 비용 0(테스트가 유료면 첫 아이디어를 방어하게 됨) ②**kill switch는 코드에**(프롬프트는 요청일 뿐 강제 불가 — PRINCIPLES §7-3 안전 불변식과 정합) ③작성자 아닌 다른 주체가 채점(동일 모델=동일 맹점 — §7-2 모델독립 검수와 동형) ④실패를 시장 맥락과 함께 저장("crash에서 실패, bull에서 유지"가 연구자산) ⑤재시작 말고 재작성.
-  - **계층 분리 + 외부 검증 가능한 kill switch**(@RohOnChain·@antpalkin, 2026-09-09 — 수익·건수 수치는 전부 폐기, 구조만): ①데이터 계층(피드별 병렬) → ②**모니터링 계층이 추론 전에 후보를 걸러** 추론 비용을 줄임(트윗 주장 −70%, 미검증 — 원리는 타당: 비싼 모델은 통과 후보에만) → ③추론 계층(가설 생성·백테스트·유의성 검증 **3역할 분리**) → ④오케스트레이션(자연어 라우팅) → ⑤집행 계층 = **리스크 봇은 협상 권한 0**(드로다운 임계 초과 시 전량 청산, 어떤 봇도 못 막음) → ⑥출력(승인 전략 배포+알림에 Sharpe·DD·윈도우·Kelly 사이즈 동봉). 원칙 2줄 = **"어떤 봇도 자기 산출을 채점하지 않는다"** · **"모든 kill switch는 봇 자신의 주장이 아닌 다른 것으로 점검 가능해야 한다"**. 6-에이전트 깔때기(@antpalkin: 탐지→검증→사이징→한계→원장→**거부권 게이트**; 아이디어 대부분을 죽이는 것이 데스크의 존재 이유 · 진입은 사전 작성한 사다리 주문) — 위 자가치유 5원칙 ③과 §7-2 독립검수의 트레이딩판. 우리 Team OS의 "제작자≠검수자" 원칙과 동일 뿌리 → 봇 성과 보고에 "누가 채점했나" 열이 없으면 미완.
+  - **계층 분리 + 외부 검증 가능한 kill switch**(@RohOnChain·@antpalkin, 2026-09-09 — 수익·건수 수치는 전부 폐기, 구조만): ①데이터 계층(피드별 병렬) → ②**모니터링 계층이 추론 전에 후보를 걸러** 추론 비용을 줄임(트윗 주장 −70%, 미검증 — 원리는 타당: 비싼 모델은 통과 후보에만) → ③추론 계층(가설 생성·백테스트·유의성 검증 **3역할 분리**) → ④오케스트레이션(자연어 라우팅) → ⑤집행 계층 = **리스크 봇은 협상 권한 0**(드로다운 임계 초과 시 전량 청산, 어떤 봇도 못 막음) → ⑥출력(승인 전략 배포+알림에 Sharpe·DD·윈도우·Kelly 사이즈 동봉). 원칙 2줄 = **"어떤 봇도 자기 산출을 채점하지 않는다"** · **"모든 kill switch는 봇 자신의 주장이 아닌 다른 것으로 점검 가능해야 한다"**. 6-에이전트 깔때기(@antpalkin: 탐지→검증→사이징→한계→원장→**거부권 게이트**; 아이디어 대부분을 죽이는 것이 데스크의 존재 이유 · 진입은 사전 작성한 사다리 주문) — 위 자가치유 5원칙 ③과 §7-2 독립검수의 트레이딩판. "제작자≠검수자" 원칙과 동일 뿌리 → 봇 성과 보고에 "누가 채점했나" 열이 없으면 미완.
   - **intelligence tax**(@RitOnchain, TradeLens 소개): 에이전트의 사고·뉴스 열람·툴 호출 토큰 비용 + 거래당 슬리피지·수수료를 총수익이 아닌 **순효과**로 감사 — timing effect가 dynamic costs를 엄격히 상회할 때만 생존. gross equity curve 신뢰 금지. (University of Tokyo 발표 주장 — 서지 미확인.)
 - **근거**: @antpalkin·@RitOnchain (2026-08-16 X likes) · @RohOnChain·@antpalkin(2026-09-13 배치 — 아키텍처 서술만, 수치 폐기)
 - **적용**: CRYPTO/STOCKBOT 에이전트 설계 리뷰 렌즈 · 봇 성과 보고에 토큰·수수료 순효과 열 추가 후보.
@@ -102,7 +102,7 @@ parent: ai
   - **프로세스 소유 증명으로 타 프로젝트 오탐 차단** — 같은 기기에 형제 프로젝트가 **같은 모듈명**으로 떠 있을 수 있다. CLI는 **cwd·lock·port로 소유를 증명**하고 남의 것은 hard-exclude. 수동 `pkill -f <모듈명>`은 **타 프로젝트를 죽인다** = scope red line 위반(PRINCIPLES §4-4).
   - **풀링 자원은 파일 교체 후 재기동 필수** — DB/스토어 파일이 스레드당 커넥션으로 **풀링**되면, 가동 중 파일을 바꿔치기해도 프로세스는 **교체 전 파일을 계속 읽는다**. 백업 복원·수동 편집 뒤 "반영됐겠지"로 넘어가지 않고 restart. (역으로 비풀링 컴포넌트만 파일 소실을 감지해 fail-closed 된다 = 같은 시스템 안에서도 컴포넌트별로 거동이 갈린다.)
   - **수치 다이얼은 단일 JSON** — 파라미터를 env 토글로 흩지 않고 등록된 키만 담는 설정 파일 1개로. 파일 부재 = 코드 기본값(현행 거동 유지)이 안전한 기본.
-  - **미등록 키·오타·범위 밖 값 = 부팅 실패** — **조용한 무시·조용한 클램프 금지**(§3-O② silent fallback의 설정 계층 특수형: 클램프는 "설정이 먹은 줄 알았는데 안 먹은" 상태를 만든다). 키·범위 SSOT는 한 곳(검증 테이블), 기본값은 각 consumer 소유.
+  - **미등록 키·오타·범위 밖 값 = 부팅 실패** — **조용한 무시·조용한 클램프 금지**(PRINCIPLES §1-8 silent fallback의 설정 계층 특수형: 클램프는 "설정이 먹은 줄 알았는데 안 먹은" 상태를 만든다). 키·범위 SSOT는 한 곳(검증 테이블), 기본값은 각 consumer 소유.
   - **다이얼 간 결합을 문서에 명시** — 한 값을 올리면 다른 안전망이 먼저 물리는 관계(예: 사이즈↑ → 스톱 폭↓ → 비용 게이트에 걸림)를 적어두지 않으면 조작자가 의도와 반대 결과를 얻는다.
 - **근거**: origin=project:crypto 실사고 — ①수동 기동으로 알림 4종 silent no-op ②SIGTERM hang 3회(정상 종료는 2초, 백로그 그라인드가 원인)를 CLI escalate가 회수 ③같은 모듈명으로 뜬 형제 프로젝트를 `pkill`이 죽일 뻔함 ④스토어 파일 교체 후 재기동 누락 시 구 파일 계속 읽힘.
 - **적용**: 장기가동 봇·서비스·데몬을 두는 모든 프로젝트. 기동/재기동은 **런타임 시작이므로 승인 게이트 대상** — CLI는 승인 *후의 실행 방법*이지 승인 면제가 아니다.
@@ -183,4 +183,4 @@ parent: ai
 - **정의**: M4 로컬 모델로 에이전트를 돌릴 때의 실측 한계 + eval/tracing 도구.
 - **핵심**: **복리 실패가 핵심 함정** — 호출당 95%도 8스텝이면 ~66% 성공. 소형모델은 플래너 아님(tool-calling은 Qwen3 ≈14B급이 dropped-call 최저, 8B는 개발용). 규율=계획 지평 짧게·승인게이트·**하이브리드**(로컬=실행/요약, 프론티어=계획). 관측 = **Langfuse**(MIT, self-host 1순위)·Arize Phoenix(OTel, 벤더중립) · ⚠️LangSmith self-host=Enterprise 전용(클라우드 종속).
 - **근거**: 로컬 LLM 벤치 다출처(2026).
-- **적용**: 로컬 에이전트 설계 시 base-rate 회의(PRINCIPLES §7-3) + Langfuse 관측.
+- **적용**: 로컬 에이전트 설계 시 base-rate 회의(thinking-models) + Langfuse 관측.
