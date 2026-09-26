@@ -10,31 +10,32 @@
 | `CLAUDE.md` · `AGENTS.md` | 지침 | `CLAUDE.md`는 `@AGENTS.md` import + Claude 전용 세부만. 크기 상한 = PRINCIPLES §7 |
 | `README.md` | 무엇인가·실행·명령어 | 상태 서술은 넣지 않는다(커서는 STATUS) |
 | `ARCHITECTURE.md` | 구조·프로세스·경계·데이터 계층 | 코드 미러. 역사 서술 금지 |
-| `PLAN.md` | **열린 작업만** — §1 Phase/슬라이스 표 + ID 목록 | 상한 16KB. 닫히면 줄을 지우고 CHANGELOG 한 줄 |
+| `PLAN.md` + `plan/<주제>.md` | **열린 작업만** — 루트 = §0 큰 그림·종결 게이트·§1 슬라이스 표·주제 문서 색인, 세부 ID 목록 = `plan/<주제>.md`(설계 원문·단계 세부 보존) | 루트만 상한 16KB. **길이 때문에 설계를 요약하지 않는다 — 쪼갠다**(대표님 2026-09-20). 닫히면 줄을 지우고 CHANGELOG 한 줄 |
 | `CHANGELOG.md` | 완료·폐기 한 줄 기록 | 증가만 |
 | `DEVELOPMENT.md` | 검증 명령·문서 규칙 | 손으로 실행하는 것만 |
 | 도메인 정본 1개 | 예 `STRATEGY.md`(매매), `SPEC.md`(제품) | 프로젝트당 1개, 개정 절차를 파일 머리에 |
 | `docs/research/` | 조사·감사 보고서(**계획 아님**) | `YYYY-MM-DD-<slug>/` 폴더 + 파일 머리 frontmatter(`type: research`, `status`, `owner_id`) |
 | `.claude/` | rules · agents · skills · commands · hooks | 스킬북·훅은 여기만. worktrees는 검색 대상에서 제외 |
 | `aibrain/` | `state/STATUS.md`(커서) · backlog · intake · engine | 커서는 STATUS 한 곳, `CLAUDE.md`에 자동 미러 |
-| 코드 패키지 1개 | 예 `stockbot/` | 폴더 순서 = 흐름 순서, 패키지 `README.md` 1개씩 |
+| 코드 패키지 = 언어별 1개 | 예 `rust/`·`python/`·`ui/`(+`strategies/` 선언 원본) 또는 단일 `stockbot/` | 성능 우선 — 더 좋은 언어·도구는 수용하고 간편함으로 성능을 죽이지 않는다(대표님 2026-09-20). 폴더 순서 = 흐름 순서, 패키지 `README.md` 1개씩 |
 | `tests/` · `scripts/` · `config/` · `env/` · `data/` · `logs/` | 테스트·운영 스크립트·설정·비밀·영속 데이터·로그 | `env/`·`data/`·`logs/`·캐시는 `.gitignore`. 로그는 `logs/`에만 |
-| `pyproject.toml`(또는 `package.json`) · `Makefile` · `.gitignore` · `.mcp.json` | 빌드·도구 | `.mcp.json`은 실제 서버가 있을 때만 |
+| `pyproject.toml` · `Cargo.toml` · `package.json` · `Makefile` · `.gitignore` · `.mcp.json` | 빌드·도구 | `.mcp.json`은 실제 서버가 있을 때만 |
 
 - 세션 임시물(probe 폴더·`*.log`·스크래치)은 루트가 아니라 `logs/` 또는 세션 scratchpad. 끝나면 지운다.
 - 캠페인·체크리스트·핸드오프·리포트 파일을 루트나 임의 폴더에 새로 만들지 않는다. 계획은 `PLAN.md` ID, 조사는 `docs/research/`, 완료는 `CHANGELOG.md`.
 
-## 2. 계획 파일은 4개로 고정 (수십 개 금지)
+## 2. 계획 파일은 4개 + `plan/<주제>.md` 로 고정 (임의 폴더·캠페인 파일 금지)
 
 ```
 STRATEGY.md             목표 정답지 — 완성되면 어떻게 판단·행동하는가. 도메인 언어 산문(코드 설명 아님)
-PLAN.md                 §1 Phase/슬라이스 표(어느 단계가 진행 중·완료·다음) + §2~ ID 목록(무엇을 위해 어떤 세부작업)
+PLAN.md                 §0 큰 그림·종결 게이트 + §1 Phase/슬라이스 표(어느 단계가 진행 중·완료·다음) + 주제 문서 색인
+plan/<주제>.md          §2~ ID 목록(무엇을 위해 어떤 세부작업) — STR·DAT·MEA·OPS·LIVE 처럼 ID 계열·루프별, 설계 원문 그대로 + 단계 세부(들여쓴 불릿)
 aibrain/state/STATUS.md 현재 / 가동 / 다음 / 결정 대기 — 한 화면, 지금·다음만
 CHANGELOG.md            닫힌 항목 한 줄 + 근거 커밋 해시
 ```
 - `STRATEGY.md` 는 **목표**를 적는다. 지금 코드가 무엇을 하는지가 아니라 무엇을 해야 하는가이고,
   그래야 코드의 오류를 그 기준으로 판정할 수 있다(2026-09-16 대표님 지시).
-- Phase가 바뀌면 `PLAN.md §1` 행을 고치고, 세부 진행은 `STATUS.md` 커서를 고친다. 새 파일을 만들지 않는다.
+- Phase가 바뀌면 `PLAN.md §1` 행을 고치고, 세부 진행은 `STATUS.md` 커서를 고친다. 새 파일은 `plan/` 아래 주제 문서만 만든다(루트·임의 폴더 금지). 계획 페이지 리더는 루트 + `plan/*.md` 를 합쳐 읽고 중복 ID 를 오류로 낸다.
 - 커서 드리프트 검사(`scripts/aibrain/sync_claude_cursor.py --check` 류)가 PLAN §1 완료 행 ↔ STATUS 커서를 대조한다.
 
 ## 3. 커맨더센터 등록 (진행상황 한눈)
@@ -54,7 +55,7 @@ CHANGELOG.md            닫힌 항목 한 줄 + 근거 커밋 해시
 
 1. 루트를 §1 표와 대조해 밖의 것을 옮기거나 지운다(삭제는 존재 확인 → 별도 호출).
 2. `PLAN.md §1`·`STATUS.md` 존재와 커맨더센터 등록(§3)을 확인한다. **새 프로젝트 신설은 §6.**
-3. `.gitignore`에 `env/ data/ logs/ *.log .venv/ .*_cache/ .serena/` 를 넣는다.
+3. `.gitignore`에 `env/ data/ logs/ *.log .venv/ .*_cache/` 를 넣는다.
 4. `AGENTS.md` 는 도메인 red line·명령어만(이 파일을 복제하지 않는다).
 
 ## 6. 새 프로젝트 시작 절차 (순서 고정)

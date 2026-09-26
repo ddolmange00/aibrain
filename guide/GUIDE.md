@@ -7,7 +7,7 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 # GUIDE — aibrain 운영 규칙 (카테고리 생성·환류·산출물·자료수집)
 
 > 📖 이 파일 = **운영규칙(how to)**. aibrain **표지·수동 정본 색인 = [../README.md](../README.md)**(§1.5). 이건 표지가 아니다.
-> aibrain을 **쓰고 관리하는 방법** 전부를 담은 한 파일. Obsidian 동적 허브 = [INDEX.md](INDEX.md), 자산 원장 = [LEDGER.md](LEDGER.md), 작업 지시 치트시트(대표님용) = [COMMANDING.md](COMMANDING.md), 팀 운영·검수·아카이브 = [TEAM_OS.md](TEAM_OS.md).
+> aibrain을 **쓰고 관리하는 방법** 전부를 담은 한 파일. Obsidian 동적 허브 = [INDEX.md](INDEX.md), 자산 원장 = [LEDGER.md](LEDGER.md), 작업 지시 치트시트(대표님용) = [COMMANDING.md](COMMANDING.md).
 
 ## 1. 새 카테고리 만들기 (CATEGORY_STANDARD)
 
@@ -47,15 +47,15 @@ tags: [aibrain, guide, category, contribution, flow, intake]
 
 ## 3. flow/ 산출물 규약 (FLOW_STANDARD — 계획파일 남발 방지)
 
-프로젝트가 작업 산출물을 **엔진 단위 단일 트리**로 수렴시키는 규약. [main/instructions/PIPELINE.md](../main/instructions/PIPELINE.md) 5단계와 1:1로 잇는다.
+프로젝트가 작업 산출물을 **엔진 단위 단일 트리**로 수렴시키는 규약. [PRINCIPLES.md](../main/instructions/PRINCIPLES.md) §2 작업 흐름과 잇는다.
 
 ```
 <project>/flow/
 ├ 00_OVERVIEW.md                    전체 흐름 지도(엔진 목록·의존)
 └ <engine 또는 NN_layer>/           엔진(레이어) 단위
-    ├ research.md      [1 자료조사]
-    ├ plan.md           [2 설계, placeholder/TBD 금지]
-    └ impl-complete.md  [3~5 구현·검수·보완]
+    ├ research.md      [조사]
+    ├ plan.md           [설계·승인, placeholder/TBD 금지]
+    └ impl-complete.md  [구현·검수·완료 증거]
 ```
 대규모 엔진은 `research/`·`plan/` 폴더로 확장 가능, 소규모는 파일. 규칙: ①새 분산 계획파일 생성 금지(스펙·조사·완료 기록은 이 트리에만) ②단계=파일 채우기 ③plan.md는 승인/스펙 SSOT(placeholder 금지) ④impl-complete=완료 증거(구현 요지+검수 결과+잔여위험, "선언 아닌 증거") ⑤엔진 경계=하나의 목적(비대하면 분해). 프로젝트 CLAUDE.md/AGENTS에서 이 규약 링크. aibrain 자체 작업 산출은 별도 설계노트 폴더를 만들지 않는다. 지침 파일(GUIDE.md·PRINCIPLES.md)에 넣는 것은 대표님 명시 지시가 있을 때만(PRINCIPLES §7).
 
@@ -106,7 +106,7 @@ private GraphQL 실패를 정상 빈 결과로 숨기거나 공식 유료 API로
 | `rejected` | `ideas/<name>.md` | stub 1줄(사유) | 폐기 확정 | 본문 삭제, `rejected: <사유·세션>` 1줄 |
 | `superseded` | stub 1줄 | 상위 항목 링크 | 후속이 대체 | `superseded by <name>` 1줄 |
 
-**전이 트리거 = 증거주의**(PRINCIPLES §7-5 완료 게이트와 동일). "실구현 커밋/파일 근거" 인용 없이 `applied` 전이 금지 — 추측 채택 방지(원칙 A). 채택 확정을 외부 프로젝트로 미루지 말고 근거를 aibrain 안에 남긴다.
+**전이 트리거 = 증거주의**(PRINCIPLES §1-6 표기≠상태와 동일). "실구현 커밋/파일 근거" 인용 없이 `applied` 전이 금지 — 추측 채택 방지(원칙 A). 채택 확정을 외부 프로젝트로 미루지 말고 근거를 aibrain 안에 남긴다.
 
 **idea stub 형식**(적용 완료 후 `ideas/`에 남는 전부):
 ```markdown

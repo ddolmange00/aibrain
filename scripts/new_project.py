@@ -140,7 +140,6 @@ logs/
 *.log
 .venv/
 .*_cache/
-.serena/
 """
 
 RESEARCH_README = """# docs/research — 조사·감사 보고서

@@ -2,12 +2,12 @@
 type: source
 status: active
 tags: [aibrain, skills, self-improve, observation]
-origin: main/skills/skill-creator/scripts/observe_repeats.py
+origin: main/tools/skill-eval/observe_repeats.py
 ---
 
 # 스킬 제안 후보 (관측 산출 — 자동 갱신 블록)
 
-> 생성기 = `main/skills/skill-creator/scripts/observe_repeats.py`(수동/월간). 이 파일은 **관측**이지 판정이 아니다.
+> 생성기 = `main/tools/skill-eval/observe_repeats.py`(수동/월간). 이 파일은 **관측**이지 판정이 아니다.
 > 후보 → 스킬 신설은 [main/skills/README.md](../../main/skills/README.md) "무브 신설 게이트" 3관문을 전부 통과할 때만.
 > `판정` 열은 사람이 적는다(미판정 / 게이트2 중복 / 게이트3 부채 / 채택). 재실행해도 보존된다.
 
@@ -96,7 +96,6 @@ _범용 셸 원시동작·인라인 스크립트로 제외: 호출 13385건 / �
 | opencli-browser | 3 | 4 | 2026-09-05 |
 | anthropic-skills:docx | 2 | 3 | 2026-09-08 |
 | investigate | 2 | 2 | 2026-08-26 |
-| deep-review | 2 | 2 | 2026-09-03 |
 | claude-api | 2 | 2 | 2026-09-09 |
 | specify | 1 | 1 | 2026-08-29 |
 | anthropic-skills:xlsx | 1 | 1 | 2026-08-29 |

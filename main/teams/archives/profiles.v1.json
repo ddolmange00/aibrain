@@ -11,7 +11,7 @@
         {"id":"prd-mvp","parentId":null,"label":"제품기획·PRD·MVP","description":"문제, 사용자, 범위, 수용기준"},
         {"id":"roadmap","parentId":null,"label":"로드맵·마일스톤","description":"단계, 일정, 의존성"},
         {"id":"portfolio","parentId":null,"label":"포트폴리오","description":"프로젝트 우선순위와 자원 충돌"},
-        {"id":"staffing","parentId":null,"label":"WorkPacket·인력배치","description":"난이도·위험 기반 클라우드/로컬 배치"},
+        {"id":"staffing","parentId":null,"label":"인력배치","description":"난이도·위험 기반 클라우드/로컬 배치"},
         {"id":"decisions","parentId":null,"label":"결정·승인","description":"결정, 근거, 승인 범위와 만료"},
         {"id":"risks-gates","parentId":null,"label":"위험·게이트","description":"위험 등급, 중단 조건, 단계 게이트"},
         {"id":"outcomes-retros","parentId":null,"label":"성과·회고","description":"관측 결과, 실패 원인, 다음 개선"}

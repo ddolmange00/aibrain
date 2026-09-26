@@ -57,7 +57,7 @@ Qwen-Image 는 `.gguf` 라서 **ComfyUI-GGUF 커스텀 노드**가 필요하다.
 
 | 모델 | 역할 |
 |---|---|
-| `deepseek-r1:14b` | **모델-독립 REFUTE** (PRINCIPLES §7-2 — Claude 계열 맹점 회피) |
+| `deepseek-r1:14b` | **모델-독립 REFUTE** (모델 독립 검수 — Claude 계열 맹점 회피) |
 | `qwen3.5:9b` | **한국어 대량 1차처리** — 256K 컨텍스트. 뉴스·로그 요약/분류 |
 | `gemma4:12b` | REFUTE 다양성(Google 계열) + 멀티모달 |
 | `gemma4:26b-a4b-it-qat` | 최고품질. MoE(활성 4B)라 VRAM 초과 오프로드에도 실용 — **오래 걸려도 되는 심층 분석용** |

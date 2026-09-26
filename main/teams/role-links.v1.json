@@ -20,7 +20,6 @@
             "각 단계의 승인권자와 완료 증거를 명시한다"
           ],
           "instructionRefs": [
-            "main/skills/goal-lock/SKILL.md",
             "main/skills/writing-plans/SKILL.md",
             "main/skills/specify/references/scope-risk.md"
           ]
@@ -52,7 +51,7 @@
             "과거 상태를 현재 상태처럼 노출하지 않는다"
           ],
           "instructionRefs": [
-            "main/instructions/PIPELINE.md",
+            "main/instructions/PRINCIPLES.md",
             "main/instructions/KNOWLEDGE_FORMAT.md",
             "main/skills/specify/references/scope-risk.md"
           ]
@@ -154,7 +153,7 @@
             "근본 원인과 계약을 수정한다"
           ],
           "instructionRefs": [
-            "main/skills/executing-plans/SKILL.md",
+            "main/skills/writing-plans/SKILL.md",
             "domains/ai/coding/README.md",
             "domains/ai/coding/engineering-judgment.md"
           ]
@@ -425,7 +424,7 @@
             "화면·페이지·탭을 만들거나 크게 고치기 전에 화면 명세 표(질문·들어가는 기능·안 들어가는 기능·데이터 출처·겹침 검사·빈 상태·완료 조건)를 먼저 쓰고 승인받는다 — 명세 없이 만들면 기능이 중복되거나 어디에도 없는 칸이 생긴다"
           ],
           "instructionRefs": [
-            "domains/create/web/skills/web-design-guidelines/SKILL.md",
+            "domains/create/web/skills/impeccable/reference/audit.md",
             "domains/create/web/skills/impeccable/reference/encyclopedia/implementation.md",
             "domains/create/web/skills/impeccable/reference/animate.motion-grammar.md",
             "domains/create/web/skills/impeccable/reference/encyclopedia/patterns.md"
@@ -469,7 +468,7 @@
           ],
           "instructionRefs": [
             "main/skills/safe-probe/SKILL.md",
-            "main/instructions/PIPELINE.md",
+            "main/instructions/PRINCIPLES.md",
             "guide/GUIDE.md"
           ]
         },
@@ -545,7 +544,7 @@
           ],
           "instructionRefs": [
             "main/skills/safe-probe/SKILL.md",
-            "main/instructions/PIPELINE.md",
+            "main/instructions/PRINCIPLES.md",
             "domains/ai/agents/README.md"
           ]
         }
