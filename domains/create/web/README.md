@@ -81,15 +81,14 @@ parent: create
 - **근거**: kinetics.colorion.co(정독) · github.com/emilkowalski/skills(improve-animations SKILL.md 정독) — 현행. 원천 = @ddolmange00 X 좋아요 수확 2026-07-13.
 - **적용**: **STOCKBOT 주식·크립토 대시보드 = "crisp dashboard" 성격**(improve-animations 분류). 놓치면 판단이 달라지는 값·상태 변화에만 피드백을 검토하며, 매 갱신의 flash·pill glow·행 spring을 기본으로 넣지 않는다. 실제 빈도·읽기 방해·reduced motion을 emilkowalski 8축으로 검수한다. 전역 `dataviz`(차트)·`artifact-design`(판단 기준)과 정합.
 
-### 설치된 디자인 스킬 클러스터 — `skills/` 9종 (A~B · 2026-07-19 vetting 통과)
+### 설치된 디자인 스킬 클러스터 — `skills/` 6종 (A~B · 2026-07-19 vetting 통과)
 - **정의**: 이 폴더 `skills/`가 SSOT, `~/.claude/skills/`에 **junction**으로 전역 배포 — 전 프로젝트 자동 발동. "고급스러운 UI" 요청의 실행층. (⚠️ 2026-08-16 감사: 구 "symlink 9종" 주장이 실물 0이었음 — 당일 junction 9종 실배선 + setup-windows.ps1 에 배선 편입으로 봉합. 실사용 후보 = brainstorm-web·coupangwings-ai(둘 다 Next.js+Tailwind v4)·aibrain-desktop.)
 - **핵심**:
   - **impeccable** (local v3.11.0) — 종합 디자인 스킬의 최상급. `/impeccable [craft|shape|critique|audit|polish|bolder|quieter|typeset|layout|colorize|animate|delight|overdrive|…]` 22커맨드 + 절대금지 패턴(side-stripe·gradient text·hero-metric·eyebrow 스캐폴드) + AI-slop 2차 테스트 + 10,726행 catalog 검색/최신 probe + 로컬 detect 엔진. **각색**: phone-home(버전체크) 차단·`npx impeccable` 사전허용 제거; catalog live check만 사용자 디자인 조사 범위에서 명시적으로 수행.
   - **premium-design** (Kinetic Luxe) — "럭스·에디토리얼·하이엔드" 전용. 13 컴포넌트(TSX) + design-tokens + motion-principles. 트리거: 'premium/luxe/editorial/high end/atelier'.
-  - **web-design-guidelines** (vercel-labs) — UI 코드 준수 감사(접근성·UX·베스트프랙티스). ⚠️ 런타임에 vercel-labs raw.githubusercontent 최신 규칙 fetch.
-  - **emilkowalski 6종** — 모션 taste층(위 큐레이트 절의 실설치분): improve-animations(8축 audit)·review-animations(diff 리뷰, 명시 호출 전용)·find-animation-opportunities·apple-design·emil-design-eng·animation-vocabulary.
+  - **emilkowalski 4종** — 모션 taste층(위 큐레이트 절의 실설치분): improve-animations(8축 audit·놓친 모션 발굴 포함)·review-animations(diff 리뷰, 명시 호출 전용)·apple-design·animation-vocabulary.
 - **근거**: exa fan-out 조사 + 클론 실사(훅·네트워크·전역오염 스캔) 2026-07-19. 비채택(C급·중복) = nodfe·ckw-design·cc-polymath·gregorymm·AIDesigner — [LEDGER](../../../guide/LEDGER.md) 기록.
-- **적용**: 판단=artifact-design·frontend-design → 실행=impeccable(일반)/premium-design(럭스) → 모션=emilkowalski+Kinetics → 감사=web-design-guidelines·`/impeccable audit`.
+- **적용**: 판단=artifact-design·frontend-design → 실행=impeccable(일반)/premium-design(럭스) → 모션=emilkowalski+Kinetics → 감사=`/impeccable audit`.
 
 ### 섹션 레이아웃 패턴집 — 헤더/내비 16종 · 리뷰 섹션 16종 (2026-08-16 좋아요 2차 패스 — 이미지 전량 판독)
 - **정의**: 일본 웹디자인 계정(@dezainaz_ceo)의 업종별 실 UI 목업 32종에서 추출한 레이아웃 규칙.
@@ -130,14 +129,14 @@ parent: create
 - **정의**: 브랜드·제품의 시각 체계(토큰·타이포·간격·컴포넌트·금지 패턴)를 **에이전트가 URL/경로 하나로 읽는 단일 Markdown**으로 두고, 리포 밖 일회성 페이지(리포트·제안서·벤치·브리프)까지 일관되게 만드는 관행.
 - **핵심**:
   - **Vercel design.md**(vercel.com/design.md — 1차 원문 fetch로 구조 확인): 4부 = ①맥락·철학(독자 중심·근거 무결성) ②**우선순위 순서**(요구 충돌 시 무엇이 이기나 번호 목록) ③**4패스 워크플로**(frame→compose→implement→verify) ④권위 시각 체계(Geist 타이포 역할명·토큰·**공개 클래스명 = 발행된 API, 동의어 발명 금지**·`--vbg-*` 토큰만 읽는 커스텀 CSS·시맨틱 HTML 자식 규정·WCAG 목표). 끝에 **내부 수정 체크리스트**(첫 읽기·언어 정밀·위계·타이포·근거 인코딩·절제·테마/반응형·신뢰) — 단 *"결과물만 내고 점수·과정 일지·자기비판은 노출하지 말라"*(§7-7② reasoning-echo 금지와 같은 방향). @lucas_flatwhite 요지 = "design.md + 스타일시트 + 평가 루프".
-  - **동형 자원**: design.ricoui.com/brands(Apple·Airbnb·Stripe·Notion 등 실브랜드 DESIGN.md 모음 — 학습용, 무단 브랜드 복제 금지) · **Open Analytics DESIGN-SKILL**(`npx getopen-design` — 출시 제품의 실값: 색·squircle·스프링 7종·컴포넌트 레시피 12·레이아웃/모션/랜딩/카피 가이드, MIT; 리포 URL 트윗 부재) · **ui-ux-pro-max-skill**(`nextlevelbuilder/ui-ux-pro-max-skill`, MIT, 127k★ — 업종별 규칙 192·UI 스타일 79·타이포 조합 74·팔레트 192·안티패턴; "코드 전에 디자인 시스템부터 생성") · **jakubkrehel/skills**(MIT, 6.4k★ — `/interface-review`: UI·타이포·레이아웃·색·카피·접근성 다축 검토) · ui-skills.com 상위 5(emil-design-eng·make-interfaces-feel-better·12-principles-of-animation·fixing-accessibility·shadcn — 앞 둘은 이미 설치 클러스터) · "Taste" 스킬(@AI_Caffeine·@alextalksai — 무드 선결정→레이아웃/모션/밀도 조절→AI 템플릿 냄새 차단; 리포 **미확인**, gh 검색 불일치) · skillry.dev·hub.cocoloop.cn(스킬 마켓 — 미검증 마켓 설치 금지).
+  - **동형 자원**: design.ricoui.com/brands(Apple·Airbnb·Stripe·Notion 등 실브랜드 DESIGN.md 모음 — 학습용, 무단 브랜드 복제 금지) · **Open Analytics DESIGN-SKILL**(`npx getopen-design` — 출시 제품의 실값: 색·squircle·스프링 7종·컴포넌트 레시피 12·레이아웃/모션/랜딩/카피 가이드, MIT; 리포 URL 트윗 부재) · **ui-ux-pro-max-skill**(`nextlevelbuilder/ui-ux-pro-max-skill`, MIT, 127k★ — 업종별 규칙 192·UI 스타일 79·타이포 조합 74·팔레트 192·안티패턴; "코드 전에 디자인 시스템부터 생성") · **jakubkrehel/skills**(MIT, 6.4k★ — `/interface-review`: UI·타이포·레이아웃·색·카피·접근성 다축 검토) · ui-skills.com 상위 5(emil-design-eng·make-interfaces-feel-better·12-principles-of-animation·fixing-accessibility·shadcn) · "Taste" 스킬(@AI_Caffeine·@alextalksai — 무드 선결정→레이아웃/모션/밀도 조절→AI 템플릿 냄새 차단; 리포 **미확인**, gh 검색 불일치) · skillry.dev·hub.cocoloop.cn(스킬 마켓 — 미검증 마켓 설치 금지).
   - **판정**: 실행층은 이미 impeccable·premium-design·emilkowalski 클러스터가 있다 → 외부 스킬 추가 설치 없음. **가져갈 것 = "프로젝트마다 design.md 1파일" 관행**(우선순위 순서·발행 API·토큰만·금지 패턴·내부 체크리스트 5요소) — 커맨더센터·STOCKBOT 대시보드·aibrain-desktop이 각자 다른 시각 규칙으로 흩어지는 문제의 해법. ui-ux-pro-max의 "업종별 안티패턴" 표는 impeccable anti-ai 장과 대조해 빠진 것만 흡수.
 - **근거**: vercel.com/design.md(2026-09-13 fetch) · @lucas_flatwhite·@midudev·@uaghazadae·@tom_doerr·@robiartec·@jakubkrehel·@SubhanHQ·@ImranUxi·@EXM7777·@AI_Caffeine·@alextalksai·@trendtech33566 (12건 교차 — 같은 요구의 반복)
 - **적용**: 실행 계획 [sources/final/x-likes-2026-09-system-upgrades.md](../../../sources/final/x-likes-2026-09-system-upgrades.md) §B·§E — 커맨더센터부터 design.md 1파일.
 
 ### 에이전트 UI 컴포넌트·렌더링 벤치 — aicss.dev · Generative UI Bench (2026-09-13)
 - **정의**: "에이전트 화면"(thinking·tool call·스트리밍 텍스트·diff·표)을 처음부터 만들지 않기 위한 컴포넌트 라이브러리 + 모델/포맷별 UI 렌더링 벤치.
-- **핵심**: **aicss.dev**(@guillaume_rygn — 에이전트 전용 UI 컴포넌트: thinking·tool calls·stream·diffs·tables 복붙) — 커맨더센터 대화 탭·Team OS 세션 카드의 1차 참조(직접 설치 대신 패턴 판독) · **Generative UI Bench**(@rabi_guha — OpenUI·Google A2UI·Vercel json-render를 6 프로바이더×1000+ 런으로 구조 유효성·실패 모드·토큰·렌더 시간 측정, 방법론·코드 공개 주장) — 에이전트가 UI를 **데이터(JSON)로 내고 렌더러가 그리는** 방식이 표준화 중이라는 신호; 우리 커맨더센터 패널(`panels` kind jsonl/http/md)이 같은 방향.
+- **핵심**: **aicss.dev**(@guillaume_rygn — 에이전트 전용 UI 컴포넌트: thinking·tool calls·stream·diffs·tables 복붙) — 커맨더센터 대화 탭·세션 카드의 1차 참조(직접 설치 대신 패턴 판독) · **Generative UI Bench**(@rabi_guha — OpenUI·Google A2UI·Vercel json-render를 6 프로바이더×1000+ 런으로 구조 유효성·실패 모드·토큰·렌더 시간 측정, 방법론·코드 공개 주장) — 에이전트가 UI를 **데이터(JSON)로 내고 렌더러가 그리는** 방식이 표준화 중이라는 신호; 우리 커맨더센터 패널(`panels` kind jsonl/http/md)이 같은 방향.
 - **근거**: @guillaume_rygn·@rabi_guha (2026-08~09) — 사이트 실존만, 품질 미실측.
 - **적용**: `미적용` — 커맨더센터 대화/세션 화면 개편 시 참조.
 

@@ -216,7 +216,7 @@
       },
       "blockers": [
         "Direct root, robots.txt, sitemap.xml, sitemap_index.xml, feed.xml, and rss.xml all returned Vercel Security Checkpoint HTTP 429 on 2026-08-25.",
-        "Jina Reader returned the same checkpoint and Wigolo reported HTTP 429.",
+        "Jina Reader returned the same checkpoint and a second fetch route reported HTTP 429.",
         "No authoritative public sitemap, API endpoint, or public repository could be directly verified.",
         "The snapshot may miss changes made after 2026-08-18T04:36:14Z."
       ],

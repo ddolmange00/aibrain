@@ -272,7 +272,7 @@ parent: create/web
 
 ### 6-1. 박스의 세로 원가 (실측)
 
-같은 객체 `codex/team-os-v1`이 두 화면에 나온다.
+같은 객체 `codex/feature-v1`이 두 화면에 나온다.
 
 | | ref1 (박스) | ref2 (박스 없음) |
 |---|---|---|

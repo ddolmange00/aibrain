@@ -75,7 +75,7 @@
         "date": "2026-08-16T20:28:50.919Z",
         "ordering_basis": "2026-08-18 source homepage snapshot"
       },
-      "blocker": "Live page/sitemap/feed/Jina/Wigolo returned HTTP 429 as of 2026-08-25"
+      "blocker": "Live page/sitemap/feed/Jina fetch routes returned HTTP 429 as of 2026-08-25"
     },
     {
       "id": "projects-by-if",

@@ -71,7 +71,7 @@ Hunt for: `@keyframes` on toasts/toggles/rapidly-triggered UI, gesture handlers 
 
 ## 5. Performance
 
-- **Animate `transform` and `opacity` only.** `width`/`height`/`margin`/`padding`/`top`/`left` trigger layout + paint + composite.
+- **Animate `transform` and `opacity` by default** (UI default). Material effects — blur, backdrop-filter, clip-path, mask — only when they follow impeccable's materials contract (`impeccable/reference/materials.md`). `width`/`height`/`margin`/`padding`/`top`/`left` trigger layout + paint + composite.
 - **`transition: all`** animates unintended properties off-GPU — always a finding.
 - **Framer Motion `x`/`y`/`scale` shorthands are not hardware-accelerated** — they run on the main thread and drop frames under load. Target: the full transform string, `animate={{ transform: "translateX(100px)" }}`.
 - **Don't drive child transforms via a CSS variable on the parent** — it recalcs styles for all children. Set `transform` directly on the element.
@@ -114,3 +114,27 @@ The additive category — places that don't animate but should:
 - `translate` percentages (`translateY(100%)` = element's own height) and `clip-path: inset()` reveals as tools for these — no hardcoded pixel offsets.
 
 Report at most a handful, grounded in actual UX seams you observed — not a wishlist.
+
+### Opportunity gate (reject what shouldn't animate)
+
+Posture is restraint — "You Don't Need Animations": expect to reject most candidates. Every candidate must pass all four questions, in order; record the answers.
+
+1. **Frequency.** 100+/day or keyboard-initiated (shortcuts, command palette, focus jumps, core navigation) → reject, no exceptions. Tens/day (hover, list navigation, frequent toggles) → reject, or near-imperceptible fast/subtle motion only. Occasional → standard. Rare/first-time → the only tier where delight is allowed.
+2. **Purpose.** Name one: feedback · spatial consistency · state indication · preventing a jarring change · explanation (marketing/onboarding only) · delight (rare tier only). Can't name it → reject.
+3. **Speed.** Must fit the § 2 budgets (UI < 300ms). If it only "works" as a slow, showy animation → reject.
+4. **Function.** Data the user is reading or acting on does not move for style. Decorative mouse-tracking is fine on a marketing page; on a functional graph in a banking app no animation is better → reject.
+
+Where to hunt: pressables with no `:active`; destructive clicks where hold-to-confirm would prevent slips; conditional renders with no transition (`{isOpen &&`, `display: none` toggles); accordions that snap; list add/remove with no bridge; panels/popovers disconnected from their trigger (modals exempt); dismissables that exit differently than they entered; occasional-view grids that pop in at once; drag/swipe with no physics; flat rare moments (first-run, empty, success).
+
+Cap: 5–7 opportunities for a whole app, fewer for one view, ordered by leverage. "Nothing survives" is a valid result.
+
+**Opportunities output** (conversation table):
+
+| # | Location | Today | Purpose | Frequency | Suggested motion |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `Toast.tsx:41` | New toasts appear instantly | Preventing a jarring change | Occasional | Enter via `@starting-style`: `opacity: 0; translateY(100%)` → settled, `transition: 400ms ease`, exit same edge |
+| 2 | `Button.tsx:18` | No press feedback | Feedback | Tens/day | `:active { transform: scale(0.97) }`, `transition: transform 160ms ease-out` — subtle enough for the tier |
+
+Every "Suggested motion" cell carries exact values — curve, duration, properties — from § 2 tokens (`--ease-out`, `--ease-in-out`, `--ease-drawer`) or the repo's existing tokens, never approximated; include reduced-motion handling (gentler, not zero) and `@media (hover: hover) and (pointer: fine)` gating for hover motion.
+
+Then **Rejected candidates (required)**: 2–5 places considered and not suggested, each with the gate question that killed it — e.g. `CommandMenu.tsx:12` command palette open/close → *Rejected: keyboard-initiated, 100+/day*; `Chart.tsx:88` animated line drawing → *Rejected: functional data the user is reading*. Close with a one-paragraph verdict: how much motion the interface actually needs and the single highest-leverage suggestion. When feel can't be judged from code alone, say so.

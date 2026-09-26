@@ -52,15 +52,15 @@ manifest에 함께 기록했습니다.
 
 ### 2. 최신 항목을 실시간 확인
 
-새 화면·리디자인·트렌드 민감 작업·AI-looking 복구에서는 네트워크가 있으면 매번 다음을
-실행합니다.
+새 디자인 방향을 정할 때(새 화면·리디자인·AI-looking 복구)에만 네트워크가 있으면 다음을
+실행합니다. 기존 방향 안의 범위 한정 수정·보완은 이 단계를 건너뜁니다.
 
 ```bash
 node <skill-base-dir>/scripts/catalog.mjs latest --query "<task + surface + platform>" --limit 5
 ```
 
 출력된 등록 소스 중 과업과 가까운 **2개**, 구현/표준 근거 **1개**를 실제로 다시 엽니다.
-카탈로그가 14일 안쪽이어도 live check는 생략하지 않습니다. 새 항목은 brief에
+새 항목은 brief에
 `LIVE-YYYYMMDD-SOURCE-N`으로 기록하고 source URL, 날짜 또는 정렬 근거, 차용 역할,
 비복제 표면, evidence tier를 남깁니다. 접속이 막히면 `latest check unavailable`이라고 쓰고
 마지막으로 날짜가 확인된 항목을 사용합니다.

@@ -162,11 +162,11 @@ QR reveal, speed slider, playful UI, 단일 feature section, font obsession, vis
 - 기존 sources/foundations/anti-ai/product/quieter와 UIUX Team Room 연결을 먼저 읽었다.
   이미 카드 남용 경고는 있었으나, 카드 대신 어떤 구조를 선택할지 판단하는 절차가 약했다.
   “flatter cards”·“reduce density”·운영 도구의 “glass card” 권고가 이 문제와 충돌해 수정했다.
-- `investigate`·`agent-reach`를 통해 웹 검색/Exa → 저자·공식 원문 대조, 갤러리 공개 목록/
+- `investigate`·`agent-reach`를 통해 웹 검색 → 저자·공식 원문 대조, 갤러리 공개 목록/
   상세, 별도 브라우저 시각 표본을 확인했다. 검색 snippet을 원문 정독으로 세지 않는다.
 - `agent-reach doctor --json`: X 명시 credential 불완전, OpenCLI 확장 연결 미확인.
   로그인·cookie 추출·설치 없이 공개 검색/원문 연결로 대체했다. X 글 전체나 좋아요함을
-  수집한 것이 아니다. `agent-reach check-update`: 설치 v1.5.0, 최신이라고 반환.
+  수집한 것이 아니다.
 - catalog latest/search는 기존 등록 범위를 조회했다. latest는08-25/16일 경과 STALE를
   정상 반환했다. 이번 표본 조사로 manifest 전체나 latest 전역 날짜를09-10으로 덮지 않는다.
 - 아래의 게시일, 프로젝트 표기일, 수상일, 목록 순번, 조회일은 서로 다른 값이다.

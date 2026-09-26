@@ -10,7 +10,9 @@ description: >-
 
 # Premium Design — Kinetic Luxe
 
-A catalog-driven skill for building premium, editorial, high-end interfaces. Distinct from the general `design` skill: this one is opinionated about typography, motion, and restraint.
+A catalog-driven skill for building premium, editorial, high-end interfaces. Distinct from the general `impeccable` skill: this one is opinionated about typography, motion, and restraint.
+
+**Scope of exceptions.** The oversized display type (`clamp(…,10rem)`, above impeccable's ≤6rem ceiling) and the warm off-white background (`#F7F5F1`, which impeccable bans as the cream default) are exceptions for luxury/editorial brand pages only. Everywhere else, impeccable's rules apply.
 
 ---
 
@@ -72,10 +74,10 @@ When in doubt, remove a column or add more whitespace.
 ## What this skill is NOT for
 
 If the user wants:
-- Standard B2B SaaS landing page (chat bubbles, product mockups, feature grids) → use `design`
-- Admin dashboard / data-dense UI → use `design`
-- Mobile app landing with phone mockup → use `design`
-- Corporate site with stock-photo hero → use `design`
+- Standard B2B SaaS landing page (chat bubbles, product mockups, feature grids) → use `impeccable`
+- Admin dashboard / data-dense UI → use `impeccable`
+- Mobile app landing with phone mockup → use `impeccable`
+- Corporate site with stock-photo hero → use `impeccable`
 
 This skill is for: fashion brands, luxury products, design agencies, creative portfolios, architecture firms, editorial publications, premium SaaS positioning as design-forward.
 
@@ -86,7 +88,7 @@ This skill is for: fashion brands, luxury products, design agencies, creative po
 Before writing any page, first use the shared impeccable evidence catalog:
 
 1. Read `../impeccable/reference/encyclopedia/catalog.md` and `../impeccable/reference/encyclopedia/specimens.md`.
-2. Run `node <impeccable-skill-base-dir>/scripts/catalog.mjs latest --query "<brand + audience + surface + platform>" --limit 5`. With network access, open two relevant registered sources and one implementation source even when the snapshot is less than 14 days old. If blocked, record `latest check unavailable` and the last dated evidence.
+2. Run `node <impeccable-skill-base-dir>/scripts/catalog.mjs latest --query "<brand + audience + surface + platform>" --limit 5`. Only when setting a new design direction, open two relevant registered sources and one implementation source with network access; otherwise use the catalog snapshot as is.
 3. Run `node <impeccable-skill-base-dir>/scripts/catalog.mjs search --query "<brand scene + surface + states>" --limit 8` and choose 2–4 catalog/`LIVE-*`/specimen IDs from different source roles.
 4. Record `borrowed role → concrete element/state → CT-* requirements → surface not copied` for every selected ID. The project's identity and content outrank the catalog; do not copy source typography, palette, imagery, branded geometry, or copy.
 
@@ -109,7 +111,7 @@ Then pick a variant and read its `.tsx` in `references/catalog/components/`.
 | FAQ / Remarks | `faq.md` |
 | Navigation (all pages) | `navigation.md` |
 
-**Current catalog inventory — 11 components, all genuinely original:**
+**Current catalog inventory — 13 components, all genuinely original:**
 - `navigation.md` — 1 variant (Editorial Masthead)
 - `hero.md` — 1 variant (Kinetic Mask Hero)
 - `features.md` — 1 variant (Editorial Index)
