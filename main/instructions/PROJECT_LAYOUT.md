@@ -48,7 +48,7 @@ CHANGELOG.md            닫힌 항목 한 줄 + 근거 커밋 해시
 ## 4. 조사자료 적재
 
 - 세션이 만든 조사·감사·설계 사실 보고서는 완료 시 `docs/research/YYYY-MM-DD-<slug>/`로 옮긴다(원본 file:line 근거 유지, 결론만 축약 금지).
-- 외부 지식은 `~/aibrain/domains`(전역)로, 프로젝트 고유 사실은 `docs/research/`로. 둘 다에 두지 않는다.
+- 외부 지식은 `~/database/domains`(전역)로, 프로젝트 고유 사실은 `docs/research/`로. 둘 다에 두지 않는다.
 
 ## 5. 정리 체크 (이미 있는 프로젝트 · 정리 캠페인)
 
@@ -59,7 +59,7 @@ CHANGELOG.md            닫힌 항목 한 줄 + 근거 커밋 해시
 
 ## 6. 새 프로젝트 시작 절차 (순서 고정)
 
-스크립트 = `python aibrain/scripts/new_project.py --id <id> --label "<이름>" --root <경로> [--runtime python|node|none]`. **먼저 `--dry-run`.**
+스크립트 = `python database/scripts/new_project.py --id <id> --label "<이름>" --root <경로> [--runtime python|node|none]`. **먼저 `--dry-run`.**
 
 0. **최종 완성 형태 확정 (사람)** — "무엇이 되면 끝인가" 한 문장 + 판정식(명령·기대 수치 2~3축) + 근거 `file:line`. 근거 없는 대목은 `가정` 으로 적어 대표님 결정으로 올린다. 못 적으면 아직 시작할 때가 아니다.
 1. **골격**(스크립트) — 프로젝트 폴더 · `docs/research/` · `aibrain/state/` · `.gitignore`(§5-3).
@@ -127,5 +127,5 @@ CHANGELOG.md            닫힌 항목 한 줄 + 근거 커밋 해시
 375·390·768·1280 에서 `clientWidth == 요청폭` 이면서 **페이지 가로 스크롤 0**·콘솔 오류 0
 (접은 상태·전부 펼친 상태 둘 다). 가로로 넓은 표는 자기 칸에서만 스크롤한다.
 드릴다운은 3층 이동·빵부스러기 되돌아가기·Esc 닫기가 동작해야 한다.
-시각 규율 = `~/aibrain/domains/create/web/design-grammar.md`.
+시각 규율 = `~/database/domains/create/web/design-grammar.md`.
 **폭 검사가 통과해도 스크린샷 1장은 눈으로 연다** — 클래스명 충돌·말줄임 결함은 넘침 검사에 안 걸린다.

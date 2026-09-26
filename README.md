@@ -1,6 +1,6 @@
-# aibrain — 이식 가능한 지식·작업방식 창고 (단일 진입 지도)
+# database — 이식 가능한 지식·작업방식 창고 (단일 진입 지도)
 
-> **aibrain = 양방향 공유뇌.** 어느 프로젝트든 여기서 지식·작업방식을 꺼내 쓰고(흡수), 자기가 만든 재사용 자산을 되돌려 놓는다(환류). 마스터 위치 = `~/aibrain/`(SSOT, 유일한 원본).
+> **aibrain = 양방향 공유뇌.** 어느 프로젝트든 여기서 지식·작업방식을 꺼내 쓰고(흡수), 자기가 만든 재사용 자산을 되돌려 놓는다(환류). 마스터 위치 = `~/database/`(SSOT, 유일한 원본).
 > 전역 레이어: `~/.claude/CLAUDE.md`가 [main/instructions/PRINCIPLES.md](main/instructions/PRINCIPLES.md)를 전 프로젝트에 자동 주입.
 > 이 파일 하나가 구조·사용법·현재상태 전부다 — 여기서 시작한다.
 
@@ -114,6 +114,6 @@ aibrain search "찾을 내용" --format json
 aibrain get x:post:<id> --format json
 ```
 
-정본 경로는 `%AIBRAIN_HOME%`(=`~/aibrain`)입니다. 상세 계약과 인증 절차는
+정본 경로는 `%AIBRAIN_HOME%`(=`~/database`)입니다. 상세 계약과 인증 절차는
 [sources/twitter/README.md](sources/twitter/README.md), 검토 화면은
 [guide/INBOX.base](guide/INBOX.base)를 봅니다.

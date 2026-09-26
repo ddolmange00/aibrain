@@ -1,6 +1,6 @@
 """new_project — 새 프로젝트 골격 생성 + 커맨더센터 등록 + doctor 검증.
 
-규격 정본 = `~/aibrain/main/instructions/PROJECT_LAYOUT.md` §6(절차)·§1(루트 허용 목록)·
+규격 정본 = `~/database/main/instructions/PROJECT_LAYOUT.md` §6(절차)·§1(루트 허용 목록)·
 §2(계획 3파일)·§3(등록). 이 스크립트는 그 §6 의 1·2·4·5·6 단계만 기계로 한다.
 0단계(최종 완성 형태 확정)와 3단계(`docs/<프로젝트명>plan.html`, 규격 §7)는 사람이 한다 — 아래 HOOK 주석 참조.
 
@@ -13,8 +13,8 @@
   * 표준 라이브러리만. 새 의존성 없음.
 
 사용:
-    python aibrain/scripts/new_project.py --id blog2 --label "블로그 2" --root ~/orca/blog2 --dry-run
-    python aibrain/scripts/new_project.py --id blog2 --label "블로그 2" --root ~/orca/blog2
+    python database/scripts/new_project.py --id blog2 --label "블로그 2" --root ~/orca/blog2 --dry-run
+    python database/scripts/new_project.py --id blog2 --label "블로그 2" --root ~/orca/blog2
 옵션:
     --runtime python|node|none   기본 none (python 은 runtime.python=null 로 둔다)
     --orca <dir>                 orca 루트 override (테스트용)
@@ -44,7 +44,7 @@ ID_RE = re.compile(r"[a-z0-9][a-z0-9-]*")
 def plan_md(label: str, today: str) -> str:
     return f"""# PLAN — {label} (열린 작업만)
 
-> 규격 = `~/aibrain/main/instructions/PROJECT_LAYOUT.md` §2. **열린 것만 적는다.** 닫히면 줄을 지우고 [CHANGELOG.md](CHANGELOG.md)에 한 줄.
+> 규격 = `~/database/main/instructions/PROJECT_LAYOUT.md` §2. **열린 것만 적는다.** 닫히면 줄을 지우고 [CHANGELOG.md](CHANGELOG.md)에 한 줄.
 > 커서(지금·다음) = [aibrain/state/STATUS.md](aibrain/state/STATUS.md) · 완료 = [CHANGELOG.md](CHANGELOG.md) · 화면 = `docs/<프로젝트명>plan.html`(규격 = `PROJECT_LAYOUT.md` §7).
 > 신설 {today} (`scripts/new_project.py`).
 
@@ -85,7 +85,7 @@ def strategy_md(label: str, today: str) -> str:
     """목표 정답지 뼈대 — 사람이 채운다. 여기 적힌 것이 코드 오류를 판정하는 기준이 된다."""
     return f"""# STRATEGY — {label} 목표 정답지
 
-> 규격 = `~/aibrain/main/instructions/PROJECT_LAYOUT.md` §2·§7. 신설 {today} (`scripts/new_project.py`).
+> 규격 = `~/database/main/instructions/PROJECT_LAYOUT.md` §2·§7. 신설 {today} (`scripts/new_project.py`).
 > **여기는 목표를 적는다.** 지금 코드가 무엇을 하는지가 아니라 **무엇을 해야 하는가**다.
 > 그래야 코드의 오류를 이 기준으로 판정할 수 있다. 계획·진행은 `PLAN.md`·`STATUS.md` 몫이다.
 > 본문은 도메인 언어로 쓴다 — 함수명·파일명은 본문이 아니라 근거 칸에.
@@ -145,7 +145,7 @@ logs/
 
 RESEARCH_README = """# docs/research — 조사·감사 보고서
 
-> 규격 = `~/aibrain/main/instructions/PROJECT_LAYOUT.md` §1·§4. 여기 있는 것은 **계획이 아니라 근거**다.
+> 규격 = `~/database/main/instructions/PROJECT_LAYOUT.md` §1·§4. 여기 있는 것은 **계획이 아니라 근거**다.
 > `YYYY-MM-DD-<slug>/` 폴더 + 파일 머리 frontmatter(`type: research`, `status`, `owner_id`).
 """
 

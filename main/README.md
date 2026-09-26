@@ -32,11 +32,11 @@
 
 ## 🚚 새 컴퓨터 설치 (이 폴더가 이식 단위)
 
-> 원본 경로는 전부 `~/aibrain/...`(머신 중립) — **새 머신에서 경로 치환할 것 없음**(구 `/Users/ljm` 하드코딩은 2026-08-08 제거).
+> 원본 경로는 전부 `~/database/...`(머신 중립) — **새 머신에서 경로 치환할 것 없음**(구 `/Users/ljm` 하드코딩은 2026-08-08 제거).
 
 ### Windows 11 자동 설치 (Claude + Codex)
 
-새 Windows 노트북에서는 저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. Git·Node.js LTS·uv·PowerShell 7·Claude Code·Agent Reach·OpenCLI·mcporter·Wigolo와 MCP를 설치하고, 현재 저장소를 `~/aibrain` canonical junction으로 연결한 뒤 Claude/Codex 전역 지침·스킬·에이전트와 Agent Skills 공용 디자인 클러스터를 배선하고 검증한다. Wigolo는 엔진과 MCP만 설치하며 벤더 전역 지침·중복 스킬은 제거한다.
+새 Windows 노트북에서는 저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. Git·Node.js LTS·uv·PowerShell 7·Claude Code·Agent Reach·OpenCLI·mcporter·Wigolo와 MCP를 설치하고, 현재 저장소를 `~/database` canonical junction으로 연결한 뒤 Claude/Codex 전역 지침·스킬·에이전트와 Agent Skills 공용 디자인 클러스터를 배선하고 검증한다. Wigolo는 엔진과 MCP만 설치하며 벤더 전역 지침·중복 스킬은 제거한다.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -InstallTools
@@ -64,10 +64,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyO
 
 ### 수동 설치 / macOS·Linux
 
-1. `git clone github.com/ddolmange00/aibrain ~/aibrain`
-2. **전역 지침**: `~/.claude/CLAUDE.md`에 `@~/aibrain/main/instructions/PRINCIPLES.md` @import 한 줄.
+1. `git clone github.com/ddolmange00/aibrain ~/database`
+2. **전역 지침**: `~/.claude/CLAUDE.md`에 `@~/database/main/instructions/PRINCIPLES.md` @import 한 줄.
 3. **스킬 배포(원본 링크, 사본 아님)**: `main/skills/`의 표준 세트(`_vendor`·README·`*.json` 제외)를 `~/.claude/skills/`에 링크하고, `domains/create/web/skills/` 디자인 클러스터는 Claude용 `~/.claude/skills/`와 범용 Agent Skills 경로 `~/.agents/skills/`에 링크한다. 단 Claude explicit-only 계약인 `review-animations`는 공용 경로에서 제외한다. 원본 갱신은 모든 링크에 즉시 반영되어 drift가 없다.
-   - macOS/Linux: `for d in ~/aibrain/main/skills/*/; do [ "$(basename $d)" = "_vendor" ] || ln -s "$d" ~/.claude/skills/; done`; 디자인은 `~/.claude/skills/`에도 링크하고, `review-animations`를 제외한 나머지는 `~/.agents/skills/`에도 링크한다.
+   - macOS/Linux: `for d in ~/database/main/skills/*/; do [ "$(basename $d)" = "_vendor" ] || ln -s "$d" ~/.claude/skills/; done`; 디자인은 `~/.claude/skills/`에도 링크하고, `review-animations`를 제외한 나머지는 `~/.agents/skills/`에도 링크한다.
    - Windows: **디렉터리 junction**(관리자 권한 불요) — `New-Item -ItemType Junction -Path $env:USERPROFILE\.claude\skills\<name> -Target $env:USERPROFILE\aibrain\main\skills\<name>`
    - 이 밖의 전역 스킬 추가는 트리거 과밀 — 정석에 절로 흡수가 기본. `_vendor`는 참고창고(배포 대상 아님).
 4. **에이전트 배포**: `cp main/agents/{researcher,code-reviewer,test-auditor}.md ~/.claude/agents/`

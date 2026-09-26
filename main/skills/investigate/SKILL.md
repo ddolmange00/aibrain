@@ -19,7 +19,7 @@ description: "웹·논문·GitHub·X/유튜브/레딧을 훑어 근거를 모으
 ## 2. 절차 골격 (상세 = [references/procedure.md](references/procedure.md))
 0. **도구 가용성 먼저** — `agent-reach doctor --json`·`mcporter list`(외부). 없는 도구는 없다고 인정하고 폴백. Windows는 `$env:TEMP`·`python`·PowerShell 파이프.
 1. **질문 구체화** — 범위·판정기준, 넓으면 하위 질문 분해.
-1.5. **aibrain 자체 지식 먼저** — `rg -i "<핵심어>" ~/aibrain/domains ~/aibrain/guide/LEDGER.md -l` → 도메인 README ⭐핵심 정독. 있으면 1차 근거, 외부는 빈 곳·최신성만.
+1.5. **aibrain 자체 지식 먼저** — `rg -i "<핵심어>" ~/database/domains ~/database/guide/LEDGER.md -l` → 도메인 README ⭐핵심 정독. 있으면 1차 근거, 외부는 빈 곳·최신성만.
 2. **다모달 스윕(병렬)** — 웹 시맨틱·repo·논문·소셜·**영상(1급 채널)**·blocked 폴백. 한 각도 0건 ≠ 부재. 창의적 소싱 3채널(인접 분야·1차 목소리·아무도 안 보는 곳).
 3. **정독** — 1차 출처 실제 fetch/Read(요약 금지). 빈 본문이면 크롤러 UA 재시도 1회(robots·약관 범위 — procedure.md).
 4. **적대 교차검증** — 주장별 CONFIRMED(≥2 독립출처)/단일출처/반증됨/미확인 + 증거 1줄. 수치는 1차 페이지 재확인. **판정 기준(출처 등급 P1~P4·독립 출처 정의·강등/승격 사유·반증 탐색 의무·수치 재현 3단계·벤더 벤치 6검사) = [references/procedure.md §6](references/procedure.md)** — verdict만 붙이고 등급을 안 적으면 미완이다.

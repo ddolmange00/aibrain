@@ -1,6 +1,6 @@
 """plan_data.json -> <프로젝트명>plan.html (자립 정적 파일, 외부 의존 0).
 
-시각 규율 = ~/aibrain/domains/create/web/design-grammar.md
+시각 규율 = ~/database/domains/create/web/design-grammar.md
   무채색 3단 + 신호색 2종(점·막대만) · 굵기 400/500/600 · radius 7/6 ·
   구역당 카드 1장(행마다 카드 금지) · 부차 정보 접기 · minmax(0,1fr)+min-width:0
 """

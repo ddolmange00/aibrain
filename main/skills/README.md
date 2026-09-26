@@ -44,7 +44,7 @@
 - **전역 `~/.claude/skills/` = aibrain SSOT symlink 15종**(2026-08-26 specify 편입 — 제품 기획·명세는 전 프로젝트 공통 기계): 6무브 배포분(investigate·brainstorming·goal-lock·root-cause-trace·safe-probe) + **2군 산출물(analyze·write·present — 2026-07-12 편입**: 점수화→등급화 등 공통 기계인데 미배포라 자동 발동 불가함이 트리거 실측으로 확인) + **thinking-models(§7-3 라우터 — 2026-07-12 SSOT 흡수·성과/확률 트리거 보강)** + 승격 5종(fp-check·variant-analysis·writing-plans·executing-plans·skill-creator).
 - **전역 자체 관리 3종**(aibrain SSOT 아님 — 관리 주체 명시, 2026-08-16 실측 정정): agent-reach(자체 인스톨러) · opencli-browser · opencli-usage(setup-windows.ps1 이 GitHub 서 설치). 구 서술의 invoke-grok·pre-push·project-init·systematic-debugging·test-driven-development·writing-skills 는 **전역에 실존하지 않음** — 모델독립 검수 호출은 `grok`·`codex` CLI 직접 사용(§7-0). 재작성이 필요해지면 SSOT 흡수 후 symlink 전환이 표준 경로(thinking-models 선례).
 - **프로젝트 `.claude/skills/`** = 도메인 고유만: CRYPTO(thinking-* 원자 11 + doubt-driven + observability + security-hardening) · STOCKBOT_V3(v3-quant-design·brainstorming 사본) · 그 외 프로젝트 = 필요분만.
-- **끌어다 쓰기(pull) 레시피**: 공통이면 이미 전역에 있다. 특수 자산이 필요하면 `cp -R ~/aibrain/main/skills/<s> <project>/.claude/skills/<s>`(도메인 자산은 `domains/<d>/`에서) — 프로젝트 사본은 cp라 SSOT 수정 후 재복사 필요. 채택 시 [LEDGER](../../guide/LEDGER.md) `adopted_by` 갱신.
+- **끌어다 쓰기(pull) 레시피**: 공통이면 이미 전역에 있다. 특수 자산이 필요하면 `cp -R ~/database/main/skills/<s> <project>/.claude/skills/<s>`(도메인 자산은 `domains/<d>/`에서) — 프로젝트 사본은 cp라 SSOT 수정 후 재복사 필요. 채택 시 [LEDGER](../../guide/LEDGER.md) `adopted_by` 갱신.
 - 규칙: SSOT는 여기(main/skills). **전역=symlink(수정 자동 전파) · 프로젝트=cp 사본**(구 "전역 cp 재배포" 서술은 폐기 — 하단 원칙 절과 통일).
 
 ## 📏 트리거 실측 (2026-07-12 도입 — 정의가 아니라 수치로 깎는다)
@@ -93,4 +93,4 @@ python main/skills/skill-creator/scripts/run_outcome_eval.py --out-dir <산출�
 - **핵심 무브는 표면 first-class** — `_vendor`에 묻지 않는다("있다≠보인다").
 - **작업형 스킬은 여기로 수렴** — 도메인 `skills/`는 주제 고유 앱만. 도입은 9범주 Vetting([../agents/AGENTS.md](../agents/AGENTS.md) §4).
 - **전역 배포 = 표준 세트만**(2026-07-04 감사 29→11 · 2026-07-11 재편: +승격 5종 +agent-reach 복권 = 17): 은퇴 17(superpowers 워크플로 8·sovereign 잔재 7·verification-before-completion·trade-note)은 지침·정석이 커버, 원본은 `_vendor` 보존. **agent-reach 복권(2026-07-11 대표님 결정)** — 13플랫폼 외부 fetch 게이트웨이로 실사용 관측, DISCOVER 계열 장비로 정식 등재(investigate 하니스의 1단 도구). 전역 스킬을 늘리는 건 트리거 과밀 — 새 방법론은 정석 파일에 절로 흡수가 기본.
-- **전역 배포 = symlink**(2026-07-11 실물 확인·통일) — `ln -s ~/aibrain/main/skills/<name> ~/.claude/skills/<name>`. SSOT 수정이 자동 전파돼 재배포 불필요(구 "cp 재배포" 서술은 폐기). 프로젝트 배포만 사본(cp)일 수 있음 — 그 경우만 수정 후 재복사.
+- **전역 배포 = symlink**(2026-07-11 실물 확인·통일) — `ln -s ~/database/main/skills/<name> ~/.claude/skills/<name>`. SSOT 수정이 자동 전파돼 재배포 불필요(구 "cp 재배포" 서술은 폐기). 프로젝트 배포만 사본(cp)일 수 있음 — 그 경우만 수정 후 재복사.

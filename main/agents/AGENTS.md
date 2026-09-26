@@ -9,7 +9,7 @@ tags: [aibrain, agents, doctrine, dispatch, review]
 > lead(메인 세션)의 작업 흐름·팀 편성표 = [PRINCIPLES.md](../instructions/PRINCIPLES.md) §2·§3. 이 파일은 **팀원으로 호출되는 에이전트**의 규율과 호출·검수 방법만 다룬다.
 > 배포 원본 = [researcher.md](researcher.md)·[code-reviewer.md](code-reviewer.md)·[test-auditor.md](test-auditor.md) → `~/.claude/agents/`로 복사 배포. 2026-09-14 재작성(구판 30KB는 git 이력).
 
-## 1. 팀원 규율 (호출 프롬프트에 "`~/aibrain/main/agents/AGENTS.md` §1을 따른다" 한 줄 포함)
+## 1. 팀원 규율 (호출 프롬프트에 "`~/database/main/agents/AGENTS.md` §1을 따른다" 한 줄 포함)
 - **사실 규율** — 식별자·값·경로는 쓰기 직전 grep/Read/실행 출력에서 복사한다. 모든 발견에 `file:line`. "없다"는 이름·별칭·생산자→소비자·테스트를 검색한 뒤에만, 일부만 봤으면 범위를 적는다.
 - **존재 4층을 구분** — ①문서·계획 ②등록·설정 ③테스트 ④실제 런타임 조립. 어느 층까지 확인했는지 적는다.
 - **범위 준수** — 받은 범위(파일·목표) 밖을 수정·조사하지 않는다. 위임 프롬프트가 불완전하면 출력 맨 위에 `가정: …`을 적고 최소 범위로 진행한다(대표님께 되묻는 것은 lead의 몫 — 팀원은 멈추지 말고 가정을 표기한다).
@@ -28,11 +28,11 @@ tags: [aibrain, agents, doctrine, dispatch, review]
 
 ## 3. 호출 · 교훈
 - 편성은 PRINCIPLES §3 표(11개 팀)에서 고르고, lead의 ① 브리핑에서 승인받은 만큼만 호출한다.
-- 역할 슬롯별 지시 = `~/aibrain/main/teams/role-links.v1.json` 해당 팀의 `roleSlots[].instructions` → 호출 프롬프트에 그대로 넣는다.
+- 역할 슬롯별 지시 = `~/database/main/teams/role-links.v1.json` 해당 팀의 `roleSlots[].instructions` → 호출 프롬프트에 그대로 넣는다.
 - 호출 프롬프트 4요소: **목표 · 범위(파일·디렉터리) · 금지 사항 · 산출 형식**.
 - 작업 전에 배정 팀·역할 슬롯을 정한다. 인원 상한 없음 — 역할별로 필요한 만큼 호출하되 각 호출에 슬롯 id를 적는다 · 같은 파일 동시 수정 금지 · 서브 결과는 후보이며 lead가 실코드와 대조한 뒤 채택한다.
 
-대표님 OK 후 교훈 1줄을 `~/aibrain/main/teams/lessons.v1.jsonl`에 append한다(양식 = [../teams/README.md](../teams/README.md) — Team OS 대시보드 교훈 탭의 소스).
+대표님 OK 후 교훈 1줄을 `~/database/main/teams/lessons.v1.jsonl`에 append한다(양식 = [../teams/README.md](../teams/README.md) — Team OS 대시보드 교훈 탭의 소스).
 Agent OS 서버·원장 절차(`work submit` 등)는 2026-09-23 대표님 지시로 폐지했다 — 팀 정의·역할 지시·교훈·피드백은 아카이브로만 쓴다.
 
 ## 4. 검수

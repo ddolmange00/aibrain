@@ -22,7 +22,7 @@
 ```
 | 단계 | 도구 | 호출 | 언제 |
 |---|---|---|---|
-| ⓪ 내 뇌 먼저 | **aibrain 지식**(rg) | `rg -i "<핵심어>" ~/aibrain/domains ~/aibrain/guide/LEDGER.md -l` → 도메인 `README.md` ⭐핵심 정독 | **외부 검색 전 항상**(§2 스텝1.5) — 이미 큐레이트된 A~B급 지식. 있으면 1차 근거·외부는 빈 곳만 |
+| ⓪ 내 뇌 먼저 | **aibrain 지식**(rg) | `rg -i "<핵심어>" ~/database/domains ~/database/guide/LEDGER.md -l` → 도메인 `README.md` ⭐핵심 정독 | **외부 검색 전 항상**(§2 스텝1.5) — 이미 큐레이트된 A~B급 지식. 있으면 1차 근거·외부는 빈 곳만 |
 | ⓪ 웹캐시 먼저 | **wigolo** `cache` | `mcp__wigolo__cache(query:"…")` | **검색 전 항상** — 이미 받아둔 것 즉시·무료(네트워크 0) |
 | ① 후보 발굴(**기본**) | **Exa** (전역 배선 2026-07-17·무키·무료) | `mcporter call 'exa.web_search_exa(query: "이상적 페이지를 묘사", numResults: 8)'` | **검색 1순위 — head-to-head 실측 승자**. **키워드 아닌 "이런 페이지를 원한다" 서술로 던질 것**(벤더 공식 팁). 본문 발췌(Highlights)까지 반환 → 후보발굴+정독 1스텝 단축 |
 | ① 후보 발굴(폴백) | **wigolo** `search` | `mcp__wigolo__search(query:["키워드 3~5변형"], include_domains:["공식사이트"])` | **exa가 rate limit/장애일 때만**. ⚠️ **자연어 질문 금지 — 키워드만**(실측: "why…" 질문에 영어사전·가요 반환 = 0/8). 캐시 히트 노릴 때도 유효 |

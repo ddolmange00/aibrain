@@ -64,4 +64,4 @@ Guardrail: a framework is a lens, not authority. Findings still pass 맹신 금�
 ## Full inventory (read references/thinking-<name>.md)
 archetypes · bayesian · bounded-rationality · circle-of-competence · cynefin · debiasing · dual-process · effectuation · feedback-loops · fermi-estimation · first-principles · five-whys-plus · inversion · jobs-to-be-done · kepner-tregoe · leverage-points · lindy-effect · map-territory · margin-of-safety · model-combination · model-selection · occams-razor · ooda · opportunity-cost · pre-mortem · probabilistic · red-team · regret-minimization · reversibility · scientific-method · second-order · socratic · steel-manning · systems · theory-of-constraints · thought-experiment · triz · via-negativa
 
-> Source: tjboudreaux/cc-thinking-skills (curated in ~/aibrain library). Router trimmed + V3 design-review/order-path mapping added.
+> Source: tjboudreaux/cc-thinking-skills (curated in ~/database library). Router trimmed + V3 design-review/order-path mapping added.
