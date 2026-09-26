@@ -1,0 +1,1347 @@
+{
+  "schemaVersion": "aibrain-frontend-atlas/v1",
+  "updatedAt": "2026-09-03",
+  "collectionPolicy": {
+    "initialCount": 0,
+    "promotion": "user-approved-only",
+    "automaticGeneration": false,
+    "externalCatalogCopied": false
+  },
+  "examples": [
+    {
+      "id": "trade-0001",
+      "status": "implemented",
+      "renderer": "price-scrub",
+      "title": "스크럽 가격 차트",
+      "summary": "장중 가격 흐름에서 특정 시점의 값을 포인터나 키보드로 직접 짚어 읽는 차트",
+      "family": "차트 · 데이터 탐색",
+      "category": "data",
+      "contractRefs": [
+        "CT-DATA-EXPLORER",
+        "CT-INPUT-PICKER-RANGE",
+        "CT-STATUS-PROGRESS"
+      ],
+      "sourceRefs": [
+        "60fps:trading-view-stock-graph"
+      ],
+      "spec": {
+        "title": "스크럽 가격 차트",
+        "useWhen": "장중 가격 흐름에서 특정 시점의 값을 직접 짚어 확인해야 할 때. 축 눈금만으로는 읽히지 않는 시점별 값을 포인터나 키보드로 훑는 용도입니다.",
+        "avoidWhen": "값 하나만 필요하거나 비교 대상이 두 계열 이상일 때. 전자는 수치 한 줄로 충분하고 후자는 범례가 있는 다계열 차트가 맞습니다.",
+        "motion": "스켈레톤 shimmer 1.4s 무한, 툴팁 등장 120ms ease. 값 갱신은 flashBg 600ms. 크로스헤어는 포인터를 즉시 따라가며 지연 애니메이션을 두지 않습니다. reduced-motion에서는 shimmer가 정지 배경으로 바뀌고 툴팁이 즉시 나타납니다.",
+        "anatomy": [
+          "현재가와 등락률 헤더 — 부호·삼각형·색 세 가지로 방향을 중복 전달",
+          "기간 선택 세그먼트 (1일·1주·1개월·3개월·1년), 선택 상태 하나만 이동",
+          "면적이 채워진 라인 차트, 상승은 적 하락은 청",
+          "크로스헤어 수직선과 값 노브",
+          "가격·시각을 담은 떠 있는 툴팁",
+          "aria-live 영역에 현재 스크럽 지점을 문자로 중계"
+        ],
+        "dimensions": [
+          "차트 viewBox 720x220, 폭은 컨테이너에 맞춰 늘어남",
+          "라인 1.75px, 노브 반지름 4.5px",
+          "기간 세그먼트 높이 30px, 좌우 padding 11px",
+          "툴팁 최소 폭 132px, padding 6px 9px"
+        ],
+        "states": [
+          "기본 — 최근 체결값과 등락률 표시",
+          "스크럽 활성 — 크로스헤어·노브·툴팁 노출",
+          "로딩 — 차트 자리를 그대로 예약한 스켈레톤, 스피너 금지",
+          "빈 — 구간 내 체결 없음, 마지막 체결 시각을 함께 안내",
+          "포커스 — 키보드 진입 시 스크럽 활성과 동일 상태"
+        ],
+        "keyboard": [
+          "Tab으로 차트에 진입하면 스크럽이 활성화됨",
+          "좌우 화살표로 한 봉씩 이동, Shift+화살표로 12봉씩",
+          "Home·End로 처음과 마지막 체결로 이동",
+          "이동할 때마다 aria-live로 시각과 가격을 읽어 줌"
+        ],
+        "responsive": [
+          "SVG preserveAspectRatio none으로 폭에 맞춰 늘어남",
+          "520px 미만에서 바깥 padding 24px→16px",
+          "기간 세그먼트는 줄바꿈되며 최소 44px 터치 타깃 유지",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "차트에 role=img와 조작법을 포함한 aria-label",
+          "등락 방향을 색·부호·삼각형·스크린리더 텍스트로 4중 전달",
+          "본문 대비 4.5:1 이상, 축 라벨도 muted 대신 본문 색 계열",
+          "prefers-reduced-motion에서 shimmer와 전환 제거"
+        ],
+        "tokens": [
+          "--up",
+          "--up-soft",
+          "--down",
+          "--accent",
+          "--rail",
+          "--r-sm",
+          "--ease",
+          "--t-caption"
+        ]
+      }
+    },
+    {
+      "id": "trade-0002",
+      "status": "implemented",
+      "renderer": "candle-range",
+      "title": "캔들 · 진입 구간",
+      "summary": "봉 구조 위에 봇이 노리는 진입 밴드를 겹쳐 보여 주는 차트",
+      "family": "차트 · 데이터 탐색",
+      "category": "data",
+      "contractRefs": [
+        "CT-DATA-EXPLORER",
+        "CT-DATA-DASHBOARD"
+      ],
+      "sourceRefs": [
+        "60fps:trading-view-stock-graph",
+        "ui-ux-pro-max:styles-csv-28"
+      ],
+      "spec": {
+        "title": "캔들 · 진입 구간",
+        "useWhen": "봉 단위 가격 구조 위에 봇이 노리는 진입 구간을 겹쳐 보여줄 때. 가격이 그 구간에 얼마나 가까운지가 판단의 핵심일 때 씁니다.",
+        "avoidWhen": "장기 추세만 보거나 구간 개념이 없는 지표를 그릴 때. 캔들은 봉 내부의 시가·종가·고저 관계가 의미를 가질 때만 정당합니다.",
+        "motion": "정적입니다. 봉은 확정된 과거 사실이므로 등장 애니메이션을 두지 않습니다. 새 봉이 확정될 때만 마지막 봉에 flashBg 600ms를 적용합니다.",
+        "anatomy": [
+          "고저 심지와 시가·종가 몸통으로 구성된 캔들 열",
+          "진입 구간을 나타내는 파선 밴드와 라벨",
+          "적·청 및 밴드 의미를 설명하는 범례",
+          "구조 상단·하단·진입 밴드 수치를 담은 정의 목록"
+        ],
+        "dimensions": [
+          "차트 viewBox 720x240, 42봉",
+          "몸통 폭 = 슬롯의 58%, 최소 3px",
+          "심지 1px, 몸통 최소 높이 1.5px로 도지도 보이게 유지",
+          "밴드 파선 4 3, 반경 2px"
+        ],
+        "states": [
+          "기본 — 캔들과 진입 구간 동시 표시",
+          "구간 도달 — 밴드 내부에 현재가가 들어온 상태",
+          "구간 미설정 — 밴드를 숨기고 사유를 문구로 표시",
+          "데이터 지연 — 마지막 확정봉 시각을 함께 노출"
+        ],
+        "keyboard": [
+          "차트는 단일 role=img로 요약을 읽어 줌",
+          "수치는 아래 정의 목록에서 순서대로 읽힘",
+          "포커스 가능한 조작점을 차트 안에 만들지 않음"
+        ],
+        "responsive": [
+          "viewBox 비율 유지, 폭 100%",
+          "좁은 폭에서도 봉 수를 줄이지 않고 몸통 폭만 축소",
+          "범례는 flex-wrap으로 줄바꿈",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "aria-label에 진입 구간의 수치 근거를 문장으로 포함",
+          "색이 사라져도 몸통의 위아래 관계로 방향이 읽힘",
+          "밴드는 색뿐 아니라 파선과 라벨로 구분",
+          "범례 스와치에 텍스트 라벨 동반"
+        ],
+        "tokens": [
+          "--up",
+          "--down",
+          "--accent",
+          "--surface",
+          "--line",
+          "--r-md",
+          "--t-caption"
+        ]
+      }
+    },
+    {
+      "id": "trade-0003",
+      "status": "implemented",
+      "renderer": "sparkline-row",
+      "title": "관심목록 · 인라인 스파크라인",
+      "summary": "여러 종목의 현재가와 추이를 한 행씩 비교하는 밀도 목록",
+      "family": "목록 · 컬렉션",
+      "category": "data",
+      "contractRefs": [
+        "CT-CONTENT-COLLECTION",
+        "CT-DATA-DASHBOARD",
+        "CT-STATUS-EMPTY-ERROR"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-28",
+        "uxsnaps:83a1059d-721f-44a3-93b6-7e127dc921b5"
+      ],
+      "spec": {
+        "title": "관심목록 · 인라인 스파크라인",
+        "useWhen": "여러 종목의 현재가와 추이를 한 눈에 훑을 때. 각 행이 같은 질문에 답하고 비교가 목적일 때 씁니다.",
+        "avoidWhen": "종목이 하나이거나 추이보다 상세 지표가 중요할 때. 스파크라인은 눈금이 없어 정밀 판독용이 아닙니다.",
+        "motion": "행 hover 배경 140ms ease. 시세 갱신 시 해당 셀만 flashBg 600ms. 목록 전체에 stagger 등장 모션을 두지 않습니다.",
+        "anatomy": [
+          "종목명과 코드가 2단으로 붙은 식별 셀",
+          "88x26 인라인 스파크라인",
+          "우측 정렬 tabular 현재가",
+          "부호·삼각형·색으로 방향을 중복 전달하는 등락 셀",
+          "바로 아래 비어 있는 상태를 나란히 배치"
+        ],
+        "dimensions": [
+          "셀 padding 9px 10px, 본문 13px",
+          "스파크라인 88x26, 선 1.5px",
+          "행 구분선 1px, 마지막 행은 제거",
+          "표 최소 폭 미달 시 가로 스크롤 컨테이너로 감쌈"
+        ],
+        "states": [
+          "기본 — 5행 표시",
+          "hover — 행 배경 강조",
+          "보합 — 삼각형 대신 대시, 회색 계열",
+          "빈 — 등록 종목 0건, 다음 행동을 안내",
+          "과다 — 1000건 이상이면 표를 가로 스크롤 컨테이너 안에 가둠"
+        ],
+        "keyboard": [
+          "표 헤더에 scope 지정으로 스크린리더 탐색 지원",
+          "행 자체는 포커스 대상이 아니며 조작은 별도 버튼으로 분리",
+          "가로 스크롤 컨테이너는 키보드로 스크롤 가능"
+        ],
+        "responsive": [
+          "표는 overflow-x auto 컨테이너 안에서만 스크롤",
+          "페이지 본문은 가로 스크롤을 만들지 않음",
+          "520px 미만에서 바깥 padding 축소",
+          "숫자 셀은 white-space nowrap으로 줄바꿈 방지"
+        ],
+        "accessibility": [
+          "caption으로 표의 목적을 설명",
+          "등락에 스크린리더용 상승·하락·보합 텍스트 병기",
+          "종목 코드는 monospace tabular로 오독 방지",
+          "hover에만 의존하는 기능 없음"
+        ],
+        "tokens": [
+          "--up",
+          "--down",
+          "--flat",
+          "--soft",
+          "--line",
+          "--muted",
+          "--t-meta",
+          "--ease"
+        ]
+      }
+    },
+    {
+      "id": "trade-0004",
+      "status": "implemented",
+      "renderer": "rsi-oscillator",
+      "title": "모멘텀 RSI(14)",
+      "summary": "과매수·과매도 경계 대비 현재 모멘텀 위치를 읽는 오실레이터",
+      "family": "차트 · 상태 지표",
+      "category": "data",
+      "contractRefs": [
+        "CT-DATA-EXPLORER",
+        "CT-STATUS-PROGRESS"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-31"
+      ],
+      "spec": {
+        "title": "모멘텀 RSI(14)",
+        "useWhen": "가격이 아니라 모멘텀의 위치를 판단할 때. 과매수·과매도 경계 대비 현재 위치가 결정을 바꾸는 경우에 씁니다.",
+        "avoidWhen": "추세가 없는 구간이나 지표 하나로 진입을 결정하려 할 때. RSI 단독 신호는 근거로 쓰지 않습니다.",
+        "motion": "정적입니다. 실시간 지표라도 pulse·glow·blink를 쓰지 않습니다. 값이 경계를 넘는 순간에만 상태 칩이 flashBg 600ms로 한 번 바뀝니다.",
+        "anatomy": [
+          "현재값과 구간 판정을 담은 상태 칩",
+          "30–70 중립 밴드 배경",
+          "30·70 기준선과 숫자 라벨",
+          "RSI 추이 라인",
+          "데이터 키와 예시 표기 각주"
+        ],
+        "dimensions": [
+          "차트 viewBox 720x150, 80포인트",
+          "라인 1.75px, 기준선 파선 3 3",
+          "기준선 라벨 10px, 우측 정렬",
+          "밴드는 배경색만 사용하고 테두리를 두지 않음"
+        ],
+        "states": [
+          "중립 — 30 초과 70 미만, 회색 칩",
+          "과매수 — 70 이상, 경고 칩",
+          "과매도 — 30 이하, 주의 칩",
+          "데이터 부족 — 14봉 미만이면 계산 불가 사유를 표시"
+        ],
+        "keyboard": [
+          "차트는 단일 role=img로 요약을 읽어 줌",
+          "구간 판정은 칩 텍스트로 노출되어 별도 조작이 필요 없음"
+        ],
+        "responsive": [
+          "viewBox 비율 유지, 폭 100%",
+          "기준선 라벨은 우측 고정으로 겹침 방지",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "aria-label에 현재값·구간·기준선을 문장으로 포함",
+          "구간을 색이 아니라 칩 텍스트와 숫자 라벨로 전달",
+          "밴드 배경과 라인의 대비 3:1 이상 유지"
+        ],
+        "tokens": [
+          "--accent",
+          "--soft",
+          "--line-strong",
+          "--muted",
+          "--warning",
+          "--danger",
+          "--t-caption"
+        ]
+      }
+    },
+    {
+      "id": "trade-0005",
+      "status": "implemented",
+      "renderer": "perf-curve",
+      "title": "성과 곡선 · 낙폭",
+      "summary": "누적 수익과 고점 대비 낙폭을 같은 시간축에 붙여 보는 성과 패널",
+      "family": "차트 · 데이터 탐색",
+      "category": "data",
+      "contractRefs": [
+        "CT-DATA-DASHBOARD",
+        "CT-DATA-EXPLORER"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-28"
+      ],
+      "spec": {
+        "title": "성과 곡선 · 낙폭",
+        "useWhen": "전략 성과를 판단할 때. 수익만이 아니라 \"얼마나 물렸는지\"가 채택·중단 결정을 바꾸는 경우에 씁니다.",
+        "avoidWhen": "표본 기간이 30거래일 미만이거나 체결 수가 적을 때. 곡선이 우연을 성과처럼 보이게 만듭니다.",
+        "motion": "정적입니다. 곡선은 확정된 과거이므로 그려지는 애니메이션을 두지 않습니다. 새 거래일이 확정될 때만 헤더 수치에 flashBg 600ms를 적용합니다.",
+        "anatomy": [
+          "누적 수익률과 최대 낙폭을 나란히 둔 헤더",
+          "면적이 채워진 자본 곡선",
+          "같은 시간축을 공유하는 낙폭 서브차트",
+          "낙폭 0%와 최저점을 표시한 축 라벨"
+        ],
+        "dimensions": [
+          "자본 곡선 viewBox 720x190, 낙폭 720x62",
+          "두 차트의 좌우 padding 6px 동일 — 시간축 정렬 보장",
+          "곡선 1.75px, 낙폭 윤곽 1.4px",
+          "헤더 수치 1.5rem tabular"
+        ],
+        "states": [
+          "기본 — 곡선과 낙폭 동시 표시",
+          "표본 부족 — 곡선 대신 표본 수와 최소 요건 안내",
+          "진행 중 — 마지막 점을 잠정으로 표기",
+          "전량 청산 — 곡선이 평평해진 구간을 그대로 유지"
+        ],
+        "keyboard": [
+          "두 차트 모두 role=img 요약으로 읽힘",
+          "수치는 헤더에서 먼저 읽히므로 차트 내부에 포커스 지점을 만들지 않음"
+        ],
+        "responsive": [
+          "두 SVG 모두 preserveAspectRatio none 으로 폭에 맞춰 늘어남",
+          "헤더는 좁은 폭에서 두 줄로 나뉨",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "aria-label 에 총 수익률과 최대 낙폭을 문장으로 포함",
+          "수익과 낙폭을 색이 아니라 위치(위/아래 차트)로 분리",
+          "낙폭 축에 0%와 최저값 라벨을 문자로 표기"
+        ],
+        "tokens": [
+          "--up",
+          "--up-soft",
+          "--down",
+          "--soft",
+          "--r-sm",
+          "--t-caption",
+          "--muted"
+        ]
+      }
+    },
+    {
+      "id": "trade-0006",
+      "status": "implemented",
+      "renderer": "flow-bars",
+      "title": "투자자별 수급 흐름",
+      "summary": "외국인·기관·개인 순매수를 0축 양쪽으로 발산시킨 기간별 막대",
+      "family": "바 · 게이지",
+      "category": "data",
+      "contractRefs": [
+        "CT-DATA-DASHBOARD"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-28"
+      ],
+      "spec": {
+        "title": "투자자별 수급 흐름",
+        "useWhen": "누가 사고 누가 파는지가 판단의 축일 때. 기간별로 방향이 바뀌는지 함께 보아야 하는 경우에 씁니다.",
+        "avoidWhen": "단일 주체의 단일 기간만 볼 때. 그때는 수치 한 줄이 더 정확합니다.",
+        "motion": "막대 폭 전환 450ms ease-out. 값이 갱신될 때만 폭이 움직이고, 등장 stagger 는 두지 않습니다. reduced-motion 에서 전환이 제거됩니다.",
+        "anatomy": [
+          "주체 x 기간(1일·5일·20일) 격자",
+          "가운데 0축 기준선",
+          "순매수는 오른쪽 적, 순매도는 왼쪽 청으로 뻗는 막대",
+          "막대 아래 부호 붙은 수치",
+          "잠정치와 결측을 구분한 두 번째 패널"
+        ],
+        "dimensions": [
+          "막대 트랙 높이 22px, 채움 상하 여백 4px",
+          "최대 절대값을 트랙 절반(50%)에 대응",
+          "수치 캡션 0.75rem tabular",
+          "격자 gap 8px x 12px"
+        ],
+        "states": [
+          "기본 — 3주체 3기간 표시",
+          "잠정 — 투명도 0.45 와 \"잠정\" 라벨",
+          "결측 — 0으로 그리지 않고 \"미집계\" 상자",
+          "전량 동일부호 — 0축이 한쪽 끝에 몰려도 기준선 유지"
+        ],
+        "keyboard": [
+          "격자는 읽기 전용이며 포커스 지점을 만들지 않음",
+          "각 막대의 값은 인접 캡션으로 읽힘"
+        ],
+        "responsive": [
+          "격자는 auto-fit 없이 4열 고정 — 좁은 폭에서 열 폭만 축소",
+          "주체 라벨 최소 52px 확보",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "방향을 색·막대 방향·부호 세 가지로 중복 전달",
+          "0축을 실선으로 그려 색 없이도 기준을 알 수 있게 함",
+          "\"잠정\"과 \"미집계\"를 시각 효과가 아니라 단어로 표기"
+        ],
+        "tokens": [
+          "--up",
+          "--down",
+          "--soft",
+          "--line-strong",
+          "--r-sm",
+          "--ease",
+          "--t-caption"
+        ]
+      }
+    },
+    {
+      "id": "trade-0007",
+      "status": "implemented",
+      "renderer": "risk-dial",
+      "title": "리스크 다이얼",
+      "summary": "진입을 막는 이진 게이트가 아니라 사이징을 연속으로 줄이는 4단 다이얼",
+      "family": "바 · 게이지",
+      "category": "data",
+      "contractRefs": [
+        "CT-STATUS-PROGRESS",
+        "CT-AI-TRUST-CONTROL"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-31"
+      ],
+      "spec": {
+        "title": "리스크 다이얼",
+        "useWhen": "위험도에 따라 주문 크기를 줄일 때. \"왜 작게 들어갔는지\"를 사람이 확인해야 하는 경우에 씁니다.",
+        "avoidWhen": "실제 동작이 이진 차단일 때. 다이얼 모양은 연속 조절을 약속하므로 거짓 표현이 됩니다.",
+        "motion": "바늘 회전 450ms ease-out. 단계가 바뀔 때만 움직이고 대기 중에는 정지합니다. reduced-motion 에서 회전 없이 즉시 위치합니다.",
+        "anatomy": [
+          "반원 게이지와 채워진 호",
+          "현재 단계를 가리키는 바늘",
+          "단계별 사이징 배수 목록",
+          "현재 단계를 표시한 상태 칩"
+        ],
+        "dimensions": [
+          "게이지 viewBox 200x126, 반지름 74px",
+          "호 굵기 13px, 바늘 2.5px",
+          "단계 목록 최소 폭 200px",
+          "반원 범위 -90도에서 +90도"
+        ],
+        "states": [
+          "정상 1.00× — 제한 없음",
+          "주의 0.70× — 크기 축소",
+          "축소 0.40× — 강한 축소",
+          "동결 0.00× — 신규 진입 없음, 보호 청산은 허용"
+        ],
+        "keyboard": [
+          "게이지는 role=img 요약으로 읽힘",
+          "단계 목록이 현재 값을 텍스트로 제공하므로 별도 조작이 필요 없음"
+        ],
+        "responsive": [
+          "게이지와 목록이 flex-wrap 으로 좁은 폭에서 세로 배치",
+          "게이지 고정 200px, 목록이 나머지 폭 사용",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "aria-label 에 현재 단계·배수·\"진입을 막지 않고 크기만 줄인다\"를 문장으로 포함",
+          "단계를 색이 아니라 배수 숫자와 단어로 전달",
+          "현재 단계에 aria-current 지정"
+        ],
+        "tokens": [
+          "--accent",
+          "--accent-soft",
+          "--soft",
+          "--ink",
+          "--line",
+          "--r-sm",
+          "--ease"
+        ]
+      }
+    },
+    {
+      "id": "trade-0008",
+      "status": "implemented",
+      "renderer": "long-short-split",
+      "title": "롱·숏 비중 분할",
+      "summary": "계정 수 기준과 금액 기준을 분리해 한쪽만 보고 오독하는 것을 막는 분할 바",
+      "family": "바 · 게이지",
+      "category": "data",
+      "contractRefs": [
+        "CT-DATA-DASHBOARD",
+        "CT-STATUS-EMPTY-ERROR"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-31"
+      ],
+      "spec": {
+        "title": "롱·숏 비중 분할",
+        "useWhen": "포지션 쏠림을 볼 때. 사람 수와 금액이 다른 방향을 가리킬 수 있는 시장에서 씁니다.",
+        "avoidWhen": "표본이 통계적으로 부족할 때. 비중을 내면 없는 신호를 만들게 됩니다.",
+        "motion": "분할 폭 전환 450ms ease-out. 값 갱신 시에만 움직입니다. reduced-motion 에서 전환이 제거됩니다.",
+        "anatomy": [
+          "기준 라벨과 표본 크기를 담은 캡션",
+          "롱·숏을 좌우로 채운 분할 바",
+          "막대 안에 직접 쓴 비율 라벨",
+          "표본 부족 시의 대체 패널"
+        ],
+        "dimensions": [
+          "분할 바 높이 26px, 테두리 1px",
+          "막대 내부 라벨 0.75rem 600",
+          "두 기준 사이 간격 16px"
+        ],
+        "states": [
+          "기본 — 계정 수와 금액 두 기준 동시 표시",
+          "한쪽 극단 — 최소 폭 없이 0%까지 축소되며 라벨은 숨김",
+          "표본 부족 — 비중을 내지 않고 사유와 임계 표본 수 안내"
+        ],
+        "keyboard": [
+          "막대는 읽기 전용이며 포커스 지점을 만들지 않음",
+          "비율은 막대 내부 텍스트로 읽힘"
+        ],
+        "responsive": [
+          "막대는 폭 100% 로 늘어남",
+          "캡션은 좁은 폭에서 두 줄로 나뉨",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "각 바에 role=img 와 롱·숏 비율을 담은 aria-label",
+          "비율을 색이 아니라 막대 안 글자로 전달",
+          "흰 글자와 배경 대비 4.5:1 이상 유지"
+        ],
+        "tokens": [
+          "--up",
+          "--down",
+          "--line",
+          "--r-sm",
+          "--ease",
+          "--t-caption"
+        ]
+      }
+    },
+    {
+      "id": "trade-0009",
+      "status": "implemented",
+      "renderer": "progress-fill",
+      "title": "장기 작업 진행 바",
+      "summary": "퍼센트만 두지 않고 현재 단계와 남은 대상을 함께 적는 진행 표시",
+      "family": "바 · 게이지",
+      "category": "data",
+      "contractRefs": [
+        "CT-STATUS-PROGRESS",
+        "CT-AI-WORK-STATUS"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-31"
+      ],
+      "spec": {
+        "title": "장기 작업 진행 바",
+        "useWhen": "수 초 이상 걸리는 작업의 상태를 보여줄 때. 사용자가 기다릴지 다른 일을 할지 결정해야 하는 경우에 씁니다.",
+        "avoidWhen": "작업이 즉시 끝날 때. 짧은 작업에 진행 바를 두면 실제보다 느리게 느껴집니다.",
+        "motion": "채움 폭 450ms ease-out. 총량을 모를 때만 1.5s 무한 슬라이드를 쓰고, reduced-motion 에서는 흐린 고정 바로 대체합니다.",
+        "anatomy": [
+          "작업명과 퍼센트를 담은 캡션",
+          "진행 트랙과 채움",
+          "현재 단계 설명과 예상 잔여를 담은 하단 행",
+          "총량 미확정·경고 상태의 변형"
+        ],
+        "dimensions": [
+          "트랙 높이 10px, 반경 999px",
+          "캡션 수치 1.0625rem tabular",
+          "미확정 바는 폭 38%로 슬라이드"
+        ],
+        "states": [
+          "확정 진행 — 퍼센트와 남은 대상 수 표시",
+          "총량 미확정 — 퍼센트 자리에 대시, 추정하지 않음",
+          "지연 — 경고색과 사유 표기",
+          "완료 — 100%와 소요 시간"
+        ],
+        "keyboard": [
+          "role=progressbar 와 aria-valuenow 로 상태를 읽어 줌",
+          "총량 미확정일 때는 aria-valuetext 로 대체"
+        ],
+        "responsive": [
+          "트랙은 폭 100% 로 늘어남",
+          "캡션과 하단 행은 좁은 폭에서 줄바꿈",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "진행률을 색이 아니라 숫자와 단계 문구로 전달",
+          "모르는 값을 지어내지 않고 미확정으로 표기",
+          "reduced-motion 에서 무한 애니메이션 제거"
+        ],
+        "tokens": [
+          "--accent",
+          "--warning",
+          "--soft",
+          "--ease",
+          "--t-caption",
+          "--t-sub"
+        ]
+      }
+    },
+    {
+      "id": "trade-0010",
+      "status": "implemented",
+      "renderer": "lane-heartbeat",
+      "title": "레인 심장박동",
+      "summary": "가동 주장을 문구가 아니라 최근 틱 격자로 증명하는 관제 위젯",
+      "family": "상태 · 관제",
+      "category": "data",
+      "contractRefs": [
+        "CT-AI-WORK-STATUS",
+        "CT-STATUS-PROGRESS"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-31"
+      ],
+      "spec": {
+        "title": "레인 심장박동",
+        "useWhen": "여러 처리 레인이 실제로 살아 있는지 한눈에 볼 때. \"가동 중\"이라는 문구를 믿지 않고 확인해야 하는 경우에 씁니다.",
+        "avoidWhen": "레인이 하나뿐이거나 주기가 시간 단위로 길 때. 그때는 마지막 성공 시각 한 줄이 정확합니다.",
+        "motion": "정적입니다. 살아 있음을 pulse 로 흉내 내지 않고 실제 틱 기록으로 보여 줍니다. 새 틱이 들어올 때만 오른쪽 끝 칸이 flashBg 600ms 로 갱신됩니다.",
+        "anatomy": [
+          "레인 이름",
+          "최근 40틱을 칸으로 그린 격자",
+          "레인별 요약 상태 텍스트",
+          "정상·지연·결측 범례"
+        ],
+        "dimensions": [
+          "틱 격자 높이 24px, 칸 간격 2px, 칸 최소 폭 2px",
+          "레인 이름 열 최소 74px, 상태 열 최소 58px",
+          "결측 칸은 45도 빗금 3px 주기"
+        ],
+        "states": [
+          "정상 — 모든 칸이 채워짐",
+          "지연 — 해당 칸만 경고색",
+          "결측 — 빗금 칸으로 표시하고 개수를 요약에 반영",
+          "전체 중단 — 레인 전체가 빗금이 되고 마지막 성공 시각을 표기"
+        ],
+        "keyboard": [
+          "격자는 role=img 로 레인별 요약을 읽어 줌",
+          "레인마다 상태 텍스트가 별도로 제공됨"
+        ],
+        "responsive": [
+          "격자는 flex 로 폭에 맞춰 칸이 좁아짐",
+          "좁은 폭에서도 틱 수를 줄이지 않음",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "결측을 빈칸이 아니라 빗금으로 그려 \"덜 그려진 화면\"과 구분",
+          "상태를 색과 단어로 이중 전달",
+          "범례에 모양과 단어를 함께 제공"
+        ],
+        "tokens": [
+          "--success",
+          "--warning",
+          "--soft",
+          "--line",
+          "--t-caption"
+        ]
+      }
+    },
+    {
+      "id": "trade-0011",
+      "status": "implemented",
+      "renderer": "bot-kill-switch",
+      "title": "가동 상태 · 차단 스위치",
+      "summary": "차단의 영향 범위와 되돌리는 법을 확인 단계에서 먼저 보여 주는 고위험 조작",
+      "family": "상태 · 관제",
+      "category": "data",
+      "contractRefs": [
+        "CT-AI-TRUST-CONTROL",
+        "CT-FEEDBACK-RESULT",
+        "CT-OVERLAY-DIALOG"
+      ],
+      "sourceRefs": [
+        "projects-by-if:time-limited-sharing"
+      ],
+      "spec": {
+        "title": "가동 상태 · 차단 스위치",
+        "useWhen": "되돌리기 어려운 운영 조작을 사람이 직접 실행할 때. 실행 전에 영향 범위를 반드시 읽혀야 하는 경우에 씁니다.",
+        "avoidWhen": "되돌리기 쉬운 설정 변경일 때. 확인 단계가 습관적 클릭을 만들어 오히려 위험해집니다.",
+        "motion": "확인 영역 펼침은 즉시입니다. 위험 조작에 등장 애니메이션을 두어 기다리게 하지 않습니다. 상태 점은 깜빡이지 않습니다.",
+        "anatomy": [
+          "현재 가동 상태와 마지막 심장박동을 담은 상태 줄",
+          "사이징·손실 한도·재평가 시각 요약",
+          "차단 버튼",
+          "영향 범위·보호 청산 유지·되돌리는 법을 담은 확인 영역",
+          "차단된 상태의 같은 위젯"
+        ],
+        "dimensions": [
+          "상태 줄 padding 12px 16px, 반경 10px",
+          "위험 버튼 최소 높이 44px",
+          "확인 영역은 버튼 바로 아래에 인라인으로 펼침"
+        ],
+        "states": [
+          "가동 중 — 초록 상태 줄과 정상 칩",
+          "확인 대기 — 확인 영역 펼침, 첫 버튼에 포커스 이동",
+          "차단됨 — 붉은 상태 줄과 차단 사유·시각",
+          "응답 없음 — 심장박동 경과 시간을 함께 표기"
+        ],
+        "keyboard": [
+          "버튼에 aria-expanded 와 aria-controls 지정",
+          "확인 영역이 열리면 첫 버튼으로 포커스 이동",
+          "Escape 로 닫히며 포커스가 원래 버튼으로 복귀"
+        ],
+        "responsive": [
+          "상태 줄은 폭 100%, 좁은 폭에서 칩이 줄바꿈",
+          "확인 영역 버튼들은 flex-wrap",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "모달 대신 인라인 확인으로 맥락을 유지",
+          "보호 청산이 계속 동작함을 확인 문구에 명시",
+          "상태를 색·단어·점 세 가지로 전달"
+        ],
+        "tokens": [
+          "--success",
+          "--danger",
+          "--surface",
+          "--line",
+          "--r-md",
+          "--r-sm",
+          "--ease"
+        ]
+      }
+    },
+    {
+      "id": "trade-0012",
+      "status": "implemented",
+      "renderer": "freshness-panel",
+      "title": "소스 신선도",
+      "summary": "\"몇 초 전\"에 기대 주기를 붙여 지연 여부를 스스로 판단하게 하는 패널",
+      "family": "상태 · 관제",
+      "category": "data",
+      "contractRefs": [
+        "CT-STATUS-EMPTY-ERROR",
+        "CT-DATA-DASHBOARD"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-31"
+      ],
+      "spec": {
+        "title": "소스 신선도",
+        "useWhen": "여러 외부 소스에 의존하는 화면에서 어떤 값이 오래됐는지 판단할 때 씁니다.",
+        "avoidWhen": "소스가 하나뿐이고 주기가 고정일 때. 그때는 마지막 갱신 시각 한 줄로 충분합니다.",
+        "motion": "정적입니다. 신선도를 깜빡임으로 표현하지 않습니다. 상태가 바뀌는 순간에만 해당 행이 flashBg 600ms 로 갱신됩니다.",
+        "anatomy": [
+          "소스 이름과 기대 주기",
+          "마지막 갱신 경과 시간",
+          "신선·지연·끊김 상태 칩",
+          "끊긴 소스의 사유와 마지막 성공 시각을 담은 패널"
+        ],
+        "dimensions": [
+          "행 padding 11px 0, 구분선 1px",
+          "경과 시간 열 최소 64px 우측 정렬",
+          "3열 격자(소스 / 경과 / 상태)"
+        ],
+        "states": [
+          "신선 — 기대 주기 이내",
+          "지연 — 주기를 넘겼으나 응답은 있음",
+          "끊김 — 연속 실패, 경과 시간 대신 대시",
+          "최초 수집 전 — 경과 대신 \"수집 전\" 표기"
+        ],
+        "keyboard": [
+          "표 형태가 아닌 목록이므로 순서대로 읽힘",
+          "각 행의 상태가 칩 텍스트로 제공됨"
+        ],
+        "responsive": [
+          "3열이 좁은 폭에서도 유지되며 소스 이름만 줄바꿈",
+          "경과 시간은 nowrap",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "상태를 색이 아니라 칩 단어로 전달",
+          "경과 시간만으로 판단할 수 없으므로 기대 주기를 함께 표기",
+          "끊긴 소스를 숨기지 않고 사유와 마지막 값 시각을 남김"
+        ],
+        "tokens": [
+          "--success",
+          "--warning",
+          "--danger",
+          "--line",
+          "--muted",
+          "--t-caption"
+        ]
+      }
+    },
+    {
+      "id": "trade-0013",
+      "status": "implemented",
+      "renderer": "severity-chips",
+      "title": "심각도 · 상태 칩 어휘",
+      "summary": "같은 뜻에 다른 모양을 쓰지 않도록 등급 어휘를 한 화면에 고정한 참조표",
+      "family": "상태 · 관제",
+      "category": "quality",
+      "contractRefs": [
+        "CT-STATUS-EMPTY-ERROR",
+        "CT-FEEDBACK-RESULT"
+      ],
+      "sourceRefs": [
+        "jakub-skills:evidence-first-review"
+      ],
+      "spec": {
+        "title": "심각도 · 상태 칩 어휘",
+        "useWhen": "여러 화면에서 상태를 표시할 때 어휘를 통일해야 하는 경우. 새 화면을 만들기 전에 이 표에서 등급을 고릅니다.",
+        "avoidWhen": "한 화면에만 쓰이는 일회성 상태일 때. 어휘를 늘리기보다 기존 등급에 맞추는 편이 낫습니다.",
+        "motion": "정적입니다. 칩은 상태를 알리는 라벨이지 주의를 끄는 장치가 아니므로 pulse·glow·blink 를 쓰지 않습니다.",
+        "anatomy": [
+          "심각도 4단(정상·관측·주의·위험)",
+          "데이터 신뢰 4단(실측·잠정·추정·미확인)",
+          "작업 상태 4단(대기·진행·완료·실패)",
+          "각 칩 옆의 뜻 설명"
+        ],
+        "dimensions": [
+          "칩 padding 3px 9px, 반경 999px, 0.75rem 600",
+          "설명 셀 최소 폭 180px auto-fit 격자",
+          "정상 상태에만 7px 점 표시"
+        ],
+        "states": [
+          "정상 — 조치 불필요",
+          "주의 — 사람의 판단 필요",
+          "위험 — 즉시 조치",
+          "미확인 — 근거 없음, 값으로 쓰지 않음"
+        ],
+        "keyboard": [
+          "참조표이므로 조작 지점이 없음",
+          "칩과 설명이 순서대로 읽힘"
+        ],
+        "responsive": [
+          "칩 격자는 auto-fit minmax(180px, 1fr)",
+          "좁은 폭에서 1열로 접힘",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "모든 칩에 단어가 붙어 색 없이도 등급이 읽힘",
+          "흑백 인쇄에서도 구분되도록 점·테두리·단어를 병용",
+          "같은 뜻에 같은 모양을 강제하는 것이 이 표의 목적"
+        ],
+        "tokens": [
+          "--success",
+          "--warning",
+          "--danger",
+          "--muted",
+          "--soft",
+          "--line-strong"
+        ]
+      }
+    },
+    {
+      "id": "trade-0014",
+      "status": "implemented",
+      "renderer": "candidate-rank",
+      "title": "후보 랭킹 · 근거",
+      "summary": "합산 점수 옆에 구성 축을 펼쳐 \"왜 1등인가\"가 목록 안에서 답해지는 카드",
+      "family": "목록 · 컬렉션",
+      "category": "data",
+      "contractRefs": [
+        "CT-CONTENT-COLLECTION",
+        "CT-DATA-DASHBOARD",
+        "CT-STATUS-EMPTY-ERROR"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-28"
+      ],
+      "spec": {
+        "title": "후보 랭킹 · 근거",
+        "useWhen": "점수로 순위를 매긴 후보를 보여줄 때. 사람이 순위를 검증하거나 뒤집을 수 있어야 하는 경우에 씁니다.",
+        "avoidWhen": "후보가 하나이거나 점수가 단일 축일 때. 그때는 값 하나와 근거 한 줄이 더 정확합니다.",
+        "motion": "축 막대 폭 450ms ease-out. 목록 등장 stagger 는 두지 않습니다 — 순위는 읽는 순서이지 연출 대상이 아닙니다.",
+        "anatomy": [
+          "순위 숫자와 종목 식별",
+          "합산 점수",
+          "점수를 만든 축별 미니 막대",
+          "한 줄 요약 근거",
+          "후보 0건일 때의 빈 상태"
+        ],
+        "dimensions": [
+          "카드 padding 12px 16px, 반경 10px",
+          "순위 숫자 최소 폭 22px tabular",
+          "축 막대 높이 5px, auto-fit minmax(120px,1fr)"
+        ],
+        "states": [
+          "기본 — 3건 표시",
+          "동점 — 순위 숫자를 공유하고 정렬 기준을 각주로 명시",
+          "0건 — 평가한 종목 수를 함께 적어 실패와 구분",
+          "축 결측 — 해당 축 막대를 비우고 사유 표기"
+        ],
+        "keyboard": [
+          "카드는 읽기 순서대로 탐색되며 조작은 별도 버튼으로 분리",
+          "축 값은 라벨 옆 숫자로 읽힘"
+        ],
+        "responsive": [
+          "축 격자는 auto-fit 으로 좁은 폭에서 1열",
+          "점수는 우측 정렬 유지",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "합산 점수만 크게 두지 않고 구성 축을 같은 카드에서 공개",
+          "0건과 실패를 문구로 구분",
+          "순위를 색이 아니라 숫자와 순서로 전달"
+        ],
+        "tokens": [
+          "--accent",
+          "--soft",
+          "--line",
+          "--r-md",
+          "--ease",
+          "--t-sub",
+          "--muted"
+        ]
+      }
+    },
+    {
+      "id": "trade-0015",
+      "status": "implemented",
+      "renderer": "kv-spec",
+      "title": "규격 정의 행",
+      "summary": "라벨과 값의 정렬·단위·결측 표기를 한 규칙으로 고정한 키·값 목록",
+      "family": "목록 · 컬렉션",
+      "category": "quality",
+      "contractRefs": [
+        "CT-CONTENT-COLLECTION"
+      ],
+      "sourceRefs": [
+        "ui-playbook:definition-list"
+      ],
+      "spec": {
+        "title": "규격 정의 행",
+        "useWhen": "한 객체의 확정된 속성을 나열할 때. 값들이 서로 비교 대상이 아니라 하나의 계약을 이룰 때 씁니다.",
+        "avoidWhen": "항목이 여러 개이고 서로 비교해야 할 때. 그때는 표가 맞습니다.",
+        "motion": "정적입니다. 값이 갱신될 때만 해당 값에 flashBg 600ms 를 적용합니다.",
+        "anatomy": [
+          "좌측 라벨 열과 우측 값 열",
+          "값에 붙는 작은 단위 표기",
+          "결측 사유를 적은 값",
+          "원장 식별자를 담은 monospace 값"
+        ],
+        "dimensions": [
+          "격자 minmax(96px,auto) 1fr, gap 9px 16px",
+          "라벨 0.8125rem muted, 값 본문 크기 tabular",
+          "단위는 0.75rem muted 로 값 뒤 3px"
+        ],
+        "states": [
+          "확정 — 값과 단위 표시",
+          "미설정 — 사유를 값 자리에 서술",
+          "확정 대기 — \"체결 후 확정\" 같은 시점 표기",
+          "방향값 — 부호·글리프·스크린리더 텍스트 병기"
+        ],
+        "keyboard": [
+          "정의 목록 구조로 라벨과 값이 짝지어 읽힘",
+          "조작 지점이 없는 읽기 전용 블록"
+        ],
+        "responsive": [
+          "라벨 열은 내용에 맞춰 줄되 최소 96px 유지",
+          "값이 길면 줄바꿈되고 라벨은 위 정렬",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "빈칸이나 대시 대신 \"왜 없는지\"를 문장으로 적음",
+          "단위를 작게 낮춰 숫자 비교를 방해하지 않음",
+          "방향을 색만으로 전달하지 않음"
+        ],
+        "tokens": [
+          "--muted",
+          "--t-meta",
+          "--t-caption",
+          "--up",
+          "--down"
+        ]
+      }
+    },
+    {
+      "id": "trade-0016",
+      "status": "implemented",
+      "renderer": "dense-table",
+      "title": "밀도 테이블",
+      "summary": "정렬 가능한 헤더와 고정 첫 열로 넓은 기록을 다루는 표",
+      "family": "목록 · 컬렉션",
+      "category": "data",
+      "contractRefs": [
+        "CT-CONTENT-COLLECTION",
+        "CT-DATA-DASHBOARD"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-28"
+      ],
+      "spec": {
+        "title": "밀도 테이블",
+        "useWhen": "같은 형태의 기록이 많고 열 간 비교가 목적일 때. 정렬과 훑기가 주 과업인 경우에 씁니다.",
+        "avoidWhen": "항목이 5건 미만이거나 열이 3개 이하일 때. 그때는 목록이나 정의 행이 읽기 쉽습니다.",
+        "motion": "행 hover 배경 140ms ease. 정렬 시 행 재배치에 애니메이션을 두지 않습니다 — 위치 변화 자체가 정렬 결과이기 때문입니다.",
+        "anatomy": [
+          "정렬 가능한 시각 헤더",
+          "가로 스크롤 시 고정되는 첫 열",
+          "sticky 헤더",
+          "상태를 나타내는 칩 열",
+          "사유를 담은 각주 열"
+        ],
+        "dimensions": [
+          "셀 padding 8px 12px, 표 최소 폭 640px",
+          "헤더 0.75rem muted 600, 본문 0.8125rem",
+          "숫자 열 우측 정렬 tabular nowrap"
+        ],
+        "states": [
+          "기본 — 6행 표시",
+          "정렬 — 헤더에 aria-sort 반영과 화살표 표기",
+          "hover — 행과 고정 열 배경이 함께 강조",
+          "과다 — 표 컨테이너만 스크롤하고 본문은 넘치지 않음"
+        ],
+        "keyboard": [
+          "정렬 헤더는 tabindex 로 포커스 가능",
+          "aria-sort 로 현재 정렬 상태를 읽어 줌",
+          "가로 스크롤 컨테이너를 키보드로 조작 가능"
+        ],
+        "responsive": [
+          "표는 overflow-x auto 컨테이너 안에서만 스크롤",
+          "첫 열은 position sticky 로 고정",
+          "페이지 본문은 가로 스크롤을 만들지 않음"
+        ],
+        "accessibility": [
+          "caption 으로 표의 목적과 정렬 가능 여부를 설명",
+          "th 에 scope 지정",
+          "상태를 색이 아니라 칩 단어로 전달"
+        ],
+        "tokens": [
+          "--soft",
+          "--line",
+          "--surface",
+          "--r-md",
+          "--t-meta",
+          "--t-caption",
+          "--ease"
+        ]
+      }
+    },
+    {
+      "id": "trade-0017",
+      "status": "implemented",
+      "renderer": "evidence-drill",
+      "title": "근거 드릴다운",
+      "summary": "결론 한 줄 아래에 관측을 접어 두고 펼치면 원자료까지 이어지는 블록",
+      "family": "목록 · 컬렉션",
+      "category": "data",
+      "contractRefs": [
+        "CT-NAV-DISCLOSURE",
+        "CT-AI-TRUST-CONTROL"
+      ],
+      "sourceRefs": [
+        "jakub-skills:evidence-first-review"
+      ],
+      "spec": {
+        "title": "근거 드릴다운",
+        "useWhen": "모델이나 규칙이 낸 판단을 사람이 검증할 때. 결론과 근거를 같은 자리에서 오갈 수 있어야 하는 경우에 씁니다.",
+        "avoidWhen": "근거가 하나뿐이거나 결론이 관측 그 자체일 때. 접을 것이 없으면 접지 않습니다.",
+        "motion": "펼침 화살표 회전 140ms ease. 내용 높이 애니메이션은 두지 않습니다 — 읽으려는 순간의 지연이 되기 때문입니다. reduced-motion 에서 회전이 제거됩니다.",
+        "anatomy": [
+          "결론 한 줄과 단서를 담은 판정 상자",
+          "항목별 접이식 근거 행",
+          "각 근거의 출처와 시각",
+          "실측·산출을 구분하는 칩",
+          "반대 근거를 같은 격으로 배치"
+        ],
+        "dimensions": [
+          "판정 상자 padding 12px 16px, 좌측 강조선 대신 전체 테두리",
+          "요약 줄 최소 높이 44px",
+          "펼친 본문 좌측 들여쓰기 34px"
+        ],
+        "states": [
+          "접힘 — 결론과 근거 제목만",
+          "펼침 — 출처와 시각 노출",
+          "실측 — 1차 출처 확인됨",
+          "산출 — 자체 계산값, 칩으로 구분"
+        ],
+        "keyboard": [
+          "details 요소로 Enter·Space 로 펼치고 접음",
+          "펼친 내용이 문서 순서상 요약 바로 뒤에 위치"
+        ],
+        "responsive": [
+          "요약 줄은 좁은 폭에서 줄바꿈되고 칩이 아래로 내려감",
+          "판정 상자는 폭 100%",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "좌측 색 띠 대신 전체 테두리를 써 강조 규칙을 지킴",
+          "반대 근거를 유리한 근거와 같은 격으로 표시",
+          "실측과 산출을 색이 아니라 칩 단어로 구분"
+        ],
+        "tokens": [
+          "--accent",
+          "--accent-soft",
+          "--line",
+          "--soft",
+          "--r-md",
+          "--r-sm",
+          "--ease"
+        ]
+      }
+    },
+    {
+      "id": "trade-0018",
+      "status": "implemented",
+      "renderer": "desk-rail",
+      "title": "데스크 사이드바 레일",
+      "summary": "현재 위치와 구역별 미처리 건수를 한 줄에서 함께 읽는 검은 제어 레일",
+      "family": "레이아웃 · 내비",
+      "category": "screens",
+      "contractRefs": [
+        "CT-NAV-SELECTION",
+        "CT-RESPONSIVE-COMPOSITION"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-28"
+      ],
+      "spec": {
+        "title": "데스크 사이드바 레일",
+        "useWhen": "작업 구역이 5~8개이고 사용자가 그 사이를 자주 오갈 때. 각 구역의 대기 물량이 이동 순서를 결정하는 경우에 씁니다.",
+        "avoidWhen": "구역이 3개 이하이거나 순차 진행 흐름일 때. 전자는 탭이, 후자는 스텝이 맞습니다.",
+        "motion": "항목 배경·글자색 140ms ease. 현재 위치 표시는 이동 애니메이션 없이 즉시 바뀝니다.",
+        "anatomy": [
+          "구역 이름과 한 줄 설명",
+          "미처리 건수 배지",
+          "조치 필요를 알리는 경고 배지",
+          "현재 위치를 알리는 좌측 띠",
+          "선택된 구역의 작업면"
+        ],
+        "dimensions": [
+          "레일 폭 216px, 항목 최소 높이 44px",
+          "좌측 현재 위치 띠 2px",
+          "배지 반경 999px tabular",
+          "640px 미만에서 수평 스크롤 레일로 전환"
+        ],
+        "states": [
+          "기본 — 현재 구역 강조",
+          "hover — 배경 밝아짐",
+          "경고 — 붉은 배지와 느낌표",
+          "0건 — 배지를 만들지 않음",
+          "좁은 폭 — 수평 배치, 설명 숨김"
+        ],
+        "keyboard": [
+          "nav 랜드마크와 aria-current=page 로 현재 위치 제공",
+          "항목은 링크로 순서대로 탐색됨",
+          "최소 44px 터치 타깃 유지"
+        ],
+        "responsive": [
+          "640px 미만에서 세로 레일이 가로 스크롤 목록으로 전환",
+          "전환 시 현재 위치 띠가 아래쪽 선으로 바뀜",
+          "좁은 폭에서 보조 설명을 숨겨 밀도 확보"
+        ],
+        "accessibility": [
+          "현재 위치를 색·굵기·좌측 띠 세 가지로 전달",
+          "경고를 색만이 아니라 느낌표 문자로 표기",
+          "어두운 배경에서 본문 대비 4.5:1 이상 유지"
+        ],
+        "tokens": [
+          "--rail",
+          "--rail-line",
+          "--accent",
+          "--danger",
+          "--t-meta",
+          "--t-caption",
+          "--ease"
+        ]
+      }
+    },
+    {
+      "id": "trade-0019",
+      "status": "implemented",
+      "renderer": "tier-cards",
+      "title": "3단 위계 카드",
+      "summary": "같은 카드를 반복하지 않고 정보 등급에 따라 밀도와 강조를 달리하는 규칙",
+      "family": "레이아웃 · 내비",
+      "category": "screens",
+      "contractRefs": [
+        "CT-CONTENT-COLLECTION",
+        "CT-RESPONSIVE-COMPOSITION"
+      ],
+      "sourceRefs": [
+        "ui-ux-pro-max:styles-csv-28"
+      ],
+      "spec": {
+        "title": "3단 위계 카드",
+        "useWhen": "한 화면에 중요도가 다른 정보가 섞여 있을 때. 무엇을 먼저 봐야 하는지가 화면 구조로 드러나야 하는 경우에 씁니다.",
+        "avoidWhen": "항목들이 같은 격일 때. 그때는 균일한 목록이나 표가 정직합니다.",
+        "motion": "정적입니다. 등급은 배치와 밀도로 전달하며 등장 애니메이션으로 강조하지 않습니다.",
+        "anatomy": [
+          "t1 — 지금 판단을 바꾸는 한 가지, 화면당 하나",
+          "t2 — 맥락을 주는 2~3개 묶음",
+          "t3 — 참조 수치 행 나열",
+          "등급 규칙을 설명한 각주"
+        ],
+        "dimensions": [
+          "t1 강조 테두리와 배경, 제목 1.25rem",
+          "t2 테두리만, 제목 1.0625rem",
+          "t3 하단 구분선만, 제목 0.8125rem 인라인",
+          "t2 격자 auto-fit minmax(240px,1fr)"
+        ],
+        "states": [
+          "t1 없음 — 그 자리를 비우고 t2 부터 시작",
+          "t1 위험 — 테두리와 배경을 위험색으로 교체",
+          "t3 결측 — 값 자리에 사유 표기"
+        ],
+        "keyboard": [
+          "등급 순서가 곧 문서 순서이므로 읽는 순서가 중요도와 일치",
+          "조작 지점은 각 카드 안에 별도로 배치"
+        ],
+        "responsive": [
+          "t2 격자는 auto-fit 으로 좁은 폭에서 1열",
+          "t3 행은 항상 1열 유지",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "중요도를 크기·테두리·배경·위치 네 가지로 전달",
+          "같은 크기 카드 반복을 금지하는 것이 이 규칙의 목적",
+          "t1 이 둘 이상이면 위계가 무너지므로 하나로 제한"
+        ],
+        "tokens": [
+          "--accent",
+          "--accent-soft",
+          "--line",
+          "--line-strong",
+          "--r-md",
+          "--t-head",
+          "--t-sub"
+        ]
+      }
+    },
+    {
+      "id": "trade-0020",
+      "status": "implemented",
+      "renderer": "view-tabs",
+      "title": "이동하는 선택 지시자 탭",
+      "summary": "각 탭을 따로 칠하지 않고 하나의 선택 지시자가 항목 사이를 이동하는 전환",
+      "family": "레이아웃 · 내비",
+      "category": "motion",
+      "contractRefs": [
+        "CT-NAV-SELECTION",
+        "CT-MOTION-SHARED-GEOMETRY"
+      ],
+      "sourceRefs": [
+        "60fps:trading-view-stock-graph"
+      ],
+      "spec": {
+        "title": "이동하는 선택 지시자 탭",
+        "useWhen": "2~4개의 대등한 관점 사이를 오갈 때. 같은 대상을 다른 기간·관점으로 볼 때 씁니다.",
+        "avoidWhen": "선택이 값을 바꾸거나 항목이 동적으로 늘어날 때. 전자는 입력 컨트롤, 후자는 목록이 맞습니다.",
+        "motion": "지시자 이동 220ms ease-out(transform 과 width). 각 탭을 따로 칠했다 지우지 않고 하나의 지시자가 이어서 움직입니다. reduced-motion 에서 전환이 제거되고 즉시 위치합니다.",
+        "anatomy": [
+          "알약 모양 트랙",
+          "하나의 이동하는 선택 지시자",
+          "탭 라벨",
+          "선택에 따라 바뀌는 패널"
+        ],
+        "dimensions": [
+          "트랙 padding 4px, 반경 999px",
+          "탭 padding 8px 18px, 최소 높이 40px",
+          "지시자 상하 여백 4px, 그림자 1px 3px"
+        ],
+        "states": [
+          "비활성 — muted 라벨",
+          "선택 — 흰 지시자 위 진한 라벨과 굵기 증가",
+          "포커스 — 지시자와 별개로 포커스 링 표시",
+          "리사이즈 — 지시자 위치·폭 재계산"
+        ],
+        "keyboard": [
+          "role=tablist 와 aria-selected 로 상태 제공",
+          "좌우 화살표로 탭 이동, 로빙 tabindex 적용",
+          "포커스 링을 지시자로 대체하지 않음"
+        ],
+        "responsive": [
+          "트랙은 내용 폭에 맞춰 늘어나며 좁은 폭에서도 유지",
+          "창 크기 변경 시 지시자 위치를 다시 계산",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "선택 상태를 위치·배경·굵기 세 가지로 전달",
+          "지시자와 키보드 포커스 표시를 분리",
+          "패널 내용이 선택과 함께 실제로 바뀜"
+        ],
+        "tokens": [
+          "--soft",
+          "--surface",
+          "--ink",
+          "--muted",
+          "--line",
+          "--ease",
+          "--t-meta"
+        ]
+      }
+    },
+    {
+      "id": "trade-0021",
+      "status": "implemented",
+      "renderer": "empty-beside-filled",
+      "title": "빈 상태를 찬 상태 옆에",
+      "summary": "빈 자리를 별도 화면으로 밀지 않고 채워진 것 옆에 두어 다음 행동을 만드는 배치",
+      "family": "레이아웃 · 내비",
+      "category": "screens",
+      "contractRefs": [
+        "CT-STATUS-EMPTY-ERROR",
+        "CT-CONTENT-COLLECTION"
+      ],
+      "sourceRefs": [
+        "uxsnaps:83a1059d-721f-44a3-93b6-7e127dc921b5"
+      ],
+      "spec": {
+        "title": "빈 상태를 찬 상태 옆에",
+        "useWhen": "항목을 더 추가할 수 있고 추가가 실제로 이득일 때. 사용자가 \"더 넣을 수 있다\"를 알아야 하는 경우에 씁니다.",
+        "avoidWhen": "추가가 불가능하거나 이득이 불확실할 때. 빈 자리를 보여 주는 것이 압박이 됩니다.",
+        "motion": "추가 버튼 배경 140ms ease. 빈 슬롯이 주의를 끌기 위해 움직이지 않습니다.",
+        "anatomy": [
+          "채워진 슬롯의 성과 수치와 상태 칩",
+          "비어 있는 파선 슬롯",
+          "빈 슬롯 안의 이득 설명",
+          "추가 행동 버튼"
+        ],
+        "dimensions": [
+          "슬롯 최소 높이 170px, 반경 10px",
+          "빈 슬롯은 파선 테두리와 낮은 배경",
+          "격자 auto-fit minmax(240px,1fr)",
+          "추가 버튼 최소 높이 44px"
+        ],
+        "states": [
+          "채워짐 — 수치와 가동 칩",
+          "관찰 — 경고 칩과 사유",
+          "비어 있음 — 이득 설명과 추가 버튼",
+          "추가 불가 — 빈 슬롯 대신 사유만 표시"
+        ],
+        "keyboard": [
+          "빈 슬롯의 추가 버튼이 순서대로 포커스됨",
+          "채워진 슬롯의 상태는 칩 텍스트로 읽힘"
+        ],
+        "responsive": [
+          "격자는 auto-fit 으로 좁은 폭에서 1열",
+          "빈 슬롯이 마지막에 오도록 문서 순서 유지",
+          "320px에서 가로 스크롤 없음"
+        ],
+        "accessibility": [
+          "빈 상태를 \"없음\"이 아니라 다음 행동으로 서술",
+          "파선과 배경으로 빈 자리를 색 없이도 구분",
+          "추가 버튼에 명확한 동사 라벨 사용"
+        ],
+        "tokens": [
+          "--line",
+          "--line-strong",
+          "--soft",
+          "--accent",
+          "--accent-soft",
+          "--r-md",
+          "--ease"
+        ]
+      }
+    }
+  ]
+}

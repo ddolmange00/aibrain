@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>AIBRAIN Frontend Atlas</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#atlas-main">본문으로 건너뛰기</a>
+    <div class="atlas-shell">
+      <header class="atlas-header">
+        <a class="atlas-brand" href="#/visual" aria-label="AIBRAIN Frontend Atlas 홈">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>AIBRAIN</strong><small>Frontend Atlas</small></span>
+        </a>
+        <form class="global-search" id="global-search-form" role="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
+          <label class="sr-only" for="global-query">디자인 ID, 과업, 상태 검색</label>
+          <input id="global-query" name="q" type="search" autocomplete="off" placeholder="ID, 과업, 상태 검색 — 예: agent progress permission" />
+          <kbd>Ctrl K</kbd>
+        </form>
+        <div class="header-actions">
+          <span class="live-state" id="live-state"><i></i>실시간 동기화</span>
+          <button class="icon-button" id="refresh-button" type="button" aria-label="자료 새로고침" title="자료 새로고침">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5m9.2-4A7 7 0 0 0 6.4 6.4L4 11m16 2-2.4 4.6A7 7 0 0 1 5.8 16"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <aside class="atlas-rail" aria-label="아카이브 카테고리">
+        <div class="rail-heading">
+          <span>Library</span>
+          <strong id="rail-total">735</strong>
+          <small>actual media</small>
+        </div>
+        <nav id="category-nav"></nav>
+        <div class="rail-foot">
+          <p>사람이 보고 고른 ID를<br />에이전트가 그대로 읽습니다.</p>
+          <code id="rail-revision">revision —</code>
+        </div>
+      </aside>
+
+      <main class="atlas-main" id="atlas-main" tabindex="-1">
+        <section class="atlas-overview" aria-labelledby="atlas-title">
+          <div class="overview-copy">
+            <h1 id="atlas-title">AI 프런트엔드 비주얼 라이브러리</h1>
+            <p>외부 디자인 10,726건을 탐색하고, 프로젝트 중 승인한 항목만 별도 컬렉션에 저장합니다.</p>
+          </div>
+          <dl class="overview-stats">
+            <div><dt>실제 미디어</dt><dd id="stat-media">—</dd></div>
+            <div><dt>승인 저장</dt><dd id="stat-examples">—</dd></div>
+            <div><dt>자료·규격</dt><dd id="stat-sources">—</dd></div>
+            <div><dt>구현 계약</dt><dd id="stat-contracts">—</dd></div>
+          </dl>
+        </section>
+
+        <div class="mode-bar">
+          <div class="mode-switch" role="tablist" aria-label="아카이브 보기">
+            <button type="button" role="tab" data-view="visual" aria-selected="true">비주얼 탐색 <span id="visual-count">0</span></button>
+            <button type="button" role="tab" data-view="gallery" aria-selected="false">승인 컬렉션 <span id="gallery-count">0</span></button>
+            <button type="button" role="tab" data-view="docs" aria-selected="false">자료·규격 <span id="catalog-count">0</span></button>
+            <button type="button" role="tab" data-view="contracts" aria-selected="false">구현 계약 <span id="contract-count">0</span></button>
+          </div>
+          <p id="mode-description">실제 이미지와 영상을 카테고리별로 보고 AIBRAIN ID를 선택합니다.</p>
+        </div>
+
+        <section class="view-panel is-active" id="visual-view" role="tabpanel" aria-label="비주얼 탐색">
+          <header class="visual-head">
+            <div><span class="eyebrow">735 ACTUAL MEDIA</span><h2>보고 고르는 디자인 아카이브</h2><p>가짜 프리뷰 대신 수집된 원본 이미지와 영상을 그대로 표시합니다. 항목을 열면 ID·출처·구현 계약을 함께 확인할 수 있습니다.</p></div>
+            <div class="visual-proof"><span><i></i> 영상 <b id="video-count">0</b></span><span><i></i> 이미지 <b id="image-count">0</b></span></div>
+          </header>
+          <div class="visual-filter-rail" id="visual-filter-rail" aria-label="비주얼 카테고리"></div>
+          <form class="visual-filters" id="visual-filter-form">
+            <label>미디어<select id="visual-media-filter"><option value="visual">이미지 + 영상</option><option value="video">영상만</option><option value="image">이미지만</option></select></label>
+            <label>출처<select id="visual-source-filter"><option value="all">전체 출처</option></select></label>
+            <button class="quiet-button" type="button" id="visual-clear-filters">필터 초기화</button>
+            <span id="visual-result-count" role="status"></span>
+          </form>
+          <div class="visual-grid" id="visual-grid"></div>
+          <div class="load-more-wrap"><button class="quiet-button" id="visual-load-more" type="button" hidden>비주얼 더 보기</button></div>
+        </section>
+
+        <section class="view-panel" id="gallery-view" role="tabpanel" aria-label="승인 컬렉션" hidden>
+          <div class="gallery-workbench">
+            <div class="preview-column">
+              <header class="selection-header">
+                <div>
+                  <div class="selection-id-row"><code id="selected-id">—</code><span class="evidence-badge implemented">대표님 승인 저장</span></div>
+                  <h2 id="selected-title">승인된 디자인 없음</h2>
+                  <p id="selected-summary"></p>
+                </div>
+                <div class="selection-actions">
+                  <button class="quiet-button" id="copy-id" type="button">ID 복사</button>
+                  <button class="primary-button" id="open-isolated" type="button">HTML만 열기</button>
+                </div>
+              </header>
+              <div class="preview-toolbar" aria-label="HTML 미리보기 제어">
+                <div class="viewport-switch" role="group" aria-label="미리보기 너비">
+                  <button type="button" data-width="wide" aria-pressed="true">Wide</button>
+                  <button type="button" data-width="tablet" aria-pressed="false">Tablet</button>
+                  <button type="button" data-width="mobile" aria-pressed="false">Mobile</button>
+                </div>
+                <span><i></i> CSP — default-src 'none'</span>
+                <button class="text-button" id="replay-preview" type="button">다시 재생</button>
+              </div>
+              <div class="preview-stage">
+                <div class="frame-status" id="frame-status"><span class="frame-spinner" aria-hidden="true"></span><strong>HTML 예시를 준비합니다</strong><p>렌더러 응답을 확인하는 중입니다.</p></div>
+                <iframe id="specimen-frame" title="선택한 디자인 실제 HTML 미리보기" allow="" referrerpolicy="no-referrer"></iframe>
+              </div>
+            </div>
+
+            <aside class="inspector" aria-label="디자인 상세 규격">
+              <div class="inspector-tabs" role="tablist" aria-label="상세 정보 보기">
+                <button type="button" role="tab" data-inspector="spec" aria-selected="true">규격</button>
+                <button type="button" role="tab" data-inspector="code" aria-selected="false">HTML</button>
+                <button type="button" role="tab" data-inspector="source" aria-selected="false">근거</button>
+              </div>
+              <div id="inspector-content"></div>
+            </aside>
+          </div>
+          <section class="specimen-browser" aria-labelledby="specimen-browser-title">
+            <header>
+              <div><h2 id="specimen-browser-title">승인한 디자인</h2><p>자동 생성 없이 프로젝트 중 저장 승인을 받은 항목만 누적합니다.</p></div>
+              <span id="specimen-filter-result"></span>
+            </header>
+            <div class="specimen-strip" id="specimen-strip"></div>
+          </section>
+        </section>
+
+        <section class="view-panel" id="docs-view" role="tabpanel" aria-label="자료와 규격" hidden>
+          <header class="catalog-head">
+            <div><h2>10,726개 자료·규격 인덱스</h2><p>미디어가 없는 코드·스킬·방법론도 가짜 그림으로 꾸미지 않고, 검색 가능한 근거와 구현 계약으로 표시합니다.</p></div>
+            <div class="catalog-proof"><span class="evidence-badge contract">구현 계약 연결</span><span class="evidence-badge reviewed">출처 보존</span></div>
+          </header>
+          <form class="catalog-filters" id="catalog-filter-form">
+            <label>출처<select id="source-filter"><option value="all">전체 출처</option></select></label>
+            <label>증거 수준<select id="evidence-filter"><option value="all">전체 수준</option><option value="visual-reviewed">시각 검수</option><option value="source-code">소스 코드</option><option value="primary-page+media-linked">원본+미디어 연결</option><option value="primary-page">원본 페이지</option><option value="search-index">검색 인덱스</option></select></label>
+            <button class="quiet-button" type="button" id="clear-filters">필터 초기화</button>
+            <span id="catalog-result-count" role="status"></span>
+          </form>
+          <div class="catalog-list" id="catalog-list"></div>
+          <div class="load-more-wrap"><button class="quiet-button" id="load-more" type="button" hidden>다음 결과 불러오기</button></div>
+        </section>
+
+        <section class="view-panel" id="contracts-view" role="tabpanel" aria-label="구현 계약" hidden>
+          <header class="catalog-head">
+            <div><h2>28개 구현 계약</h2><p>10,726개 소스를 상태·접근성·반응형·모션의 실제 코드 요구사항으로 연결합니다.</p></div>
+          </header>
+          <div class="contract-index" id="contract-index"></div>
+        </section>
+      </main>
+    </div>
+    <dialog class="visual-detail" id="visual-detail" aria-labelledby="visual-detail-title">
+      <button class="dialog-close" id="visual-detail-close" type="button" aria-label="상세 닫기">×</button>
+      <div id="visual-detail-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

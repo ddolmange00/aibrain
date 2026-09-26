@@ -1,0 +1,13 @@
+{
+  "name": "aibrain-uiux-archive",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs --host 127.0.0.1 --port 4174",
+    "dev:tailscale": "node server.mjs --host 0.0.0.0 --port 4174",
+    "get": "node scripts/get.mjs",
+    "test": "node --test",
+    "validate": "node scripts/validate.mjs"
+  }
+}
