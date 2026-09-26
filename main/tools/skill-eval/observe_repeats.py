@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """skill-factory 관측판 — 반복 수동 절차를 탐지해 스킬 제안 후보를 남긴다.
 
-PRINCIPLES §5(자가발전)의 "반복 워크플로 → 전용 스킬" 판정을 감이 아니라 관측으로 바꾼다.
+"반복 워크플로 → 전용 스킬" 판정을 감이 아니라 관측으로 바꾼다.
 main/skills/README.md "무브 신설 게이트" 1번(반복 임계)의 **입력 데이터**만 생산한다 —
 스킬을 만들지 않고, 게이트 2·3(중복 아님·부채 감내) 판정은 lead 몫이다.
 
@@ -18,7 +18,7 @@ main/skills/README.md "무브 신설 게이트" 1번(반복 임계)의 **입력 
   이미 있는 후보는 건수·최근일만 갱신하고, `최초관측`과 사람이 적은 `판정` 열은 보존한다.
 
 실행(수동/월간 — 새 훅을 붙이지 않는다. Stop 훅은 이미 orca claude-hook.cmd 가 점유):
-  python main/skills/skill-creator/scripts/observe_repeats.py --days 30
+  python main/tools/skill-eval/observe_repeats.py --days 30
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ SHELL_TOOLS = ("Bash", "PowerShell")
 
 # 범용 셸 원시동작 = 스킬 후보가 아니다(README "무브 신설 게이트" 2번 중복 아님에서 이미 탈락 —
 # 파일 열람·검색·이동·git 워크플로는 내장 도구/기존 무브가 덮는다). 첫 토큰으로 거른다.
-# 제외 건수는 산출 블록에 그대로 남긴다(숨김 금지 — PRINCIPLES §3-O⑤). --no-filter 로 해제.
+# 제외 건수는 산출 블록에 그대로 남긴다(숨김 금지). --no-filter 로 해제.
 GENERIC_FIRST_TOKENS = {
     # 열람·검색
     "cat", "head", "tail", "less", "more", "sed", "awk", "cut", "sort", "uniq", "tr",
@@ -269,12 +269,12 @@ HEADER = """---
 type: source
 status: active
 tags: [aibrain, skills, self-improve, observation]
-origin: main/skills/skill-creator/scripts/observe_repeats.py
+origin: main/tools/skill-eval/observe_repeats.py
 ---
 
 # 스킬 제안 후보 (관측 산출 — 자동 갱신 블록)
 
-> 생성기 = `main/skills/skill-creator/scripts/observe_repeats.py`(수동/월간). 이 파일은 **관측**이지 판정이 아니다.
+> 생성기 = `main/tools/skill-eval/observe_repeats.py`(수동/월간). 이 파일은 **관측**이지 판정이 아니다.
 > 후보 → 스킬 신설은 [main/skills/README.md](../../main/skills/README.md) "무브 신설 게이트" 3관문을 전부 통과할 때만.
 > `판정` 열은 사람이 적는다(미판정 / 게이트2 중복 / 게이트3 부채 / 채택). 재실행해도 보존된다.
 
@@ -284,7 +284,7 @@ origin: main/skills/skill-creator/scripts/observe_repeats.py
 def main() -> int:
     ap = argparse.ArgumentParser(description="반복 절차 관측 → 스킬 제안 후보")
     default_projects = Path.home() / ".claude" / "projects"
-    repo_root = Path(__file__).resolve().parents[4]
+    repo_root = Path(__file__).resolve().parents[3]
     ap.add_argument("--projects-dir", default=str(default_projects))
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--min-sessions", type=int, default=3)

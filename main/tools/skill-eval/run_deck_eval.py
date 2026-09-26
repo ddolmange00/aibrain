@@ -5,7 +5,7 @@ stock run_eval.py 와의 차이: 임시 커맨드 파일 1개를 고립 테스�
 중립 아레나 디렉터리에서 `claude -p` 를 그대로 띄워 **실제로 로드된 전체 스킬**
 중 어느 것이 발동하는지(첫 Skill 호출의 skill 인자)를 기록한다.
 → 불리언이 아니라 혼동 행렬을 얻는다(어떤 스킬이 대신 이겼는가).
-→ 측정 환경 = 실환경(PRINCIPLES 원칙 G).
+→ 측정 환경 = 실환경.
 
 eval set 형식: {"evals": [{"id", "query", "expected": "<skill>"|"none", "note"}]}
 env 주의: 부모 Claude Code 세션의 CLAUDE* 환경변수가 남으면 중첩 claude -p 가
@@ -35,7 +35,7 @@ def clean_env() -> dict:
     Windows 주의(2026-09-13 실측): keep 목록에 `SystemRoot` 가 없으면 claude 가
     `error: The %SystemRoot% environment variable is not set. Bun needs this set in order
     for network requests to work.` 로 rc=1·stdout 0바이트로 죽는다 — 모델 호출 전에 죽으므로
-    모든 프로브가 조용히 `none`(무발동)으로 기록돼 측정 전체가 거짓 정상이 된다(§3-O②).
+    모든 프로브가 조용히 `none`(무발동)으로 기록돼 측정 전체가 거짓 정상이 된다(PRINCIPLES 조용한 폴백 금지).
     아래 Windows 필수 변수는 CLAUDE* 와 무관하므로 keep 해도 교착 방지 목적은 유지된다.
     """
     keep = (

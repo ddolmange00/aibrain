@@ -10,7 +10,7 @@ trigger-evals.json + run_deck_eval.py 가 발동률을 재고, 이 쌍(outcome-e
             실행 방식(clean env·stream-json·Windows 리더 스레드)은 run_deck_eval.py 에서 재사용.
   ② 채점  — **fresh-context** 로 두 번째 `claude -p` 를 띄운다. 채점자는 산출물과 채점표만
             보고(스킬 본문·이 대화 맥락 없음) check 별 pass/fail 을 JSON 으로 낸다.
-            PRINCIPLES §7-2 "자기비판보다 diff+기준만 보는 fresh-context refute 가 우수".
+            자기비판보다 diff+기준만 보는 fresh-context refute 가 우수하다.
   → 스킬 점수 = 과업들의 (통과 check / 전체 check) 평균(0~1) · 순위표 JSON + markdown.
 
 주의
@@ -19,7 +19,7 @@ trigger-evals.json + run_deck_eval.py 가 발동률을 재고, 이 쌍(outcome-e
     조립만 검증할 때는 `--dry-run`(claude 호출 0, 프롬프트·채점표만 파일로 냄).
 
 사용:
-  python run_outcome_eval.py --eval-set ../../outcome-evals.json --arena <중립디렉터리> \\
+  python run_outcome_eval.py --eval-set ../../skills/outcome-evals.json --arena <중립디렉터리> \\
       --out-dir <산출디렉터리> [--only analyze,write] [--dry-run]
 """
 
@@ -121,7 +121,7 @@ def run_claude(prompt: str, arena: str, timeout: int, model: str | None) -> dict
                     continue
                 etype = event.get("type")
                 if etype == "assistant":
-                    # 한도 소진·API 오류를 "빈 산출물"로 둔갑시키지 않는다(§3-O② 거짓 정상 금지)
+                    # 한도 소진·API 오류를 "빈 산출물"로 둔갑시키지 않는다(거짓 정상 금지)
                     if event.get("is_api_error_message") or event.get("error"):
                         texts = [b.get("text", "") for b in event.get("message", {}).get("content", [])
                                  if b.get("type") == "text"]
@@ -244,7 +244,7 @@ def write_dry_run(skills: list[dict], out_dir: Path) -> None:
 def main() -> int:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description="스킬 결과 품질 eval (실행 → fresh-context 채점 → 순위표)")
-    ap.add_argument("--eval-set", default=str(here.parents[1] / "outcome-evals.json"))
+    ap.add_argument("--eval-set", default=str(here.parents[1] / "skills" / "outcome-evals.json"))
     ap.add_argument("--arena", default=None, help="중립 프로젝트 디렉터리(cwd). 미지정=out-dir/arena")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--only", default=None, help="쉼표구분 스킬 이름 필터")

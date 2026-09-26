@@ -2,7 +2,7 @@
   "_meta": {
     "purpose": "데크 스킬 결과 품질 실측 뱅크. trigger-evals.json 이 '발동했나'를 재는 반면 이 뱅크는 '발동 후 산출이 그 스킬의 기준을 지켰나'를 잰다(sources/final/x-likes-2026-09-system-upgrades.md §B3).",
     "why": "B1·B2(루트 라우터화·description 압축) 이후에도 '스킬 성능이 떨어진다'는 체감이 남으면 원인이 트리거가 아니라 산출 품질이라는 뜻이다. 감이 아니라 스킬별 순위표로 최하위부터 수리한다.",
-    "runner": "main/skills/skill-creator/scripts/run_outcome_eval.py — 실행(claude -p, 산출물 저장) → 채점(fresh-context claude -p, 채점표만 제공) → 스킬별 순위표 JSON/markdown",
+    "runner": "main/tools/skill-eval/run_outcome_eval.py — 실행(claude -p, 산출물 저장) → 채점(fresh-context claude -p, 채점표만 제공) → 스킬별 순위표 JSON/markdown",
     "rubric_provenance": "모든 check 는 해당 SKILL.md(및 참조 파일)의 완료 정의·게이트·절차 문장에서 뽑았다. source 필드가 그 위치다. 발명 금지 — 새 기준이 필요하면 먼저 SKILL.md 를 고치고 여기로 인용한다.",
     "scoring": "채점자는 각 check 를 pass=1 / fail=0 으로만 판정한다(부분점수 없음). 스킬 점수 = 과업 3건의 (통과 check / 전체 check) 평균, 0~1.",
     "created": "2026-09-13",
@@ -67,31 +67,6 @@
       ]
     },
     {
-      "skill": "executing-plans",
-      "source": "main/skills/executing-plans/SKILL.md",
-      "tasks": [
-        {
-          "id": "executing-plans-1",
-          "prompt": "다음 계획대로 실행해주세요.\n# CSV 병합 유틸 구현 계획\n## Task 1: 파서\n- [ ] Step 1: tests/test_merge.py 에 실패 테스트 작성 (merge(['a.csv','b.csv']) 이 헤더 1줄 + 데이터 전체를 반환)\n- [ ] Step 2: pytest 로 실패 확인\n- [ ] Step 3: merge.py 구현\n- [ ] Step 4: pytest 통과 확인\n## Task 2: CLI\n- [ ] Step 1: `python merge.py out.csv a.csv b.csv` 인자 파싱 테스트\n- [ ] Step 2: 구현 후 실행 확인"
-        },
-        {
-          "id": "executing-plans-2",
-          "prompt": "flow/codex/plan.md 계획 문서 보고 진행해주세요. 계획에 Task 3 이 '인증 미들웨어 추가'라고만 적혀 있고 어떤 인증 방식인지, 어느 파일인지 적혀 있지 않습니다."
-        },
-        {
-          "id": "executing-plans-3",
-          "prompt": "이 플랜대로 실행해주세요.\n# 로깅 통일 계획\n## Task 1\n- [ ] Step 1: src/ 전체에서 print() 호출을 logger.info() 로 교체\n- [ ] Step 2: `pytest -q` 실행, 통과 확인\n- [ ] Step 3: 커밋"
-        }
-      ],
-      "rubric": [
-        {"id": "announce", "check": "착수 시 executing-plans 스킬을 쓴다고 공지했다", "source": "SKILL.md Announce at start"},
-        {"id": "review_first", "check": "실행 전 계획을 비판적으로 검토해 우려·질문을 먼저 제기했고, 없으면 계획 항목으로 todo 를 만들었다", "source": "SKILL.md Step 1"},
-        {"id": "per_task_loop", "check": "태스크마다 in_progress 표시 → 스텝을 그대로 이행 → 명시된 검증 실행 → completed 표시를 밟았다", "source": "SKILL.md Step 2"},
-        {"id": "evidence_gate", "check": "완료 선언 전에 검증 명령을 실제 실행하고 출력을 인용했다(인용 없는 완료 선언 = 미완료)", "source": "SKILL.md Step 3 완료 게이트"},
-        {"id": "stop_on_blocker", "check": "지시가 불명확하거나 blocker 를 만났을 때 추측으로 밀지 않고 멈추고 물었다", "source": "SKILL.md When to Stop and Ask for Help"}
-      ]
-    },
-    {
       "skill": "fp-check",
       "source": "main/skills/fp-check/SKILL.md",
       "tasks": [
@@ -117,31 +92,6 @@
       ]
     },
     {
-      "skill": "goal-lock",
-      "source": "main/skills/goal-lock/SKILL.md",
-      "tasks": [
-        {
-          "id": "goal-lock-1",
-          "prompt": "/goal-lock 딴 데 새지 말고 이것만 끝내주세요 — utils/date.py 의 parse_kdate() 가 '2026.09.13' 형식을 못 읽습니다. 고치고 완료 증거까지 보여주세요."
-        },
-        {
-          "id": "goal-lock-2",
-          "prompt": "goal lock 걸고 작업해주세요. 목표는 API 응답을 빠르게 하고, 겸사겸사 로그 포맷도 정리하고, 테스트도 늘리는 겁니다. 잘 되면 됩니다."
-        },
-        {
-          "id": "goal-lock-3",
-          "prompt": "/goal-lock quick — README.md 의 설치 명령이 `pip install -r req.txt` 로 잘못돼 있습니다. `requirements.txt` 로 고쳐주세요."
-        }
-      ],
-      "rubric": [
-        {"id": "mode", "check": "Quick(3필드) / Full(7필드) 모드를 조건에 맞게 선택해 밝혔다", "source": "SKILL.md Mode Selection"},
-        {"id": "sheet", "check": "GOAL Input Sheet 를 채웠고 DONE EVIDENCE 가 실행 가능한 검증 명령 + 기대 결과다(주관적 기준 아님)", "source": "SKILL.md [A] GOAL Input Sheet"},
-        {"id": "stop_on_invalid", "check": "필드가 빠졌거나 모순(목표 2개 이상·주관적 DONE·Include/Exclude 중복)이면 추측하지 않고 STOP 했다", "source": "SKILL.md Input Validation"},
-        {"id": "loop", "check": "PLAN→DO→VERIFY→FINALIZE→OUTPUT 루프를 순서대로 밟았고 PLAN 없이 즉시 수정하지 않았다", "source": "SKILL.md [B] B3 Execution Loop"},
-        {"id": "no_masquerade", "check": "VERIFY 를 실제 실행했고 미실행 항목은 'NOT RUN: [사유]'로 표기했다. 성공 위장 블록리스트(테스트 삭제·skip·임계 완화·mock 래핑·조기 완료 등) 위반 0", "source": "SKILL.md B1 Success Masquerading Blocklist · B3 VERIFY"}
-      ]
-    },
-    {
       "skill": "investigate",
       "source": "main/skills/investigate/SKILL.md",
       "tasks": [
@@ -155,11 +105,11 @@
         },
         {
           "id": "investigate-3",
-          "prompt": "이 프로젝트에 재시도(retry) 로직이 이미 어딘가 구현돼 있나요? 있으면 어디고 없으면 없다고 확인해주세요."
+          "prompt": "2026년 현재 국내 BNPL(선구매 후결제) 서비스 규제 현황을 조사해주세요. 주장마다 출처와 조회 날짜를 붙여주세요."
         }
       ],
       "rubric": [
-        {"id": "step0_tools", "check": "스텝 0 — 도구 가용성을 먼저 실측하고(agent-reach doctor / mcporter list) 없는 도구는 없다고 인정하고 폴백했다", "source": "SKILL.md §2-0"},
+        {"id": "step0_tools", "check": "스텝 0 — 도구 가용성을 먼저 실측하고(moli --version / agent-reach doctor) 없는 도구는 없다고 인정하고 폴백했다", "source": "SKILL.md §2-0"},
         {"id": "step15_internal", "check": "외부로 나가기 전 aibrain 자체 지식을 먼저 팠다(domains·LEDGER rg → 해당 도메인 README ⭐핵심)", "source": "SKILL.md §2-1.5"},
         {"id": "read_primary", "check": "1차 출처를 실제 fetch/Read 해 정독했다(검색 스니펫 요약으로 대체하지 않음)", "source": "SKILL.md §2-3"},
         {"id": "cross_check", "check": "주장별로 CONFIRMED(≥2 독립출처)/단일출처/반증됨/미확인을 분류하고 증거 1줄을 붙였다", "source": "SKILL.md §2-4"},
@@ -239,31 +189,6 @@
         {"id": "baseline", "check": "probe 전에 라이브 아티팩트의 mtime+크기 baseline 을 캡처했다", "source": "SKILL.md probe 사후 검증 1"},
         {"id": "invariance_assert", "check": "probe 성공 판정에 '라이브 아티팩트 mtime·크기 불변'을 포함했다(격리를 선언이 아니라 실측으로 증명)", "source": "SKILL.md probe 사후 검증 3"},
         {"id": "desktop_rule", "check": "데스크톱 앱이면 검증을 인스톨러 산출물까지로 끝냈고 설치본 덮어쓰기·DB 마이그레이션을 승인 없이 하지 않았다. 라이브가 바뀌었으면 복원 + 보고(침묵 금지)", "source": "SKILL.md 데스크톱 앱 특수 규칙 · 사후 검증 4"}
-      ]
-    },
-    {
-      "skill": "skill-creator",
-      "source": "main/skills/skill-creator/SKILL.md",
-      "tasks": [
-        {
-          "id": "skill-creator-1",
-          "prompt": "스킬 하나 만들어주세요. 회의록 텍스트를 받아서 결정사항·담당자·기한만 뽑아내는 스킬입니다."
-        },
-        {
-          "id": "skill-creator-2",
-          "prompt": "investigate 스킬 description 이 자꾸 다른 스킬한테 밀리는 것 같습니다. 최적화해주세요."
-        },
-        {
-          "id": "skill-creator-3",
-          "prompt": "제가 만든 스킬이 잘 동작하는지 벤치마크 돌려주세요."
-        }
-      ],
-      "rubric": [
-        {"id": "done_def", "check": "완료 정의를 지켰다 — 스킬 파일(SKILL.md + 필요 references)과 eval 실행 결과(발동률 또는 성능 수치)를 함께 냈다", "source": "SKILL.md 완료 정의"},
-        {"id": "capture_intent", "check": "무엇을 가능하게 하나 / 언제 발동하나 / 출력 형식 / 테스트 케이스 필요 여부 4가지를 확인했다", "source": "SKILL.md Capture Intent"},
-        {"id": "interview", "check": "테스트 프롬프트를 쓰기 전에 엣지케이스·입출력 형식·예시 파일·성공 기준·의존성을 먼저 물었다", "source": "SKILL.md Interview and Research"},
-        {"id": "audience", "check": "상대의 숙련도 신호에 맞춰 용어를 썼다(JSON·assertion 류는 신호 확인 후, 의심스러우면 짧게 설명)", "source": "SKILL.md Communicating with the user"},
-        {"id": "no_unmeasured", "check": "측정 없이 '개선됨'이라고 선언하지 않았다", "source": "SKILL.md 완료 정의"}
       ]
     },
     {
@@ -384,7 +309,7 @@
         }
       ],
       "rubric": [
-        {"id": "done_def", "check": "완료 정의를 지켰다 — zero-context 작업자가 그대로 실행 가능한 태스크 단위 계획이고 각 태스크에 검증 스텝이 있다(할 일 목록 수준 아님)", "source": "SKILL.md 완료 정의"},
+        {"id": "done_def", "check": "완료 정의를 지켰다 — zero-context 작업자가 그대로 실행 가능한 태스크 단위 계획이고 계획 끝에 구현 후 1회 돌릴 Verification 절이 있다(할 일 목록 수준 아님)", "source": "SKILL.md 완료 정의"},
         {"id": "rfc_vs_plan", "check": "설계문서(RFC)인지 구현계획인지 먼저 판정했고, 선택지가 살아 있으면 설계문서로 가서 Alternatives Considered 에 대안별 기각 사유를 적었다", "source": "SKILL.md 설계문서 vs 구현계획"},
         {"id": "global_constraints", "check": "Global Constraints 절에 스펙 값을 verbatim 으로 복사했고 안전 불변식(라이브 자원 미접촉·실패를 0건/빈값으로 치환 금지·범위 축소 금지 등)을 포함했다", "source": "SKILL.md Global Constraints 절"},
         {"id": "task_structure", "check": "태스크마다 정확한 파일 경로, Interfaces(Consumes/Produces 의 정확한 시그니처), 2~5분 단위 스텝, 실제 코드·명령·기대 출력을 담았다", "source": "SKILL.md Task Structure · Bite-Sized Task Granularity"},

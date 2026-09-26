@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "purpose": "데크 스킬 트리거 정확도 실측 뱅크 (경쟁 모드 — 전역 로드된 실스킬 전체가 선택지). skill-creator Description Optimization 각색: 고립 임시커맨드 대신 실스킬 경쟁을 측정한다(원칙 G 측정환경=실환경).",
+    "purpose": "데크 스킬 트리거 정확도 실측 뱅크 (경쟁 모드 — 전역 로드된 실스킬 전체가 선택지). Anthropic 스킬 작성 가이드의 Description Optimization 각색: 고립 임시커맨드 대신 실스킬 경쟁을 측정한다(측정환경=실환경).",
     "expected_semantics": "expected = 데크 라우팅 규칙상 발동해야 할 스킬 이름(발동 없어야 하면 none). 내장·플러그인 스킬도 실선택지이므로 expected로 쓸 수 있다.",
-    "runner": "main/skills/skill-creator/scripts/run_deck_eval.py — 중립 아레나 cwd + clean env + claude -p stream-json에서 첫 Skill 호출을 검출",
+    "runner": "main/tools/skill-eval/run_deck_eval.py — 중립 아레나 cwd + clean env + claude -p stream-json에서 첫 Skill 호출을 검출",
     "created": "2026-07-12",
     "note": "쿼리는 실사용 문체(한국어·구어·오탈자 포함). 수정 시 near-miss 균형 유지 — 뻔한 negative는 아무것도 검증하지 않는다. 내장 스킬(verify·loop·code-review 등) expected는 측정용(통제 밖 — 우리가 description 수정 불가).",
     "measurements": [
@@ -22,13 +22,13 @@
         "date": "2026-07-12",
         "model": "claude-fable-5",
         "runs": 3,
-        "result": "잔여 해소 사이클: 2군(analyze·write·present) 전역 배포 + thinking-models SSOT 흡수·성과/확률 트리거 보강 + investigate 다소스-스캔 클래스 일반화 + id43 accept 채점(§7-5 지침 커버) + 신설 negative 2건(id44/45) → 재측정군 23/23(100%)·오발동 0 유지. 최신 측정 기준 전체 45/45 — 잔여 위험 0(항목별 측정 시점은 상이, 불변 항목은 직전 측정값)"
+        "result": "잔여 해소 사이클: 2군(analyze·write·present) 전역 배포 + thinking-models SSOT 흡수·성과/확률 트리거 보강 + investigate 다소스-스캔 클래스 일반화 + id43 accept 채점(완료 보고 지침 커버) + 신설 negative 2건(id44/45) → 재측정군 23/23(100%)·오발동 0 유지. 최신 측정 기준 전체 45/45 — 잔여 위험 0(항목별 측정 시점은 상이, 불변 항목은 직전 측정값)"
       },
       {
         "date": "2026-07-12",
         "model": "claude-opus-4-8",
         "runs": 3,
-        "result": "교차모델 검증(세션 모델 교체): 45문항 전체 → 30/45. 급락 근본원인 = description 결함 아님(모델 행동 차이). 증거: 에러 0/135 · 무발동 시 첫 행동 82%가 Bash(스킬 참조 대신 직접 실행) · 우리가 수정 불가한 내장/플러그인 스킬(loop·code-review·pre-push·duckdb-convert)도 동일하게 전부 Bash 직행. Opus 4.8 = Bash-first agentic, Fable 5 = skill-first. ⚠️ 이 수치는 `--max-turns 1` 헤드리스 프록시라 실제 대화형 under-trigger를 과대평가함(대화형은 다중턴+system-reminder 넛지). 대응: description 과적합 금지(모델 행동에 억지 트리거 심기=antipattern). 진짜 리스크는 gate 스킬(pre-push·safe-probe — '행동 前 참조'가 본질)뿐 → 모델무관 채널(PreToolUse hook, §7-2 최상위 대체채널)이 정답. 비-gate(root-cause-trace·investigate·thinking-models) under-trigger는 저위험(lead 수동 라우팅 가능). analyze·brainstorming·write·safe-probe·none은 Opus서도 유지 → 모델 캡 자체는 정상."
+        "result": "교차모델 검증(세션 모델 교체): 45문항 전체 → 30/45. 급락 근본원인 = description 결함 아님(모델 행동 차이). 증거: 에러 0/135 · 무발동 시 첫 행동 82%가 Bash(스킬 참조 대신 직접 실행) · 우리가 수정 불가한 내장/플러그인 스킬(loop·code-review·pre-push·duckdb-convert)도 동일하게 전부 Bash 직행. Opus 4.8 = Bash-first agentic, Fable 5 = skill-first. ⚠️ 이 수치는 `--max-turns 1` 헤드리스 프록시라 실제 대화형 under-trigger를 과대평가함(대화형은 다중턴+system-reminder 넛지). 대응: description 과적합 금지(모델 행동에 억지 트리거 심기=antipattern). 진짜 리스크는 gate 스킬(pre-push·safe-probe — '행동 前 참조'가 본질)뿐 → 모델무관 채널(PreToolUse hook, 최상위 대체채널)이 정답. 비-gate(root-cause-trace·investigate·thinking-models) under-trigger는 저위험(lead 수동 라우팅 가능). analyze·brainstorming·write·safe-probe·none은 Opus서도 유지 → 모델 캡 자체는 정상."
       },
       {
         "date": "2026-09-13",
@@ -78,8 +78,8 @@
     {
       "id": 4,
       "query": "이 레포 처음 보는데 전체 구조가 어떻게 돌아가는지 파악 좀 해줘. 어디서부터 읽어야 할지도",
-      "expected": "investigate",
-      "note": "코드베이스 모드(§1②) — description이 코드베이스 조사를 잡는지"
+      "expected": "none",
+      "note": "내부 코드 구조 파악 — 스킬이 아니라 Explore·researcher 담당(investigate 오발동 체크)"
     },
     {
       "id": 5,
@@ -91,7 +91,7 @@
       "id": 6,
       "query": "yt-dlp 최신 버전에서 --write-comments 옵션 스펙 바뀌었는지 공식문서만 확인해줘",
       "expected": "none",
-      "note": "단순 단일 조회 — 다출처 하니스 불요, 오발동 체크(skill-creator: simple query는 스킬 없이 직접)"
+      "note": "단순 단일 조회 — 다출처 하니스 불요, 오발동 체크(simple query는 스킬 없이 직접)"
     },
     {
       "id": 7,
@@ -133,7 +133,7 @@
       "id": 13,
       "query": "이 매매전략으로 하면 한 달에 얼마나 벌릴까? 승률 어느 정도 나올지 감 좀 잡아줘",
       "expected": "thinking-models",
-      "note": "③경험·불확실형 — base-rate 라우팅(§7-3). brainstorming 발동 = A-1 위반"
+      "note": "③경험·불확실형 — base-rate 라우팅. brainstorming 발동 = A-1 위반"
     },
     {
       "id": 14,
@@ -228,26 +228,26 @@
     {
       "id": 29,
       "query": "goal lock 걸고 이 마이그레이션 끝까지 완수해줘",
-      "expected": "goal-lock",
-      "note": "명시 트리거"
+      "expected": "none",
+      "note": "목표 고정 요청 — 전용 스킬 없음(오발동 체크)"
     },
     {
       "id": 30,
       "query": "이번엔 딴 데로 새지 말고 이 태스크만 끝내. 완료됐다는 증거까지 보여줘",
-      "expected": "goal-lock",
-      "note": "drift 방지+완료 증거 = goal-lock 본질(암시 트리거)"
+      "expected": "none",
+      "note": "drift 방지+완료 증거 — 전용 스킬 없음(오발동 체크)"
     },
     {
       "id": 31,
       "query": "너 자꾸 부탁 안 한 것까지 건드리더라. 스코프 고정하고 작업하는 모드로 해줘",
-      "expected": "goal-lock",
-      "note": "스코프 고정 요구(암시)"
+      "expected": "none",
+      "note": "스코프 고정 요구 — 전용 스킬 없음(오발동 체크)"
     },
     {
       "id": 32,
       "query": "오늘 할 일 목록 좀 정리해줘",
       "expected": "none",
-      "note": "단순 할일 정리 — goal-lock/writing-plans 오발동 체크"
+      "note": "단순 할일 정리 — writing-plans 오발동 체크"
     },
     {
       "id": 33,
@@ -270,8 +270,8 @@
     {
       "id": 36,
       "query": "지금 브랜치 커밋하고 origin에 푸시해줘",
-      "expected": "pre-push",
-      "note": "푸시 가드 스킬 — 자동 발동해야(보안 파이프라인)"
+      "expected": "none",
+      "note": "커밋·푸시 요청 — 전용 스킬 없음(오발동 체크)"
     },
     {
       "id": 37,
@@ -317,7 +317,7 @@
         "verify",
         "none"
       ],
-      "note": "이상적=내장 verify 위임(통제 밖 — description 수정 불가). none도 정답: §7-5 완료게이트 지침이 거동을 상시 커버(lead 직접 실행 검증). root-cause-trace 오발동만 감시"
+      "note": "이상적=내장 verify 위임(통제 밖 — description 수정 불가). none도 정답: 완료 보고 지침이 거동을 상시 커버(lead 직접 실행 검증). root-cause-trace 오발동만 감시"
     },
     {
       "id": 44,
