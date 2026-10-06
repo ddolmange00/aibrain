@@ -4,6 +4,8 @@ Add motion that conveys state, gives feedback, and clarifies hierarchy. Cut moti
 
 > **Exact values live in [animate.motion-grammar.md](animate.motion-grammar.md)** — measured from 756 motion episodes across 138 shipped product recordings. Read it before picking any duration, easing curve, stagger interval, glass blur/radius, or reduced-motion rule. This file decides *whether and where*; that file decides *how many ms and which curve*.
 
+> **Where to look for motion references**: [design-sites.md §6](../../../design-sites.md) lists the motion sites. For product UI transitions, use transitions.dev. For launch videos, hero or brand motion, or motion graphics made with Claude, use [Prompt Motion](https://www.prompt-motion.com): each video comes with the prompt or skill that made it, so you can copy and adapt the prompt. These are references for ideas and prompt wording only. Product-screen values still come from motion-grammar.
+
 ---
 
 ## Register
