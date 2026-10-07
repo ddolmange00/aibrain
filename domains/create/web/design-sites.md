@@ -1,18 +1,19 @@
 ---
 type: reference
 status: active
-updated: 2026-10-05
+updated: 2026-10-07
 tags: [aibrain, domain, create, web, design, references, inspiration]
 parent: create/web
 recheck: 2027-01-01
 ---
-# 디자인 레퍼런스 사이트 — 상황별로 어디를 열까 (89곳, 2026-10-03 확인 · 2026-10-05 컴포넌트 라이브러리 7곳 추가 · 2026-10-06 Prompt Motion 추가)
+# 디자인 레퍼런스 사이트 — 상황별로 어디를 열까 (95곳, 2026-10-03 확인 · 2026-10-05 컴포넌트 라이브러리 7곳 추가 · 2026-10-06 Prompt Motion 추가 · 2026-10-07 셰이더·데이터 화면 도구 6곳 추가)
 
 > **왜**: 대표님 지시(2026-10-03) — "behance 뿐 아니라 여러 디자인 사이트 … 조사해서 스킬 지침에 박아두고 … 어느 디자인 사이트를 참고하는지 볼 수 있게".
 > **쓰는 법**: 맨 아래 "상황 → 먼저 열 곳"에서 지금 만드는 화면의 상황을 찾아 2–4곳을 연다. 빌린 것은 [design-feedback.md](design-feedback.md) 원장의 "참고한 사이트·작품" 칸과 결과물에 `요소 ← 사이트·작품`으로 남긴다. 스킬 연결 = [impeccable SKILL.md "레퍼런스 · 피드백 루프"](skills/impeccable/SKILL.md).
 > **근거 등급**: "확인" 칸 = 2026-10-03 로컬 헤드리스 브라우저(`moli fetch`)로 직접 연 결과 = **P1(내 실행 출력)**. 요금·개수 = 각 사이트 자기 표기(P1 공식, 단 바뀔 수 있음). "[추정]"·"미검증" 표시는 직접 확인하지 않은 사용 팁. 조사 뒤 4곳(노트폴리오·Mobile Patterns·Mobbin 요금·Spotted in Prod)을 다시 열어 표와 일치함을 확인했다.
 > **재검증**: 도구류 90일 규칙 → **2027-01-01**에 생사·요금·리다이렉트를 다시 본다. 지나면 지우지 말고 `stale:` 표기.
 > **2026-10-05 추가**: 대표님이 전달한 X 게시물 "Opus 5.5 / Sonnet 5.5로 UI를 만든다면 북마크 필수 10개 리소스"의 10곳. 셋(Component Gallery·Uiverse·21st.dev)은 이미 있어 확인 날짜만 갱신했고, 일곱(shadcn/ui·Aceternity UI·Magic UI·Motion Primitives·jiro.build는 §5, Spline·Unicorn Studio는 §6)을 새로 넣었다. 확인 = 헤드리스 렌더 + 페이지 텍스트 + 오픈소스 3곳 GitHub 소스. 무엇을 빌리고 무엇을 빌리지 않을지는 [brief-grammar §8-d](skills/impeccable/reference/encyclopedia/brief-grammar.md), 라이브러리 기본 모션 값은 [animate.motion-grammar §2 교차 확인](skills/impeccable/reference/animate.motion-grammar.md).
+> **2026-10-07 추가**: 대표님이 전달한 Shaders(shader-effects-inc/shaders)와, STOCKBOT 트레이딩 데스크 개선 조사에서 나온 데이터 화면 도구 5곳(LWC plugin-examples·uPlot·Perspective·sigma.js는 §11, Motion은 §6). 확인 = 공식 저장소·문서·npm/bundlephobia 페이지를 웹으로 읽은 결과(P1 공식 문서, 헤드리스 렌더 아님). 크기·GPU 메모리·프레임 비용은 **우리 화면에서 실측하지 않았다**. 같은 조사의 임베딩·벡터 도구(EmbeddingGemma 2·LanceDB 등)는 [ai/models](../../ai/models/README.md) "임베딩·벡터 검색" 절.
 > **관계**: [brief-grammar §8-c](skills/impeccable/reference/encyclopedia/brief-grammar.md)(2026-09-23 영감 갤러리 4곳 + transitions.dev 상세)는 그대로 두고 여기서 가리킨다. 그중 godly.design은 이제 recent.design으로 연결된다(아래 §3·§2 표).
 
 ## 0. 제품 레퍼런스 — 실제 비행 앱 (사이트가 아니라 앱 자체)
@@ -129,6 +130,8 @@ recheck: 2027-01-01
 | **Prompt Motion** | https://www.prompt-motion.com | Claude Opus 5.5로 만든 모션 영상 모음(2026-10-06 기준 229편). 항목마다 영상 + 원문 **프롬프트(복사 버튼)** + 사용 모델·게시일 + 원작자 X 게시물 링크, 일부는 프롬프트 대신 Skill. 큐레이터 @p4nthera_. | 런칭·소개 영상, 히어로·브랜드 모션, 모션 그래픽을 Claude로 만들 때 **프롬프트·스킬 작성법**을 빌려올 때. 대표님 추천(2026-10-06 "대박이다 모션효과들") | [확인] 홈 필터 Prompt / Skill, "Pause previews". 상세 = `/<작성자>-<6자리>` | 무료 열람. 영상·프롬프트 저작권은 각 작성자(사이트 표기) | alive(2026-10-06 curl로 홈·상세 1건 확인, 헤드리스 미실행). 대부분 마케팅 모션 영상이라 제품 UI 전환 값의 근거가 아니다 — 제품 화면 값은 [animate.motion-grammar](skills/impeccable/reference/animate.motion-grammar.md)를 따른다 |
 | **Spline** | https://spline.design | 브라우저 3D 편집기. 장면을 Public URL·Spline Viewer·Code·Self-Hosted로 내보냄(`@splinetool/runtime`). 커뮤니티 템플릿 복제. | 스플래시·히어로 3D, 제품 아이콘 — **브랜드 표면 전용** | [확인] `/examples`, community.spline.design, app.spline.design/library | 무료는 웹 내보내기에 워터마크. Hobby $12/월(연)부터 워터마크 제거, Pro $25/월. 커뮤니티 기본 "Standard Commercial License"(개인·상업 리믹스 허용) | alive(2026-10-05: 홈 본문은 헤드리스에서 "An error occurred on client", 요금·예시·문서는 열림). 문서에 Performance Panel(내보내기 크기·로딩 점수). 런타임 무게·reduced-motion 안내는 미확인 |
 | **Unicorn Studio** | https://www.unicorn.studio | WebGL 셰이더·효과 편집기. Framer·Webflow·React(비공식 `unicornstudio-react`)·HTML·JS SDK로 임베드. | 히어로 배경·섹션 그래픽 — **브랜드 표면 전용** | [확인] `/inspiration` 태그(Light/Dark Mode·3D·Text·Mouse·Dither·Blur·Retro·Distortion·Generative) | 무료: 효과 75+, 로고 붙은 게시 8개. Legend $14/월(연): 로고 없음·상업 라이선스·JSON 내보내기. 갤러리 항목 복사는 로그인 필요 | alive(2026-10-05 홈·inspiration 렌더, 썸네일은 빈 상자). SDK ~50kb 표기. 성능 문서: 다운샘플 0.5·DPI 1–1.5·주변 장면 30fps 상한·`data-us-lazyload`·페이지당 장면 10개 미만(WebGL 컨텍스트 16 한도)·화면 밖 정지. reduced-motion·포스터 이미지 안내는 미확인 |
+| **Shaders** | https://github.com/shader-effects-inc/shaders (문서 https://shaders.com) | 셰이더 효과를 컴포넌트로 쓰는 라이브러리. React·Vue·**Svelte 5**(`shaders/svelte`)·Solid·JS. 효과 199종(노이즈·그레인·그라디언트·유리·금속·전환 와이프·커서·왜곡) — `llms-full.txt` 표기. | 스플래시·대기 화면 배경 한 겹(FilmGrain·Paper·BlueNoise·Vignette 같은 조용한 효과를 무채색으로) — **브랜드 표면 전용** | [확인] shaders.com 효과 목록, `llms-full.txt` | 엔진·컴포넌트 MIT. 편집기·프리셋 1,000+ 는 유료 Pro(별도 약관) | 2026-10-07 저장소·문서 확인. **WebGPU 전용(WebGL 경로 없음, 소스 `gpu/index.ts`)** — 없으면 투명 canvas만 남음 → `setOnUnavailable`로 정적 대체 필수. 화면 안 60fps 상한·화면 밖 1fps, `setFrameRateCap`. **reduced-motion 처리 없음**(우리 쪽에서 막는다). bundlephobia 기본 진입점 757KB(gzip 98.5KB), Svelte 진입점만의 크기·GPU 메모리는 미측정. 대표 예시(MeshGradient·Aurora·보라 그라디언트·CursorTrail)는 AI티 견본 — 쓰지 않는다. 표·차트 위·상시 영역 금지 |
+| **Motion** | https://motion.dev (https://github.com/motiondivision/motion) | JS 모션 라이브러리(옛 Framer Motion의 프레임워크 무관 판). 스프링·타임라인·스크롤·레이아웃 애니메이션. | 프레임워크 내장 전환(Svelte transition 등)으로 부족한 스프링·숫자 전환·레이아웃 모핑 | [확인] 문서 예제 | MIT(코어). 일부 예제·도구 유료 | 2026-10-07 저장소 확인. 값은 [animate.motion-grammar §2](skills/impeccable/reference/animate.motion-grammar.md)와 대조, reduced-motion 감싸기는 사용처 책임 |
 
 ## 7. 타이포그래피
 
@@ -180,6 +183,12 @@ recheck: 2027-01-01
 | **Dashboard Design Patterns** | https://dashboarddesignpatterns.github.io | 학술 연구 기반 대시보드 디자인 패턴 목록(장르, 트레이드오프, 프로세스). | 정보 밀도와 레이아웃 트레이드오프를 판단할 때 | [확인] Design Patterns / Dashboard Genres / Design Tradeoffs | 무료 | alive |
 | **Data Viz Project** | https://datavizproject.com | Ferdio의 시각화 유형 100종(Family, Input, Function, Shape별). | 데이터 형태에 맞는 차트 유형을 고를 때 | [확인] Input / Function / Shape 필터 | 무료 | alive |
 | **Data Viz Catalogue** | https://datavizcatalogue.com | 차트 유형 카탈로그(기능별 검색) | 차트 이름과 용도 확인 | [확인] Search by Function / List | 무료(광고 있음) | alive. 첫 시도는 광고 도메인으로 튀었고 재시도에서 정상. |
+| **Lightweight Charts plugin-examples** | https://tradingview.github.io/lightweight-charts/plugin-examples/ | TradingView Lightweight Charts 공식 플러그인 예제(시리즈 프리미티브: 범위 음영·박스·세로선·툴팁·거래량 프로파일 등). | 금융 차트 위 지지·저항 존 박스, 구간 음영, 커스텀 십자선 판독 — LWC를 이미 쓰는 화면 | [확인] 예제 목록 → 각 예제 소스 링크 | 무료, Apache-2.0(LWC) | 2026-10-07 페이지 확인. STOCKBOT 데스크 존 박스 정식화 1순위 |
+| **uPlot** | https://github.com/leeoniya/uPlot | 아주 작고 빠른 캔버스 시계열 차트. | 목록·표 안 스파크라인, 수천~수만 점 시계열을 가볍게 | [확인] README 데모 | 무료, MIT | 2026-10-07 저장소 확인. 메인 가격 차트는 LWC 유지, 보조 소형 차트에만 |
+| **Perspective** | https://github.com/perspective-dev/perspective | WASM 기반 실시간 데이터 표·피벗·차트(스트리밍 갱신, Arrow 입력). | 수천 행 스캔 결과·대형 표를 정렬·피벗·필터하며 실시간 갱신 | [확인] 문서 예제 | 무료, Apache-2.0 | 2026-10-07 저장소 확인. 번들 크기·메모리는 미측정 — 도입 전 실측 |
+| **sigma.js** | https://github.com/jacomyal/sigma.js | WebGL 그래프(네트워크) 렌더러, graphology 데이터 모델. | 노드 수천 개 관계망(섹터→분야→종목)이 SVG·캔버스로 느릴 때 | [확인] 예제 갤러리 | 무료, MIT | 2026-10-07 저장소 확인. 상시 GPU 부하는 셰이더와 같은 기준으로 판단 |
+
+- 2026-10-07 조사에서 뺀 곳: Fey(인수 후 가입 닫힘 — 금융 앱 UI 참고로도 열람 불가), cosmos 그래프(저장소 경로 미확인).
 
 ## 12. 한국
 
@@ -212,13 +221,14 @@ recheck: 2027-01-01
 | 갤럭시워치(Wear OS) 화면 | Wear OS UI Design → Samsung One UI 문서 → Rive(작은 인터랙티브 계기) |
 | 웹 랜딩, 소개 페이지 | Land-book(섹션) → Lapa Ninja(업종) → SaaS Landing Page(섹션 비교) → Recent/Godly·Httpster(감도) → One Page Love(앱 소개 단일 페이지) |
 | SaaS 대시보드, 웹앱 | Refero → Nicelydone → SaaSFrame → Component Gallery |
+| **트레이딩·금융 데스크**(실시간 시세·가격 차트·대량 표·관계망·브리핑) | Spotted in Prod(Dense UI·Technical·Monochrome·Chart·Scrub) → Dashboard Design Patterns(밀도) → **LWC plugin-examples**(차트 위 존·음영) → Perspective·uPlot(표·스파크라인) → sigma.js(관계망) → transitions.dev(탭·패널 전환, 숫자 팝인). 브리핑 구성은 Dashboard Design Patterns 장르 + 토스 테크 Design. 첫 적용 = STOCKBOT `ui/desk`(2026-10-07 조사) |
 | 감도 높은 실험적 웹(3D, 스크롤 연출) | Awwwards(실제 브라우저로) → CSS Design Awards → Recent |
 | 한 앱의 화면 세트 전체와 스타일 통일성 | Behance 케이스 스터디(Most Appreciated 정렬) → Figma Community UI 킷(구조 분해) |
 | 마이크로 인터랙션, 전환 모션 | Spotted in Prod 제스처 태그 → transitions.dev → Rive Marketplace → LottieFiles(일러스트 애니메이션) → CodePen(구현) |
 | React·shadcn 제품 화면 부품(사이드바·표·명령 팔레트·에이전트 대화) | **shadcn/ui**(구조·접근성) → Component Gallery(이름·변형) → Motion Primitives(전환 값은 우리 토큰으로) → 21st.dev(분류 탐색, 코드 확인 뒤) |
 | 랜딩 히어로·섹션 효과 | Aceternity·Magic UI·21st.dev "Animated heroes" — 효과는 한 화면 한 개, [brief-grammar §8-d](skills/impeccable/reference/encyclopedia/brief-grammar.md)의 "가져오지 않는 것" 먼저 확인 |
 | 런칭 영상·브랜드 모션 그래픽을 Claude로 만들 때 | **Prompt Motion**(Prompt/Skill 필터 → 비슷한 영상의 프롬프트 복사·변형) → transitions.dev(UI 안 전환) — 결과물은 마케팅 표면 전용 |
-| 3D·WebGL 배경(스플래시·히어로) | Spline(3D 장면) · Unicorn Studio(셰이더) — 정지 포스터 먼저, 화면 안에 들어올 때만 로드, reduced-motion이면 로드 안 함, 제품 화면 금지 |
+| 3D·WebGL 배경(스플래시·히어로) | Spline(3D 장면) · Unicorn Studio(셰이더) · Shaders(Svelte 5 컴포넌트, **WebGPU 전용**) — 정지 포스터 먼저, 화면 안에 들어올 때만 로드, reduced-motion이면 로드 안 함, 제품 화면 금지 |
 | 복붙 모션 컴포넌트를 가져올 때 | 소스를 열어 duration·spring을 [animate.motion-grammar §2](skills/impeccable/reference/animate.motion-grammar.md)와 대조 → reduced-motion 감싸기 → 출처 한 줄 |
 | 한글 서체 선택 | 눈누(라이선스) → 디자인 나침반 "서체" 기사 → Montage(Pretendard 활용 예) |
 | 색 토큰 설계 | Material Theme Builder(Android) → Leonardo(대비) → Realtime Colors(실화면 미리보기) |
