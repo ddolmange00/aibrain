@@ -1,9 +1,11 @@
 ---
 type: research
-status: reference
+status: active
 updated: 2026-08-16
 tags: [aibrain, crypto, research, signals, sentiment, macro, options]
 parent: crypto
+title: Sentiment / Macro / Options 시그널 조사 (원 조사일 2026-05-16)
+summary: Sentiment / Macro / Options 결합 전략 시그널 후보 발굴. 지식·출처 무손실 보존, 구현 상태는 일반화.
 ---
 # Sentiment / Macro / Options 시그널 조사 (원 조사일 2026-05-16)
 

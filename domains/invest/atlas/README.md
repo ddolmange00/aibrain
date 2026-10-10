@@ -5,6 +5,8 @@ updated: 2026-08-18
 tags: [aibrain, invest, atlas, crypto, stockbot]
 origin: project:aibrain
 maturity: B
+title: invest/atlas — 두 봇 최종 형태 + 구현·파일 지도
+summary: 두 봇(코인·주식)의 최종 형태를 11층으로 고정한 구조 지도와 현재 파일 대응.
 ---
 # invest/atlas — 두 봇 최종 형태 + 구현·파일 지도
 
@@ -56,3 +58,10 @@ maturity: B
 - 주식 최종형 = `~/orca/stockbot-v3/trade/<층>/DESIGN.md` + `flow_V2/`
 - 주식 코드 = `~/orca/stockbot-v3/trade/`
 - 주식 장문 설명 = [`../stocks/auto-trading/`](../stocks/auto-trading/00_INDEX.md)
+
+## 목차
+
+<!-- toc:start -->
+<!-- 생성물: scripts/build_shelf_index.py — 이 블록은 직접 고치지 말고 문서의 title/summary 를 고칠 것 -->
+- [Stock/Crypto Desk Public-Data Briefing Implementation Plan](DESK_DATA_IMPLEMENTATION_PLAN.md) — 주식·코인 데스크의 공공데이터 브리핑 구현 계획(태스크 단위, 100KB).
+<!-- toc:end -->

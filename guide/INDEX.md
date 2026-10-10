@@ -3,6 +3,8 @@ type: board
 status: active
 updated: 2026-08-16
 tags: [aibrain, index, home, bidirectional]
+title: INDEX — aibrain 공유뇌 허브 (Obsidian 동적 뷰)
+summary: Obsidian Dataview 동적 허브 — 앱 안에서만 목록이 렌더된다.
 ---
 
 # INDEX — aibrain 공유뇌 허브 (Obsidian 동적 뷰)
@@ -53,5 +55,5 @@ TABLE length(rows) AS 파일수 FROM "domains" GROUP BY file.folder SORT file.fo
 
 ## 원천(sources) · 도구 · 로컬 LLM
 
-- 원천 유입 = [sources/](../sources/README.md) 2단계 파이프(inbox→최종, [GUIDE §4](GUIDE.md)). 지식형은 각 도메인 README ⭐핵심으로 직행 졸업.
+- 원천 유입 = [sources/](../sources/README.md) 2단계 파이프(inbox→최종, [GUIDE §4](GUIDE.md)). 지식형은 각 도메인 장의 항목 문서로 직행 졸업.
 - 설치 도구·스킬·MCP·로컬 LLM 실측 = [main/installed.yaml](../main/installed.yaml) (`env`가 머신별 현행).

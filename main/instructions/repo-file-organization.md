@@ -5,6 +5,8 @@ origin: project:crypto
 maturity: A
 updated: 2026-08-16
 tags: [aibrain, pattern, repo-hygiene, file-organization, governance]
+title: "패턴: 레포 파일조직 + 문서 거버넌스 + sprawl 억제"
+summary: "출처: CRYPTOPROJECT 파일조직 캠페인(Phase A~D, 2026-06-27). 일반화 = 프로젝트 특수 경로/이름 제거."
 ---
 
 # 패턴: 레포 파일조직 + 문서 거버넌스 + sprawl 억제

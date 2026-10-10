@@ -3,6 +3,8 @@ type: domain
 status: active
 updated: 2026-08-16
 tags: [aibrain, domain, create]
+title: create — 창작·제작 (부모 도메인)
+summary: "만드는 크래프트 지식: 영상·웹·앱·게임·슬라이드·자동화. 주제(재료) 도메인 — 각 하위 README ⭐핵심에 A/B급 검증 도구·워크플로·학습경로. 대상 머신 = 2대(win 주력 = Wind…"
 ---
 # create — 창작·제작 (부모 도메인)
 
@@ -24,3 +26,16 @@ tags: [aibrain, domain, create]
 
 ## 심화 정책
 깊은 스킬 파일은 **실제 프로젝트가 그 도메인을 건드릴 때** dogfooding으로 심화한다. 지금은 큐레이트 레지스트리(창고)로 두고, 안 쓸 스킬을 미리 만들지 않는다(스프롤·과설계 방지).
+
+## 목차
+
+<!-- toc:start -->
+<!-- 생성물: scripts/build_shelf_index.py -->
+- [웹](web/README.md) — 웹 디자인·프론트엔드 UI. 스킬 폴더는 스킬 책 소속. (30문서)
+- [앱](app/README.md) — 앱 제작. (6문서)
+- [제품 기획](product/README.md) — 기능명세·PRD·MVP·성장 지표. (15문서)
+- [게임](game/README.md) — 게임 제작. (6문서)
+- [영상](video/README.md) — 영상 제작. (8문서)
+- [슬라이드](slides/README.md) — 발표자료 제작. (5문서)
+- [자동화](automation/README.md) — 자동화 제작. (10문서)
+<!-- toc:end -->

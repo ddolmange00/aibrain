@@ -1,3 +1,10 @@
+---
+title: Stock/Crypto Desk Public-Data Briefing Implementation Plan
+summary: 주식·코인 데스크의 공공데이터 브리핑 구현 계획(태스크 단위, 100KB).
+tags: [invest/atlas]
+status: active
+updated: 2026-09-26
+---
 # Stock/Crypto Desk Public-Data Briefing Implementation Plan
 
 > **For agentic workers:** 이 계획은 태스크 단위로 실행한다. Steps use checkbox (`- [ ]`) syntax for tracking. 구현 주체는 lead — 기계적 반복 작업만 `coder` 위임(AGENTS §3), 서브에이전트는 탐색·검증·병렬 기계작업만.

@@ -272,7 +272,8 @@
             "domains/invest/agents/quant-analyst.md",
             "domains/invest/stocks/auto-trading/01_시장분석.md",
             "domains/invest/COMMON.md",
-            "domains/invest/stocks/README.md"
+            "domains/invest/stocks/19-데이터-소스-로스터.md",
+            "domains/invest/stocks/20-주식-고유-검증-게이트.md"
           ]
         },
         {
@@ -511,7 +512,8 @@
           "instructionRefs": [
             "main/skills/safe-probe/SKILL.md",
             "main/skills/root-cause-trace/SKILL.md",
-            "domains/ai/agents/README.md"
+            "domains/ai/agents/11-장애-관제-규율.md",
+            "domains/ai/agents/12-관측-알림-런북-사후분석-규격.md"
           ]
         },
         {
@@ -528,7 +530,8 @@
           "instructionRefs": [
             "main/skills/root-cause-trace/SKILL.md",
             "main/skills/variant-analysis/SKILL.md",
-            "domains/ai/agents/README.md"
+            "domains/ai/agents/11-장애-관제-규율.md",
+            "domains/ai/agents/12-관측-알림-런북-사후분석-규격.md"
           ]
         },
         {
@@ -545,7 +548,8 @@
           "instructionRefs": [
             "main/skills/safe-probe/SKILL.md",
             "main/instructions/PRINCIPLES.md",
-            "domains/ai/agents/README.md"
+            "domains/ai/agents/11-장애-관제-규율.md",
+            "domains/ai/agents/12-관측-알림-런북-사후분석-규격.md"
           ]
         }
       ]

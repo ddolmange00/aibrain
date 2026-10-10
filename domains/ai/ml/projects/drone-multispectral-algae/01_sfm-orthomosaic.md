@@ -5,6 +5,8 @@ updated: 2026-09-13
 tags: [aibrain, ai-ml, drone, remote-sensing, photogrammetry, multispectral]
 origin: project:kwater-algae
 maturity: B
+title: 무짐벌 다중분광 드론 영상의 SfM 정합과 정사영상 합성
+summary: 무짐벌 다중분광 드론 영상의 SfM 정합과 정사영상 합성(대청호 사례).
 ---
 
 # 무짐벌 다중분광 드론 영상의 SfM 정합과 정사영상 합성

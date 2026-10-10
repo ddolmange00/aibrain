@@ -5,6 +5,8 @@ updated: 2026-09-13
 tags: [aibrain, ai-ml, segmentation, evaluation, remote-sensing, drone]
 origin: project:kwater-algae
 maturity: B
+title: 04. 평가 방법론 — 면(面) 정답이 없는 문제를 정직하게 채점하는 법
+summary: 면 정답이 없는 문제를 정직하게 채점하는 평가 방법론.
 ---
 
 # 04. 평가 방법론 — 면(面) 정답이 없는 문제를 정직하게 채점하는 법

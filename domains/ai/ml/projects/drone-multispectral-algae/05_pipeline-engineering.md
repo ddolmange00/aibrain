@@ -5,6 +5,8 @@ updated: 2026-09-13
 tags: [aibrain, ai-ml, pipeline, caching, performance, remote-sensing, drone]
 origin: project:kwater-algae
 maturity: B
+title: 05. 파이프라인 엔지니어링 — 캐시·성능·재현성 (대용량 영상 처리 실사고 기록)
+summary: 대용량 영상 처리의 캐시·성능·재현성 실사고 기록.
 ---
 
 # 05. 파이프라인 엔지니어링 — 캐시·성능·재현성 (대용량 영상 처리 실사고 기록)

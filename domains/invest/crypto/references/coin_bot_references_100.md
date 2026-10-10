@@ -4,6 +4,8 @@ status: active
 updated: 2026-08-16
 tags: [crypto, references, futures, bibliography]
 parent: crypto
+title: 코인선물 봇 참고자료 100선 (백과사전 서지)
+summary: 코인선물 자동매매 시스템 구축용 참고문헌 큐레이션 (12카테고리 A~M). 부모 도메인 = ../README.md.
 ---
 # 코인선물 봇 참고자료 100선 (백과사전 서지)
 

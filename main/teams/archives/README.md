@@ -1,3 +1,10 @@
+---
+title: Team Archives v1
+summary: 팀별 아카이브 프로필(profiles.v1.json)과 탐색 구조.
+tags: [agents/team-room]
+status: active
+updated: 2026-08-29
+---
 # Team Archives v1
 
 `profiles.v1.json`은 8개 기능팀의 탐색 구조를 정의합니다. 공통 React shell은 재사용하지만 팀별 taxonomy와 자료 연결은 서로 분리합니다.

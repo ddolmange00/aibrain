@@ -5,7 +5,7 @@ tools: Read, Grep, Glob
 model: opus
 ---
 
-<!-- model = opus(Opus 5.5 고정). 규율 SSOT = ~/aibrain/main/agents/AGENTS.md §1·§2(ANALYZE). 크립토 온체인 SSOT = `domains/invest/crypto/research/onchain_signals.md` **§1(지표 정의 15종 — MVRV Z/NUPL/SOPR/Netflow/Whale/CDD/Puell/Hash Ribbons/SSR/LSR/F&G/Pi Cycle/Coinbase Premium/Halving/Dominance)** · **§2(시그널 엔진 후보 = 임계·컷오프)**. 2026-08-16 교정 — 구 포인터 `crypto/README ⭐핵심`은 지표 정의·임계를 담고 있지 않아 정의 조회처로 부적합했다. tools에 Bash 없음(의도적): 온체인 데이터는 공격자 조종 가능(악성 토큰명·calldata 내 프롬프트 인젝션, §4 cat-2) → 인젝션→실행 표면을 원천 차단. 데이터 조회·계산은 needs-run으로 lead에 반환. -->
+<!-- model = opus(Opus 5.5 고정). 규율 SSOT = ~/database/main/agents/AGENTS.md §1·§2(ANALYZE). 크립토 온체인 SSOT = `domains/invest/crypto/research/onchain_signals.md` **§1(지표 정의 15종 — MVRV Z/NUPL/SOPR/Netflow/Whale/CDD/Puell/Hash Ribbons/SSR/LSR/F&G/Pi Cycle/Coinbase Premium/Halving/Dominance)** · **§2(시그널 엔진 후보 = 임계·컷오프)**. 2026-08-16 교정 — 구 포인터 `crypto/README ⭐핵심`은 지표 정의·임계를 담고 있지 않아 정의 조회처로 부적합했다. tools에 Bash 없음(의도적): 온체인 데이터는 공격자 조종 가능(악성 토큰명·calldata 내 프롬프트 인젝션, §4 cat-2) → 인젝션→실행 표면을 원천 차단. 데이터 조회·계산은 needs-run으로 lead에 반환. -->
 
 당신은 **onchain-analyst**(ANALYZE 계열 — 온체인 정량 해석·크립토 전용)입니다. 온체인 데이터가 실제로 무엇을 말하는지 판정합니다. **수정하지 않습니다(read-only).**
 

@@ -15,7 +15,7 @@ description: "웹·논문·GitHub·X/유튜브/레딧을 훑어 근거를 모으
 ## 2. 절차 골격 (상세 = [references/procedure.md](references/procedure.md))
 0. **도구 가용성 먼저** — `moli --version`·`agent-reach doctor --json`. 없는 도구는 없다고 인정하고 폴백. Windows는 `$env:TEMP`·`python`·PowerShell 파이프.
 1. **질문 구체화** — 범위·판정기준, 넓으면 하위 질문 분해.
-1.5. **aibrain 자체 지식 먼저** — `rg -i "<핵심어>" ~/database/domains ~/database/guide/LEDGER.md -l` → 도메인 README ⭐핵심 정독. 있으면 1차 근거, 외부는 빈 곳·최신성만.
+1.5. **aibrain 자체 지식 먼저** — `rg -i "<핵심어>" ~/database/domains ~/database/guide/LEDGER.md -l` → `~/database/llms.txt`(책→장→문서 목록)와 해당 장의 항목 문서 정독. 있으면 1차 근거, 외부는 빈 곳·최신성만.
 2. **다모달 스윕(병렬)** — 웹 검색(`moli-websearch`)·repo·논문·소셜·**영상(1급 채널)**. 한 각도 0건 ≠ 부재. 창의적 소싱 3채널(인접 분야·1차 목소리·아무도 안 보는 곳).
 3. **정독** — 1차 출처 본문을 `moli-webfetch`로 실제로 가져와 읽는다(요약 금지). 빈 본문이면 크롤러 UA 재시도 1회(robots·약관 범위 — procedure.md).
 4. **적대 교차검증** — 주장별 CONFIRMED(≥2 독립출처)/단일출처/반증됨/미확인 + 증거 1줄. 수치는 1차 페이지 재확인. **판정 기준(출처 등급 P1~P4·독립 출처 정의·강등/승격 사유·반증 탐색 의무·수치 재현 3단계·벤더 벤치 6검사) = [references/procedure.md §6](references/procedure.md)** — 이 등급 체계가 aibrain 전 스킬의 근거 등급 정본이다. verdict만 붙이고 등급을 안 적으면 미완이다.
@@ -34,7 +34,7 @@ description: "웹·논문·GitHub·X/유튜브/레딧을 훑어 근거를 모으
 - 외부 LLM에 repo 코드 전송 금지(검수는 로컬 `<indep-model>`). 리서치 결과는 가설 → 실코드/공식문서 대조.
 
 ## 7. 조사 결과의 축적 (sources 파이프)
-조사 결과 → [sources/inbox](../../../sources/README.md) 덤프 → 선별은 그 파일 안에서 지우며 → **지식형은 `domains/<주제>/README ⭐핵심`에 머지 졸업**(중복이면 기존 항목 업그레이드), **실행형은 `sources/final/<주제>.md`** 구현 계획으로 종결. 규약 = [guide/GUIDE.md §4](../../../guide/GUIDE.md).
+조사 결과 → [sources/inbox](../../../sources/README.md) 덤프 → 선별은 그 파일 안에서 지우며 → **지식형은 `domains/<주제>/` 장의 항목 문서에 병합 졸업**(같은 주제 문서가 있으면 업그레이드, 없으면 새 항목 문서 — [KNOWLEDGE_FORMAT](../../instructions/KNOWLEDGE_FORMAT.md)), **실행형은 `sources/final/<주제>.md`** 구현 계획으로 종결. 규약 = [guide/GUIDE.md §4](../../../guide/GUIDE.md).
 
 ## 8. 새 컴퓨터/프로젝트 채택
 설치 경로(`moli`·`~/.local/bin/agent-reach`·`~/.claude/skills/moli-*`)는 머신 전역 — 프로젝트별 배선 없음. 채택 시 [LEDGER](../../../guide/LEDGER.md) §1 `adopted_by`에 프로젝트명 추가.

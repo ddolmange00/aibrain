@@ -5,6 +5,7 @@ status: active
 updated: 2026-08-16
 tags: [aibrain, ledger, bidirectional, ingest, contribute]
 note: "양방향 단일원장. origin=external(외부 흡수) | project:X(프로젝트 환류). 출처/자산/방향/maturity/adopted_by 추적. unlike 대신 '흡수 태그'(계정 안전). Dataview 없어도 읽히는 plain 표."
+summary: 양방향 공유뇌의 단일 원장. 외부서 들어오는 것(INGEST)과 프로젝트가 내놓는 것(CONTRIBUTE)을 한 곳에서 추적한다(찾을 곳 둘 만들지 않음 — sprawl 억제).
 ---
 
 # 자산 원장 (Asset Ledger — 양방향)

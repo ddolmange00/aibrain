@@ -3,6 +3,8 @@ type: board
 status: active
 updated: 2026-06-27
 tags: [aibrain, vendor, skills]
+title: _vendor — raw 스킬 clone (git 미추적 / 인덱스 제외)
+summary: 외부 스킬 repo의 로컬 참고 캐시. skills.index.json은 9팩 카탈로그지만, vendor는 git 미추적이라 현재 머신에는 그중 일부만 있을 수 있다. isolation tier…
 ---
 
 # _vendor — raw 스킬 clone (git 미추적 / 인덱스 제외)

@@ -3,6 +3,8 @@ type: domain
 status: active
 updated: 2026-08-18
 tags: [aibrain, domain, invest]
+title: invest — 투자 (부모 도메인)
+summary: 주식·코인·(미래)옵션·예측시장 공통 부모. 공통 재료는 여기, 주제 고유는 하위 잎.
 ---
 # invest — 투자 (부모 도메인)
 
@@ -29,3 +31,14 @@ tags: [aibrain, domain, invest]
 
 ## 서브에이전트 팀
 invest × ANALYZE 계열 = main/agents 표준 §2. **도메인 전용 에이전트 3종은 [`agents/`](agents/README.md)에 코드화 완료(2026-07-12)** — [quant-analyst](agents/quant-analyst.md) · [onchain-analyst](agents/onchain-analyst.md) · [strategy-reviewer](agents/strategy-reviewer.md). (2026-08-16 교정: 구 서술 "코드화 에이전트 아님"은 낡았다. risk-analyst·sentiment-analyst는 여전히 임시 spawn 역할명.)
+
+## 목차
+
+<!-- toc:start -->
+<!-- 생성물: scripts/build_shelf_index.py -->
+- [주식](stocks/README.md) — 주식·트레이딩 지식, 리서치, 아이디어. (23문서)
+- [주식 자동매매 지도](stocks/auto-trading/00_INDEX.md) — 실가동 자동매매 시스템 구현 지도 00~09. (9문서)
+- [코인](crypto/README.md) — 크립토 트레이딩 지식·온체인·미시구조 조사. (14문서)
+- [아틀라스](atlas/README.md) — 두 봇 공통 11층 구조와 데스크 데이터 구현 계획. (1문서)
+- [투자 공통 원칙 (invest — 하위 전부 상속)](COMMON.md) — 주식·코인·옵션·예측시장이 공유하는 도메인 지식. 주제 고유(재무·온체인 등)는 각 잎에 둔다.
+<!-- toc:end -->

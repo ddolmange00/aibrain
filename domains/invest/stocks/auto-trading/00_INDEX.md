@@ -3,6 +3,9 @@ type: doc
 project: STOCKBOT_V3
 updated: 2026-08-16
 tags: [stockbot, auto-trading, index, architecture]
+title: 주식 자동매매 시스템 (STOCKBOT V3) — 구현 지도
+summary: 실가동 자동매매 시스템(STOCKBOT V3)이 어떻게 매매하는지의 구현 지도 — 00~09 문서 입구.
+status: active
 ---
 # 주식 자동매매 시스템 (STOCKBOT V3) — 구현 지도
 
@@ -136,3 +139,18 @@ flowchart TB
 ---
 
 *근거 = STOCKBOT V3 코드(`<stockbot-root>`). 설계 SSOT = `flow_V2/FLOW_MAP.md`. 이 문서는 사람이 읽는 구현 설명서다.*
+
+## 목차
+
+<!-- toc:start -->
+<!-- 생성물: scripts/build_shelf_index.py — 이 블록은 직접 고치지 말고 문서의 title/summary 를 고칠 것 -->
+- [01 · 전체 시장 분석 (Market Regime / Context)](01_시장분석.md) — STOCKBOT V3가 시장 레짐을 어떻게 산출해 매매에 흘려보내는지 — 실코드 기준 설명.
+- [02 · 스캔 방식 + 지지선/저항선 산출](02_스캔.md) — 스캔 방식과 지지선·저항선 산출 — STOCKBOT V3 실코드 기준.
+- [03 · 시나리오 생성/주입 + 1차/2차 진입가 산출](03_시나리오.md) — 시나리오 생성·주입과 1차/2차 진입가 산출 — STOCKBOT V3 실코드 기준.
+- [04 · 진입 상태머신 · 시드 사이징 · 종목 등급](04_진입_사이징_등급.md) — 진입 상태머신·시드 사이징·종목 등급 — STOCKBOT V3 실코드 기준.
+- [05 · 포지션 관리 — 관리 결정트리 · 조기손절 · 불타기 · 계획 물타기](05_포지션관리.md) — 포지션 관리 결정트리·조기손절·불타기·계획 물타기 — STOCKBOT V3 실코드 기준.
+- [06 · 안전 거버너 + 전략 카탈로그](06_안전_전략카탈로그.md) — 안전 거버너와 전략 카탈로그(S01~S10 개요).
+- [07 · 측정 · 학습 폐회로](07_측정_학습폐회로.md) — 측정과 학습 폐회로 — 성과를 재서 파라미터로 되먹이는 구조.
+- [08 · 전략 상세 (S01~S10 카탈로그 펼치기)](08_전략_상세.md) — 전략 S01~S10 카탈로그를 펼친 상세.
+- [09 · 실행 substrate — shadow 매매 엔진 · 주문 실행 · reconcile · 크래시 복구](09_실행_substrate.md) — 실행 substrate — shadow 매매 엔진·주문 실행·reconcile·크래시 복구.
+<!-- toc:end -->

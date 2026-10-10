@@ -1,3 +1,10 @@
+---
+title: 로컬 AI 스택 운용 (Windows / RTX 5070 Ti Laptop 12GB)
+summary: 이 머신에서 이미지 생성(ComfyUI) 과 로컬 LLM(ollama) 을 굴리는 실무 매뉴얼.
+tags: [mcp/install-record]
+status: active
+updated: 2026-09-26
+---
 # 로컬 AI 스택 운용 (Windows / RTX 5070 Ti Laptop 12GB)
 
 > 이 머신에서 **이미지 생성(ComfyUI)** 과 **로컬 LLM(ollama)** 을 굴리는 실무 매뉴얼.

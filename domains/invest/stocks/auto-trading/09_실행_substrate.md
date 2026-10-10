@@ -3,6 +3,9 @@ type: doc
 project: STOCKBOT_V3
 updated: 2026-08-16
 tags: [stockbot, auto-trading, execution, shadow, reconcile]
+title: 09 · 실행 substrate — shadow 매매 엔진 · 주문 실행 · reconcile · 크래시 복구
+summary: 실행 substrate — shadow 매매 엔진·주문 실행·reconcile·크래시 복구.
+status: active
 ---
 
 # 09 · 실행 substrate — shadow 매매 엔진 · 주문 실행 · reconcile · 크래시 복구

@@ -48,4 +48,4 @@ thinking-bayesian · probabilistic · margin-of-safety · opportunity-cost · re
 | invest/crypto | 온체인·펀딩·5컴포넌트 | (crypto 프로젝트 참조) |
 
 ## 5. 결과의 축적
-분석에서 나온 **지식**(판단 근거·엣지)은 `domains/<주제>/README ⭐핵심`에 머지(중복이면 기존 항목 업그레이드), **구현 계획**은 `sources/final/<주제>.md` — [guide/GUIDE.md §4](../../../guide/GUIDE.md).
+분석에서 나온 **지식**(판단 근거·엣지)은 `domains/<주제>/` 장의 항목 문서에 병합(같은 주제 문서가 있으면 그 문서를 업그레이드, 없으면 새 항목 문서 — [KNOWLEDGE_FORMAT](../../instructions/KNOWLEDGE_FORMAT.md)), **구현 계획**은 `sources/final/<주제>.md` — [guide/GUIDE.md §4](../../../guide/GUIDE.md).

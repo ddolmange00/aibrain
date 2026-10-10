@@ -1,3 +1,11 @@
+---
+title: 투자 공통 원칙 (invest — 하위 전부 상속)
+summary: 주식·코인·옵션·예측시장이 공유하는 도메인 지식. 주제 고유(재무·온체인 등)는 각 잎에 둔다.
+tags: [invest]
+status: active
+updated: 2026-09-15
+skills: [analyze]
+---
 # 투자 공통 원칙 (invest — 하위 전부 상속)
 
 > 주식·코인·옵션·예측시장이 **공유**하는 도메인 지식. 주제 고유(재무·온체인 등)는 각 잎에 둔다.
@@ -168,3 +176,7 @@
 | 시간 계열 모멘텀 | Moskowitz, Ooi, Pedersen (2012), *JFE* 104:228–250 | 기존 [stocks README §1차 문헌 앵커](stocks/README.md) |
 
 > 2026-09-13 배치의 서지 미확정 3건(폴란드 주식 딥러닝 통계차익·수익률곡선 인지 모멘텀·적응형 추세추종 150페어)은 **여전히 미확정**. 인용 금지 유지.
+
+<!-- skills:start -->
+관련 스킬: [analyze](../../main/skills/analyze/SKILL.md)
+<!-- skills:end -->

@@ -1,9 +1,11 @@
 ---
 type: research
-status: reference
+status: active
 updated: 2026-08-16
 tags: [aibrain, crypto, research, signals, index]
 parent: crypto
+title: 크립토 시그널 후보 조사 — 통합 인덱스
+summary: 5개 분야 병렬 조사(원 조사일 2026-05-16)를 aibrain 백과사전으로 이관한 통합 인덱스.
 ---
 # 크립토 시그널 후보 조사 — 통합 인덱스
 

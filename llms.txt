@@ -1,0 +1,465 @@
+# aibrain database
+
+> AI 진입 목록(생성물 — scripts/build_shelf_index.py). 읽는 순서: 이 파일 → 책 표지 → 장 README → 문서. 책·장 정의의 정본은 SHELF.md.
+> 링크는 database 루트 기준 상대 경로. 괄호 안 KB는 문서 크기(컨텍스트 비용 가늠용).
+
+## 지침 (instructions, 운영)
+모든 프로젝트에 주입되는 작업원칙과, 서재 자체의 형식·배치·운영 규칙.
+표지: [books/instructions/README.md](books/instructions/README.md)
+
+### 공통 원칙
+전 프로젝트 공통 행동·검수·팀 편성 원칙과 Codex 배포 안내. — 장 README: [books/instructions/principles/README.md](books/instructions/principles/README.md)
+- [PRINCIPLES — 전 프로젝트 공통 작업원칙](main/instructions/PRINCIPLES.md) (10KB)
+- [Codex 배포 안내](main/instructions/CODEX.md) (1KB)
+
+### 형식·배치 규약
+지식 문서 형식, 프로젝트 폴더 표준, 저장소 파일 정리, 항목 양식. — 장 README: [books/instructions/formats/README.md](books/instructions/formats/README.md)
+- [aibrain 지식 문서 저장 형식](main/instructions/KNOWLEDGE_FORMAT.md) (7KB) — 서재(책·장·항목 문서) 구조, 항목 문서 양식, 정본 하나 + 링크 원칙, 수집물 원문 보존과 승격 규칙.
+- [PROJECT_LAYOUT — 프로젝트 폴더·문서 표준 (전 프로젝트 공통, 대표님 2026-09-15 지…](main/instructions/PROJECT_LAYOUT.md) (13KB) — 목적: 프로젝트가 커져도 "작업 파일·계획·지침·스킬·조사자료"가 같은 자리에 있어서 한눈에 찾고, 커맨더센터가 진행상황을 그대로 읽는다.
+- [패턴: 레포 파일조직 + 문서 거버넌스 + sprawl 억제](main/instructions/repo-file-organization.md) (7KB) — 출처: CRYPTOPROJECT 파일조직 캠페인(Phase A~D, 2026-06-27). 일반화 = 프로젝트 특수 경로/이름 제거.
+- [항목 문서 표준 양식 (ITEM)](domains/_TEMPLATE/ITEM.md) (2KB) — domains/ 의 항목 문서 1개(= 주제 1개)가 따르는 단일 양식 — frontmatter와 정의·핵심·근거·적용 4절.
+
+### 서재 운영
+카테고리·환류·자료수집 운영 규칙과 작업 지시 치트시트. — 장 README: [books/instructions/operations/README.md](books/instructions/operations/README.md)
+- [GUIDE — aibrain 운영 규칙 (카테고리 생성·환류·산출물·자료수집)](guide/GUIDE.md) (18KB) — 서재 운영규칙(how to) — 카테고리 생성·환류·산출물·자료수집.
+- [작업 지시 치트시트 — 대표님이 뭘 얹으면 결과가 좋아지나](guide/COMMANDING.md) (5KB) — 대표님용 입력 가이드 — 언제 무엇을 얹고 어떻게 지시하면 결과가 좋아지는지.
+
+## 스킬 (skills, 운영)
+스킬 전부를 분류별 장에 모은 책. 스킬 이름을 누르면 SKILL.md로 간다.
+표지: [books/skills/README.md](books/skills/README.md)
+
+### 핵심 무브
+조사·발상·원인추적·안전 진단·구현계획 — 작업의 뼈대가 되는 스킬. — 장 README: [books/skills/core-moves/README.md](books/skills/core-moves/README.md)
+- [investigate](main/skills/investigate/SKILL.md) (5KB) — 웹·논문·GitHub·X/유튜브/레딧을 훑어 근거를 모으고 교차검증할 때(리서치·팩트체크·시장/도구 조사·'정석이 뭐냐'). 여러 소스를 봐야…
+- [brainstorming](main/skills/brainstorming/SKILL.md) (6KB) — 새 제품·기능·해커톤 아이디어를 낼 때, 리팩터·컴포넌트·마이그레이션의 설계 선택지를 뽑아 비교할 때('아이디어 내보자/발산하자/구조 어떻게…
+- [root-cause-trace](main/skills/root-cause-trace/SKILL.md) (5KB) — '값이 안 나와/이상해/왜 이러지', 특정 환경(CI·프로덕션)에서만 깨지는 테스트, 간헐 재현 버그 — 원인을 모르는 오동작의 근본원인을 찾…
+- [safe-probe](main/skills/safe-probe/SKILL.md) (4KB) — 돌고 있는 봇·서비스·운영 DB·broker·state store·kill switch를 진단·조회·직접 호출하기 전 필수 가드('라이브인데…
+- [writing-plans](main/skills/writing-plans/SKILL.md) (10KB) — 스펙·요구사항이 확정된 뒤, 다른 세션이 그대로 실행할 수 있는 태스크 단위 구현 계획 문서를 만들 때('구현 계획 세워줘/플랜 짜줘/계획 문…
+
+### 산출물 정석
+분석·명세·글쓰기·발표자료를 만드는 스킬. — 장 README: [books/skills/deliverables/README.md](books/skills/deliverables/README.md)
+- [analyze](main/skills/analyze/SKILL.md) (5KB) — 종목·도구·아이디어·옵션 후보 목록에 점수를 매기고 등급(A/B/C)으로 나눠 추릴 때('점수 매겨줘/등급 나눠줘/랭킹으로 추려줘/뭐가 제일…
+- [specify](main/skills/specify/SKILL.md) (6KB) — 앱·서비스를 새로 만들 때 '무엇을 만들지' 확정: PRD·기능명세서·요구사항·MVP 범위·역기획('PRD 써줘/명세서 만들어줘/요구사항 정리…
+- [write](main/skills/write/SKILL.md) (6KB) — 블로그·보고서·기획서·회고 같은 산문을 쓰거나 고칠 때('써줘/보고서로 정리해줘/다듬어줘/AI티 빼줘/윤문·교정'). 독자·매체·문체 계약 판…
+- [present](main/skills/present/SKILL.md) (4KB) — PPT·발표자료·슬라이드 덱이나 제출용 기획서·제안서 문서를 만들 때('PPT 만들어줘/발표자료/덱/브리핑 자료/기획서·제안서 제작'). 덱…
+
+### 검증·사고
+검수 finding 판정, 동류 버그 사냥, 사고 프레임워크. — 장 README: [books/skills/verification/README.md](books/skills/verification/README.md)
+- [fp-check](main/skills/fp-check/SKILL.md) (7KB) — 검수·스캐너가 지목한 특정 취약점·버그가 진짜인지 판정할 때('이거 진짜 취약점이야?/오탐 아니야?/이 finding 검증해줘') — 증거 붙…
+- [variant-analysis](main/skills/variant-analysis/SKILL.md) (6KB) — 방금 찾은/고친 버그·취약점과 같은 패턴이 코드베이스 다른 곳에도 있는지 전수로 사냥할 때('비슷한 패턴 더 있는지 다 찾아줘/같은 유형 싹…
+- [thinking-models](main/skills/thinking-models/SKILL.md) (4KB) — '이 전략/사업/아이템으로 얼마나 벌릴까·승률 얼마·될까 안 될까' 같은 성과·확률·수익 질문(base-rate 먼저), 그리고 설계 리뷰·리…
+
+### 디자인·UI
+웹·앱 UI와 모션 스킬. 스킬 폴더는 domains/create/web/skills 에 있고 지식 칸(창작)에는 속하지 않는다. — 장 README: [books/skills/design-ui/README.md](books/skills/design-ui/README.md)
+- [impeccable](domains/create/web/skills/impeccable/SKILL.md) (30KB) — 웹/앱 UI·화면·프론트엔드를 더 고급스럽고 세련되게 만들거나 다듬는 작업의 정석. 'UI 다듬어줘/촌스러운데 개선해줘/폴리시해줘/고급스럽게/…
+- [premium-design](domains/create/web/skills/premium-design/SKILL.md) (8KB) — Builds premium, editorial-grade web interfaces for high-end brands, luxury prod…
+- [apple-design](domains/create/web/skills/apple-design/SKILL.md) (22KB) — Apple's approach to interface design and fluid, physical motion, translated for…
+- [animation-vocabulary](domains/create/web/skills/animation-vocabulary/SKILL.md) (13KB) — Reverse-lookup glossary that turns a vague description of a web animation or mo…
+- [improve-animations](domains/create/web/skills/improve-animations/SKILL.md) (8KB) — Survey a codebase's animation and motion code as a senior motion advisor, then…
+- [review-animations](domains/create/web/skills/review-animations/SKILL.md) (8KB) — Reviews animation and motion code against a high craft bar derived from Emil Ko…
+
+### 외부 관리 스킬
+~/.claude/skills 에 직접 설치된 웹·플랫폼 조사 스킬(database 밖) — 안내 페이지. — 장 README: [books/skills/external/README.md](books/skills/external/README.md)
+- [moli-websearch (웹 검색)](books/skills/external/moli-websearch.md) (1KB) — 키워드·이미지 역검색의 기본 웹 검색 경로 — moli.
+- [moli-webfetch (웹 가져오기)](books/skills/external/moli-webfetch.md) (1KB) — JS 렌더 페이지·크롤·스크린샷·PDF까지 읽는 기본 웹 가져오기 경로 — moli.
+- [moli-cdp-server (CDP 서버)](books/skills/external/moli-cdp-server.md) (1KB) — moli의 CDP 서버를 띄워 Playwright·Puppeteer 등에 붙이는 스킬.
+- [agent-reach (플랫폼 채널 조회)](books/skills/external/agent-reach.md) (1KB) — Twitter/X·Reddit·YouTube·GitHub 등 플랫폼 글·댓글·자막·피드를 읽는 read-only 라우터.
+- [opencli-browser (실제 Chrome 구동)](books/skills/external/opencli-browser.md) (1KB) — opencli로 실제 Chrome 창을 조작 — 폼 입력·로그인 흐름·데이터 추출.
+
+### 데크 운영·외부 팩
+스킬 데크의 배포·평가 규칙과 vendor 팩 현황. — 장 README: [books/skills/deck/README.md](books/skills/deck/README.md)
+- [main/skills — 정석 데크 (무브 하나 = 정석 파일 하나)](main/skills/README.md) (16KB) — 스킬 데크 규칙 — 정석 한 폴더·라우터 SKILL.md·배포 매핑·트리거와 결과 품질 실측.
+- [vendor — raw 스킬 clone (git 미추적 / 인덱스 제외)](main/skills/_vendor/README.md) (2KB) — 외부 스킬 repo의 로컬 참고 캐시. skills.index.json은 9팩 카탈로그지만, vendor는 git 미추적이라 현재 머신에는 그…
+- [vendor 팩 현황](books/skills/deck/vendor-packs.md) (1KB) — 승격되었거나 참고용으로 보관된 외부 스킬 팩 5종과 그 위치.
+
+## MCP·플러그인 (mcp, 운영)
+설치된 MCP 서버·플러그인·CLI 도구와 설치 기록. 실시간 상태는 설정 파일이 정본이고 여기는 목적·설치법·검증법을 둔다.
+표지: [books/mcp/README.md](books/mcp/README.md)
+
+### MCP 서버
+Claude Code·Codex에 붙은 MCP 서버(Blender, claude-in-chrome, node_repl, luxalgo). — 장 README: [books/mcp/servers/README.md](books/mcp/servers/README.md)
+- [Blender MCP](books/mcp/servers/blender.md) (2KB) — Blender 5.2.2를 Claude가 직접 조작하게 하는 MCP — uvx mcp-for-blender@2.1.9, user 스코프, 애드…
+- [claude-in-chrome](books/mcp/servers/claude-in-chrome.md) (1KB) — Chrome 확장으로 실제 브라우저를 조작하는 내장 MCP — 로그인 페이지 폴백·UI 검증용.
+- [luxalgo (stockbot-v3 전용)](books/mcp/servers/luxalgo.md) (1KB) — stockbot-v3 프로젝트 스코프에만 등록된 http MCP — 주소·인증은 기록하지 않는다.
+- [node_repl (Codex)](books/mcp/servers/node-repl.md) (1KB) — Codex 앱이 관리하는 node REPL MCP — Claude 쪽 설정이 아니다.
+
+### 플러그인
+Claude Code 플러그인(figma, rust-analyzer-lsp)과 꺼 둔 플러그인. — 장 README: [books/mcp/plugins/README.md](books/mcp/plugins/README.md)
+- [꺼 둔 플러그인](books/mcp/plugins/disabled-plugins.md) (1KB) — insane-search·adobe-for-creativity·canva·github — 꺼 둔 이유와 대체 경로.
+- [figma 플러그인](books/mcp/plugins/figma.md) (1KB) — 디자인 작업에서만 쓰는 Figma 플러그인 — 켜져 있고 인증은 대표님 몫.
+- [rust-analyzer-lsp 플러그인](books/mcp/plugins/rust-analyzer-lsp.md) (1KB) — Rust 코드 탐색·진단용 LSP 플러그인 — 활성.
+
+### CLI 도구
+opencli·moli·agent-reach·yt-dlp 등 설치된 CLI 도구와 스킬 연결. — 장 README: [books/mcp/cli-tools/README.md](books/mcp/cli-tools/README.md)
+- [CLI 도구 지도](books/mcp/cli-tools/cli-tools.md) (1KB) — 설치된 CLI 도구와 그것을 쓰는 스킬·위험 한 줄 — 상세는 installed.yaml.
+
+### 설치 기록·로컬 환경
+installed.yaml 안내, 이식 방법, 로컬 AI(Windows) 운용 기록. — 장 README: [books/mcp/install-record/README.md](books/mcp/install-record/README.md)
+- [main — 통합 메인 클로드 키트 (전 프로젝트 공용)](main/README.md) (9KB) — [버킷2] 재사용 실행 역량 — 지침·에이전트·정석 스킬·커넥터. 프로젝트가 여기서 작업방식을 가져간다(계속 업그레이드).
+- [로컬 AI 스택 운용 (Windows / RTX 5070 Ti Laptop 12GB)](main/local-ai-win.md) (11KB) — 이 머신에서 이미지 생성(ComfyUI) 과 로컬 LLM(ollama) 을 굴리는 실무 매뉴얼.
+- [installed.yaml 안내](books/mcp/install-record/installed-yaml.md) (1KB) — main/installed.yaml 이 무엇을 기록하는지와 읽는 법 — 값은 복제하지 않는다.
+
+## 에이전트 팀 (agents, 운영)
+팀 11개·역할 슬롯 33개와 실행 에이전트 정의 6개. 역할마다 보는 지침과 쓰는 스킬을 링크로 보인다.
+표지: [books/agents/README.md](books/agents/README.md)
+
+### 에이전트 정의
+하네스가 로드하는 실행 에이전트 정의 6개의 안내 페이지(정의 파일은 이동·수정하지 않는다). — 장 README: [books/agents/definitions/README.md](books/agents/definitions/README.md)
+- [code-reviewer 에이전트](books/agents/definitions/code-reviewer.md) (1KB) — 코드 정확성·계약·연결 누락을 확인하는 읽기 전용 검수 역할.
+- [onchain-analyst 에이전트](books/agents/definitions/onchain-analyst.md) (2KB) — 온체인 데이터 해석 전문 read-only 에이전트(ANALYZE 계열·크립토 전용).
+- [quant-analyst 에이전트](books/agents/definitions/quant-analyst.md) (2KB) — 퀀트 분석 전문 read-only 에이전트(ANALYZE 계열).
+- [researcher 에이전트](books/agents/definitions/researcher.md) (1KB) — 코드·데이터·현재 실행 연결을 조사하는 읽기 전용 역할.
+- [strategy-reviewer 에이전트](books/agents/definitions/strategy-reviewer.md) (2KB) — 매매전략을 돈 잃기 전에 적대적으로 반증하는 read-only 검수 에이전트(VERIFY 계열 -reviewer, 대상=생성된 전략 산출물).
+- [test-auditor 에이전트](books/agents/definitions/test-auditor.md) (1KB) — 기존 테스트가 실제 동작 계약을 검증하는지 확인하는 읽기 전용 역할.
+
+### 팀 연결 색인
+Team Room이 읽는 role-links·resource-links·교훈 파일 규약. — 장 README: [books/agents/team-room/README.md](books/agents/team-room/README.md)
+- [Team Room 연결 색인](main/teams/README.md) (2KB) — Team Room 연결 색인 — 팀 본문을 복사하지 않고 정본에 연결한다.
+- [Team Archives v1](main/teams/archives/README.md) (2KB) — 팀별 아카이브 프로필(profiles.v1.json)과 탐색 구조.
+
+### PM·전략
+목표·범위·단계·결정 기록. — 장 README: [books/agents/pm-strategy/README.md](books/agents/pm-strategy/README.md)
+- 역할: 결정 기록관, 기획 분석가, PM·제품 리드 (역할 페이지는 장 README에서 링크)
+
+### 리서치
+출처 조사·근거 감사. — 장 README: [books/agents/research/README.md](books/agents/research/README.md)
+- 역할: 근거 감사자, 리서치 리드, 소스 스카우트 (역할 페이지는 장 README에서 링크)
+
+### 코딩
+구현·테스트 설계. — 장 README: [books/agents/coding/README.md](books/agents/coding/README.md)
+- 역할: 코딩 리드, 구현 코더, 테스트 엔지니어 (역할 페이지는 장 README에서 링크)
+
+### 독립 검수
+아키텍처·품질·검증 감사. — 장 README: [books/agents/independent-review/README.md](books/agents/independent-review/README.md)
+- 역할: 아키텍처 검수자, 코드 품질 검수자, 검증 감사자 (역할 페이지는 장 README에서 링크)
+
+### 시장 데이터 검증
+시장 구조·데이터 품질·백테스트 검증. — 장 README: [books/agents/market-data-validation/README.md](books/agents/market-data-validation/README.md)
+- 역할: 백테스트 검증자, 데이터 품질 분석가, 시장 구조 분석가 (역할 페이지는 장 README에서 링크)
+
+### UIUX 제작
+디자인 리드·레퍼런스·UI 구현. — 장 README: [books/agents/uiux-production/README.md](books/agents/uiux-production/README.md)
+- 역할: UIUX 디자인 리드, 디자인 레퍼런스 큐레이터, UI 구현자 (역할 페이지는 장 README에서 링크)
+
+### 시각 검증
+시각 QA·렌더 비교·접근성. — 장 README: [books/agents/visual-validation/README.md](books/agents/visual-validation/README.md)
+- 역할: 접근성 검수자, 렌더 비교자, 시각 QA 리드 (역할 페이지는 장 README에서 링크)
+
+### 운영 지식
+운영 리드·모니터·지식 스튜어드. — 장 README: [books/agents/operations-knowledge/README.md](books/agents/operations-knowledge/README.md)
+- 역할: 지식 스튜어드, 운영 리드, 런타임 모니터 (역할 페이지는 장 README에서 링크)
+
+### 신뢰성 운영
+장애 대응·복구 훈련. — 장 README: [books/agents/reliability-operations/README.md](books/agents/reliability-operations/README.md)
+- 역할: 장애 대응자, 복구 훈련 운영자, 신뢰성 리드 (역할 페이지는 장 README에서 링크)
+
+### 콘텐츠 편집
+편집·집필·SEO. — 장 README: [books/agents/content-editorial/README.md](books/agents/content-editorial/README.md)
+- 역할: 에디토리얼 리드, SEO·로컬라이저, 스태프 라이터 (역할 페이지는 장 README에서 링크)
+
+### 성장·수익화
+그로스·퍼널·마켓플레이스. — 장 README: [books/agents/growth-monetization/README.md](books/agents/growth-monetization/README.md)
+- 역할: 퍼널 분석가, 그로스 리드, 마켓플레이스 운영자 (역할 페이지는 장 README에서 링크)
+
+## 교훈·교정 (lessons, 운영)
+팀 작업에서 얻은 교훈과 대표님 피드백의 누적 기록(jsonl 정본)에 들어가는 입구.
+표지: [books/lessons/README.md](books/lessons/README.md)
+
+### 교훈
+main/teams/lessons.v1.jsonl — 승인된 교훈 누적. — 장 README: [books/lessons/lessons/README.md](books/lessons/lessons/README.md)
+
+### 피드백
+main/teams/feedback.v1.jsonl — 대표님 교정 누적. — 장 README: [books/lessons/feedback/README.md](books/lessons/feedback/README.md)
+
+## 작업원장 (ledger, 기록)
+진행·도입·변경 기록. 지식 책이 아니다 — 지식 수치와 합산하지 않는다.
+표지: [books/ledger/README.md](books/ledger/README.md)
+
+### 자산 원장
+외부 흡수·프로젝트 환류 자산의 양방향 원장과 Obsidian 허브. — 장 README: [books/ledger/assets/README.md](books/ledger/assets/README.md)
+- [자산 원장 (Asset Ledger — 양방향)](guide/LEDGER.md) (37KB) — 양방향 공유뇌의 단일 원장. 외부서 들어오는 것(INGEST)과 프로젝트가 내놓는 것(CONTRIBUTE)을 한 곳에서 추적한다(찾을 곳 둘…
+- [INDEX — aibrain 공유뇌 허브 (Obsidian 동적 뷰)](guide/INDEX.md) (3KB) — Obsidian Dataview 동적 허브 — 앱 안에서만 목록이 렌더된다.
+
+### 변경 기록
+서재 변경 한 줄 기록. — 장 README: [books/ledger/changes/README.md](books/ledger/changes/README.md)
+- [CHANGELOG — aibrain](CHANGELOG.md) (3KB) — 닫힌 항목 한 줄. 증가만 한다. 열린 작업은 PLAN.md, 커서는 aibrain/state/STATUS.md.
+
+### 프로젝트 작업 원장
+orca/control/tasks 의 프로젝트별 작업 jsonl(database 밖) 안내. — 장 README: [books/ledger/project-tasks/README.md](books/ledger/project-tasks/README.md)
+- [control/tasks 작업 원장 안내](books/ledger/project-tasks/control-tasks.md) (1KB) — 프로젝트별 작업 jsonl 의 위치·형식·상태값 — 내용은 옮기지 않는다.
+
+## AI (ai, 지식)
+에이전트·코딩·ML·모델에 관한 검증된 지식.
+표지: [domains/ai/README.md](domains/ai/README.md)
+
+### AI 에이전트
+루프·오케스트레이션·메모리·MCP·장애 관제 규율. — 장 README: [domains/ai/agents/README.md](domains/ai/agents/README.md)
+- [Loop / Graph Engineering — 프롬프트가 아니라 루프·그래프를 짜라](domains/ai/agents/01-loop-graph-engineering.md) (2KB) — agentic 시스템을 단일 프롬프트가 아니라 상태 있는 루프/그래프(스케줄·발견·빌드·검증·분기·병렬)로 설계하는 사고방식.
+- [에이전트 메모리 (로컬·구조화)](domains/ai/agents/02-에이전트-메모리.md) (3KB) — MemPalace·Memanto 등 Memory Palace 구조로 에이전트 기억을 로컬 정리하는 도구.
+- [다모델 오케스트레이션 (역할분담 서브에이전트)](domains/ai/agents/03-다모델-오케스트레이션.md) (1KB) — 한 모델에 다 시키지 않고 orchestrator↔executor를 분리, 강모델은 기획·약모델은 실행으로 역할을 나눠 굴리는 구조.
+- [하네스 진화 (모델 아닌 '껍데기'를 스스로 고침)](domains/ai/agents/04-하네스-진화.md) (1KB) — 모델 가중치는 안 건드리고 LLM을 감싸는 비모델 코드층(프롬프트·도구호출·재시도)을 에이전트가 스스로 개선.
+- [검증가능 목표 설계 (/goal 규율)](domains/ai/agents/05-검증가능-목표-설계.md) (1KB) — /goal류에 "무엇을 어떻게 검증·몇 번 재시도·언제 정지"를 담아야 에이전트가 밤새 자주(自走)해도 안 망가진다.
+- [Premortem — 실패를 먼저 쓰게 하는 적대 렌즈](domains/ai/agents/06-premortem.md) (1KB) — 프로젝트가 이미 실패했다고 가정하고 원인·리스크·약점을 강제 서술하게 하는 기법(스킬/프롬프트 형태 유통).
+- [트레이딩 에이전트 규율 — 자가치유 5원칙 + intelligence tax](domains/ai/agents/07-트레이딩-에이전트-규율.md) (3KB) — LLM 트레이딩 에이전트를 안전·경제적으로 굴리는 설계 규율 2건.
+- [격리 실행환경 — Alibaba OpenSandbox (도구, 미설치)](domains/ai/agents/08-격리-실행환경.md) (1KB) — AI 에이전트용 격리 실행환경(코드 실행·웹 브라우징·데스크톱 제어) 오픈소스.
+- [LLM 출력 계약 (LLM=advisor, 결정권자 아님 — 라이브 검증됨)](domains/ai/agents/09-llm-출력-계약.md) (4KB) — LLM이 실세계 행동(주문·배포·삭제 등)에 관여하는 시스템에서, 모델 출력을 제안(advice)으로만 받고 실행권은 결정론적 코드가 쥐는 계…
+- [운영 CLI·설정 다이얼 패턴 (에이전트가 굴리는 장기가동 시스템의 조작면)](domains/ai/agents/10-운영-cli-설정-다이얼-패턴.md) (4KB) — 상시 가동 시스템을 사람·에이전트가 안전하게 조작하기 위한 두 표면 — 단일 진입점 CLI(프로세스 생애주기)와 단일 JSON 다이얼(수치 파…
+- [장애 관제 규율 — 선언·등급·역할·격리 우선·롤백 판정](domains/ai/agents/11-장애-관제-규율.md) (5KB) — 가동 중 시스템의 이상을 발견한 시점부터 종결까지의 고정 순서와 판정 기준. 위 "운영 CLI·설정 다이얼"이 평상시 조작면이라면 이 항목은…
+- [관측·알림·런북·사후분석 규격](domains/ai/agents/12-관측-알림-런북-사후분석-규격.md) (5KB) — 장애를 "감지 → 호출 → 조치 → 학습"으로 닫는 4개 산출물의 최소 규격. 없으면 장애는 사람의 눈에 의존하고 같은 장애가 반복된다.
+- [자가성장 에이전트 / skill 자가개선 (참고·경계)](domains/ai/agents/13-자가성장-에이전트-skill-자가개선.md) (2KB) — 스킬이 스스로 개선된다는 주장의 OSS(skillopt 등) · "자는 동안 에이전트가 돈 번다" 실험 스토리.
+- [기존 세션 지휘 오케스트레이션 — spawn 말고 "이미 일하던 세션"을 팀으로 묶기](domains/ai/agents/14-기존-세션-지휘-오케스트레이션.md) (2KB) — 메인 에이전트가 새 서브에이전트를 만드는 대신, 사이드바에 이미 존재하는 독립 세션들(테스트·배포·심사·버그 세션)을 찾아가 상태를 읽고 지시…
+- [2026-09-13 좋아요 관찰 — 에이전트 도구 (비등재)](domains/ai/agents/15-2026-09-13-좋아요-관찰.md) (1KB) — Paseo(@0ooooo0 — "Orca 대체, CLI 불편을 GUI로") · Hermes Studio 10k★ · OpenClaw(로컬 실행…
+- [프레임워크 로스터 (A급=실채택·성숙만)](domains/ai/agents/16-프레임워크-로스터.md) (2KB) — 현행 에이전트 빌드 프레임워크 — 언제 각각이 맞나(마케팅 아닌 실무 기준).
+- [핵심 패턴 (aibrain 하네스와 크로스링크)](domains/ai/agents/17-핵심-패턴.md) (1KB) — 검증된 에이전트 설계 패턴 — 대부분 이미 AGENTS.md에 내재.
+- [로컬 에이전트 한계 + 관측 (실측 규율)](domains/ai/agents/18-로컬-에이전트-한계-관측.md) (1KB) — M4 로컬 모델로 에이전트를 돌릴 때의 실측 한계 + eval/tracing 도구.
+- [Mixture of Agents (MoA) — 서로의 맹점 보완](domains/ai/agents/19-mixture-of-agents.md) (1KB) — 여러 에이전트가 각자 단일 모델에 커밋, 서로의 맹점을 교차 포착(Claude Council = 5두뇌 토론 변형).
+- [MCP 생태계 + skill 안전](domains/ai/agents/20-mcp-생태계-skill-안전.md) (1KB) — Claude/Codex/Cursor의 skill/MCP 생태계 급성장.
+- [에이전트 구축 프레임워크 (2026-07-12 조사 — 위 항목=패턴/원리, 여긴 구현 프레임워크로 상보)](domains/ai/agents/21-에이전트-구축-프레임워크.md) (1KB) — 에이전트 구축 프레임워크 절의 맥락 — 패턴 항목과 상보인 구현 프레임워크 조사(2026-07-12)와 AGENTS.md와의 관계.
+
+### AI 코딩
+Claude Code 운용·스킬 설계·컨텍스트·검증 도구. — 장 README: [domains/ai/coding/README.md](domains/ai/coding/README.md)
+- [시니어 엔지니어링 판정 기준 11종](domains/ai/coding/01-시니어-엔지니어링-판정-기준-11종.md) (2KB) — "코드·설계를 무엇으로 합격/불합격 판정하나"의 조건→결정→수치 판정표. 이 README(에이전트 운용 도구·규율)와 축이 다르다.
+- [CLAUDE.md 4-rule baseline (컨텍스트가 실수의 90%)](domains/ai/coding/02-claude-md-4-rule-baseline.md) (3KB) — Karpathy — "Claude 실수의 90%는 약한 모델이 아니라 빠진 컨텍스트에서 온다."
+- [superpowers / agent-skills — 시니어 작업순서 주입 스킬](domains/ai/coding/03-superpowers-agent-skills.md) (1KB) — 요건정의→계획→TDD→서브에이전트 자가검토를 에이전트에 심는 오픈소스 스킬팩.
+- [cc-thinking-skills — 39 비판적 사고 모델](domains/ai/coding/04-cc-thinking-skills.md) (1KB) — 지표·확률·리스크·근본원인에 사고 프레임워크를 라우팅하는 스킬 세트.
+- [Skill 위생 — 전역 말고 프로젝트별로](domains/ai/coding/05-skill-위생.md) (1KB) — 스킬을 전역에 잔뜩 깔지 말고 현 프로젝트에 필요한 것만 연결.
+- [Fable/Opus 정밀 운용 — effort·리터럴 지시·reasoning-echo 위험](domains/ai/coding/06-fable-opus-정밀-운용.md) (2KB) — 최상위 Claude(현행 = Claude 5 세대: Fable 5·Opus 5·Sonnet 5)는 effort·리터럴 지시에 민감하고, 추론…
+- [검증은 fresh-context 서브에이전트 (reviewer-bias 주의)](domains/ai/coding/07-검증은-fresh-context-서브에이전트.md) (1KB) — diff+기준만 보는 별 컨텍스트 리뷰어가 자기비판보다 우수(Anthropic 측정).
+- [환각 방지 grounding — 측정된 기법 3종](domains/ai/coding/08-환각-방지-grounding.md) (1KB) — 환각은 "주의"가 아니라 grounding 절차로 막는다(Anthropic·연구 측정 기법).
+- [Anthropic 리터럴 운용 블록 (원문 — 패러프레이즈 금지)](domains/ai/coding/09-anthropic-리터럴-운용-블록.md) (1KB) — Anthropic이 측정해 verbatim 효과를 확인한 프롬프트 블록.
+- [에이전트 루프 운용 — 실질 vs 'Loop Engineering' 브랜드](domains/ai/coding/10-에이전트-루프-운용-실질-vs-loop-engineering-브랜드.md) (1KB) — "프롬프트 대신 루프를 설계한다" 흐름 — plan→build→judge 순환·정지조건·메모리·서브에이전트 분업.
+- [컨텍스트 rot — 길이 자체가 실패축](domains/ai/coding/11-컨텍스트-rot-길이-자체가-실패축.md) (1KB) — 완벽 검색·유리한 배치에도 토큰 증가만으로 추론 정확도가 하락(Chroma, 18모델·Claude4 포함).
+- [위생 감사 축 — 적대 검수와 상보 (tech-debt 레시피)](domains/ai/coding/12-위생-감사-축-적대-검수와-상보.md) (1KB) — 적대검수(정합성·money-loss)와 별개로 dead code·의존성 취약·doc drift·순환의존을 툴로 인벤토리하는 위생 감사 축.
+- [하네스 자동화 아이디어 3종 (instinct 학습·strategic-compact·planner 노드)](domains/ai/coding/13-하네스-자동화-아이디어-3종.md) (2KB) — 2026-07-11 좋아요 배치에서 걸러낸 자가발전 루프(§5)·리서치 하네스 개선 아이디어.
+- [하네스 엔지니어링 커리큘럼 (무료 입문 자료 지도)](domains/ai/coding/14-하네스-엔지니어링-커리큘럼.md) (1KB) — "모델이 아니라 껍데기(도구·메모리·정지·검증)"를 설계하는 입문 자료 묶음 — 강의 사이트·위키·실전 노트.
+- [Agent-Reach — 에이전트 웹/소셜 수집 라우터 (재확인)](domains/ai/coding/15-agent-reach.md) (1KB) — AI 에이전트가 X·GitHub·YouTube·웹·RSS 등을 CLI로 긁는 멀티 백엔드 라우터(이미 설치·investigate 배선).
+- [DeepSeek Harness (dsh) — "Everything is a Plugin" (도구, 미설치…](domains/ai/coding/16-deepseek-harness.md) (2KB) — DeepSeek 공식 오픈소스 에이전트 하니스 — deepseek-ai/deepseek-harness(MIT·TypeScript·2026-08…
+- [코드 그래프 컨텍스트 도구 — Graft · graphify (도구, 미설치)](domains/ai/coding/17-코드-그래프-컨텍스트-도구-graft-graphify.md) (3KB) — 에이전트가 매 태스크마다 리포를 재탐독하는 "매번 첫 출근" 문제를 코드 그래프 사전 구축으로 줄이는 도구 2종.
+- [코드 의미 그래프 / 토큰 절감 도구 (참고 로스터)](domains/ai/coding/18-코드-의미-그래프-토큰-절감-도구.md) (1KB) — 코드·문서를 그래프로 올려 탐색 토큰을 줄이는 OSS 군(CodeGraph·Graphify·headroom 등 — 리스트클 반복).
+- [OpenShip — 셀프호스트 배포 자동화 (B 후보)](domains/ai/coding/19-openship.md) (1KB) — 레포 연결 후 스택 인식·자체 서버 배포·브랜치 프리뷰를 노리는 오픈소스 배포기(트윗 주장).
+- [스킬 설계 3원칙 — 짧은 description · 구체 트리거 · 라우터형 루트 (OpenAI 1차 문서…](domains/ai/coding/20-스킬-설계-3원칙-짧은-description-구체-트리거-라우터형-루트.md) (2KB) — 스킬이 "안 걸리거나·엉뚱하게 걸리거나·읽고도 못 쓰는" 세 실패를 막는 설계 규칙(OpenAI "Rethinking skills and pr…
+- [지식관리·문헌 도구 — llm_wiki · PapersGPT(Zotero MCP) · awesome-rss…](domains/ai/coding/21-지식관리-문헌-도구-llm-wiki-papersgpt-awesome.md) (2KB) — 읽을거리를 "쌓이기만 하는 PDF"에서 "질의 가능한 근거층"으로 바꾸는 로컬 우선 도구 3종 + 방법론 교과서.
+- [MCP 서버 로스터 (2026-08 커뮤니티 선호 10종 — 참고)](domains/ai/coding/22-mcp-서버-로스터.md) (1KB) — 에이전트에 붙여 쓰는 MCP 서버 중 반복 추천되는 것.
+- [출력 절제·한국어 품질 플러그인 — i-have-adhd · fluent-korean (참고)](domains/ai/coding/23-출력-절제-한국어-품질-플러그인-i-have-adhd-fluent.md) (1KB) — 에이전트 응답 형식을 바꾸는 소형 스킬/output-style 2종.
+- [AI 코딩 — 2026-09-13 좋아요 관찰 (비등재·게이트)](domains/ai/coding/24-2026-09-13-좋아요-관찰.md) (2KB) — 2026-09-13 좋아요 관찰 중 비등재·게이트 판정 모음 — Ponytail·vibe-coding 템플릿·약관 경계 reject 목록.
+- [ai/coding — 시니어 엔지니어링 판정 기준 (조건 → 결정 → 수치)](domains/ai/coding/engineering-judgment.md) (20KB) — 코드·설계를 무엇으로 판정하는가 — 시니어 엔지니어링 판정 기준 11종(coding·independent-review 팀 대상).
+
+### 머신러닝
+ML/DL/CV 스택, RAG 설계 원리, 평가 계약. — 장 README: [domains/ai/ml/README.md](domains/ai/ml/README.md)
+- [Apple MLX — M4의 1급 학습 프레임워크](domains/ai/ml/01-apple-mlx.md) (1KB) — Apple 공식 배열·학습 프레임워크(ml-explore/mlx). unified memory를 살려 Apple Silicon 네이티브로 학습…
+- [PyTorch(MPS) · fastai — 표준 DL, Metal 가속](domains/ai/ml/02-pytorch-mps.md) (1KB) — PyTorch = 표준 딥러닝 프레임워크(Metal/MPS backend) · fastai = 그 위 고수준 API(강의 짝).
+- [컴퓨터비전 — OpenCV + Ultralytics YOLO + CoreML](domains/ai/ml/03-컴퓨터비전.md) (1KB) — OpenCV(고전 CV·전처리, CPU 완전적합) + YOLO(객체탐지·세그·포즈) + coremltools(→CoreML 변환, ANE 추론…
+- [고전 ML·실험 인프라 — scikit-learn · Jupyter · MLflow](domains/ai/ml/04-고전-ml-실험-인프라.md) (1KB) — scikit-learn(회귀·트리·클러스터, CPU) · Jupyter(노트북) · MLflow(로컬 실험추적 OSS).
+- [핵심 워크플로 (M4 16GB 전 과정 로컬)](domains/ai/ml/05-핵심-워크플로.md) (1KB) — 실제로 되는 3개 파이프라인.
+- [학습 경로 (검증된 무료 자원만 — 하이프 배제)](domains/ai/ml/06-학습-경로.md) (1KB) — 입문→원리→중급의 A급 무료 커리큘럼.
+- [RAG·검색 시스템 설계 원리 (LLM은 생성기 1단계일 뿐)](domains/ai/ml/07-rag-검색-시스템-설계-원리.md) (7KB) — 문서 QA 시스템에서 정확도를 만드는 것은 모델 크기가 아니라 근거가 손실 없이 이동하는 경로라는 설계 원리 묶음. 생성 LLM은 검증된 근거…
+- [평가 계약 (evaluation contract — 질문 유형별로 무엇이 근거이고 무엇을 재나를 먼저 못박…](domains/ai/ml/08-평가-계약.md) (5KB) — 질문 유형마다 requiredevidence(그 답이 성립하려면 반드시 회수돼야 하는 근거 집합)와 metrics(그 유형에서 볼 지표)를 설…
+- [문서 코퍼스를 LLM 근거층으로 만드는 데이터 모델 (벡터 DB보다 canonical schema·prov…](domains/ai/ml/09-문서-코퍼스를-llm-근거층으로-만드는-데이터-모델.md) (5KB) — 표·시점·정정 이력을 가진 문서 코퍼스(공시·계약·규정·보고서)를 LLM 근거로 가공할 때, 청크 임베딩 전에 불변 원본 → 좌표 달린 파싱…
+- [결정론 라우팅 우선 — LLM 도구선택은 잔여 질문에만](domains/ai/ml/10-결정론-라우팅-우선.md) (3KB) — 모든 질문을 LLM에 먼저 보내 도구를 고르게 하지 않고, 코드로 확정 가능한 질문은 서버가 직접 도구를 실행하며 해석·요약이 필요한 잔여만…
+- [수치 답변 계약 — 표시 배율·요청 단위·질문 전제도 계산만큼 결정론 대상](domains/ai/ml/11-수치-답변-계약.md) (3KB) — 숫자 답변은 계산보다 표시·단위·전제 단계에서 더 자주 틀린다는 관측에서 나온 계약 묶음. 값을 맞게 찾아도 렌더링과 질문 해석에서 틀린다.
+- [대량 QA 성장 루프 — 자기일관성이 아니라 원천으로 확증한 정답과 대조](domains/ai/ml/12-대량-qa-성장-루프.md) (3KB) — LLM 서비스를 수천~수만 문항으로 두드려 결함 클래스를 캐내는 반복 루프. 핵심은 채점 기준을 "답변이 백엔드 값과 일관적인가"가 아니라 "…
+- [드론 다중분광 원격탐사 — 정답이 없는 대상의 학습·평가 (사례 전문)](domains/ai/ml/13-드론-다중분광-원격탐사.md) (3KB) — 짐벌·지상기준점·반사판·면(面) 정답이 전부 없는 조건에서 5밴드 드론 영상을 정사합성하고 의미분할로 수면 녹조를 탐지한 10주 프로젝트의 기…
+
+### 드론 다중분광 사례
+정답 없는 대상의 학습·평가 사례 전문. — 장 README: [domains/ai/ml/projects/drone-multispectral-algae/README.md](domains/ai/ml/projects/drone-multispectral-algae/README.md)
+- [무짐벌 다중분광 드론 영상의 SfM 정합과 정사영상 합성](domains/ai/ml/projects/drone-multispectral-algae/01_sfm-orthomosaic.md) (94KB) — 무짐벌 다중분광 드론 영상의 SfM 정합과 정사영상 합성(대청호 사례).
+- [다중분광 드론 반사율 보정과 밴드 정합](domains/ai/ml/projects/drone-multispectral-algae/02_multispectral-calibration.md) (67KB) — 다중분광 드론 반사율 보정과 밴드 정합.
+- [03. 분할 모델과 라벨 — 정답이 없는 곳에서 정답을 만들어 학습시키기](domains/ai/ml/projects/drone-multispectral-algae/03_segmentation-model.md) (72KB) — 분할 모델과 라벨 — 정답이 없는 곳에서 정답을 만들어 학습시키기.
+- [04. 평가 방법론 — 면(面) 정답이 없는 문제를 정직하게 채점하는 법](domains/ai/ml/projects/drone-multispectral-algae/04_evaluation-methodology.md) (77KB) — 면 정답이 없는 문제를 정직하게 채점하는 평가 방법론.
+- [05. 파이프라인 엔지니어링 — 캐시·성능·재현성 (대용량 영상 처리 실사고 기록)](domains/ai/ml/projects/drone-multispectral-algae/05_pipeline-engineering.md) (57KB) — 대용량 영상 처리의 캐시·성능·재현성 실사고 기록.
+- [06. 오탐과 스컴 — 가장 심각한 대상을 체계적으로 놓치는 구조](domains/ai/ml/projects/drone-multispectral-algae/06_false-positive-scum.md) (69KB) — 가장 심각한 대상을 체계적으로 놓치는 오탐·스컴 구조.
+- [정답을 무엇으로 두느냐가 모델 순위를 만든다](domains/ai/ml/projects/drone-multispectral-algae/07-정답을-무엇으로-두느냐가-모델-순위를-만든다.md) (1KB) — 같은 후보들을 정답 3종으로 채점하니 순위가 매번 뒤집혔다. 모델을 고르기 전에 정답을 먼저 못박지 않으면, 고른 결과는 모델의 성질이 아니라…
+- [라벨을 이진화하면 판별력이 사라진다](domains/ai/ml/projects/drone-multispectral-algae/08-라벨을-이진화하면-판별력이-사라진다.md) (1KB) — 연속값을 임계로 잘라 0/1로 만든 순간 AUC 0.8991 → 0.4991(동전 던지기). 문제를 분류로 세팅하는 것 자체가 정보를 파괴할…
+- [지표 이름이 지표가 재는 것을 말해주지 않는다](domains/ai/ml/projects/drone-multispectral-algae/09-지표-이름이-지표가-재는-것을-말해주지-않는다.md) (1KB) — "엽록소 지수"로 통용되던 지수가 실제로는 남조류 색소(피코시아닌)에 0.90으로 붙고 엽록소에는 0.35였다. 관행적으로 쓰는 대리 지표는…
+- [캐시 키에 생산자의 신원이 없으면 조용히 틀린다](domains/ai/ml/projects/drone-multispectral-algae/10-캐시-키에-생산자의-신원이-없으면-조용히-틀린다.md) (1KB) — 확률 캐시 키가 모델 가중치를 식별하지 않아, 재학습해도 옛 확률이 반환됐다. 키는 "무엇을 계산했나"가 아니라 "누가 어떤 입력으로 계산했나…
+- [최적화는 도구가 아니라 입력을 바꿔서 왔다](domains/ai/ml/projects/drone-multispectral-algae/11-최적화는-도구가-아니라-입력을-바꿔서-왔다.md) (1KB) — 같은 알고리즘에서 5밴드 전량 대신 주밴드만 넣어 5.2배. 자세 개수·재구성률은 동일했다. 병목을 도구 교체로 풀기 전에 "이 계산에 정말…
+- [가장 심각한 대상을 체계적으로 놓칠 수 있다](domains/ai/ml/projects/drone-multispectral-algae/12-가장-심각한-대상을-체계적으로-놓칠-수-있다.md) (1KB) — 짙은 스컴은 NIR이 급등해 물마스크에서 탈락하고, 동시에 지수는 0 근처라 "약함"으로 오판된다. 심할수록 더 잘 빠지는 구조였다. 탐지기의…
+- [재구성률·IoU 같은 단일 숫자는 품질을 보장하지 않는다](domains/ai/ml/projects/drone-multispectral-algae/13-재구성률-iou-같은-단일-숫자는-품질을-보장하지-않는다.md) (1KB) — 재구성률 98.98%인데 위치 오차 75.9 m인 사례가 있었다. 지표는 반드시 같은 소스에서 잰 기준선과 나란히 본다.
+
+### 모델
+모델 선택·무료 LLM API 목록. — 장 README: [domains/ai/models/README.md](domains/ai/models/README.md)
+- [vLLM — 로컬 LLM 고성능 서빙](domains/ai/models/01-vllm.md) (1KB) — Ollama 대안, 처리량·효율 우선 로컬 서빙 엔진.
+- [오픈 웨이트 에이전트 모델 동향 (Qwen / 병합 / 양자화) — 관찰](domains/ai/models/02-오픈-웨이트-에이전트-모델-동향-관찰.md) (1KB) — Qwen3.x 계열 에이전트 능력·FP4 MoE 양자화·커뮤니티 다단계 파인튜닝 병합(Fable-Fusion 류 명칭)이 2026-07 좋아요…
+- [awesome-freellm-apis — 무료 LLM 목록](domains/ai/models/03-awesome-freellm-apis.md) (1KB) — 무료 LLM/API 제공처 모음 레포(로컬 카드 스냅샷 = 28개 제공업체·242+ 모델, 2026-06 수집 — 원 repo 자동 갱신형이라…
+- [무료 API 우회툴 = APPROVAL 경계](domains/ai/models/04-무료-api-우회툴-approval-경계.md) (1KB) — "무료 Claude Code/API 무제한"류(free-claude-code 등) 리다이렉트 도구.
+- [로컬 LLM 실전 (하드웨어 현실 — 머신별)](domains/ai/models/05-로컬-llm-실전.md) (1KB) — 로컬 모델 실사용 기준 — 어떤 하드웨어에서 뭐가 쓸 만한가.
+- [llmfit · OmniRoute — 하드웨어 적합 모델 탐색 + 다중 프로바이더 게이트웨이 (도구, 미설…](domains/ai/models/06-llmfit-omniroute.md) (2KB) — 로컬 모델 선택과 프로바이더 라우팅을 자동화하는 오픈소스 2종(gh api 실존 확인).
+- [AI 모델 — 2026-09-13 좋아요 관찰 (비등재·게이트)](domains/ai/models/07-2026-09-13-좋아요-관찰.md) (1KB) — 2026-09-13 좋아요 관찰 중 비등재·게이트 판정 — 레이어별 추론, 시한부 무료 티어, 무검열 27B 재등장.
+- [MLX-LM — M4의 1급 LLM 추론·파인튜닝 (A+)](domains/ai/models/08-mlx-lm-m4의-1급-llm-추론-파인튜닝.md) (1KB) — Apple 공식 MLX 기반 LLM 런타임(ml-explore/mlx-lm). unified memory·Metal 가속.
+- [로컬 추론 런타임 삼종 — llama.cpp · LM Studio · Ollama](domains/ai/models/09-로컬-추론-런타임-삼종-llama-cpp-lm-studio-ollama.md) (1KB) — llama.cpp(GGUF 범용·최광 모델커버, Metal) · LM Studio(GUI+OpenAI호환 서버, MLX+llama.cpp 자동…
+- [파인튜닝 — MLX-LM(로컬) · unsloth · axolotl](domains/ai/models/10-파인튜닝-mlx-lm-unsloth-axolotl.md) (1KB) — MLX-LM LoRA(로컬 1순위) · unsloth(고속 SFT/DPO/GRPO, 2026 Apple Silicon 공식지원 착수·성숙 진행…
+- [RAG·임베딩 — LlamaIndex · sentence-transformers · (LangChain)](domains/ai/models/11-rag-임베딩-llamaindex-sentence-transformers.md) (1KB) — LlamaIndex(RAG·하이브리드 검색 강점) · sentence-transformers(로컬 임베딩, 외부전송0) · LangChain/…
+- [임베딩·벡터 검색 — EmbeddingGemma 2 · 실행 수단 · 벡터 저장소 (2026-10-07 조…](domains/ai/models/12-임베딩-벡터-검색-embeddinggemma-2-실행-수단-벡터-저장소.md) (4KB) — 공시·뉴스·문서를 벡터로 바꿔 중복 제거·군집·유사 검색·매핑에 쓰는 로컬 스택 후보 묶음. 외부 전송 0.
+- ["로컬 AI 회사" 최소 아키텍처 (오픈소스·로컬 완결 — 대표님 비전)](domains/ai/models/13-로컬-ai-회사-최소-아키텍처.md) (1KB) — 외부 API키 없이 로컬만으로 도는 AI 스택 스케치.
+- [awesome-freellm-apis — 무료 LLM API 목록 (live 카드, 원문 README.ko…](domains/ai/models/material/awesome-freellm-apis.md) (34KB)
+
+## 창작 (create, 지식)
+웹·앱·게임·영상·슬라이드·제품 기획·자동화 제작 지식.
+표지: [domains/create/README.md](domains/create/README.md)
+
+### 웹
+웹 디자인·프론트엔드 UI. 스킬 폴더는 스킬 책 소속. — 장 README: [domains/create/web/README.md](domains/create/web/README.md)
+- [디자인 레퍼런스 사이트 89곳 + 디자인 피드백 원장](domains/create/web/01-디자인-레퍼런스-사이트-89곳-디자인-피드백-원장.md) (3KB) — 화면을 만들기 전에 상황별로 열 참고 사이트 지도(모바일 앱·웹·갤러리·컴포넌트·모션·서체·색·아이콘·가이드라인·대시보드·한국, "상황 → 먼…
+- [디자인 문법 — 박스·타이포·여백 픽셀 실측 (2026-09-15](domains/create/web/02-디자인-문법.md) (2KB) — 위 "정보 관계·위계·경계"의 아래 단계. 관계 판정이 끝난 뒤 "그래서 몇 pt인가"를 답하는 조건→결정→수치→좌표 규칙집이다. 레퍼런스 2…
+- [영감 갤러리 4곳 + transitions.dev 모션 토큰](domains/create/web/03-영감-갤러리-4곳-transitions-dev-모션-토큰.md) (2KB) — godly.design(부위별 작품 갤러리) · deck.gallery(기업 덱·리포트 표지) · animos.app(쇼케이스 모션 영상 편집…
+- [RewampUI 컴포넌트 원본 보관](domains/create/web/04-rewampui-컴포넌트-원본-보관.md) (2KB) — 복붙용 React + framer-motion 인터랙티브 컴포넌트 75종(텍스트 효과 10·버튼 8·내비 12·배경 20·카드 8 등) 코드…
+- [정보 관계·위계·경계 사용](domains/create/web/05-정보-관계-위계-경계-사용.md) (2KB) — 학습: radius를 줄이는 것만으로 카드 남용은 해결되지 않는다. 비교는 표, 시간 변화는 시계열, 다수 항목 탐색은 목록/상세부터 검토한다…
+- [UI/UX 패턴·방법·구현 백과사전 — impeccable 연동](domains/create/web/06-ui-ux-패턴-방법-구현-백과사전.md) (3KB) — 상황→사용자 과업→정확한 패턴명→상태·접근성·구현→검증을 잇는 선택형 백과사전. 좋아요 사례를 스타일 모음으로 복제하지 않고, 공식 표준과 교…
+- [컴포넌트·디자인시스템 — shadcn/ui + Radix + Tailwind v4 (A·무료)](domains/create/web/07-컴포넌트-디자인시스템.md) (1KB) — shadcn/ui(복붙·코드소유권 100%) + Radix(headless 접근성 primitive) + Tailwind CSS v4(엔진 R…
+- [AI 웹 빌더 — v0 · bolt.new (A·유료 무료티어)](domains/create/web/08-ai-웹-빌더.md) (1KB) — 자연어→UI/풀스택 생성. v0(Vercel, →React/Tailwind, PR·export ✅) · bolt.new(WebContainer…
+- [웹 모션·애니메이션 — Kinetics + Emil Kowalski 스킬](domains/create/web/09-웹-모션-애니메이션.md) (4KB) — 인터페이스 모션의 "무엇을·어떻게·언제". 두 축 = ①복붙 이펙트 소스 ②taste(판단) 규칙. 정적 UI를 "살아있게" 만드는 층 — 단…
+- [스크롤리텔링 시네마틱 쇼케이스 — 연출 어휘·설계 원칙·웹 3D 도구 (C · 2026-10-10](domains/create/web/10-스크롤리텔링-시네마틱-쇼케이스.md) (2KB) — 스크롤에 따라 장면이 고정된 채 제품 이야기를 보여주는 연출 = 스크롤리텔링 / 시네마틱 프로덕트 쇼케이스(pinned scroll scene…
+- [디자인 스킬 6종 선정·각색 이력](domains/create/web/11-설치된-디자인-스킬-클러스터.md) (3KB) — 디자인 스킬 6종을 고른 근거·비채택 후보·각색 내용(용도·순서는 스킬 책). 이 폴더 skills/가 SSOT, ~/.claude/skill…
+- [섹션 레이아웃 패턴집 — 헤더/내비 16종 · 리뷰 섹션 16종](domains/create/web/12-섹션-레이아웃-패턴집.md) (2KB) — 일본 웹디자인 계정(@dezainazceo)의 업종별 실 UI 목업 32종에서 추출한 레이아웃 규칙.
+- [무료 API·보일러플레이트 카탈로그](domains/create/web/13-무료-api-보일러플레이트-카탈로그.md) (1KB) — 앱/프로토타입 제작 시 바로 쓰는 무료 리소스 레포 2종.
+- [소비자 웹앱 런치 보안 체크리스트 (실서비스 소프트런치 실적용 — origin=project:dongnef…](domains/create/web/14-소비자-웹앱-런치-보안-체크리스트.md) (4KB) — 실사용자(특히 특정 커뮤니티·학교 등 닫힌 집단)를 받는 웹앱을 열기 전 최소한으로 깔아두는 가드 묶음. 전제는 정직하다 — "해킹 완전 차단…
+- [에이전트용 디자인 규범 단일 파일 — design.md 계열](domains/create/web/15-에이전트용-디자인-규범-단일-파일.md) (4KB) — 브랜드·제품의 시각 체계(토큰·타이포·간격·컴포넌트·금지 패턴)를 에이전트가 URL/경로 하나로 읽는 단일 Markdown으로 두고, 리포 밖…
+- [에이전트 UI 컴포넌트·렌더링 벤치 — aicss.dev · Generative UI Bench](domains/create/web/16-에이전트-ui-컴포넌트-렌더링-벤치.md) (2KB) — "에이전트 화면"(thinking·tool call·스트리밍 텍스트·diff·표)을 처음부터 만들지 않기 위한 컴포넌트 라이브러리 + 모델/포…
+- [무료 정적 호스팅 — Cloudflare Pages](domains/create/web/17-무료-정적-호스팅.md) (1KB) — 정적 사이트를 무료로 배포하는 기본 선택지.
+- [2026-09-13 좋아요 관찰 — 시각 편집 도구 (비등재)](domains/create/web/18-2026-09-13-좋아요-관찰.md) (2KB) — 시각 편집 후 코드 반영(pen.dev — 지시로 UI 생성·화면에서 직접 수정·코드 반영, Claude Code/Codex 연동, 무료 ·…
+- [프레임워크 선택 — Next.js · Astro · Vite](domains/create/web/19-프레임워크-선택-next-js-astro-vite.md) (1KB) — 앱/대시보드=Next.js(App Router) · 콘텐츠/마케팅=Astro(JS 0 기본·Lighthouse 100) · 순수 SPA=Vit…
+- [무료 디자인 리소스](domains/create/web/20-무료-디자인-리소스.md) (1KB) — 아이콘·UI킷·테마.
+- [웹 — 핵심 워크플로](domains/create/web/21-핵심-워크플로.md) (1KB) — 웹 디자인 핵심 워크플로 — v0·bolt.new·Astro 실제 흐름.
+- [웹 — 기존 aibrain 매핑 (중복 회피)](domains/create/web/22-기존-aibrain-매핑.md) (1KB) — artifact-design·dataviz·vercel 스킬·Figma 커넥터와 이 장 항목의 역할 구분.
+- [웹 — 2026-07-26 좋아요 관찰 (흡수·비등재)](domains/create/web/23-2026-07-26-좋아요-관찰.md) (1KB) — 2026-07-26 좋아요 관찰 중 흡수·비등재 판정 — UI 디테일 아카이브, Apple HIG, Awesome-design-md.
+- [디자인 피드백 원장 — 칭찬·지적·선택을 쌓아 다음 디자인의 기본값으로](domains/create/web/design-feedback.md) (42KB) — 디자인 칭찬·지적·선택을 쌓아 다음 디자인의 기본값으로 쓰는 피드백 원장.
+- [디자인 문법 — 박스·타이포·여백 (레퍼런스 픽셀 실측판)](domains/create/web/design-grammar.md) (27KB) — 박스·타이포·여백을 픽셀 실측해 조건→결정→수치→근거 규칙으로 정리한 디자인 문법.
+- [디자인 레퍼런스 사이트 — 상황별로 어디를 열까 (95곳, 2026-10-03 확인 · 2026-10-05…](domains/create/web/design-sites.md) (54KB) — 상황별로 어느 디자인 레퍼런스 사이트를 열지 — 사이트 목록과 용도.
+- [Rewamp UI](domains/create/web/material/rewamp-ui/README.md) (2KB)
+- [RewampUI — 원본 보관본 (vendored mirror)](domains/create/web/material/rewamp-ui/SOURCE.md) (11KB)
+- [AGENTS.md - RewampUI Brand & Typography Rules](domains/create/web/material/rewamp-ui/src/Agent.md) (4KB)
+- [스크롤리텔링 연출 어휘·설계 원칙·웹 3D 사실감 도구 (2026-10-10)](domains/create/web/scrollytelling-and-web3d.md) (7KB) — 스크롤리텔링 시네마틱 쇼케이스의 연출 어휘·설계 원칙·웹 3D 도구 (C등급 초안).
+
+### 앱
+앱 제작. — 장 README: [domains/create/app/README.md](domains/create/app/README.md)
+- [크로스플랫폼 — Expo(React Native) vs Flutter (A·무료)](domains/create/app/01-크로스플랫폼-expo-vs-flutter.md) (1KB) — Expo=RN 최성숙 워크플로(iOS·Android·Web), Flutter=UI 일관성·성능·데스크탑 우위(Dart).
+- [데스크탑 — Tauri v2 vs Electron (A/B)](domains/create/app/02-데스크탑-tauri-v2-vs-electron.md) (1KB) — Tauri v2(Rust 코어+OS WebView, 번들 <10MB·RAM 30~50MB) vs Electron(성숙·번들 100MB+).
+- [네이티브 iOS — SwiftUI + Xcode (A·M4 최적)](domains/create/app/03-네이티브-ios-swiftui-xcode.md) (1KB) — Apple 네이티브 최고 품질·성능.
+- [백엔드 — Supabase(1순위) · Firebase · Appwrite · PocketBase](domains/create/app/04-백엔드-supabase-firebase-appwrite.md) (1KB) — BaaS(DB·Auth·Storage). 앱 백엔드를 코드 적게 붙임.
+- [앱 — 핵심 워크플로](domains/create/app/05-핵심-워크플로.md) (1KB) — 앱 개발 핵심 워크플로 — 실제 되는 흐름 3개.
+- [앱 — 기존 aibrain 매핑](domains/create/app/06-기존-aibrain-매핑.md) (1KB) — 앱 개발 장과 기존 aibrain 스킬의 역할 구분(PRINCIPLES 작업 흐름·vercel·create/web).
+
+### 제품 기획
+기능명세·PRD·MVP·성장 지표. — 장 README: [domains/create/product/README.md](domains/create/product/README.md)
+- [문서 파이프라인 — 어떤 문서를 언제 쓰나 (한국 실무 표준 계층)](domains/create/product/01-문서-파이프라인.md) (2KB) — 비즈니스 요구 → PRD/요구사항정의서(무엇을·왜) → 기능명세서(어떻게 동작) → 화면정의서(스토리보드)+IA+API 명세 순의 문서 계층.…
+- [PRD 양식 — Lenny 6문·Amazon PR/FAQ·수렴 코어](domains/create/product/02-prd-양식.md) (3KB) — 현대 PRD의 3대 계보 — ①Lenny 1-pager(질문형 6문) ②Amazon Working Backwards PR/FAQ(보도자료 역산…
+- [기능명세서 표준 — 이벤트 단위 10항목 (한국 실무 최정밀)](domains/create/product/03-기능명세서-표준.md) (2KB) — 기능 1건 = 기능ID·기능명·트리거·사전조건·입력·처리로직·출력·예외·연관API/데이터·우선순위(P0~P2) 10항목. 분해 단위는 화면이…
+- [클래식 명세 3종 — SRS·유스케이스·EARS (언제 꺼내나)](domains/create/product/04-클래식-명세-3종.md) (3KB) — ①IEEE 830/ISO 29148 SRS(계약·규제·대형 시스템용 전통 골격) ②Cockburn fully-dressed 유스케이스(액터-목…
+- [유저스토리·수용기준 — INVEST·Gherkin·AC vs DoD](domains/create/product/05-유저스토리-수용기준.md) (2KB) — 스토리(Who/What/Why) + 수용기준(AC)이 스펙의 최소 단위. INVEST=좋은 스토리 6기준, Gherkin=AC 표준 문법.
+- [MVP 정의·범위 절단 — 검증 국면(RAT)과 출시 국면(cupcake)의 분리](domains/create/product/06-mvp-정의-범위-절단.md) (3KB) — MVP(Ries 원문) = "최소 노력으로 검증된 학습을 최대화하는 버전" — 제품이 아니라 학습 장치. 범위 절단의 정석 = 스토리맵 가로…
+- [Lean Canvas — 9박스와 "순서 없음"](domains/create/product/07-lean-canvas.md) (2KB) — Ash Maurya가 BMC에서 파생(Key Partners·Resources·Activities·Customer Relationships 제…
+- [우선순위 프레임 5종 — 선택 가이드와 정밀 정의](domains/create/product/08-우선순위-프레임-5종.md) (3KB) — MoSCoW·RICE·ICE·Kano·WSJF — 각각 쓰는 국면이 다르다(만능 없음).
+- [출시 후 검증 — AARRR·PMF 서베이 (냉정 단서 포함)](domains/create/product/09-출시-후-검증.md) (2KB) — MVP 출시 후 최소 계기판 — AARRR 5단(McClure)과 Sean Ellis PMF 서베이.
+- [AI 에이전트용 스펙 작성 규칙 6종 (2025~26 수렴 합의)](domains/create/product/10-ai-에이전트용-스펙-작성-규칙-6종.md) (2KB) — 사람이 아니라 AI 코딩 에이전트가 실행할 스펙의 추가 요건 — 각 3출처+ 독립 확인.
+- [Spec-driven 오픈소스 — OpenSpec·spec-kit A급, BMAD는 패턴만 (2026-08…](domains/create/product/11-spec-driven-오픈소스.md) (3KB) — 스펙을 SSOT로 두고 AI 에이전트를 구동하는 오픈소스 생태계. 전 후보 gh API 실측(스타·push·라이선스).
+- [기획 지원 무료·OSS 도구 실측 — "우선순위 도구는 스프레드시트가 정답"](domains/create/product/12-기획-지원-무료-oss-도구-실측.md) (2KB) — 캔버스·스토리맵·우선순위 계산을 돕는 도구의 생존 실측(2026-08).
+- [성장 지표 — 선행/후행 분리와 정의 갈림](domains/create/product/13-성장-지표.md) (2KB) — 후행(lagging)=결과 지표(매출·MRR·유지 고객), 선행(leading)=후행을 만드는 사용자 행동. 판정 질문은 하나 — "이번 주에…
+- [온라인 실험의 통계 함정 — 엿보기·p-value·저검정력·SRM](domains/create/product/14-온라인-실험의-통계-함정.md) (3KB) — A/B 테스트가 틀린 결론을 내는 경로는 통계가 어려워서가 아니라, 도구·업체 문서가 퍼뜨린 직관이 틀려서다.
+- [단위 경제·가격 — LTV/CAC/회수기간과 PSM](domains/create/product/15-단위-경제-가격.md) (3KB) — 고객 1명이 돈이 되는지 보는 3식과, 가격을 정하는 설문 기법 1종.
+
+### 게임
+게임 제작. — 장 README: [domains/create/game/README.md](domains/create/game/README.md)
+- [Godot 4.7 — 2D 최강·무료 (A·1순위)](domains/create/game/01-godot-4-7.md) (1KB) — 오픈소스 범용 엔진, 2D 강점(GDScript/C#).
+- [Phaser 4.1 — 웹 2D (A)](domains/create/game/02-phaser-4-1.md) (1KB) — HTML5 브라우저 2D 게임(JS/TS).
+- [PICO-8 · Unity · Bevy (입문·대형·코드중심)](domains/create/game/03-pico-8-unity-bevy.md) (1KB) — PICO-8(제약미학 입문, Lua, $15 영구) · Unity 6(대형·모바일·에셋스토어, B) · Bevy(Rust ECS, B).
+- [무료 에셋 (라이선스 명시 — 상업 주의)](domains/create/game/04-무료-에셋.md) (1KB) — 스프라이트·사운드·폰트 소스.
+- [입문 워크플로 + 학습경로](domains/create/game/05-입문-워크플로-학습경로.md) (1KB) — 완주 우선 경로.
+- [게임 — 기존 aibrain 매핑](domains/create/game/06-기존-aibrain-매핑.md) (1KB) — 게임 장은 신규 도메인이며 LLM NPC만 ai/models 로컬 LLM과 연계.
+
+### 영상
+영상 제작. — 장 README: [domains/create/video/README.md](domains/create/video/README.md)
+- [ffmpeg — 편집 핵심 (A·로컬)](domains/create/video/01-ffmpeg.md) (1KB) — 자막 번인·자르기·인코딩·리사이즈·크롭의 만능 CLI.
+- [Auto-Editor — 무음·정지 자동컷 (A·로컬)](domains/create/video/02-auto-editor.md) (1KB) — 긴 영상의 무음·정지 구간을 자동 제거하는 CLI(v31.2.0, 2026-07).
+- [mlx-whisper · whisper.cpp — 자막·트랜스크립트 (A·M4)](domains/create/video/03-mlx-whisper-whisper-cpp.md) (1KB) — 로컬 음성→자막. mlx-whisper=M4 GPU 가속, whisper.cpp=크로스플랫폼 native.
+- [키프레임 추출 → 시각 분석 (A·로컬)](domains/create/video/04-키프레임-추출-시각-분석.md) (1KB) — 영상에서 장면전환·대표 프레임을 이미지로 뽑아 멀티모달 분석(자막만으론 못 읽는 화면 정보 확보).
+- [Remotion — React 코드→영상 (A·로컬 렌더)](domains/create/video/05-remotion.md) (1KB) — React 코드로 영상을 프로그래매틱 생성(데이터·자막·모션 배선).
+- [AI 클라우드 급행 — Opus Clip · Descript · CapCut (⚠️유료·전송)](domains/create/video/06-ai-클라우드-급행-opus-clip-descript-capcut.md) (1KB) — 롱폼→바이럴 짧폼 자동추출(Opus Clip)·텍스트기반 편집/더빙(Descript)·짧폼 캡션(CapCut).
+- [영상 — 핵심 워크플로](domains/create/video/07-핵심-워크플로.md) (1KB) — 영상 제작 핵심 워크플로 — 실제 되는 흐름 3개.
+- [영상 — 기존 aibrain 매핑](domains/create/video/08-기존-aibrain-매핑.md) (1KB) — yt-dlp·agent-reach transcribe 등 설치된 도구와 이 장 항목의 역할 구분.
+
+### 슬라이드
+발표자료 제작. — 장 README: [domains/create/slides/README.md](domains/create/slides/README.md)
+- [코드 기반 — Marp · python-pptx · Slidev (A·무료 MIT)](domains/create/slides/01-코드-기반-marp-python-pptx-slidev.md) (1KB) — Marp(마크다운→PDF/PPTX/HTML) · python-pptx(데이터→PPTX 프로그램 생성) · Slidev(개발자 기술 덱, Vue…
+- [AI 생성 — Presenton(셀프호스트) vs Gamma (⚠️lock 확인)](domains/create/slides/02-ai-생성-presenton-vs-gamma.md) (1KB) — 프롬프트→덱 AI. Presenton=셀프호스트(자체 API키 Claude/Ollama, PPTX 편집가능) · Gamma=빠른 웹 덱 Saa…
+- [언제 뭘 (present 스킬 라우팅)](domains/create/slides/03-언제-뭘.md) (1KB) — 도구 선택 규칙.
+- [Office 파일 에이전트 조작 — OfficeCLI (B·로컬 바이너리)](domains/create/slides/04-office-파일-에이전트-조작-officecli.md) (1KB) — AI 에이전트가 자연어로 Word/Excel/PPT를 read/edit/automate하는 단일 바이너리(Apache-2.0·Office 설치…
+- [슬라이드 — 기존 aibrain 매핑 (중복 회피)](domains/create/slides/05-기존-aibrain-매핑.md) (1KB) — present 스킬(스토리라인·구조·발표 SSOT)과 이 장 도구 항목의 역할 구분.
+
+### 자동화
+자동화 제작. — 장 README: [domains/create/automation/README.md](domains/create/automation/README.md)
+- [워크플로 엔진 — n8n · Activepieces · Windmill (A·self-host)](domains/create/automation/01-워크플로-엔진-n8n-activepieces-windmill.md) (1KB) — n8n(400+ 노드·AI 통합) · Activepieces(Zapier식 선형·비개발자 친화, MIT) · Windmill(코드-우선, Py…
+- [브라우저 자동화 — Playwright (A·로컬)](domains/create/automation/02-브라우저-자동화-playwright.md) (1KB) — 코드 기반 브라우저 자동화(헤드리스 크롤·E2E, MIT).
+- [OS 자동화 — 머신별 (A·로컬)](domains/create/automation/03-os-자동화-머신별.md) (1KB) — win(주력): 작업 스케줄러(Task Scheduler)·PowerShell 7·AutoHotkey(핫키/매크로) · mac 전용: Hamm…
+- [클라우드 SaaS — Make · Zapier (B·전송 주의)](domains/create/automation/04-클라우드-saas.md) (1KB) — 노코드 SaaS 커넥터(Make 1500+앱, Zapier 이미 연결됨).
+- [핵심 워크플로 + 도구 선택](domains/create/automation/05-핵심-워크플로-도구-선택.md) (1KB) — 실제 되는 흐름 + 언제 뭘.
+- [Scrapling — 적응형 스크래퍼 + 스텔스 + MCP (도구, 미설치 · 2026-09-13)](domains/create/automation/06-scrapling.md) (2KB) — 사이트 개편 시 셀렉터를 자동 재추적하고, 봇 차단(Cloudflare Turnstile·지문)을 우회하는 Python 스크래핑 프레임워크(D…
+- [수집 보조 레시피 3종 (2026-09-13)](domains/create/automation/07-수집-보조-레시피-3종.md) (2KB) — 수집 보조 레시피 3종 — AI 크롤러 UA 폴백, 영상→녹취·요약 파이프, RSS 718 OPML.
+- [자동화 — 2026-09-13 좋아요 관찰 (비등재·게이트)](domains/create/automation/08-2026-09-13-좋아요-관찰.md) (1KB) — 2026-09-13 좋아요 관찰 중 비등재·게이트 판정 — 네이버 블로그 우회 글쓰기·1인 기업 OS·광고성 항목.
+- [자동화 — 기존 aibrain 매핑 (중복 회피)](domains/create/automation/09-기존-aibrain-매핑.md) (1KB) — claude-in-chrome·loop/schedule·Zapier·duckdb와 이 장 항목의 역할 구분.
+- [자동화 — 2026-07-26 좋아요 관찰 (미등재·게이트)](domains/create/automation/10-2026-07-26-좋아요-관찰.md) (1KB) — 2026-07-26 좋아요 관찰 중 미등재·게이트 판정 — OpenShip, 데스크톱 조작 에이전트, Codex 브라우저 확장.
+
+## 투자 (invest, 지식)
+주식·코인·아틀라스(두 봇 공통 구조) 투자 지식. 에이전트 템플릿은 에이전트 팀 책에 속한다.
+표지: [domains/invest/README.md](domains/invest/README.md)
+
+### 주식
+주식·트레이딩 지식, 리서치, 아이디어. — 장 README: [domains/invest/stocks/README.md](domains/invest/stocks/README.md)
+- [수출입 동향 = 주가 선행 데이터 (국내)](domains/invest/stocks/01-수출입-동향-주가-선행-데이터.md) (1KB) — 산업통상자원부가 매달 무료 공개하는 '수출입 동향' 보도자료.
+- [dailystockanalysis — 셀프호스팅 AI 주식 분석가](domains/invest/stocks/02-dailystockanalysis.md) (1KB) — 미·홍콩·미장을 매일 멀티에이전트로 분석하는 오픈소스.
+- [TradingAgents / AutoHedge / 동형 멀티에이전트 스택](domains/invest/stocks/03-tradingagents-autohedge-동형-멀티에이전트.md) (2KB) — 여러 AI가 분석·토론·(옵션)실행·리스크를 분담하는 오픈소스 프레임워크 군.
+- [무료 마켓데이터·퀀트 스크립트 로스터 (도구 지도, 미설치)](domains/invest/stocks/04-무료-마켓데이터-퀀트-스크립트-로스터.md) (1KB) — 개인이 합법·무료로 시세/팩터/옵션 데이터를 끌어올 때 쓰는 오픈 파이썬 도구 지도.
+- [TensorTrade 등 RL/알고 프레임워크 (참고)](domains/invest/stocks/05-tensortrade-등-rl-알고-프레임워크.md) (1KB) — TensorTrade — 강화학습 기반 트레이딩 실험용 오픈소스 파이썬 프레임워크(및 동형 "새 quant framework" 리스트클).
+- [AI 투연 스킬 설계 패턴 (UZI-Skill 류)](domains/invest/stocks/06-ai-투연-스킬-설계-패턴.md) (1KB) — 종목 코드를 LLM에 "맹투"하지 않고, 다차원 분석 프레임(대가 프레임·재무·리스크 체크리스트)을 스킬로 고정해 에이전트에 주입하는 설계.
+- [스윙 셋업 차트 아카이브 (Qullamaggie 계열)](domains/invest/stocks/07-스윙-셋업-차트-아카이브.md) (1KB) — Qullamaggie 해설 자료 + Hogtrades 셋업 1200장 + 수년치 차트 모음(공개 구글드라이브) — 셋업 눈 훈련용 아카이브.
+- [백테스트 과최적화 함정 (base-rate) + 편향 없는 시그널](domains/invest/stocks/08-백테스트-과최적화-함정.md) (3KB) — 리테일 대다수 손실 · "규칙 대부분 가짜" · 헤지펀드식 bias-free signal 설계 경고가 반복되는 base-rate 묶음.
+- [퀀트 인프라 오픈소스 4종 — vnpy · Qlib · OpenBB · ArcticDB (도구 지도, 미설…](domains/invest/stocks/09-퀀트-인프라-오픈소스-4종.md) (5KB) — 리서치→백테스트→실행까지 커버하는 검증 가능한 오픈소스 퀀트 인프라 로스터.
+- [포트폴리오 리스크 배분 — 이질 전략·family 예산 (미검증 방법론)](domains/invest/stocks/10-포트폴리오-리스크-배분.md) (2KB) — 멀티전략 계좌에서 균등가중 대신 리스크 기여도를 배분하는 실무 방법론 2건.
+- [모멘텀·돌파 셋업 클러스터 (VCP 계열 — 전부 작성자 경험칙·백테스트 근거 없음)](domains/invest/stocks/11-모멘텀-돌파-셋업-클러스터.md) (5KB) — Minervini/Qullamaggie 계열 스윙 돌파 셋업의 판정 조건 모음(2026-08-16 배치 병합).
+- [SMC/ICT 계열 진입 절차 (미검증 경험칙)](domains/invest/stocks/12-smc-ict-계열-진입-절차.md) (3KB) — 유동성·구조 기반(Smart Money Concepts) 진입 절차의 완결 서술 모음.
+- [파라미터 치트시트 (출발점 수치 — 근거 미제시)](domains/invest/stocks/13-파라미터-치트시트.md) (1KB) — 작성자 선호 파라미터 모음 — 백테스트 출발점으로만.
+- [1차 문헌 앵커 — 서지 확정 논문·자료](domains/invest/stocks/14-1차-문헌-앵커.md) (3KB) — 트윗 티저에서 역추적해 서지를 확정한 1차 문헌 묶음 — 이후 "그 논문 뭐였지"의 재조사 방지.
+- [트레이딩 심리 — Mark Douglas 3유형 (참고)](domains/invest/stocks/15-트레이딩-심리.md) (1KB) — 차이는 전략이 아니라 심리라는 분류 — 수익 시스템 보유자는 많지만 일관 승자만 규율·거리두기의 정신적 틀을 가진다.
+- [엔트로피 압축 확률표 (검증 가능한 퀀트 아이디어)](domains/invest/stocks/16-엔트로피-압축-확률표.md) (1KB) — 가격 압축을 엔트로피로 정량화해 확장 확률표로 매매한다는 기법(@L1vsun).
+- [필터 대신 스케일러 — 레짐 필터의 √n 함정 + 변동성 타깃팅](domains/invest/stocks/17-필터-대신-스케일러.md) (3KB) — "VIX>20이면 매매 금지·200일선 아래면 금지" 같은 이진 레짐 필터를 연속 포지션 스케일러로 바꾸는 사이징 설계 원칙(@buildalp…
+- [자동 전략 탐색 루프 + 직무 분리 백테스트 워크플로](domains/invest/stocks/18-자동-전략-탐색-루프-직무-분리-백테스트-워크플로.md) (2KB) — LLM으로 전략 후보를 만들고 검증·기각을 자동화하되, 작성자와 검수자를 분리하는 두 가지 실무 절차.
+- [데이터 소스 로스터 — 한국 공공·미국 무료·MCP](domains/invest/stocks/19-데이터-소스-로스터.md) (2KB) — 봇·리서치가 합법·무료로 끌어올 수 있는 데이터 출처 지도(기존 "무료 마켓데이터 로스터"의 출처 축 보강).
+- [주식 고유 검증 게이트 — KRX 제도·복수시장·PIT 재무](domains/invest/stocks/20-주식-고유-검증-게이트.md) (4KB) — 두 시장 공통 판정 기준은 ../COMMON.md §6~§12에 있다(다중검정·교차검증·데이터품질·거래비용·사이징·킬스위치·보고 기만). 여기…
+- [stocks PIPELINE — 분석 크래프트의 주식 오버라이드](domains/invest/stocks/ideas/PIPELINE.md) (8KB) — 실행법(스캔→점수화→등급화) SSOT = main/skills/analyze/SKILL.md. 이 파일 = 주식 도메인 오버라이드(채점 입력·…
+- [시장 데이터 엣지 3종 — from-likes 승격 (2026-07-02)](domains/invest/stocks/ideas/market-data-edges.md) (3KB) — 좋아요 69건 중 A급 판정분. 공통점: 의견이 아니라 데이터/구조 — 무료·합법·검증 가능.
+- [국장(KOSPI/KOSDAQ) 자동매매 정답지 — 재료 수집 (research / source-scout)](domains/invest/stocks/research/2026-09-16-kr-market-research.md) (62KB) — 국장(KOSPI/KOSDAQ) 자동매매 정답지를 위한 재료 수집 조사 보고(2026-09-16).
+
+### 주식 자동매매 지도
+실가동 자동매매 시스템 구현 지도 00~09. — 장 README: [domains/invest/stocks/auto-trading/00_INDEX.md](domains/invest/stocks/auto-trading/00_INDEX.md)
+- [01 · 전체 시장 분석 (Market Regime / Context)](domains/invest/stocks/auto-trading/01_시장분석.md) (18KB) — STOCKBOT V3가 시장 레짐을 어떻게 산출해 매매에 흘려보내는지 — 실코드 기준 설명.
+- [02 · 스캔 방식 + 지지선/저항선 산출](domains/invest/stocks/auto-trading/02_스캔.md) (18KB) — 스캔 방식과 지지선·저항선 산출 — STOCKBOT V3 실코드 기준.
+- [03 · 시나리오 생성/주입 + 1차/2차 진입가 산출](domains/invest/stocks/auto-trading/03_시나리오.md) (18KB) — 시나리오 생성·주입과 1차/2차 진입가 산출 — STOCKBOT V3 실코드 기준.
+- [04 · 진입 상태머신 · 시드 사이징 · 종목 등급](domains/invest/stocks/auto-trading/04_진입_사이징_등급.md) (26KB) — 진입 상태머신·시드 사이징·종목 등급 — STOCKBOT V3 실코드 기준.
+- [05 · 포지션 관리 — 관리 결정트리 · 조기손절 · 불타기 · 계획 물타기](domains/invest/stocks/auto-trading/05_포지션관리.md) (30KB) — 포지션 관리 결정트리·조기손절·불타기·계획 물타기 — STOCKBOT V3 실코드 기준.
+- [06 · 안전 거버너 + 전략 카탈로그](domains/invest/stocks/auto-trading/06_안전_전략카탈로그.md) (21KB) — 안전 거버너와 전략 카탈로그(S01~S10 개요).
+- [07 · 측정 · 학습 폐회로](domains/invest/stocks/auto-trading/07_측정_학습폐회로.md) (25KB) — 측정과 학습 폐회로 — 성과를 재서 파라미터로 되먹이는 구조.
+- [08 · 전략 상세 (S01~S10 카탈로그 펼치기)](domains/invest/stocks/auto-trading/08_전략_상세.md) (23KB) — 전략 S01~S10 카탈로그를 펼친 상세.
+- [09 · 실행 substrate — shadow 매매 엔진 · 주문 실행 · reconcile · 크래시…](domains/invest/stocks/auto-trading/09_실행_substrate.md) (31KB) — 실행 substrate — shadow 매매 엔진·주문 실행·reconcile·크래시 복구.
+
+### 코인
+크립토 트레이딩 지식·온체인·미시구조 조사. — 장 README: [domains/invest/crypto/README.md](domains/invest/crypto/README.md)
+- [교차수렴 핵심 (여러 채널 독립 합의)](domains/invest/crypto/01-교차수렴-핵심.md) (3KB) — 여러 채널이 독립적으로 합의한 코인 매매 핵심 5종 — CVD/OI 컨펌, 펀딩 앵커, HMM 레짐, 팩터 절제, 유동성 sweep.
+- [즉시 배선 가능 무료 데이터소스](domains/invest/crypto/02-즉시-배선-가능-무료-데이터소스.md) (1KB) — 코인 관측 계층에 바로 배선 가능한 무료 데이터소스 — Coinalyze, Coin Metrics Community.
+- [2026-09-13 X likes 유입 (코인 직접분 + 주식과 공유하는 항목 포인터)](domains/invest/crypto/03-2026-09-13-x-likes-유입.md) (2KB) — 2026-09-13 X likes 유입 중 코인 직접분 판정과 주식 항목 포인터.
+- [펀딩·마크가격 — 계약 명세를 모르면 PnL이 틀린다](domains/invest/crypto/04-펀딩-마크가격-계약-명세를-모르면-pnl이-틀린다.md) (3KB) — 펀딩요율 공식·정산 간격·프리미엄 인덱스·마크가격 청산 기준 — 백테스트 PnL이 틀어지는 계약 명세.
+- [24/7 시장의 데이터 품질 게이트 (COMMON §7 위에 추가)](domains/invest/crypto/05-24-7-시장의-데이터-품질-게이트.md) (2KB) — 24/7 코인 시장의 데이터 품질 게이트 — 봉 경계·상장폐지·거래소 불일치·워시 거래량·결측·온체인 리비전.
+- [레버리지·청산 (COMMON §9 위에 추가)](domains/invest/crypto/06-레버리지-청산.md) (2KB) — 무기한 선물 레버리지·청산 게이트 — 청산가 거리 사이징, 캐스케이드 슬리피지, 펀딩 캐리 음의 스큐.
+- [차트 분석 지식 베이스 (PDF 원본 기반)](domains/invest/crypto/references/chart_analysis_knowledge.md) (38KB) — 차트 분석 PDF(140p, 2021) 발췌 지식 베이스 — 원본 PDF 미보존이라 원문 대조 불가.
+- [코인선물 봇 참고자료 100선 (백과사전 서지)](domains/invest/crypto/references/coin_bot_references_100.md) (7KB) — 코인선물 자동매매 시스템 구축용 참고문헌 큐레이션 (12카테고리 A~M). 부모 도메인 = ../README.md.
+- [크립토 시그널 후보 조사 — 통합 인덱스](domains/invest/crypto/research/00_summary.md) (5KB) — 5개 분야 병렬 조사(원 조사일 2026-05-16)를 aibrain 백과사전으로 이관한 통합 인덱스.
+- [온체인 / 암호화폐 특화 시그널 조사 (원 조사일 2026-05-16)](domains/invest/crypto/research/onchain_signals.md) (15KB) — 온체인·크립토 특화 시그널 조사(원 조사일 2026-05-16) — 지표 정의와 시그널 엔진 후보.
+- [Order Flow / Microstructure 심화 조사 (원 조사일 2026-05-16)](domains/invest/crypto/research/orderflow_microstructure.md) (12KB) — 오더플로·미시구조 심화 조사(원 조사일 2026-05-16).
+- [Sentiment / Macro / Options 시그널 조사 (원 조사일 2026-05-16)](domains/invest/crypto/research/sentiment_macro.md) (14KB) — Sentiment / Macro / Options 결합 전략 시그널 후보 발굴. 지식·출처 무손실 보존, 구현 상태는 일반화.
+- [클래식 트레이더 매매법 조사 (원 조사일 2026-05-16)](domains/invest/crypto/research/traders_classic.md) (16KB) — 방향성 매매 시그널 후보 발굴을 위한 클래식 트레이더 매매법 조사. 지식·출처 무손실 보존, 구현 상태는 일반화.
+- [코인 유명 트레이더 매매법 조사 (원 조사일 2026-05-16)](domains/invest/crypto/research/traders_crypto.md) (15KB) — 방향성 매매 시그널 후보 발굴을 위한 코인 유명 트레이더 매매법 조사. 지식·출처 무손실 보존, 구현 상태는 일반화.
+
+### 아틀라스
+두 봇 공통 11층 구조와 데스크 데이터 구현 계획. — 장 README: [domains/invest/atlas/README.md](domains/invest/atlas/README.md)
+- [Stock/Crypto Desk Public-Data Briefing Implementation Plan](domains/invest/atlas/DESK_DATA_IMPLEMENTATION_PLAN.md) (98KB) — 주식·코인 데스크의 공공데이터 브리핑 구현 계획(태스크 단위, 100KB).
+
+### (직속)
+- [투자 공통 원칙 (invest — 하위 전부 상속)](domains/invest/COMMON.md) (20KB) — 주식·코인·옵션·예측시장이 공유하는 도메인 지식. 주제 고유(재무·온체인 등)는 각 잎에 둔다.

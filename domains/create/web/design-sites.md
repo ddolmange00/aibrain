@@ -5,6 +5,9 @@ updated: 2026-10-07
 tags: [aibrain, domain, create, web, design, references, inspiration]
 parent: create/web
 recheck: 2027-01-01
+title: 디자인 레퍼런스 사이트 — 상황별로 어디를 열까 (95곳, 2026-10-03 확인 · 2026-10-05 컴포넌트 라이브러리 7곳 추가 · 2026-10-06 Prompt Motion 추가 · 2026-10-07 셰이더·데이터 화면 도구 6곳 추가)
+summary: 상황별로 어느 디자인 레퍼런스 사이트를 열지 — 사이트 목록과 용도.
+skills: [impeccable]
 ---
 # 디자인 레퍼런스 사이트 — 상황별로 어디를 열까 (95곳, 2026-10-03 확인 · 2026-10-05 컴포넌트 라이브러리 7곳 추가 · 2026-10-06 Prompt Motion 추가 · 2026-10-07 셰이더·데이터 화면 도구 6곳 추가)
 
@@ -186,6 +189,12 @@ recheck: 2027-01-01
 | **Lightweight Charts plugin-examples** | https://tradingview.github.io/lightweight-charts/plugin-examples/ | TradingView Lightweight Charts 공식 플러그인 예제(시리즈 프리미티브: 범위 음영·박스·세로선·툴팁·거래량 프로파일 등). | 금융 차트 위 지지·저항 존 박스, 구간 음영, 커스텀 십자선 판독 — LWC를 이미 쓰는 화면 | [확인] 예제 목록 → 각 예제 소스 링크 | 무료, Apache-2.0(LWC) | 2026-10-07 페이지 확인. STOCKBOT 데스크 존 박스 정식화 1순위 |
 | **uPlot** | https://github.com/leeoniya/uPlot | 아주 작고 빠른 캔버스 시계열 차트. | 목록·표 안 스파크라인, 수천~수만 점 시계열을 가볍게 | [확인] README 데모 | 무료, MIT | 2026-10-07 저장소 확인. 메인 가격 차트는 LWC 유지, 보조 소형 차트에만 |
 | **Perspective** | https://github.com/perspective-dev/perspective | WASM 기반 실시간 데이터 표·피벗·차트(스트리밍 갱신, Arrow 입력). | 수천 행 스캔 결과·대형 표를 정렬·피벗·필터하며 실시간 갱신 | [확인] 문서 예제 | 무료, Apache-2.0 | 2026-10-07 저장소 확인. 번들 크기·메모리는 미측정 — 도입 전 실측 |
+| **StockCharts ChartSchool — RRG** | https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-types/relative-rotation-graphs-rrg-charts | 상대강도 회전 그래프(JdK RS-Ratio·RS-Momentum) 설명: 사분면 4개의 말뜻, 시계 방향 회전, 꼬리(1점 = 1주), 꼬리 굵기 = 기준과의 거리, 순위는 RS-Ratio 우선 | 섹터·종목 상대강도를 회전 그래프로 그릴 때 축·사분면 문구와 읽는 법 | [확인] 본문 섹션 "JdK RS-Ratio / RS-Momentum / Interpretation" | 무료 | 2026-10-08 moli 로 본문 확인. 첫 적용 = STOCKBOT rs-flow 축 문구 |
+| **PANARAY Rotation Graph 문서** | https://www.panaray.com/uploads/Documents/rotationgraph.htm | O'Neil PANARAY 의 회전 그래프 사용법: 섹터 → 산업군 → 종목으로 내려가는 드릴다운, 이름 클릭 = 강조, 이름 옆 화살표 = 들어가기, 위 링크로 되돌아가기, 꼬리 = 지난 4주("tadpole") | 계층(섹터→산업군→종목) 상대강도 탐색 화면의 조작 구성 | [확인] 문서 한 장 | 무료 열람 | 2026-10-08 확인. **헤드리스(moli)는 0바이트 — curl 로 열림**. 모든 단계를 전체 지수 기준으로 그림(부모 기준 아님) |
+| **UpSet** | https://upset.app | 여러 집합의 교집합 시각화(행렬: 열 = 집합, 행 = 교집합, 채운 점을 선으로 이음, 옆에 크기 막대). 4–30개 집합, 대화형은 세로 배치 권장 | 한 원소가 여러 그룹에 동시에 속하는 걸 보여줄 때(다중 섹터 종목, 다중 태그) | [확인] HOME(기본 설명) · ADVANCED | 무료(논문 인용 요청) | 2026-10-08 moli 로 본문 확인. 개별 원소를 보려면 행을 원소로 바꿔 쓴다 |
+| **Vega — Zoomable Circle Packing** | https://vega.github.io/vega/examples/zoomable-circle-packing/ | 원 묶음(circle packing) 계층을 눌러 들어가는 확대 + 자식 페이드 지연 예제(스펙 공개) | 덩어리 안 구성을 보여주며 아래 단계로 들어가는 전환 | [확인] View Source(JSON 스펙: duration·fade delay) | 무료, BSD | 2026-10-08 확인. Observable 의 d3 원본(@d3/zoomable-circle-packing)은 Vercel 보안 확인 화면에 막힘 |
+| **d3 interpolateZoom** | https://d3js.org/d3-interpolate/zoom | van Wijk·Nuij "Smooth and efficient zooming and panning" 보간 — 두 화면 사이를 확대·이동할 때 경로 길이에 맞춘 권장 시간까지 준다 | 지도·그래프에서 한 점으로 카메라가 들어가거나 빠질 때 | [확인] interpolateZoom · rho | 무료, ISC | 2026-10-08 확인 |
+| **Bloomberg SPLC(공급망 화면) 안내** | 예: https://libguides.cbs.dk (도서관 안내 다수) | 기업 하나를 가운데 두고 공급사·고객·경쟁사, 매출 노출도를 보는 Bloomberg 터미널 기능의 설명 | 기업 관계(공급·구매·경쟁)를 한 화면에 놓을 때의 구성 | [확인] 검색어 "Bloomberg SPLC supply chain" | 터미널은 유료, 안내 문서는 무료 | 2026-10-08 검색 결과 요약만 확인(실제 화면 캡처는 못 봄) |
 | **sigma.js** | https://github.com/jacomyal/sigma.js | WebGL 그래프(네트워크) 렌더러, graphology 데이터 모델. | 노드 수천 개 관계망(섹터→분야→종목)이 SVG·캔버스로 느릴 때 | [확인] 예제 갤러리 | 무료, MIT | 2026-10-07 저장소 확인. 상시 GPU 부하는 셰이더와 같은 기준으로 판단 |
 
 - 2026-10-07 조사에서 뺀 곳: Fey(인수 후 가입 닫힘 — 금융 앱 UI 참고로도 열람 불가), cosmos 그래프(저장소 경로 미확인).
@@ -222,6 +231,9 @@ recheck: 2027-01-01
 | 웹 랜딩, 소개 페이지 | Land-book(섹션) → Lapa Ninja(업종) → SaaS Landing Page(섹션 비교) → Recent/Godly·Httpster(감도) → One Page Love(앱 소개 단일 페이지) |
 | SaaS 대시보드, 웹앱 | Refero → Nicelydone → SaaSFrame → Component Gallery |
 | **트레이딩·금융 데스크**(실시간 시세·가격 차트·대량 표·관계망·브리핑) | Spotted in Prod(Dense UI·Technical·Monochrome·Chart·Scrub) → Dashboard Design Patterns(밀도) → **LWC plugin-examples**(차트 위 존·음영) → Perspective·uPlot(표·스파크라인) → sigma.js(관계망) → transitions.dev(탭·패널 전환, 숫자 팝인). 브리핑 구성은 Dashboard Design Patterns 장르 + 토스 테크 Design. 첫 적용 = STOCKBOT `ui/desk`(2026-10-07 조사) |
+| **계층 탐색 + 상대강도**(시장 → 섹터 → 산업군 → 종목) | PANARAY Rotation Graph(드릴다운 조작) → StockCharts ChartSchool RRG(축·사분면 말) → Vega Zoomable Circle Packing·d3 interpolateZoom(들어가기 전환) |
+| **한 원소가 여러 그룹에 속함**(다중 섹터 종목·다중 태그) | UpSet(행렬 구조) → Data Viz Project(Chord·Parallel Sets 비교) |
+| **기업 관계**(공급·고객·경쟁) | Bloomberg SPLC 안내(구성) → sigma.js(노드 수천 개일 때 렌더러) |
 | 감도 높은 실험적 웹(3D, 스크롤 연출) | Awwwards(실제 브라우저로) → CSS Design Awards → Recent |
 | 한 앱의 화면 세트 전체와 스타일 통일성 | Behance 케이스 스터디(Most Appreciated 정렬) → Figma Community UI 킷(구조 분해) |
 | 마이크로 인터랙션, 전환 모션 | Spotted in Prod 제스처 태그 → transitions.dev → Rive Marketplace → LottieFiles(일러스트 애니메이션) → CodePen(구현) |
@@ -249,3 +261,7 @@ recheck: 2027-01-01
 6. **죽었거나 옮겨간 이름.** Screenlane, UI Movement는 Page Flows로, UI Sources와 scrnshts는 ScreensDesign으로, Godly는 Recent로 옮겨갔다. Mobile Patterns, UXArchive, UI Garage, 네이버 그라폴리오는 사용할 수 없다. Pttrns는 블로그로 변질된 것으로 보인다. 옛 추천 목록에 이 이름들이 나오면 위 대응표를 따른다.
 7. 이 표는 2026-10-03 시점의 관찰이다(2026-10-05 추가 행은 그날 관찰). 가격, 개수, 리다이렉트는 바뀔 수 있다.
 8. **복붙 라이브러리는 접근성 계약을 가져오지 않는다.** Magic UI·Motion Primitives 소스 10개 파일에 reduced-motion 처리가 0건이었다(2026-10-05). 효과 컴포넌트(빔·글로우·셰이더·3D)는 판매 품목이지 그 사이트들의 기본값도 아니다 — shadcn·Aceternity·Magic UI·Motion Primitives 홈은 모두 흰 바탕·검정 CTA였다.
+
+<!-- skills:start -->
+관련 스킬: [impeccable](skills/impeccable/SKILL.md)
+<!-- skills:end -->

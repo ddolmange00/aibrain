@@ -1,3 +1,11 @@
+---
+title: stocks PIPELINE — 분석 크래프트의 주식 오버라이드
+summary: 실행법(스캔→점수화→등급화) SSOT = main/skills/analyze/SKILL.md. 이 파일 = 주식 도메인 오버라이드(채점 입력·컷오프·grade playbook).
+tags: [invest/stocks]
+status: active
+updated: 2026-09-26
+skills: [analyze]
+---
 # stocks PIPELINE — 분석 크래프트의 주식 오버라이드
 
 > 실행법(스캔→점수화→등급화) SSOT = [main/skills/analyze/SKILL.md](../../../../main/skills/analyze/SKILL.md). **이 파일 = 주식 도메인 오버라이드**(채점 입력·컷오프·grade playbook).
@@ -54,3 +62,7 @@
 
 ## 5. Assets used
 - 원천 자료 유입 = [sources/](../../../../sources/README.md) 2단계(inbox→최종, GUIDE §4). 지식형은 이 도메인 README ⭐핵심으로 직행 졸업.
+
+<!-- skills:start -->
+관련 스킬: [analyze](../../../../main/skills/analyze/SKILL.md)
+<!-- skills:end -->

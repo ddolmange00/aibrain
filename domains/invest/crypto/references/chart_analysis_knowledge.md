@@ -4,6 +4,8 @@ status: active
 updated: 2026-08-16
 tags: [crypto, references, chart-analysis, technical-analysis]
 parent: crypto
+title: 차트 분석 지식 베이스 (PDF 원본 기반)
+summary: 차트 분석 PDF(140p, 2021) 발췌 지식 베이스 — 원본 PDF 미보존이라 원문 대조 불가.
 ---
 # 차트 분석 지식 베이스 (PDF 원본 기반)
 

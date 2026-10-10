@@ -4,6 +4,9 @@ status: active
 updated: 2026-09-15
 tags: [aibrain, create, web, design-grammar, measured]
 parent: create/web
+title: 디자인 문법 — 박스·타이포·여백 (레퍼런스 픽셀 실측판)
+summary: 박스·타이포·여백을 픽셀 실측해 조건→결정→수치→근거 규칙으로 정리한 디자인 문법.
+skills: [impeccable]
 ---
 # 디자인 문법 — 박스·타이포·여백 (레퍼런스 픽셀 실측판)
 
@@ -363,3 +366,7 @@ parent: create/web
 | `skills/impeccable/reference/layout.md` | 4pt 기본 척도 권장 · "siblings 8–12px, sections 48–96px" · "카드 중첩 금지" | 48–96px을 데스크톱 규칙으로 범위 한정(§5-3), 8pt 섹션 리듬을 실측으로 추가 |
 | `skills/impeccable/reference/typeset.md` | "본문 16px 이상" | 산문 전용으로 범위 한정(§4-4) |
 | `apps/uiux-archive/DESIGN.md` | spacing scale `4/8/12/16/24/32/48/64px` · 타입 램프 `0.75/0.875/1/1.125/1.5/2rem` · 굵기 400/600/700 | 굵기 3단은 실측과 **일치**. spacing은 8pt 서브셋으로 좁혀짐(§5-1) |
+
+<!-- skills:start -->
+관련 스킬: [impeccable](skills/impeccable/SKILL.md)
+<!-- skills:end -->

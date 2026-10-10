@@ -13,7 +13,8 @@ pipeline_stage_map:
 
 # ── MCP·플러그인 현황 (MCP 도구정의·node 상주 프로세스 = 컨텍스트·메모리 비용 → 적을수록 좋다) ──
 mcp:
-  claude_user_mcp: []          # 웹 검색용 MCP 서버를 두지 않는다 — 웹 검색·가져오기는 moli 스킬 고정
+  claude_user_mcp: [blender]   # 2026-10-10 Blender MCP(uvx mcp-for-blender@2.1.9, user 스코프, Blender 5.2.2 애드온 blender_mcp, 포트 9876) — 웹 검색용 MCP 서버는 여전히 두지 않는다(웹 검색·가져오기는 moli 스킬 고정)
+  claude_project_mcp: {stockbot-v3: [luxalgo]}   # 프로젝트 스코프(http) — ~/.claude.json projects 항목
   codex_mcp: [node_repl]       # Codex 앱이 관리
   builtin:
     - {name: claude-in-chrome, via: Chrome 확장, move: investigate·검증, note: "브라우저 자동화 — 로그인 페이지 폴백·UI 검증"}
@@ -156,7 +157,7 @@ local_llm:   # ⚠️ mac 머신 전용 절 (win 현행은 env.win.ollama + main
   call_example: "echo 'prompt' | ollama run qwen2.5:7b"
 
 # ── AI/ML 스택 (2026-07-12 조사·큐레이트, domains/ai/{ml,models,agents} — 전부 미설치·등록만, 설치는 승인 후) ──
-# 대상 = M4 16GB CUDA 없음 → Apple Silicon(MLX/Metal/MPS) 우선. 등급·M4적합성·vetting = 각 domains README ⭐핵심.
+# 대상 = M4 16GB CUDA 없음 → Apple Silicon(MLX/Metal/MPS) 우선. 등급·M4적합성·vetting = 각 domains 장의 항목 문서.
 ai_ml_stack:
   status: "registered (조사·검증 완료, 미설치 — 설치는 대표님 승인 후. how=설치법)"
   ml_dl_cv:   # domains/ai/ml
@@ -186,7 +187,7 @@ ai_ml_stack:
     - {name: langfuse, repo: langfuse/langfuse, how: "docker self-host", grade: A, note: "에이전트 관측·eval 로컬 1순위(MIT)"}
 
 # ── 창작 스택 (2026-07-12 조사·큐레이트, domains/create/* — 전부 미설치·등록만, 설치는 승인 후) ──
-# 대상 = M4 16GB, 로컬-우선. 등급·워크플로·라이선스 상세 = 각 domains/create README ⭐핵심.
+# 대상 = M4 16GB, 로컬-우선. 등급·워크플로·라이선스 상세 = 각 domains/create 장의 항목 문서.
 create_stack:
   status: "registered (조사·검증 완료, 미설치 — 설치는 대표님 승인 후)"
   video:   # domains/create/video

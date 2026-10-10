@@ -5,6 +5,8 @@ updated: 2026-09-13
 tags: [aibrain, ai-ml, segmentation, evaluation, remote-sensing, drone]
 origin: project:kwater-algae
 maturity: B
+title: 03. 분할 모델과 라벨 — 정답이 없는 곳에서 정답을 만들어 학습시키기
+summary: 분할 모델과 라벨 — 정답이 없는 곳에서 정답을 만들어 학습시키기.
 ---
 
 # 03. 분할 모델과 라벨 — 정답이 없는 곳에서 정답을 만들어 학습시키기

@@ -5,6 +5,8 @@ updated: 2026-09-13
 tags: [aibrain, ai-ml, drone, remote-sensing, photogrammetry, multispectral]
 origin: project:kwater-algae
 maturity: B
+title: 다중분광 드론 반사율 보정과 밴드 정합
+summary: 다중분광 드론 반사율 보정과 밴드 정합.
 ---
 
 # 다중분광 드론 반사율 보정과 밴드 정합

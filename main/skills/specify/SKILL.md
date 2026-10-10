@@ -8,7 +8,7 @@ description: "앱·서비스를 새로 만들 때 '무엇을 만들지' 확정: 
 > **완료 정의**: §0 급 판정 명시 + 해당 급 산출물(S=스펙 없음·바로 구현 / M=T10 또는 T3+AC / L=게이트④ 통과 스펙)에서 `[NEEDS CLARIFICATION]` 마커가 전부 소거됐을 때.
 
 > **이 무브의 위치**: brainstorming(발산) → **specify(무엇을 만들지 확정)** → writing-plans(어떻게 만들지) → 구현(프로젝트 `PLAN.md` + `plan/<주제>.md`) → impeccable(UI 실물). 상류의 모호함이 하류 전체를 오염시키므로, 이 스킬의 산출물이 뒤 전 단계의 SSOT가 된다.
-> **지식 SSOT** = [domains/create/product](../../../domains/create/product/README.md) ⭐핵심(방법론 근거·1차 출처·함정 전량) · **양식 실물** = [references/templates.md](references/templates.md)(T1~T10 복붙 템플릿). 이 파일은 **절차와 팀 편성**.
+> **지식 SSOT** = [domains/create/product](../../../domains/create/product/README.md) 장(항목 문서)(방법론 근거·1차 출처·함정 전량) · **양식 실물** = [references/templates.md](references/templates.md)(T1~T10 복붙 템플릿). 이 파일은 **절차와 팀 편성**.
 > 근거: 2026-08-26 4채널 조사(1차 출처 fetch·gh 실측·스파르타 PM/MD 부트캠프·FastCampus AI PM/PO 바이블 커리큘럼 전량) — 콘텐츠팜 배제.
 
 ## 0. 착수 판정 — 문제 크기에 스펙 무게를 맞춘다 (실사용 반증 기반)

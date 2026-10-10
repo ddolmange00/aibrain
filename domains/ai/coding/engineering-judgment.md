@@ -4,6 +4,8 @@ status: active
 updated: 2026-09-15
 tags: [aibrain, domain, ai-coding, engineering, review, judgment]
 parent: ai/coding
+title: ai/coding — 시니어 엔지니어링 판정 기준 (조건 → 결정 → 수치)
+summary: 코드·설계를 무엇으로 판정하는가 — 시니어 엔지니어링 판정 기준 11종(coding·independent-review 팀 대상).
 ---
 # ai/coding — 시니어 엔지니어링 판정 기준 (조건 → 결정 → 수치)
 

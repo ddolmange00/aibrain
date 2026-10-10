@@ -1,6 +1,6 @@
 # specify 실전 양식 팩 — 복붙 가능 템플릿 전량
 
-> [SKILL.md](../SKILL.md)의 부록. 근거·판정·함정은 [domains/create/product](../../../../domains/create/product/README.md) ⭐핵심이 SSOT — 여기는 **양식 실물만**. 전부 1차 출처에서 재구성(2026-08-26 조사, 콘텐츠팜 배제).
+> [SKILL.md](../SKILL.md)의 부록. 근거·판정·함정은 [domains/create/product](../../../../domains/create/product/README.md) 장(항목 문서)이 SSOT — 여기는 **양식 실물만**. 전부 1차 출처에서 재구성(2026-08-26 조사, 콘텐츠팜 배제).
 
 ## T1. PRD (실무 수렴 코어 — 1~2p, 4p 상한)
 

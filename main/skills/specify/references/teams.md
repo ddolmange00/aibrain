@@ -46,4 +46,4 @@ PRINCIPLES 팀 편성 표의 coding 팀(`researcher` → general-purpose 또는 
 | 스킬 | brainstorming / investigate / writing-plans / write / impeccable·premium-design / dataviz / present | 데크 표준 호출 | 발산=① 전 · 조사=①·리서치역 · 계획=⑤ · 문체·화면·차트·제출문서=각 담당 |
 | 템플릿 | [references/templates.md](templates.md) T1~T10 | 복붙 후 채움 — 섹션 임의 추가·생략 금지 | 전 단계 |
 | OSS(미설치·등록만) | **OpenSpec**(`npx @fission-ai/openspec@latest init` — brownfield·Claude Code 스킬 자동생성) · **spec-kit**(`uv tool install specify-cli` — 템플릿·lean preset) | 도입은 대표님 승인 + AGENTS.md §5 외부 도구 도입 게이트 통과 후. 그 전엔 T10 자체 골격이 등가물 | 스펙을 repo 상주 SSOT로 관리하고 싶은 프로젝트 |
-| 검증 근거 | [domains/create/product](../../../../domains/create/product/README.md) ⭐핵심 | 방법론 출처·함정·냉정 단서 전량 | 판정 근거가 필요할 때 |
+| 검증 근거 | [domains/create/product](../../../../domains/create/product/README.md) 장(항목 문서) | 방법론 출처·함정·냉정 단서 전량 | 판정 근거가 필요할 때 |

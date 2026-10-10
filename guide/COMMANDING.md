@@ -3,6 +3,8 @@ type: guide
 status: active
 updated: 2026-09-25
 tags: [aibrain, guide, commanding, cheatsheet]
+title: 작업 지시 치트시트 — 대표님이 뭘 얹으면 결과가 좋아지나
+summary: 대표님용 입력 가이드 — 언제 무엇을 얹고 어떻게 지시하면 결과가 좋아지는지.
 ---
 # 작업 지시 치트시트 — 대표님이 뭘 얹으면 결과가 좋아지나
 

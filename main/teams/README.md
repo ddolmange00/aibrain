@@ -1,3 +1,10 @@
+---
+title: Team Room 연결 색인
+summary: Team Room 연결 색인 — 팀 본문을 복사하지 않고 정본에 연결한다.
+tags: [agents/team-room]
+status: active
+updated: 2026-09-26
+---
 # Team Room 연결 색인
 
 이 폴더는 팀별 HTML 본문이나 지식 복사본을 저장하지 않습니다.

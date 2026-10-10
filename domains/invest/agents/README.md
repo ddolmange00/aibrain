@@ -9,7 +9,7 @@ maturity: B
 
 # invest 도메인 에이전트 템플릿 (aibrain 보관 → 프로젝트 pull)
 
-> **정책(대표님 2026-07-12)**: 특징적·도메인 특화 자산은 전역 배포하지 않고 aibrain에 보관 → 크립토·스톡봇 등 매매 프로젝트가 필요할 때 끌어다 쓴다(전역 오염 방지). 규율 SSOT = [main/agents/AGENTS.md](../../../main/agents/AGENTS.md) §1·§2. 도메인 구체값(지표·컷오프·데이터 소스)은 **각 프로젝트 SSOT가 주입** — 템플릿은 방법론·적대 규율만 담고 특정 지표를 날조하지 않는다(§3-A).
+> **정책(대표님 2026-07-12)**: 전역/프로젝트 배포 판정은 [스킬 데크 README의 프로젝트 배포 매핑](../../../main/skills/README.md)이 정본 — 도메인 특화 자산(이 템플릿들)은 전역 배포하지 않고 보관, 매매 프로젝트가 pull. 규율 SSOT = [main/agents/AGENTS.md](../../../main/agents/AGENTS.md) §1·§2. 도메인 구체값(지표·컷오프·데이터 소스)은 **각 프로젝트 SSOT가 주입** — 템플릿은 방법론·적대 규율만 담고 특정 지표를 날조하지 않는다(§3-A).
 
 ## 로스터
 | 에이전트 | 계열 | 무엇 | 적용 도메인 | model | Bash |
@@ -44,9 +44,9 @@ maturity: B
 ## Pull 레시피
 매매 프로젝트에서 필요한 것만 복사(전역 아님):
 ```bash
-cp ~/aibrain/domains/invest/agents/quant-analyst.md      <project>/.claude/agents/
-cp ~/aibrain/domains/invest/agents/onchain-analyst.md     <project>/.claude/agents/   # crypto만
-cp ~/aibrain/domains/invest/agents/strategy-reviewer.md   <project>/.claude/agents/
+cp ~/database/domains/invest/agents/quant-analyst.md      <project>/.claude/agents/
+cp ~/database/domains/invest/agents/onchain-analyst.md     <project>/.claude/agents/   # crypto만
+cp ~/database/domains/invest/agents/strategy-reviewer.md   <project>/.claude/agents/
 ```
 - 프로젝트 사본은 cp이므로 이 SSOT 수정 후 재복사 필요(전역 symlink과 다름). 채택 시 [LEDGER](../../../guide/LEDGER.md) `adopted_by`에 프로젝트명 추가.
 - 각 프로젝트는 자기 SSOT(README ⭐핵심·PIPELINE)에 **지표·컷오프·데이터 소스·홀드아웃 정책**을 정의해 템플릿에 주입한다.

@@ -3,7 +3,7 @@
 > [`../SKILL.md`](../SKILL.md) 의 참조 파일 — 2026-09-15 신설. 루트 SKILL.md는 **후보 점수화→등급화** 기계이고, 이 파일은 **지표·퍼널·실험·단위경제**를 다룬다(같은 파이프라인의 채점 입력을 만드는 쪽).
 > 지식 SSOT(방법론 근거·1차 출처) = [domains/create/product](../../../../domains/create/product/README.md) · 런칭 계기판 양식(T9) = [specify templates](../../specify/references/templates.md) · 실험 kill criterion 양식(T5) = 같은 파일.
 > 표기 규칙: **조건 → 결정 → 수치 → 근거**. 1차를 직접 열지 못한 항목은 `미확인`.
-> ⛔ **등재 금지**: 수익 성공 스토리·금액 사례(생존편향·일화). 기존 게이트 = [domains/ai/agents](../../../../domains/ai/agents/README.md) "수익 실험($ 수치)은 생존편향·일화 → 백과에 수익 숫자 금지".
+> ⛔ **등재 금지**: 수익 성공 스토리·금액 사례(생존편향·일화). 기존 게이트 = [domains/ai/agents › 자가성장 에이전트](../../../../domains/ai/agents/13-자가성장-에이전트-skill-자가개선.md) "수익 실험($ 수치)은 생존편향·일화 → 백과에 수익 숫자 금지".
 
 ## 1. 지표 정의 — 선행과 후행을 섞지 않는다
 

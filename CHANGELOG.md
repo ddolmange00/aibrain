@@ -1,3 +1,10 @@
+---
+title: CHANGELOG — aibrain
+summary: 닫힌 항목 한 줄. 증가만 한다. 열린 작업은 PLAN.md, 커서는 aibrain/state/STATUS.md.
+tags: [ledger/changes]
+status: active
+updated: 2026-09-26
+---
 # CHANGELOG — aibrain
 
 > 닫힌 항목 한 줄. 증가만 한다. 열린 작업은 [PLAN.md](PLAN.md), 커서는 [aibrain/state/STATUS.md](aibrain/state/STATUS.md).

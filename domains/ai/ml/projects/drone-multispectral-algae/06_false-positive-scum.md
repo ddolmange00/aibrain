@@ -5,6 +5,8 @@ updated: 2026-09-13
 tags: [aibrain, ai-ml, pipeline, caching, performance, remote-sensing, drone]
 origin: project:kwater-algae
 maturity: B
+title: 06. 오탐과 스컴 — 가장 심각한 대상을 체계적으로 놓치는 구조
+summary: 가장 심각한 대상을 체계적으로 놓치는 오탐·스컴 구조.
 ---
 
 # 06. 오탐과 스컴 — 가장 심각한 대상을 체계적으로 놓치는 구조

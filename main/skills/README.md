@@ -1,3 +1,10 @@
+---
+title: main/skills — 정석 데크 (무브 하나 = 정석 파일 하나)
+summary: 스킬 데크 규칙 — 정석 한 폴더·라우터 SKILL.md·배포 매핑·트리거와 결과 품질 실측.
+tags: [skills/deck]
+status: active
+updated: 2026-09-26
+---
 # main/skills — 정석 데크 (무브 하나 = 정석 파일 하나)
 
 > **규칙: 한 작업의 정석은 한 폴더 — 루트 SKILL.md는 라우터(≤6KB: 판정·절차 골격·포인터), 상세와 새 팁은 `references/<절>.md`의 해당 절에 머지한다.** 근거 = progressive disclosure·[domains/ai/coding 스킬 설계 3원칙](../../domains/ai/coding/README.md). 새 컴퓨터 이식 = 폴더째([../README.md §설치](../README.md)).

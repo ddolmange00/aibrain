@@ -1,9 +1,11 @@
 ---
 type: research
-status: reference
+status: active
 updated: 2026-08-16
 tags: [aibrain, crypto, research, signals, classic-traders]
 parent: crypto
+title: 클래식 트레이더 매매법 조사 (원 조사일 2026-05-16)
+summary: 방향성 매매 시그널 후보 발굴을 위한 클래식 트레이더 매매법 조사. 지식·출처 무손실 보존, 구현 상태는 일반화.
 ---
 # 클래식 트레이더 매매법 조사 (원 조사일 2026-05-16)
 

@@ -1,9 +1,11 @@
 ---
 type: research
-status: reference
+status: active
 updated: 2026-08-16
 tags: [aibrain, crypto, research, signals, onchain]
 parent: crypto
+title: 온체인 / 암호화폐 특화 시그널 조사 (원 조사일 2026-05-16)
+summary: 온체인·크립토 특화 시그널 조사(원 조사일 2026-05-16) — 지표 정의와 시그널 엔진 후보.
 ---
 # 온체인 / 암호화폐 특화 시그널 조사 (원 조사일 2026-05-16)
 

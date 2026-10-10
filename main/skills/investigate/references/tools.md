@@ -22,7 +22,7 @@
 ```
 | 단계 | 도구 | 호출 | 언제 |
 |---|---|---|---|
-| ⓪ 내 뇌 먼저 | **aibrain 지식**(rg) | `rg -i "<핵심어>" ~/database/domains ~/database/guide/LEDGER.md -l` → 도메인 `README.md` ⭐핵심 정독 | **외부 검색 전 항상**(§2 스텝1.5). 있으면 1차 근거·외부는 빈 곳만 |
+| ⓪ 내 뇌 먼저 | **aibrain 지식**(rg) | `rg -i "<핵심어>" ~/database/domains ~/database/guide/LEDGER.md -l` → `llms.txt`로 장을 찾아 항목 문서 정독 | **외부 검색 전 항상**(§2 스텝1.5). 있으면 1차 근거·외부는 빈 곳만 |
 | ① 후보 발굴 | **moli-websearch** | `moli-websearch` 스킬 절차(여러 엔진 병렬 배치·이미지 역검색) | 웹 검색 전부 |
 | ② 본문 정독 | **moli-webfetch** | `moli-webfetch` 스킬 절차(`moli fetch` — JS 렌더·링크 추적·제한 크롤·스크린샷/PDF) | 후보 URL 본문 읽기·문서 사이트 크롤 |
 | ③ blocked 폴백 | **브라우저** | in-app Browser 또는 승인된 Chrome 세션 | ②가 402/403/WAF/빈 SPA로 막히고 공개 API도 실패했을 때. 로그인/쿠키 사용은 task-gated |

@@ -1,7 +1,11 @@
 ---
 type: idea
-status: promoted (from-likes 2026-07-02 A~B급 승격)
+status: active
 maturity: B
+title: 시장 데이터 엣지 3종 — from-likes 승격 (2026-07-02)
+summary: "좋아요 69건 중 A급 판정분. 공통점: 의견이 아니라 데이터/구조 — 무료·합법·검증 가능."
+tags: [invest/stocks]
+updated: 2026-08-17
 ---
 
 # 시장 데이터 엣지 3종 — from-likes 승격 (2026-07-02)

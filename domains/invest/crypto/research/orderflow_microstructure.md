@@ -1,9 +1,11 @@
 ---
 type: research
-status: reference
+status: active
 updated: 2026-07-03
 tags: [aibrain, crypto, research, signals, orderflow, microstructure]
 parent: crypto
+title: Order Flow / Microstructure 심화 조사 (원 조사일 2026-05-16)
+summary: 오더플로·미시구조 심화 조사(원 조사일 2026-05-16).
 ---
 # Order Flow / Microstructure 심화 조사 (원 조사일 2026-05-16)
 

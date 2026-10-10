@@ -1,3 +1,10 @@
+---
+title: 국장(KOSPI/KOSDAQ) 자동매매 정답지 — 재료 수집 (research / source-scout)
+summary: 국장(KOSPI/KOSDAQ) 자동매매 정답지를 위한 재료 수집 조사 보고(2026-09-16).
+tags: [invest/stocks]
+status: active
+updated: 2026-09-26
+---
 # 국장(KOSPI/KOSDAQ) 자동매매 정답지 — 재료 수집 (research / source-scout)
 
 - 수집자: research 팀 / source-scout 슬롯
