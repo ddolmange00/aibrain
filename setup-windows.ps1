@@ -34,17 +34,22 @@ $ClaudeSkillNames = @(
         Select-Object -ExpandProperty Name
 )
 
-# 도메인 스킬 클러스터(SSOT=domains/create/web/skills — LEDGER 108행 "전역 배포" 계약의 집행부)
-$DesignSkillNames = @(
-    Get-ChildItem -Directory (Join-Path $RepoRoot 'domains\create\web\skills') -ErrorAction SilentlyContinue |
-        Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') } |
-        Sort-Object Name |
-        Select-Object -ExpandProperty Name
-)
+# 도메인 스킬 클러스터(SSOT=domains/<도메인>/skills — LEDGER "전역 배포" 계약의 집행부)
+# create/web = 디자인·UI 모션, create/video = 코드 모션 영상(motion-video). 클러스터를 늘릴 때는 이 목록만 고친다.
+$DomainSkillClusters = @('domains\create\web\skills', 'domains\create\video\skills')
+$DomainSkills = @(@(
+    foreach ($cluster in $DomainSkillClusters) {
+        Get-ChildItem -Directory (Join-Path $RepoRoot $cluster) -ErrorAction SilentlyContinue |
+            Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') } |
+            ForEach-Object { [pscustomobject]@{ Name = $_.Name; Rel = Join-Path $cluster $_.Name } }
+    }
+) | Sort-Object Name)
+$DuplicateDomainSkills = @($DomainSkills | Group-Object Name | Where-Object Count -gt 1 | Select-Object -ExpandProperty Name)
+if ($DuplicateDomainSkills.Count -gt 0) { throw "도메인 스킬 이름 중복: $($DuplicateDomainSkills -join ', ')" }
 
 # Agent Skills 공용 경로에는 harness-neutral 스킬만 노출한다. review-animations는
 # Claude의 explicit-only frontmatter 계약을 사용하므로 공용 배포에서 제외한다.
-$SharedDesignSkillNames = @($DesignSkillNames | Where-Object { $_ -ne 'review-animations' })
+$SharedDomainSkills = @($DomainSkills | Where-Object { $_.Name -ne 'review-animations' })
 
 function Write-Step([string]$Message) {
     Write-Host "[aibrain] $Message"
@@ -363,8 +368,8 @@ function Set-ClaudeConfig {
         Ensure-Junction (Join-Path $ClaudeRoot "skills\$name") (Join-Path $CanonicalRoot "main\skills\$name")
     }
 
-    foreach ($name in $DesignSkillNames) {
-        Ensure-Junction (Join-Path $ClaudeRoot "skills\$name") (Join-Path $CanonicalRoot "domains\create\web\skills\$name")
+    foreach ($skill in $DomainSkills) {
+        Ensure-Junction (Join-Path $ClaudeRoot "skills\$($skill.Name)") (Join-Path $CanonicalRoot $skill.Rel)
     }
 
     foreach ($name in @('researcher.md', 'code-reviewer.md', 'test-auditor.md')) {
@@ -404,8 +409,8 @@ function Set-ClaudeConfig {
 
 function Set-SharedDesignSkills {
     [IO.Directory]::CreateDirectory($SharedAgentSkillRoot) | Out-Null
-    foreach ($name in $SharedDesignSkillNames) {
-        Ensure-Junction (Join-Path $SharedAgentSkillRoot $name) (Join-Path $CanonicalRoot "domains\create\web\skills\$name")
+    foreach ($skill in $SharedDomainSkills) {
+        Ensure-Junction (Join-Path $SharedAgentSkillRoot $skill.Name) (Join-Path $CanonicalRoot $skill.Rel)
     }
 }
 
@@ -454,10 +459,10 @@ function Verify-Setup {
             Assert-Junction $path (Join-Path $CanonicalRoot "main\skills\$name")
             if (-not (Test-Path (Join-Path $path 'SKILL.md'))) { Add-Failure "Claude skill 읽기 실패: $name" }
         }
-        foreach ($name in $DesignSkillNames) {
-            $path = Join-Path $ClaudeRoot "skills\$name"
-            Assert-Junction $path (Join-Path $CanonicalRoot "domains\create\web\skills\$name")
-            if (-not (Test-Path (Join-Path $path 'SKILL.md'))) { Add-Failure "Design skill 읽기 실패: $name" }
+        foreach ($skill in $DomainSkills) {
+            $path = Join-Path $ClaudeRoot "skills\$($skill.Name)"
+            Assert-Junction $path (Join-Path $CanonicalRoot $skill.Rel)
+            if (-not (Test-Path (Join-Path $path 'SKILL.md'))) { Add-Failure "Domain skill 읽기 실패: $($skill.Name)" }
         }
         foreach ($name in @('researcher.md', 'code-reviewer.md', 'test-auditor.md')) {
             $source = Join-Path $RepoRoot "main\agents\$name"
@@ -487,10 +492,10 @@ function Verify-Setup {
             Add-Failure "공유 비채택 Wigolo skill이 노출됨: $name"
         }
     }
-    foreach ($name in $SharedDesignSkillNames) {
-        $path = Join-Path $SharedAgentSkillRoot $name
-        Assert-Junction $path (Join-Path $CanonicalRoot "domains\create\web\skills\$name")
-        if (-not (Test-Path (Join-Path $path 'SKILL.md'))) { Add-Failure "공유 design skill 읽기 실패: $name" }
+    foreach ($skill in $SharedDomainSkills) {
+        $path = Join-Path $SharedAgentSkillRoot $skill.Name
+        Assert-Junction $path (Join-Path $CanonicalRoot $skill.Rel)
+        if (-not (Test-Path (Join-Path $path 'SKILL.md'))) { Add-Failure "공유 domain skill 읽기 실패: $($skill.Name)" }
     }
     if (Test-Path -LiteralPath (Join-Path $SharedAgentSkillRoot 'review-animations')) {
         Add-Failure 'Claude explicit-only review-animations가 공용 skill 경로에 노출됨'
@@ -509,7 +514,7 @@ function Verify-Setup {
     if ($Failures.Count -gt 0) {
         throw "aibrain 검증 실패 $($Failures.Count)건"
     }
-    Write-Step "검증 통과: canonical root 1, Claude skills $($ClaudeSkillNames.Count)+design $($DesignSkillNames.Count), shared design $($SharedDesignSkillNames.Count), agents 3"
+    Write-Step "검증 통과: canonical root 1, Claude skills $($ClaudeSkillNames.Count)+domain $($DomainSkills.Count), shared domain $($SharedDomainSkills.Count), agents 3"
 }
 
 Write-Step "repo=$RepoRoot"

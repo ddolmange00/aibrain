@@ -19,7 +19,7 @@ updated: 2026-10-10
 - [핵심 무브](core-moves/README.md) — 조사·발상·원인추적·안전 진단·구현계획 — 작업의 뼈대가 되는 스킬. (5문서)
 - [산출물 정석](deliverables/README.md) — 분석·명세·글쓰기·발표자료를 만드는 스킬. (4문서)
 - [검증·사고](verification/README.md) — 검수 finding 판정, 동류 버그 사냥, 사고 프레임워크. (3문서)
-- [디자인·UI](design-ui/README.md) — 웹·앱 UI와 모션 스킬. 스킬 폴더는 domains/create/web/skills 에 있고 지식 칸(창작)에는 속하지 않는다. (6문서)
+- [디자인·UI](design-ui/README.md) — 웹·앱 UI와 모션 스킬, 코드 모션 영상(motion-video). 스킬 폴더는 domains/create/web/skills·domains/create/video/skills 에 있고 지식 칸(창작)에는 속하지 않는다. (7문서)
 - [외부 관리 스킬](external/README.md) — ~/.claude/skills 에 직접 설치된 웹·플랫폼 조사 스킬(database 밖) — 안내 페이지. (5문서)
 - [데크 운영·외부 팩](deck/README.md) — 스킬 데크의 배포·평가 규칙과 vendor 팩 현황. (3문서)
 <!-- toc:end -->

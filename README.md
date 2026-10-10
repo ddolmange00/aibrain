@@ -36,7 +36,7 @@
 | ├ [ml](domains/ai/ml/README.md) | active | 2026-09-13 | 8 | ⭐본문(RAG·평가계약·코퍼스 데이터모델·결정론 라우팅·수치계약·대량QA·**드론 다중분광 원격탐사**) · projects 7([drone-multispectral-algae](domains/ai/ml/projects/drone-multispectral-algae/README.md) — SfM·정사합성/반사율·밴드정합/분할모델/**평가방법론**/파이프라인/오탐·스컴, 7,199줄) |
 | └ [models](domains/ai/models/README.md) | active | 2026-08-16 | 2 | material 1 |
 | [create](domains/create/README.md) | active | 2026-08-16 | 1 | — |
-| ├ [video](domains/create/video/README.md) | active | 2026-08-16 | 1 | ⭐본문 |
+| ├ [video](domains/create/video/README.md) | active | 2026-10-11 | 19 | 항목 문서 14 + **skills/ 1종**(motion-video — 코드 모션 영상 SSOT, 전역 junction 배포) |
 | ├ [web](domains/create/web/README.md) | active | 2026-08-16 | 142 | **skills/ 9종**(디자인 클러스터 SSOT — 전역 junction 배포) |
 | ├ [app](domains/create/app/README.md) | active | 2026-08-16 | 1 | ⭐본문 |
 | ├ [game](domains/create/game/README.md) | active | 2026-08-16 | 1 | ⭐본문 |

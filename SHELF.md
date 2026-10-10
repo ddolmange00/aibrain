@@ -36,7 +36,7 @@ updated: 2026-10-10
 
 - id: skills
 - 종류: 운영
-- 뿌리: main/skills, domains/create/web/skills
+- 뿌리: main/skills, domains/create/web/skills, domains/create/video/skills
 - 표지: books/skills/README.md
 - 설명: 스킬 전부를 분류별 장에 모은 책. 스킬 이름을 누르면 SKILL.md로 간다.
 - 제외: main/skills/_vendor
@@ -46,7 +46,7 @@ updated: 2026-10-10
 | 핵심 무브 | books/skills/core-moves | main/skills/investigate/SKILL.md, main/skills/brainstorming/SKILL.md, main/skills/root-cause-trace/SKILL.md, main/skills/safe-probe/SKILL.md, main/skills/writing-plans/SKILL.md | | 조사·발상·원인추적·안전 진단·구현계획 — 작업의 뼈대가 되는 스킬. |
 | 산출물 정석 | books/skills/deliverables | main/skills/analyze/SKILL.md, main/skills/specify/SKILL.md, main/skills/write/SKILL.md, main/skills/present/SKILL.md | | 분석·명세·글쓰기·발표자료를 만드는 스킬. |
 | 검증·사고 | books/skills/verification | main/skills/fp-check/SKILL.md, main/skills/variant-analysis/SKILL.md, main/skills/thinking-models/SKILL.md | | 검수 finding 판정, 동류 버그 사냥, 사고 프레임워크. |
-| 디자인·UI | books/skills/design-ui | domains/create/web/skills/impeccable/SKILL.md, domains/create/web/skills/premium-design/SKILL.md, domains/create/web/skills/apple-design/SKILL.md, domains/create/web/skills/animation-vocabulary/SKILL.md, domains/create/web/skills/improve-animations/SKILL.md, domains/create/web/skills/review-animations/SKILL.md | | 웹·앱 UI와 모션 스킬. 스킬 폴더는 domains/create/web/skills 에 있고 지식 칸(창작)에는 속하지 않는다. |
+| 디자인·UI | books/skills/design-ui | domains/create/web/skills/impeccable/SKILL.md, domains/create/web/skills/premium-design/SKILL.md, domains/create/web/skills/apple-design/SKILL.md, domains/create/web/skills/animation-vocabulary/SKILL.md, domains/create/web/skills/improve-animations/SKILL.md, domains/create/web/skills/review-animations/SKILL.md, domains/create/video/skills/motion-video/SKILL.md | | 웹·앱 UI와 모션 스킬, 코드 모션 영상(motion-video). 스킬 폴더는 domains/create/web/skills·domains/create/video/skills 에 있고 지식 칸(창작)에는 속하지 않는다. |
 | 외부 관리 스킬 | books/skills/external | books/skills/external/moli-websearch.md, books/skills/external/moli-webfetch.md, books/skills/external/moli-cdp-server.md, books/skills/external/agent-reach.md, books/skills/external/opencli-browser.md | | ~/.claude/skills 에 직접 설치된 웹·플랫폼 조사 스킬(database 밖) — 안내 페이지. |
 | 데크 운영·외부 팩 | books/skills/deck | main/skills/README.md, main/skills/_vendor/README.md, books/skills/deck/vendor-packs.md | | 스킬 데크의 배포·평가 규칙과 vendor 팩 현황. |
 
@@ -148,7 +148,7 @@ updated: 2026-10-10
 | 앱 | domains/create/app | | | 앱 제작. |
 | 제품 기획 | domains/create/product | | | 기능명세·PRD·MVP·성장 지표. |
 | 게임 | domains/create/game | | | 게임 제작. |
-| 영상 | domains/create/video | | | 영상 제작. |
+| 영상 | domains/create/video | | | 영상 제작. 스킬 폴더는 스킬 책 소속. |
 | 슬라이드 | domains/create/slides | | | 발표자료 제작. |
 | 자동화 | domains/create/automation | | | 자동화 제작. |
 

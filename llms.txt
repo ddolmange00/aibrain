@@ -49,13 +49,14 @@
 - [thinking-models](main/skills/thinking-models/SKILL.md) (4KB) — '이 전략/사업/아이템으로 얼마나 벌릴까·승률 얼마·될까 안 될까' 같은 성과·확률·수익 질문(base-rate 먼저), 그리고 설계 리뷰·리…
 
 ### 디자인·UI
-웹·앱 UI와 모션 스킬. 스킬 폴더는 domains/create/web/skills 에 있고 지식 칸(창작)에는 속하지 않는다. — 장 README: [books/skills/design-ui/README.md](books/skills/design-ui/README.md)
+웹·앱 UI와 모션 스킬, 코드 모션 영상(motion-video). 스킬 폴더는 domains/create/web/skills·domains/create/video/skills 에 있고 지식 칸(창작)에는 속하지 않는다. — 장 README: [books/skills/design-ui/README.md](books/skills/design-ui/README.md)
 - [impeccable](domains/create/web/skills/impeccable/SKILL.md) (30KB) — 웹/앱 UI·화면·프론트엔드를 더 고급스럽고 세련되게 만들거나 다듬는 작업의 정석. 'UI 다듬어줘/촌스러운데 개선해줘/폴리시해줘/고급스럽게/…
 - [premium-design](domains/create/web/skills/premium-design/SKILL.md) (8KB) — Builds premium, editorial-grade web interfaces for high-end brands, luxury prod…
 - [apple-design](domains/create/web/skills/apple-design/SKILL.md) (22KB) — Apple's approach to interface design and fluid, physical motion, translated for…
 - [animation-vocabulary](domains/create/web/skills/animation-vocabulary/SKILL.md) (13KB) — Reverse-lookup glossary that turns a vague description of a web animation or mo…
 - [improve-animations](domains/create/web/skills/improve-animations/SKILL.md) (8KB) — Survey a codebase's animation and motion code as a senior motion advisor, then…
 - [review-animations](domains/create/web/skills/review-animations/SKILL.md) (8KB) — Reviews animation and motion code against a high craft bar derived from Emil Ko…
+- [motion-video](domains/create/video/skills/motion-video/SKILL.md) (10KB) — 코드로 모션 영상을 만드는 정석 — 런칭·홍보 영상, 로고·타이틀 애니메이션, 3D 제품 샷, 모션그래픽, 루프 GIF, 쇼릴, 데이터·설명…
 
 ### 외부 관리 스킬
 ~/.claude/skills 에 직접 설치된 웹·플랫폼 조사 스킬(database 밖) — 안내 페이지. — 장 README: [books/skills/external/README.md](books/skills/external/README.md)
@@ -365,7 +366,7 @@ ML/DL/CV 스택, RAG 설계 원리, 평가 계약. — 장 README: [domains/ai/m
 - [게임 — 기존 aibrain 매핑](domains/create/game/06-기존-aibrain-매핑.md) (1KB) — 게임 장은 신규 도메인이며 LLM NPC만 ai/models 로컬 LLM과 연계.
 
 ### 영상
-영상 제작. — 장 README: [domains/create/video/README.md](domains/create/video/README.md)
+영상 제작. 스킬 폴더는 스킬 책 소속. — 장 README: [domains/create/video/README.md](domains/create/video/README.md)
 - [ffmpeg — 편집 핵심 (A·로컬)](domains/create/video/01-ffmpeg.md) (1KB) — 자막 번인·자르기·인코딩·리사이즈·크롭의 만능 CLI.
 - [Auto-Editor — 무음·정지 자동컷 (A·로컬)](domains/create/video/02-auto-editor.md) (1KB) — 긴 영상의 무음·정지 구간을 자동 제거하는 CLI(v31.2.0, 2026-07).
 - [mlx-whisper · whisper.cpp — 자막·트랜스크립트 (A·M4)](domains/create/video/03-mlx-whisper-whisper-cpp.md) (1KB) — 로컬 음성→자막. mlx-whisper=M4 GPU 가속, whisper.cpp=크로스플랫폼 native.
@@ -374,6 +375,12 @@ ML/DL/CV 스택, RAG 설계 원리, 평가 계약. — 장 README: [domains/ai/m
 - [AI 클라우드 급행 — Opus Clip · Descript · CapCut (⚠️유료·전송)](domains/create/video/06-ai-클라우드-급행-opus-clip-descript-capcut.md) (1KB) — 롱폼→바이럴 짧폼 자동추출(Opus Clip)·텍스트기반 편집/더빙(Descript)·짧폼 캡션(CapCut).
 - [영상 — 핵심 워크플로](domains/create/video/07-핵심-워크플로.md) (1KB) — 영상 제작 핵심 워크플로 — 실제 되는 흐름 3개.
 - [영상 — 기존 aibrain 매핑](domains/create/video/08-기존-aibrain-매핑.md) (1KB) — yt-dlp·agent-reach transcribe 등 설치된 도구와 이 장 항목의 역할 구분.
+- [HyperFrames — HTML+GSAP→영상, 에이전트용 (A·로컬 렌더)](domains/create/video/09-hyperframes.md) (2KB) — HTML·CSS·GSAP 타임라인을 MP4로 렌더하는 에이전트용 오픈소스(Apache-2.0)와 엔진 선택 규칙(HTML·Remotion·Hy…
+- [코드 구동 모션 — 렌더 계약·프레임 고정 렌더 (A·로컬)](domains/create/video/10-코드-구동-모션-렌더-계약.md) (3KB) — LLM이 프레임을 그리는 코드를 쓰고 헤드리스 브라우저가 프레임을 고정해 찍는 제작 방식 — 렌더 계약·renderAt(t)·닫힌식 스프링·C…
+- [지시형 모션 프롬프트 — 형용사를 수치로 (A)](domains/create/video/11-지시형-모션-프롬프트.md) (3KB) — 형용사를 재질·조명·카메라·박자·스프링 수치로 바꾸는 8줄 템플릿(GOAL~QA)과 금지 목록·주연/조연 위계.
+- [모션 수치표 — 프레임 단위 (A)](domains/create/video/12-모션-수치표.md) (3KB) — 이징 cubic-bezier·감쇠비·길이·스태거·박자 그리드·홀드·WCAG를 프레임 단위로 환산한 기본값표와 "느낌" 피드백 번역.
+- [랩 루프 — 렌더·관찰·수정 (A)](domains/create/video/13-랩-루프.md) (2KB) — 첫 렌더를 초안으로 보고 스틸·콘택트시트·어니언스킨·앞뒤 프레임 비교·수치 감사로 프레임 번호 노트를 써서 고치는 반복.
+- [코드 합성 사운드·루프·X 내보내기 (A)](domains/create/video/14-코드-합성-사운드-루프-x-내보내기.md) (3KB) — Web Audio 코드 합성 효과음(그림 +1프레임, -14 LUFS/-1 dBTP)·측정 기반 싱크·무이음 루프·X용 MP4/GIF 내보내기…
 
 ### 슬라이드
 발표자료 제작. — 장 README: [domains/create/slides/README.md](domains/create/slides/README.md)

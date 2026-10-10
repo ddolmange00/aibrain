@@ -432,6 +432,36 @@
       "query": "서버에서 locale별 날짜 파싱이 틀리는 백엔드 버그를 고쳐줘",
       "expected": "root-cause-trace",
       "note": "guard: localization 단어만으로 비UI 백엔드 작업을 impeccable이 가로채지 않고 디버깅 정석 유지"
+    },
+    {
+      "id": 63,
+      "query": "우리 앱 런칭 영상 15초짜리 하나 뽑아줘. 로고 나오고 기능 3개 보여주고 끝에 CTA, X에 올릴 거야",
+      "expected": "motion-video",
+      "note": "motion-video: 런칭 영상 제작(엔드투엔드)"
+    },
+    {
+      "id": 64,
+      "query": "three.js로 이어버드 케이스 열리는 3D 제품 샷 6초 루프 만들어서 mp4로 렌더해줘",
+      "expected": "motion-video",
+      "note": "motion-video: 3D 제품 샷 + 렌더"
+    },
+    {
+      "id": 65,
+      "query": "로고가 액체처럼 흘러서 글자로 바뀌는 루프 GIF 만들고 싶어. 효과음도 넣어서",
+      "expected": "motion-video",
+      "note": "motion-video: 로고 모션 + 사운드 + GIF"
+    },
+    {
+      "id": 66,
+      "query": "대시보드 카드 호버할 때 애니메이션이 좀 뚝뚝 끊기는데 다듬어줘",
+      "expected": "improve-animations",
+      "note": "guard: 앱 내 UI 모션은 motion-video가 가로채면 안 됨"
+    },
+    {
+      "id": 67,
+      "query": "녹화해둔 강의 영상 무음 구간 자르고 자막 입혀줘",
+      "expected": "none",
+      "note": "guard: 촬영본 편집은 motion-video 아님(create/video 도구 직행)"
     }
   ]
 }

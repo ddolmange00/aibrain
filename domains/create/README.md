@@ -35,7 +35,7 @@ summary: "만드는 크래프트 지식: 영상·웹·앱·게임·슬라이드�
 - [앱](app/README.md) — 앱 제작. (6문서)
 - [제품 기획](product/README.md) — 기능명세·PRD·MVP·성장 지표. (15문서)
 - [게임](game/README.md) — 게임 제작. (6문서)
-- [영상](video/README.md) — 영상 제작. (8문서)
+- [영상](video/README.md) — 영상 제작. 스킬 폴더는 스킬 책 소속. (14문서)
 - [슬라이드](slides/README.md) — 발표자료 제작. (5문서)
 - [자동화](automation/README.md) — 자동화 제작. (10문서)
 <!-- toc:end -->
