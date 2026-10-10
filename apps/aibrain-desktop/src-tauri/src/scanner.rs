@@ -654,7 +654,6 @@ fn classify_trust(
             "README.md",
             "AGENTS.md",
             "CLAUDE.md",
-            "CODEX.md",
             "GEMINI.md",
         ]
         .contains(&path);

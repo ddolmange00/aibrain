@@ -13,7 +13,7 @@ updated: 2026-10-10
 | 절 | 내용 |
 |---|---|
 | `pipeline_stage_map` | 작업 단계(research/design/implement/review/refine) ↔ 도구 매핑 |
-| `mcp` | Claude user MCP, Codex MCP, 내장(claude-in-chrome), 플러그인 현황 |
+| `mcp` | Claude user MCP, 내장(claude-in-chrome), 플러그인 현황 |
 | `env.mac` / `env.win` | 머신별 도구 버전·GPU·ollama 모델·ComfyUI·함정 목록 |
 | `installed` | opencli·moli·agent-reach·insane-search 설치·검증·제거 방법 |
 | `promoted` | vendor에서 승격한 팩([vendor 팩 현황](../../skills/deck/vendor-packs.md)) |

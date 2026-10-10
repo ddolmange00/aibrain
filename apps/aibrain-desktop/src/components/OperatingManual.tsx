@@ -103,7 +103,6 @@ export type InstructionTarget = { path: string; role: string; capKey: string; de
 
 export const INSTRUCTION_TARGETS: InstructionTarget[] = [
   { path: "main/instructions/PRINCIPLES.md", role: "공통 원칙 정본", capKey: "이 파일", detail: "공통 작업 방식·모델 선택·검수 금지사항" },
-  { path: "main/instructions/CODEX.md", role: "Codex 배포 안내", capKey: "CODEX.md", detail: "별도 규칙이 아닌 공통 정본의 배포 안내" },
   { path: "main/agents/AGENTS.md", role: "역할 연결 안내", capKey: "main/agents/AGENTS.md", detail: "전문 관점과 권한을 연결하는 참조 문서" },
 ]
 
@@ -120,7 +119,7 @@ export function parseSizeCaps(principles: string): SizeCaps {
     if (!match) continue
     const bytes = Math.round(Number(match[1]) * 1024)
     if (!Number.isFinite(bytes) || bytes <= 0) continue
-    for (const key of ["이 파일", "main/agents/AGENTS.md", "CODEX.md"]) {
+    for (const key of ["이 파일", "main/agents/AGENTS.md"]) {
       if (segment.includes(key) && caps[key] === undefined) { caps[key] = bytes; break }
     }
   }

@@ -80,7 +80,6 @@ Claude Code·Codex에 붙은 MCP 서버(Blender, claude-in-chrome, node_repl, lu
 - [Blender MCP](books/mcp/servers/blender.md) (2KB) — Blender 5.2.2를 Claude가 직접 조작하게 하는 MCP — uvx mcp-for-blender@2.1.9, user 스코프, 애드…
 - [claude-in-chrome](books/mcp/servers/claude-in-chrome.md) (1KB) — Chrome 확장으로 실제 브라우저를 조작하는 내장 MCP — 로그인 페이지 폴백·UI 검증용.
 - [luxalgo (stockbot-v3 전용)](books/mcp/servers/luxalgo.md) (1KB) — stockbot-v3 프로젝트 스코프에만 등록된 http MCP — 주소·인증은 기록하지 않는다.
-- [node_repl (Codex)](books/mcp/servers/node-repl.md) (1KB) — Codex 앱이 관리하는 node REPL MCP — Claude 쪽 설정이 아니다.
 
 ### 플러그인
 Claude Code 플러그인(figma, rust-analyzer-lsp)과 꺼 둔 플러그인. — 장 README: [books/mcp/plugins/README.md](books/mcp/plugins/README.md)

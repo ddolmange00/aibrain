@@ -7,7 +7,7 @@ pipeline_stage_map:
   research:   [moli-websearch, moli-webfetch, agent-reach, yt-dlp, opencli]  # 외부 조사 = investigate 스킬(웹 검색·가져오기는 moli 고정, agent-reach는 플랫폼 채널 조회), 내부 코드 = researcher
   design:     [knowledge-storm]                        # 설계 보조(brainstorming 스킬·thinking-models 위주)
   implement:  []                                        # 구현 = general-purpose·프로젝트 coder + root-cause-trace·safe-probe(스킬)
-  review:     []                                         # 검수 = lead diff 1회, 고위험만 code-reviewer + 모델독립 codex·grok CLI
+  review:     []                                         # 검수 = lead diff 1회, 고위험만 code-reviewer + 모델독립 grok CLI
   refine:     []                                         # 보완 = root-cause-trace 스킬
 # 참고: 실행/검증 명령(pytest·ruff·cargo)은 프로젝트별 → 프로젝트 CHECKS/qa 에이전트가 보유.
 
@@ -15,7 +15,6 @@ pipeline_stage_map:
 mcp:
   claude_user_mcp: [blender]   # 2026-10-10 Blender MCP(uvx mcp-for-blender@2.1.9, user 스코프, Blender 5.2.2 애드온 blender_mcp, 포트 9876) — 웹 검색용 MCP 서버는 여전히 두지 않는다(웹 검색·가져오기는 moli 스킬 고정)
   claude_project_mcp: {stockbot-v3: [luxalgo]}   # 프로젝트 스코프(http) — ~/.claude.json projects 항목
-  codex_mcp: [node_repl]       # Codex 앱이 관리
   builtin:
     - {name: claude-in-chrome, via: Chrome 확장, move: investigate·검증, note: "브라우저 자동화 — 로그인 페이지 폴백·UI 검증"}
   plugins:
@@ -48,7 +47,6 @@ env:
       ①모델독립 REFUTE(deepseek-r1:14b) ②대량 1차처리·한국어(qwen3.5:9b, 256K ctx) ③최고품질 오프로드
       (gemma4:26b-a4b = MoE 활성 4B 라 VRAM 초과에도 실용). 어려운 판단은 Claude — mac guidance 와 동일.
       mac 목록의 qwen2.5:3b·llama3.1:8b 는 소비처(CRYPTO_PROJECT·STOCKBOT_V3)가 이 머신에 없어 미설치.
-    mcp: [node_repl]   # Codex 앱 관리
     runbook: "main/local-ai-win.md — 실행법·모델별 VRAM 판정·경합 정리·함정 5종 (이 머신 운용 SSOT)"
     imagegen: >-
       ComfyUI v0.31.0 포터블 = ~/ComfyUI_windows_portable (자체 python 3.13.14, 시스템 무오염, 제거=폴더 삭제).
@@ -74,7 +72,7 @@ installed:
   - name: opencli
     repo: jackwener/opencli
     how: "npm install -g @jackwener/opencli (v1.8.4, 대표님 직접 실행 2026-06-27) + Chrome 확장 수동 로드(~/Downloads/opencli-extension, releases opencli-extension-v1.0.20.zip)"
-    win: "npm global v1.8.6 + Codex/Claude opencli-browser skill 설치; daemon은 호출 시 기동, Chrome Web Store 확장 연결 대기"
+    win: "npm global v1.8.6 + Claude opencli-browser skill 설치; daemon은 호출 시 기동, Chrome Web Store 확장 연결 대기"
     verify: "opencli doctor  # Extension: connected / twitter whoami logged_in:true"
     note: >-
       Twitter 키워드 검색(twitter-cli search 404=ClientTransaction 깨짐) 복구용. OpenCLI=브라우저
@@ -85,13 +83,13 @@ installed:
   # ── 웹 리서치 스택 (사용 워크플로 = main/skills/investigate/SKILL.md) ──
   - name: moli
     repo: "moli (Rust 기반 헤드리스 브라우저·검색)"
-    how: "moli 1.1.9 · bin=~/AppData/Local/Moli/bin/moli · 스킬 moli-websearch·moli-webfetch·moli-cdp-server = ~/.claude/skills (Codex용 ~/.agents/skills junction)"
+    how: "moli 1.1.9 · bin=~/AppData/Local/Moli/bin/moli · 스킬 moli-websearch·moli-webfetch·moli-cdp-server = ~/.claude/skills (공용 ~/.agents/skills junction)"
     verify: "moli --version"
     note: "웹 검색·웹 가져오기 고정 경로. 검색 = moli-websearch, 본문·렌더 페이지 = moli-webfetch, CDP 엔드포인트 = moli-cdp-server."
   - name: agent-reach
     repo: Panniantong/Agent-Reach
-    how: "core CLI + Codex/Claude skill (2026-06-16). bin=~/.local/bin/agent-reach · venv=~/.agent-reach-venv (twitter-cli==0.8.5) · Codex skill=~/.codex/skills/agent-reach · Claude skill=~/.claude/skills/agent-reach"
-    win: "uv tool v1.5.0 · --system --channels=all · twitter-cli 0.8.5 · bili-cli 0.6.2 · Codex/Claude skill 설치"
+    how: "core CLI + Claude skill (2026-06-16). bin=~/.local/bin/agent-reach · venv=~/.agent-reach-venv (twitter-cli==0.8.5) · Claude skill=~/.claude/skills/agent-reach"
+    win: "uv tool v1.5.0 · --system --channels=all · twitter-cli 0.8.5 · bili-cli 0.6.2 · Claude skill 설치"
     verify: "agent-reach doctor --json"   # 2026-06-27 라이브: github·twitter·youtube·reddit·bilibili·xiaohongshu·v2ex·rss·exa_search·web=ok / linkedin·xiaoyuzhou=off / xueqiu=warn
     note: >-
       멀티플랫폼 웹/소셜/영상/RSS 검색 라우터(read-only 기본). 채널: twitter(twitter-cli — feed/search/user-posts/article/likes
@@ -99,11 +97,11 @@ installed:
       xiaohongshu, v2ex, rss, exa_search, web(Jina Reader 전문추출). 로그인/쿠키 채널 자동 import 금지(task-specific + 승인).
   - name: insane-search
     repo: fivetaku/insane-search
-    status: "disabled on Windows/Codex"
+    status: "disabled on Windows"
     how: "미채택 — upstream은 Claude plugin root·bash·AskUserQuestion·자동 의존성 설치를 전제"
-    win: "Codex 복사본 제거·Claude plugin 비활성. blocked URL은 moli-webfetch → 브라우저 순서로 폴백"
-    verify: "~/.codex/skills/insane-search 부재 + Claude plugin disabled"
-    note: upstream 원본을 가드 없이 설치하면 Windows/Codex에서 실행 계약이 깨지고 외부 쓰기/자동 설치를 유발하므로 실행 표면에서 제외.
+    win: "Claude plugin 비활성. blocked URL은 moli-webfetch → 브라우저 순서로 폴백"
+    verify: "Claude plugin disabled"
+    note: upstream 원본을 가드 없이 설치하면 Windows에서 실행 계약이 깨지고 외부 쓰기/자동 설치를 유발하므로 실행 표면에서 제외.
 promoted:   # 아카이브에 자산으로 배치(스킬/레퍼런스) — 2026-08-16 실물 대조: 실존 팩만 유지
   - {name: superpowers, path: main/skills/_vendor/superpowers, skills: 14}
   - {name: cc-thinking-skills, path: main/skills/_vendor/cc-thinking-skills, skills: 39}

@@ -1,6 +1,6 @@
 ---
 title: 플러그인 장
-summary: Claude Code 플러그인(figma, rust-analyzer-lsp)과 꺼 둔 플러그인, Codex 플러그인 안내.
+summary: Claude Code 플러그인(figma, rust-analyzer-lsp)과 꺼 둔 플러그인.
 tags: [mcp, plugins]
 status: active
 updated: 2026-10-10
@@ -8,7 +8,7 @@ updated: 2026-10-10
 
 # 플러그인
 
-켜짐 여부는 `~/.claude/settings.json`의 `enabledPlugins`(2026-10-10 확인: figma·rust-analyzer-lsp 켜짐, insane-search·adobe-for-creativity·canva·github 꺼짐)가 정본이다. Codex 쪽은 `~/.codex/config.toml`의 `[plugins."…"]`.
+켜짐 여부는 `~/.claude/settings.json`의 `enabledPlugins`(2026-10-10 확인: figma·rust-analyzer-lsp 켜짐, insane-search·adobe-for-creativity·canva·github 꺼짐)가 정본이다.
 
 ## 목차
 

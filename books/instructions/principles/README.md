@@ -1,6 +1,6 @@
 ---
 title: 공통 원칙 장
-summary: 전 프로젝트 공통 작업원칙(PRINCIPLES)과 Codex 배포 안내.
+summary: 전 프로젝트 공통 작업원칙(PRINCIPLES).
 tags: [instructions, principles]
 status: active
 updated: 2026-10-10

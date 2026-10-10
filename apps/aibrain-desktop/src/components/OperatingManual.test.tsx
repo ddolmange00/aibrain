@@ -46,13 +46,12 @@ describe("parseSizeCaps", () => {
     const parsed = parseSizeCaps(`서문\n${CAP_LINE}\n끝`)
     expect(parsed.issue).toBe("")
     expect(parsed.caps["이 파일"]).toBe(15 * 1024)
-    expect(parsed.caps["CODEX.md"]).toBe(8 * 1024)
     expect(parsed.caps["main/agents/AGENTS.md"]).toBe(8 * 1024)
   })
 
   it("never lets a project-scoped cap leak into a global instruction cap", () => {
     const parsed = parseSizeCaps(`${CAP_LINE}`)
-    expect(parsed.caps["CODEX.md"]).not.toBe(10 * 1024)
+    expect(parsed.caps["이 파일"]).not.toBe(10 * 1024)
     expect(parsed.caps["main/agents/AGENTS.md"]).not.toBe(16 * 1024)
   })
 
@@ -136,8 +135,8 @@ describe("InstructionsView", () => {
   it("names the missing piece instead of leaving a blank cell", () => {
     const html = renderToStaticMarkup(
       <InstructionsView
-        rows={[row({ modifiedAt: null, capBytes: null }), row({ ...INSTRUCTION_TARGETS[1], bytes: null, error: "main/instructions/CODEX.md — 파일을 찾지 못했습니다" })]}
-        capIssue="§7-3에서 상한을 읽지 못한 정본: main/instructions/CODEX.md"
+        rows={[row({ modifiedAt: null, capBytes: null }), row({ ...INSTRUCTION_TARGETS[1], bytes: null, error: "main/agents/AGENTS.md — 파일을 찾지 못했습니다" })]}
+        capIssue="§7-3에서 상한을 읽지 못한 정본: main/agents/AGENTS.md"
         indexIssue=""
         onOpen={() => undefined}
         onRetry={() => undefined}

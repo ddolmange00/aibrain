@@ -1,6 +1,6 @@
 ---
 title: MCP 서버 장
-summary: Claude Code·Codex에 붙은 MCP 서버 4종(Blender, claude-in-chrome, node_repl, luxalgo).
+summary: Claude Code에 붙은 MCP 서버 3종(Blender, claude-in-chrome, luxalgo).
 tags: [mcp, servers]
 status: active
 updated: 2026-10-10
@@ -17,5 +17,4 @@ updated: 2026-10-10
 - [Blender MCP](blender.md) — Blender 5.2.2를 Claude가 직접 조작하게 하는 MCP — uvx mcp-for-blender@2.1.9, user 스코프, 애드온 포트 9876.
 - [claude-in-chrome](claude-in-chrome.md) — Chrome 확장으로 실제 브라우저를 조작하는 내장 MCP — 로그인 페이지 폴백·UI 검증용.
 - [luxalgo (stockbot-v3 전용)](luxalgo.md) — stockbot-v3 프로젝트 스코프에만 등록된 http MCP — 주소·인증은 기록하지 않는다.
-- [node_repl (Codex)](node-repl.md) — Codex 앱이 관리하는 node REPL MCP — Claude 쪽 설정이 아니다.
 <!-- toc:end -->

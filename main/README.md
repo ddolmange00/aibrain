@@ -30,16 +30,16 @@ updated: 2026-09-26
 | **opencli** | 브라우저 세션 재사용 트위터 검색(⚠️ 광범위 권한 — informed 승인) | `opencli doctor` |
 | **yt-dlp** | 유튜브 자막·메타 | `yt-dlp --version` |
 
-**독립검증 채널**: `codex`·`grok` CLI(현행 — 2026-07-26 정책 "자유 사용", 구 "codex MCP sunset" 서술 폐기) · 로컬 ollama `deepseek-r1:14b`(win 실측 — 모델독립·zero-exfil, 라벨 말고 추론 읽기 · mac 구세팅은 7b).
+**독립검증 채널**: `grok` CLI(Codex는 2026-10-10 폐기) · 로컬 ollama `deepseek-r1:14b`(win 실측 — 모델독립·zero-exfil, 라벨 말고 추론 읽기 · mac 구세팅은 7b).
 **규약**: read-only 기본 · 로그인/쿠키 채널은 task-gated+승인 · "referenced ≠ installed" 명확히.
 
 ## 🚚 새 컴퓨터 설치 (이 폴더가 이식 단위)
 
 > 원본 경로는 전부 `~/database/...`(머신 중립) — **새 머신에서 경로 치환할 것 없음**(구 `/Users/ljm` 하드코딩은 2026-08-08 제거).
 
-### Windows 11 자동 설치 (Claude + Codex)
+### Windows 11 자동 설치 (Claude)
 
-새 Windows 노트북에서는 저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. Git·Node.js LTS·uv·PowerShell 7·Claude Code·Agent Reach·OpenCLI를 설치하고(웹 검색용 MCP 서버는 두지 않는다 — moli는 PATH 존재만 검증), 현재 저장소를 `~/database` canonical junction으로 연결한 뒤 Claude/Codex 전역 지침·스킬·에이전트와 Agent Skills 공용 디자인 클러스터를 배선하고 검증한다.
+새 Windows 노트북에서는 저장소를 어느 경로에 clone했든 관리자 권한 없는 PowerShell에서 아래 한 줄을 실행한다. Git·Node.js LTS·uv·PowerShell 7·Claude Code·Agent Reach·OpenCLI를 설치하고(웹 검색용 MCP 서버는 두지 않는다 — moli는 PATH 존재만 검증), 현재 저장소를 `~/database` canonical junction으로 연결한 뒤 Claude 전역 지침·스킬·에이전트와 Agent Skills 공용 디자인 클러스터를 배선하고 검증한다.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -InstallTools
@@ -63,7 +63,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyO
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyOnly -InstallTools
 ```
 
-기존 설정 파일과 제거되는 벤더 스킬은 변경 전에 `~/.aibrain/backups/<timestamp>/`로 보존한다. Codex만 사용할 때는 `-SkipClaude`를 함께 지정하면 Claude 설치·배선을 생략한다. Claude 계정 로그인은 Claude Code를 실제로 쓸 때만 필요하며 Codex에는 필요 없다. OpenCLI Chrome 확장은 광범위한 브라우저 권한이 필요한 수동 단계이므로 자동 설치하지 않는다. Codex에는 공식 내장 스킬과 이름·도구가 충돌하는 `present`를 중복 설치하지 않는다. 대신 Codex 내장 `Presentations`를 실행 표면으로 사용하고 aibrain 지침을 품질 기준으로 적용한다. 새 세션부터 전역 지침과 스킬 목록이 반영된다.
+기존 설정 파일과 제거되는 벤더 스킬은 변경 전에 `~/.aibrain/backups/<timestamp>/`로 보존한다. OpenCLI Chrome 확장은 광범위한 브라우저 권한이 필요한 수동 단계이므로 자동 설치하지 않는다. 새 세션부터 전역 지침과 스킬 목록이 반영된다.
 
 ### 수동 설치 / macOS·Linux
 
@@ -75,7 +75,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyO
    - 이 밖의 전역 스킬 추가는 트리거 과밀 — 정석에 절로 흡수가 기본. `_vendor`는 참고창고(배포 대상 아님).
 4. **에이전트 배포**: `cp main/agents/{researcher,code-reviewer,test-auditor}.md ~/.claude/agents/`
    - ⚠️ 스킬과 달리 **파일 사본**이다(Windows는 파일 symlink에 관리자 권한 필요, junction은 디렉터리 전용). 원본 갱신 시 **재복사 필수** — 동기 확인 = `diff main/agents/<name>.md ~/.claude/agents/<name>.md`(0이어야 정상).
-5. **모델은 작업별 선택**: Fable·Opus·Codex·OpenCode에서 난이도·분야·가용성에 맞게 고른다. 전역 서브에이전트 강제 설정을 두지 않으며 native 역할의 `model: inherit`는 호출별 선택이 없을 때의 fallback이다. 메인 세션 모델은 자동 변경하지 않는다.
+5. **모델은 작업별 선택**: 난이도와 오판 비용에 맞게 고른다(PRINCIPLES §3). 전역 서브에이전트 강제 설정을 두지 않으며 native 역할의 `model: inherit`는 호출별 선택이 없을 때의 fallback이다. 메인 세션 모델은 자동 변경하지 않는다.
 6. **도구**: [installed.yaml](installed.yaml) 보고 필요분만 설치(전부 필수 아님 — investigate 정석 §4가 최소 스택). `installed.yaml`의 경로·`how`는 macOS 기준 → 타 OS는 등가물로 치환.
 7. **데스크톱 앱(선택)**: [../apps/aibrain-desktop](../apps/aibrain-desktop/README.md) — `npm install` 후 `npm run tauri dev`, 배포는 루트 `aibrain-setup.exe`. `aibrain` CLI = `~/.local/bin/aibrain.cmd`(루트 `aibrain.ps1` 호출 — PATH에 `~/.local/bin` 필요).
 
@@ -90,7 +90,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyO
 ## 지침 지도
 - 공통 행동: `instructions/PRINCIPLES.md`만 편집한다. 검수 규칙은 `agents/code-reviewer.md`·`agents/test-auditor.md`, 작업별 규칙은 해당 스킬에 둔다.
 - 프로젝트 고유 안전·계약: 프로젝트 `AGENTS.md`. `CLAUDE.md`는 import와 진행 정본 경로만 둔다.
-- Claude는 전역 CLAUDE의 import, Codex는 설치 스크립트가 배포한 동일 본문, OpenCode는 이 호스트 설정의 `instructions`로 공통 정본을 읽는다.
+- Claude는 전역 CLAUDE의 import로 공통 정본을 읽는다.
 - 역할 파일은 전문 관점·도구 권한만, 스킬·DEVELOPMENT는 필요한 방법·명령 자료만 소유한다. 짧은 경로 안내 파일은 호환용이지 별도 정본이 아니다.
 - 모델 후보는 실제 연결 환경에서 확인한다. 목록은 추론 성공·무료 이용 가능량·분야 최적성을 보증하지 않는다.
 - 이 호스트 변경을 기존 세션 컨텍스트나 다른 컴퓨터의 사본에 반영됐다고 주장하지 않는다.

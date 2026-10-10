@@ -1,7 +1,6 @@
 ﻿[CmdletBinding()]
 param(
     [switch]$SkipClaude,
-    [switch]$SkipCodex,
     [switch]$InstallTools,
     [switch]$VerifyOnly,
     [string]$ProfileRoot = $env:USERPROFILE
@@ -15,7 +14,6 @@ $RepoRoot = [IO.Path]::GetFullPath($PSScriptRoot).TrimEnd('\')
 $ProfileRoot = [IO.Path]::GetFullPath($ProfileRoot).TrimEnd('\')
 $CanonicalRoot = Join-Path $ProfileRoot 'aibrain'
 $ClaudeRoot = Join-Path $ProfileRoot '.claude'
-$CodexRoot = Join-Path $ProfileRoot '.codex'
 $SharedAgentSkillRoot = Join-Path $ProfileRoot '.agents\skills'
 $LocalBin = Join-Path $ProfileRoot '.local\bin'
 $Utf8NoBom = [Text.UTF8Encoding]::new($false)
@@ -29,12 +27,6 @@ $WigoloSkillNames = @(
     'wigolo-extract', 'wigolo-fetch', 'wigolo-find-similar', 'wigolo-research',
     'wigolo-search', 'wigolo-watch'
 )
-$CodexAgentSpecs = @(
-    @{ Name='aibrain_researcher'; Description='Read-only internal codebase mapper that returns file-and-line evidence before implementation.'; Source='researcher.md' },
-    @{ Name='aibrain_code_reviewer'; Description='Read-only adversarial reviewer focused on correctness, contract violations, wiring gaps, and concrete repros.'; Source='code-reviewer.md' },
-    @{ Name='aibrain_test_auditor'; Description='Read-only test auditor that finds uncovered branches and false-comfort tests with failing-test sketches.'; Source='test-auditor.md' }
-)
-
 $ClaudeSkillNames = @(
     Get-ChildItem -Directory (Join-Path $RepoRoot 'main\skills') |
         Where-Object { $_.Name -ne '_vendor' -and (Test-Path (Join-Path $_.FullName 'SKILL.md')) } |
@@ -53,11 +45,6 @@ $DesignSkillNames = @(
 # Agent Skills 공용 경로에는 harness-neutral 스킬만 노출한다. review-animations는
 # Claude의 explicit-only frontmatter 계약을 사용하므로 공용 배포에서 제외한다.
 $SharedDesignSkillNames = @($DesignSkillNames | Where-Object { $_ -ne 'review-animations' })
-
-# Codex already ships first-party equivalents for these two. Installing the
-# Claude-oriented copies would create duplicate triggers or invalid tool refs.
-$CodexExcludedSkills = @('present')
-$CodexSkillNames = @($ClaudeSkillNames | Where-Object { $_ -notin $CodexExcludedSkills })
 
 function Write-Step([string]$Message) {
     Write-Host "[aibrain] $Message"
@@ -143,8 +130,7 @@ function Install-GitHubSkill(
                 $same = (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0) -and
                     ((Get-DirectoryFingerprint $source) -eq (Get-DirectoryFingerprint $destination))
                 if ($same) { continue }
-                $scopeName = if ((Normalize-Path $root) -eq (Normalize-Path (Join-Path $ClaudeRoot 'skills'))) { 'claude' } else { 'codex' }
-                Backup-And-RemoveDirectory $destination "external-skill-updates\$scopeName\$name"
+                Backup-And-RemoveDirectory $destination "external-skill-updates\claude\$name"
             }
             Copy-Item -LiteralPath $source -Destination $destination -Recurse
         }
@@ -177,9 +163,6 @@ function Install-WindowsTools {
 
     Write-Step '공용 CLI 설치/갱신'
     Invoke-NativeChecked 'npm' @('install', '--global', '--allow-scripts=@jackwener/opencli', '@jackwener/opencli@1.8.6')
-    if (-not $SkipCodex -and -not (Get-Command codex -ErrorAction SilentlyContinue)) {
-        Invoke-NativeChecked 'npm' @('install', '--global', '@openai/codex@0.147.0')
-    }
     Refresh-ProcessPath
 
     Write-Step 'Agent Reach·OpenCLI 채널 설치'
@@ -190,10 +173,9 @@ function Install-WindowsTools {
     Invoke-NativeChecked 'agent-reach' @('install', '--env=auto', '--system', '--channels=all')
     Set-UserEnvironment 'CLAUDE_CODE_USE_POWERSHELL_TOOL' '1'
 
-    Write-Step 'Codex/Claude 보조 스킬 설치'
+    Write-Step 'Claude 보조 스킬 설치'
     $skillRoots = @()
     if (-not $SkipClaude) { $skillRoots += (Join-Path $ClaudeRoot 'skills') }
-    if (-not $SkipCodex) { $skillRoots += (Join-Path $CodexRoot 'skills') }
     Install-GitHubSkill 'jackwener/opencli' 'skills/opencli-browser' $skillRoots
 
     # 웹 검색·가져오기는 moli 스킬로 고정한다 — 검색용 MCP 서버(exa·wigolo·linkedin)는 두지 않는다.
@@ -202,13 +184,6 @@ function Install-WindowsTools {
         foreach ($server in @('exa', 'wigolo')) {
             & claude mcp get $server *> $null
             if ($LASTEXITCODE -eq 0) { Invoke-NativeChecked 'claude' @('mcp', 'remove', '--scope', 'user', $server) }
-        }
-    }
-    if (-not $SkipCodex -and (Get-Command codex -ErrorAction SilentlyContinue)) {
-        Write-Step 'Codex 검색용 MCP 해제'
-        foreach ($server in @('exa', 'wigolo', 'linkedin')) {
-            & codex mcp get $server *> $null
-            if ($LASTEXITCODE -eq 0) { Invoke-NativeChecked 'codex' @('mcp', 'remove', $server) }
         }
     }
 }
@@ -319,7 +294,6 @@ function Remove-WigoloVendorSurface {
         'claude-CLAUDE.md-before-wigolo-cleanup'
 
     foreach ($surface in @(
-        @{ Root=(Join-Path $CodexRoot 'skills'); Backup='codex-wigolo-skills' },
         @{ Root=(Join-Path $ClaudeRoot 'skills'); Backup='claude-wigolo-skills' },
         @{ Root=$SharedAgentSkillRoot; Backup='shared-wigolo-skills' }
     )) {
@@ -330,9 +304,6 @@ function Remove-WigoloVendorSurface {
 }
 
 function Remove-BrokenInsaneSearchSurface {
-    Backup-And-RemoveDirectory `
-        (Join-Path $CodexRoot 'skills\insane-search') `
-        'codex-disabled-skills\insane-search'
     if (-not $SkipClaude -and (Get-Command claude -ErrorAction SilentlyContinue)) {
         # 설치돼 있지 않은 경우의 비정상 종료는 무시한다. 활성 upstream만 가역적으로 끈다.
         & claude plugin disable --scope user insane-search@gptaku-plugins *> $null
@@ -431,61 +402,6 @@ function Set-ClaudeConfig {
     }
 }
 
-function Convert-AgentToCodex([string]$Name, [string]$Description, [string]$SourcePath) {
-    $body = [IO.File]::ReadAllText($SourcePath, [Text.Encoding]::UTF8)
-    $body = [regex]::Replace($body, '(?s)\A---\r?\n.*?\r?\n---\r?\n', '')
-    $body = [regex]::Replace($body, '(?s)<!--.*?-->\s*', '')
-    $body = $body.Replace('~\aibrain', '~/aibrain')
-    if ($body.Contains("'''")) { throw "Codex TOML로 변환할 수 없는 연속 작은따옴표가 있습니다: $SourcePath" }
-    $hash = (Get-FileHash -Algorithm SHA256 $SourcePath).Hash.ToLowerInvariant()
-    $safeDescription = $Description.Replace('\', '\\').Replace('"', '\"')
-    return @"
-# Generated by aibrain/setup-windows.ps1
-# source-sha256: $hash
-name = "$Name"
-description = "$safeDescription"
-sandbox_mode = "read-only"
-developer_instructions = '''
-이 파일은 aibrain의 Claude 에이전트를 Codex용으로 변환한 것입니다. Claude 전용 모델명과 도구명은 강제하지 말고, 현재 Codex 부모 세션의 모델·도구·상위 지침을 따르십시오.
-
-$($body.Trim())
-'''
-"@
-}
-
-function Set-CodexConfig {
-    foreach ($dir in @('', 'skills', 'agents')) {
-        $path = if ($dir) { Join-Path $CodexRoot $dir } else { $CodexRoot }
-        [IO.Directory]::CreateDirectory($path) | Out-Null
-    }
-
-    $codexPrinciples = [IO.File]::ReadAllText((Join-Path $RepoRoot 'main\instructions\PRINCIPLES.md'), [Text.Encoding]::UTF8)
-    Set-ManagedBlock (Join-Path $CodexRoot 'AGENTS.md') '<!-- aibrain:begin -->' '<!-- aibrain:end -->' $codexPrinciples 'codex-AGENTS.md'
-
-    foreach ($name in $CodexSkillNames) {
-        Ensure-Junction (Join-Path $CodexRoot "skills\$name") (Join-Path $CanonicalRoot "main\skills\$name")
-    }
-
-    # Agent Reach 설치기는 Claude 스킬을 우선 배치한다. Codex 쪽이 비어 있을 때만 공유한다.
-    $agentReachSource = Join-Path $ClaudeRoot 'skills\agent-reach'
-    $agentReachCodex = Join-Path $CodexRoot 'skills\agent-reach'
-    if ((Test-Path (Join-Path $agentReachSource 'SKILL.md')) -and -not (Test-Path -LiteralPath $agentReachCodex)) {
-        Ensure-Junction $agentReachCodex $agentReachSource
-    }
-
-    foreach ($spec in $CodexAgentSpecs) {
-        $source = Join-Path $RepoRoot "main\agents\$($spec.Source)"
-        $destination = Join-Path $CodexRoot "agents\$($spec.Name).toml"
-        $generated = Convert-AgentToCodex $spec.Name $spec.Description $source
-        $expected = $generated.TrimEnd() + "`n"
-        $existing = if (Test-Path $destination) { [IO.File]::ReadAllText($destination, [Text.Encoding]::UTF8) } else { '' }
-        if ($existing -ne $expected) {
-            Backup-File $destination "codex-agent-$($spec.Name).toml"
-            [IO.File]::WriteAllText($destination, $expected, $Utf8NoBom)
-        }
-    }
-}
-
 function Set-SharedDesignSkills {
     [IO.Directory]::CreateDirectory($SharedAgentSkillRoot) | Out-Null
     foreach ($name in $SharedDesignSkillNames) {
@@ -566,32 +482,6 @@ function Verify-Setup {
         }
     }
 
-    if (-not $SkipCodex) {
-        $codexAgents = Join-Path $CodexRoot 'AGENTS.md'
-        $expected = [IO.File]::ReadAllText((Join-Path $RepoRoot 'main\instructions\PRINCIPLES.md'), [Text.Encoding]::UTF8).Trim()
-        if (-not (Test-Path $codexAgents) -or -not ([IO.File]::ReadAllText($codexAgents, [Text.Encoding]::UTF8).Contains($expected))) {
-            Add-Failure 'Codex 전역 AGENTS.md가 현재 PRINCIPLES.md와 동기화되지 않았습니다.'
-        }
-        foreach ($name in $CodexSkillNames) {
-            $path = Join-Path $CodexRoot "skills\$name"
-            Assert-Junction $path (Join-Path $CanonicalRoot "main\skills\$name")
-            if (-not (Test-Path (Join-Path $path 'SKILL.md'))) { Add-Failure "Codex skill 읽기 실패: $name" }
-        }
-        foreach ($name in @('aibrain_researcher', 'aibrain_code_reviewer', 'aibrain_test_auditor')) {
-            $path = Join-Path $CodexRoot "agents\$name.toml"
-            $spec = @($CodexAgentSpecs | Where-Object { $_.Name -eq $name })[0]
-            $source = Join-Path $RepoRoot "main\agents\$($spec.Source)"
-            $expectedAgent = (Convert-AgentToCodex $spec.Name $spec.Description $source).TrimEnd() + "`n"
-            $actualAgent = if (Test-Path $path) { [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8) } else { '' }
-            if ($actualAgent -ne $expectedAgent) { Add-Failure "Codex agent 불일치: $name" }
-        }
-        foreach ($name in $WigoloSkillNames + @('insane-search')) {
-            if (Test-Path -LiteralPath (Join-Path $CodexRoot "skills\$name")) {
-                Add-Failure "Codex 비채택/비호환 skill이 노출됨: $name"
-            }
-        }
-    }
-
     foreach ($name in $WigoloSkillNames) {
         if (Test-Path -LiteralPath (Join-Path $SharedAgentSkillRoot $name)) {
             Add-Failure "공유 비채택 Wigolo skill이 노출됨: $name"
@@ -614,15 +504,12 @@ function Verify-Setup {
         if (-not $SkipClaude -and -not (Get-Command claude -ErrorAction SilentlyContinue)) {
             Add-Failure '필수 명령 없음: claude'
         }
-        if (-not $SkipCodex -and -not (Get-Command codex -ErrorAction SilentlyContinue)) {
-            Add-Failure '필수 명령 없음: codex'
-        }
     }
 
     if ($Failures.Count -gt 0) {
         throw "aibrain 검증 실패 $($Failures.Count)건"
     }
-    Write-Step "검증 통과: canonical root 1, Claude skills $($ClaudeSkillNames.Count)+design $($DesignSkillNames.Count), shared design $($SharedDesignSkillNames.Count), Codex skills $($CodexSkillNames.Count), agents 3+3"
+    Write-Step "검증 통과: canonical root 1, Claude skills $($ClaudeSkillNames.Count)+design $($DesignSkillNames.Count), shared design $($SharedDesignSkillNames.Count), agents 3"
 }
 
 Write-Step "repo=$RepoRoot"
@@ -640,7 +527,6 @@ if (-not $VerifyOnly) {
     Write-Step 'Agent Skills 공용 디자인 스킬 구성'
     Set-SharedDesignSkills
     if (-not $SkipClaude) { Write-Step 'Claude 전역 지침·스킬·에이전트 구성'; Set-ClaudeConfig }
-    if (-not $SkipCodex) { Write-Step 'Codex 전역 지침·스킬·에이전트 구성'; Set-CodexConfig }
     if (Test-Path $BackupRoot) { Write-Step "기존 파일 백업=$BackupRoot" }
 }
 
