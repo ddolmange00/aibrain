@@ -28,7 +28,7 @@ updated: 2026-10-10
 
 | 장 | 경로 | 문서 | 제외 | 설명 |
 |---|---|---|---|---|
-| 공통 원칙 | books/instructions/principles | main/instructions/PRINCIPLES.md, main/instructions/CODEX.md | | 전 프로젝트 공통 행동·검수·팀 편성 원칙과 Codex 배포 안내. |
+| 공통 원칙 | books/instructions/principles | main/instructions/PRINCIPLES.md | | 전 프로젝트에 항상 읽히는 공통 핵심 원칙. 작업별 규칙은 스킬·에이전트 지침에 링크로. |
 | 형식·배치 규약 | books/instructions/formats | main/instructions/KNOWLEDGE_FORMAT.md, main/instructions/PROJECT_LAYOUT.md, main/instructions/repo-file-organization.md, domains/_TEMPLATE/ITEM.md | | 지식 문서 형식, 프로젝트 폴더 표준, 저장소 파일 정리, 항목 양식. |
 | 서재 운영 | books/instructions/operations | guide/GUIDE.md, guide/COMMANDING.md | | 카테고리·환류·자료수집 운영 규칙과 작업 지시 치트시트. |
 

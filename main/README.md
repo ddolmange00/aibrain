@@ -13,10 +13,9 @@ updated: 2026-09-26
 ## 구성
 | 폴더 | 무엇 |
 |---|---|
-| [instructions/PRINCIPLES.md](instructions/PRINCIPLES.md) | **전 프로젝트 공통 작업 지침** — 목표·자율성·난이도별 모델 선택·검수 금지사항·안전선. 전역 `~/.claude/CLAUDE.md`가 @import. Codex도 같은 정본을 배포([안내](instructions/CODEX.md)) |
+| [instructions/PRINCIPLES.md](instructions/PRINCIPLES.md) | **전 프로젝트 공통 작업 지침** — 항상 읽는 핵심(지시는 방향·결과는 최고 수준, 사실·근거, 실행, 안전선, 보고, 지침 구조). 전역 `~/.claude/CLAUDE.md`가 @import. 작업별 규칙은 스킬·에이전트 지침에 둔다 |
 | [instructions/repo-file-organization.md](instructions/repo-file-organization.md) | 환류 패턴(origin=project:crypto, maturity A) — 레포 파일조직·문서 거버넌스 |
 | [instructions/KNOWLEDGE_FORMAT.md](instructions/KNOWLEDGE_FORMAT.md) | 지식 문서 저장 형식 — 수집물 원문 보존·status 계약·승격 항목 구조·한국어 번역 원칙(데스크앱 RAG 대상) |
-| [instructions/CODEX.md](instructions/CODEX.md) | Codex 배포 안내(독립 정본 아님) |
 | [agents/](agents/AGENTS.md) | **역할 연결부** — AGENTS.md(공통 정본 안내) + 배포 원본 3종([researcher](agents/researcher.md)·[code-reviewer](agents/code-reviewer.md)·[test-auditor](agents/test-auditor.md)) |
 | [skills/](skills/README.md) | **정석 데크** — 무브 하나=정석 파일 하나(12종 — 목록·라우팅 = skills/README.md) + 참고창고 `_vendor/`(인덱스 제외) |
 | [installed.yaml](installed.yaml) | 도구 설치·검증·승격 SSOT |
@@ -89,7 +88,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-windows.ps1 -VerifyO
 - **한 무브 = 한 파일**: 소규모 개별 파일 남발 금지 — 관련 내용은 정석 파일에 절로 머지(2026-07-03 대정리 + 2026-07-04 정석화).
 
 ## 지침 지도
-- 공통 행동·팀·검수: `instructions/PRINCIPLES.md`만 편집한다. `instructions/CODEX.md`는 호환 안내다.
+- 공통 행동: `instructions/PRINCIPLES.md`만 편집한다. 검수 규칙은 `agents/code-reviewer.md`·`agents/test-auditor.md`, 작업별 규칙은 해당 스킬에 둔다.
 - 프로젝트 고유 안전·계약: 프로젝트 `AGENTS.md`. `CLAUDE.md`는 import와 진행 정본 경로만 둔다.
 - Claude는 전역 CLAUDE의 import, Codex는 설치 스크립트가 배포한 동일 본문, OpenCode는 이 호스트 설정의 `instructions`로 공통 정본을 읽는다.
 - 역할 파일은 전문 관점·도구 권한만, 스킬·DEVELOPMENT는 필요한 방법·명령 자료만 소유한다. 짧은 경로 안내 파일은 호환용이지 별도 정본이 아니다.

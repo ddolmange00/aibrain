@@ -137,7 +137,7 @@
             "작업을 독립 검증 가능한 단위로 나눈다"
           ],
           "instructionRefs": [
-            "main/instructions/CODEX.md",
+            "main/instructions/PRINCIPLES.md",
             "main/agents/AGENTS.md",
             "domains/ai/coding/engineering-judgment.md"
           ]

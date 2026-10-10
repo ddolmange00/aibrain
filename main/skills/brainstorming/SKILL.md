@@ -9,7 +9,7 @@ description: "새 제품·기능·해커톤 아이디어를 낼 때, 리팩터·
 
 > 코드 건드리기 전에 러프한 아이디어를 검증된 설계로. 포터블: 스펙 위치 `<spec-dir>`(프로젝트 SSOT, 분산 계획파일 금지), 호칭 `<honorific>`, 독립검증 `<indep-model>`.
 >
-> **`<indep-model>`** = lead와 맹점이 안 겹치는 다른 모델 채널(`grok`·`codex` CLI; 없으면 인라인 렌즈만) — 정의·근거는 [references/principles.md](references/principles.md) 서두.
+> **`<indep-model>`** = lead와 맹점이 안 겹치는 다른 모델 채널(`grok` CLI; 없으면 인라인 렌즈만) — 정의·근거는 [references/principles.md](references/principles.md) 서두.
 > **⚠️ 설계·접지 채널(기존 코드 읽음)과 독립 검증 채널(blind)은 정보 식단이 반대 — 섞으면 검증 무효.** 검증 채널엔 앵커·제약만, 기존 해답·repo 접근 차단. 전문 = [references/principles.md](references/principles.md) 서두.
 
 ## 언제 / 건너뛸 때

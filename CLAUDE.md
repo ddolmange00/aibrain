@@ -5,7 +5,7 @@
 
 ## 지도 + 행동 지침 (전부 여기)
 - **구조·설치·불변식** = [README.md](README.md) — 이 repo 전체 지도가 이 한 파일이다.
-- **작업 지침**(기본 규칙·7단계 흐름·11개 팀 편성·금지·지침 개정 규칙) = [main/instructions/PRINCIPLES.md](main/instructions/PRINCIPLES.md) · Codex판 = [main/instructions/CODEX.md](main/instructions/CODEX.md)
+- **공통 작업 지침**(항상 읽는 핵심 — 작업별 규칙은 스킬·에이전트 지침에 링크) = [main/instructions/PRINCIPLES.md](main/instructions/PRINCIPLES.md)
 - **서브에이전트**(규율·호출·원장·검수) = [main/agents/AGENTS.md](main/agents/AGENTS.md)
 - **지침 파일 수정은 대표님 명시 지시로만** — 환류·교훈을 지침에 자동으로 덧붙이지 않는다(PRINCIPLES §7).
 - **aibrain 운영 규칙**(카테고리 생성·환류·flow 산출물·자료수집) = [guide/GUIDE.md](guide/GUIDE.md)

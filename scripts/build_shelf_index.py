@@ -33,7 +33,7 @@ REQUIRED_FM = ["title", "summary", "tags", "status", "updated"]
 STATUS_OK = {"active", "stale", "draft", "archived", "superseded", "rejected"}
 # 하네스가 로드하거나 import 되는 파일은 frontmatter 규약에서 뺀다(내용 그대로 주입되거나 파서가 따로 있음).
 FM_EXEMPT_NAMES = {"SKILL.md"}
-FM_EXEMPT_PATHS = {"main/instructions/PRINCIPLES.md", "main/instructions/CODEX.md"}
+FM_EXEMPT_PATHS = {"main/instructions/PRINCIPLES.md"}
 FM_EXEMPT_PARTS = ("/material/",)
 
 KOR_KEYS = {"id": "id", "종류": "kind", "뿌리": "roots", "표지": "cover", "직속": "direct", "제외": "exclude", "설명": "desc"}

@@ -48,7 +48,7 @@ updated: 2026-09-26
 ## 프로젝트 배포 매핑 (전역 vs 프로젝트 — 2026-07-12 확장 · 대표님 지시)
 - **판정 기준(대표님 2026-07-12)**: 모든 프로젝트에서 공통으로 쓰일 것 = **전역 배포(symlink)** · 특징적·개성적(도메인/프로젝트 특수) = **aibrain에 보관**(main/skills·domains)하고 필요할 때 끌어다 쓴다.
 - **전역 `~/.claude/skills/` = aibrain SSOT symlink 12종**: 핵심 무브 배포분(investigate·brainstorming·root-cause-trace·safe-probe) + 2군 산출물(analyze·specify·write·present) + thinking-models(성과·확률 사고 라우터) + 승격 3종(fp-check·variant-analysis·writing-plans).
-- **전역 자체 관리**(aibrain SSOT 아님): agent-reach(자체 인스톨러 — X·레딧·유튜브 등 플랫폼 채널 조회 전용) · opencli-browser · opencli-usage(setup-windows.ps1 이 GitHub 서 설치) · moli-websearch·moli-webfetch(웹 검색·본문 가져오기 고정 경로). 모델독립 검수 호출은 `grok`·`codex` CLI 직접 사용. figma 플러그인은 디자인 작업에서만(인증 후) 쓴다.
+- **전역 자체 관리**(aibrain SSOT 아님): agent-reach(자체 인스톨러 — X·레딧·유튜브 등 플랫폼 채널 조회 전용) · opencli-browser · opencli-usage(setup-windows.ps1 이 GitHub 서 설치) · moli-websearch·moli-webfetch(웹 검색·본문 가져오기 고정 경로). 모델독립 교차 검토가 필요하면 `grok` CLI를 직접 쓴다(Codex는 2026-10-10 사용 중단). figma 플러그인은 디자인 작업에서만(인증 후) 쓴다.
 - **프로젝트 `.claude/skills/`** = 도메인 고유만: CRYPTO(thinking-* 원자 11 + doubt-driven + observability + security-hardening) · STOCKBOT_V3(v3-quant-design·brainstorming 사본) · 그 외 프로젝트 = 필요분만.
 - **끌어다 쓰기(pull) 레시피**: 공통이면 이미 전역에 있다. 특수 자산이 필요하면 `cp -R ~/database/main/skills/<s> <project>/.claude/skills/<s>`(도메인 자산은 `domains/<d>/`에서) — 프로젝트 사본은 cp라 SSOT 수정 후 재복사 필요. 채택 시 [LEDGER](../../guide/LEDGER.md) `adopted_by` 갱신.
 - 규칙: SSOT는 여기(main/skills). **전역=symlink(수정 자동 전파) · 프로젝트=cp 사본**(구 "전역 cp 재배포" 서술은 폐기 — 하단 원칙 절과 통일).

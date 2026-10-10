@@ -45,7 +45,7 @@ database는 대표님의 지식 서재다. 사람이 책을 고르듯 찾아 읽
 | `aliases` | 선택 | 검색용 다른 이름 |
 | `stage` | 선택 | 아이디어 수명주기 `idea` · `applied` · `rejected` · `superseded`([GUIDE §5](../../guide/GUIDE.md)) |
 
-기존 필드(`type` `parent` `origin` `maturity` …)는 그대로 둔다. **면제**: `SKILL.md`, 에이전트 정의(`main/agents/*.md`, `domains/invest/agents/*.md`), `material/**` 원본, `PRINCIPLES.md`, `CODEX.md` — 하네스가 그대로 읽거나 배포하는 파일이라 형식을 바꾸지 않는다.
+기존 필드(`type` `parent` `origin` `maturity` …)는 그대로 둔다. **면제**: `SKILL.md`, 에이전트 정의(`main/agents/*.md`, `domains/invest/agents/*.md`), `material/**` 원본, `PRINCIPLES.md` — 하네스가 그대로 읽거나 배포하는 파일이라 형식을 바꾸지 않는다.
 
 ## 4. 수집물과 승격
 

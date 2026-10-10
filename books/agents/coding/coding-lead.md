@@ -22,7 +22,7 @@ related: [README.md]
 
 ## 보는 지침
 
-- [Codex 배포 안내](../../../main/instructions/CODEX.md) — `main/instructions/CODEX.md`
+- [PRINCIPLES — 전 프로젝트 공통 작업원칙](../../../main/instructions/PRINCIPLES.md) — `main/instructions/PRINCIPLES.md`
 - [에이전트 연결 안내](../../../main/agents/AGENTS.md) — `main/agents/AGENTS.md`
 - [ai/coding — 시니어 엔지니어링 판정 기준 (조건 → 결정 → 수치)](../../../domains/ai/coding/engineering-judgment.md) — `domains/ai/coding/engineering-judgment.md`
 
